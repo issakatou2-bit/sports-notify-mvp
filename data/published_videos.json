@@ -24270,6 +24270,37 @@
       "short_information_count": 7,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-11-29:401876391": {
+      "video_id": "foIPkCml-5k",
+      "url": "https://youtu.be/foIPkCml-5k",
+      "title": "【欧州サッカー】中村草太がゴール｜ルアーブル 1-3 ストラスブール 日本人選手の結果 #Shorts",
+      "published_at": "2026-11-28T22:46:54.795924+00:00",
+      "host_assignment": {
+        "day": "2026-11-29",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 46,
+        "weekday": 6
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-11-28T22:44:02.240241+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_before_0840",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "duration_seconds": 37.47,
+      "short_information_count": 12,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_national": {
