@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T06:07:18.496025+00:00",
+  "generated_at": "2026-11-29T13:04:30.739769+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -14,7 +14,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2026-11-29T06:05:02.840856+00:00",
+          "retrieved_at": "2026-11-29T13:02:15.452680+00:00",
           "payload": {
             "matches": [
               {
@@ -7546,7 +7546,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2026-11-29T06:05:03.225272+00:00",
+          "retrieved_at": "2026-11-29T13:02:15.747899+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -7643,14 +7643,14 @@
                       "tla": "LIV",
                       "crest": "https://crests.football-data.org/64.png"
                     },
-                    "playedGames": 11,
+                    "playedGames": 12,
                     "form": null,
                     "won": 6,
-                    "draw": 3,
+                    "draw": 4,
                     "lost": 2,
-                    "points": 21,
-                    "goalsFor": 18,
-                    "goalsAgainst": 10,
+                    "points": 22,
+                    "goalsFor": 19,
+                    "goalsAgainst": 11,
                     "goalDifference": 8
                   },
                   {
@@ -7713,6 +7713,25 @@
                   {
                     "position": 8,
                     "team": {
+                      "id": 62,
+                      "name": "Everton FC",
+                      "shortName": "Everton",
+                      "tla": "EVE",
+                      "crest": "https://crests.football-data.org/62.png"
+                    },
+                    "playedGames": 12,
+                    "form": null,
+                    "won": 4,
+                    "draw": 5,
+                    "lost": 3,
+                    "points": 17,
+                    "goalsFor": 13,
+                    "goalsAgainst": 15,
+                    "goalDifference": -2
+                  },
+                  {
+                    "position": 9,
+                    "team": {
                       "id": 61,
                       "name": "Chelsea FC",
                       "shortName": "Chelsea",
@@ -7728,25 +7747,6 @@
                     "goalsFor": 22,
                     "goalsAgainst": 23,
                     "goalDifference": -1
-                  },
-                  {
-                    "position": 9,
-                    "team": {
-                      "id": 62,
-                      "name": "Everton FC",
-                      "shortName": "Everton",
-                      "tla": "EVE",
-                      "crest": "https://crests.football-data.org/62.png"
-                    },
-                    "playedGames": 11,
-                    "form": null,
-                    "won": 4,
-                    "draw": 4,
-                    "lost": 3,
-                    "points": 16,
-                    "goalsFor": 12,
-                    "goalsAgainst": 14,
-                    "goalDifference": -2
                   },
                   {
                     "position": 10,
@@ -8324,13 +8324,13 @@
         {
           "position": 4,
           "team": "Liverpool FC",
-          "played": 11,
+          "played": 12,
           "won": 6,
-          "draw": 3,
+          "draw": 4,
           "lost": 2,
-          "points": 21,
-          "gf": 18,
-          "ga": 10
+          "points": 22,
+          "gf": 19,
+          "ga": 11
         },
         {
           "position": 5,
@@ -8367,6 +8367,17 @@
         },
         {
           "position": 8,
+          "team": "Everton FC",
+          "played": 12,
+          "won": 4,
+          "draw": 5,
+          "lost": 3,
+          "points": 17,
+          "gf": 13,
+          "ga": 15
+        },
+        {
+          "position": 9,
           "team": "Chelsea FC",
           "played": 12,
           "won": 5,
@@ -8375,17 +8386,6 @@
           "points": 16,
           "gf": 22,
           "ga": 23
-        },
-        {
-          "position": 9,
-          "team": "Everton FC",
-          "played": 11,
-          "won": 4,
-          "draw": 4,
-          "lost": 3,
-          "points": 16,
-          "gf": 12,
-          "ga": 14
         },
         {
           "position": 10,
@@ -8811,7 +8811,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2026-11-29T06:05:05.321320+00:00",
+          "retrieved_at": "2026-11-29T13:02:17.715222+00:00",
           "payload": {
             "matches": [
               {
@@ -17544,7 +17544,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2026-11-29T06:05:05.688223+00:00",
+          "retrieved_at": "2026-11-29T13:02:18.195733+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -17749,6 +17749,25 @@
                   {
                     "position": 10,
                     "team": {
+                      "id": 79,
+                      "name": "CA Osasuna",
+                      "shortName": "Osasuna",
+                      "tla": "OSA",
+                      "crest": "https://crests.football-data.org/79.png"
+                    },
+                    "playedGames": 14,
+                    "form": null,
+                    "won": 4,
+                    "draw": 4,
+                    "lost": 6,
+                    "points": 16,
+                    "goalsFor": 13,
+                    "goalsAgainst": 23,
+                    "goalDifference": -10
+                  },
+                  {
+                    "position": 11,
+                    "team": {
                       "id": 94,
                       "name": "Villarreal CF",
                       "shortName": "Villarreal",
@@ -17766,7 +17785,7 @@
                     "goalDifference": 1
                   },
                   {
-                    "position": 11,
+                    "position": 12,
                     "team": {
                       "id": 80,
                       "name": "RCD Espanyol de Barcelona",
@@ -17785,7 +17804,7 @@
                     "goalDifference": 0
                   },
                   {
-                    "position": 12,
+                    "position": 13,
                     "team": {
                       "id": 560,
                       "name": "RC Deportivo La Coruña",
@@ -17804,7 +17823,7 @@
                     "goalDifference": -1
                   },
                   {
-                    "position": 13,
+                    "position": 14,
                     "team": {
                       "id": 87,
                       "name": "Rayo Vallecano de Madrid",
@@ -17821,25 +17840,6 @@
                     "goalsFor": 16,
                     "goalsAgainst": 22,
                     "goalDifference": -6
-                  },
-                  {
-                    "position": 14,
-                    "team": {
-                      "id": 79,
-                      "name": "CA Osasuna",
-                      "shortName": "Osasuna",
-                      "tla": "OSA",
-                      "crest": "https://crests.football-data.org/79.png"
-                    },
-                    "playedGames": 13,
-                    "form": null,
-                    "won": 4,
-                    "draw": 3,
-                    "lost": 6,
-                    "points": 15,
-                    "goalsFor": 13,
-                    "goalsAgainst": 23,
-                    "goalDifference": -10
                   },
                   {
                     "position": 15,
@@ -17863,6 +17863,25 @@
                   {
                     "position": 16,
                     "team": {
+                      "id": 95,
+                      "name": "Valencia CF",
+                      "shortName": "Valencia",
+                      "tla": "VAL",
+                      "crest": "https://crests.football-data.org/95.png"
+                    },
+                    "playedGames": 14,
+                    "form": null,
+                    "won": 3,
+                    "draw": 4,
+                    "lost": 7,
+                    "points": 13,
+                    "goalsFor": 9,
+                    "goalsAgainst": 20,
+                    "goalDifference": -11
+                  },
+                  {
+                    "position": 17,
+                    "team": {
                       "id": 88,
                       "name": "Levante UD",
                       "shortName": "Levante",
@@ -17878,25 +17897,6 @@
                     "goalsFor": 18,
                     "goalsAgainst": 25,
                     "goalDifference": -7
-                  },
-                  {
-                    "position": 17,
-                    "team": {
-                      "id": 95,
-                      "name": "Valencia CF",
-                      "shortName": "Valencia",
-                      "tla": "VAL",
-                      "crest": "https://crests.football-data.org/95.png"
-                    },
-                    "playedGames": 13,
-                    "form": null,
-                    "won": 3,
-                    "draw": 3,
-                    "lost": 7,
-                    "points": 12,
-                    "goalsFor": 9,
-                    "goalsAgainst": 20,
-                    "goalDifference": -11
                   },
                   {
                     "position": 18,
@@ -18387,6 +18387,17 @@
         },
         {
           "position": 10,
+          "team": "CA Osasuna",
+          "played": 14,
+          "won": 4,
+          "draw": 4,
+          "lost": 6,
+          "points": 16,
+          "gf": 13,
+          "ga": 23
+        },
+        {
+          "position": 11,
           "team": "Villarreal CF",
           "played": 13,
           "won": 4,
@@ -18397,7 +18408,7 @@
           "ga": 18
         },
         {
-          "position": 11,
+          "position": 12,
           "team": "RCD Espanyol de Barcelona",
           "played": 13,
           "won": 4,
@@ -18408,7 +18419,7 @@
           "ga": 14
         },
         {
-          "position": 12,
+          "position": 13,
           "team": "RC Deportivo La Coruña",
           "played": 13,
           "won": 3,
@@ -18419,7 +18430,7 @@
           "ga": 17
         },
         {
-          "position": 13,
+          "position": 14,
           "team": "Rayo Vallecano de Madrid",
           "played": 13,
           "won": 4,
@@ -18428,17 +18439,6 @@
           "points": 15,
           "gf": 16,
           "ga": 22
-        },
-        {
-          "position": 14,
-          "team": "CA Osasuna",
-          "played": 13,
-          "won": 4,
-          "draw": 3,
-          "lost": 6,
-          "points": 15,
-          "gf": 13,
-          "ga": 23
         },
         {
           "position": 15,
@@ -18453,6 +18453,17 @@
         },
         {
           "position": 16,
+          "team": "Valencia CF",
+          "played": 14,
+          "won": 3,
+          "draw": 4,
+          "lost": 7,
+          "points": 13,
+          "gf": 9,
+          "ga": 20
+        },
+        {
+          "position": 17,
           "team": "Levante UD",
           "played": 14,
           "won": 2,
@@ -18461,17 +18472,6 @@
           "points": 12,
           "gf": 18,
           "ga": 25
-        },
-        {
-          "position": 17,
-          "team": "Valencia CF",
-          "played": 13,
-          "won": 3,
-          "draw": 3,
-          "lost": 7,
-          "points": 12,
-          "gf": 9,
-          "ga": 20
         },
         {
           "position": 18,
@@ -18810,7 +18810,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2026-11-29T06:05:08.528173+00:00",
+          "retrieved_at": "2026-11-29T13:02:21.148967+00:00",
           "payload": {
             "matches": [
               {
@@ -27002,7 +27002,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2026-11-29T06:05:09.821641+00:00",
+          "retrieved_at": "2026-11-29T13:02:22.670871+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -27327,18 +27327,37 @@
                       "tla": "FIO",
                       "crest": "https://crests.football-data.org/99.png"
                     },
-                    "playedGames": 12,
+                    "playedGames": 13,
                     "form": null,
                     "won": 2,
                     "draw": 3,
-                    "lost": 7,
+                    "lost": 8,
                     "points": 9,
                     "goalsFor": 17,
-                    "goalsAgainst": 28,
-                    "goalDifference": -11
+                    "goalsAgainst": 29,
+                    "goalDifference": -12
                   },
                   {
                     "position": 17,
+                    "team": {
+                      "id": 115,
+                      "name": "Udinese Calcio",
+                      "shortName": "Udinese",
+                      "tla": "UDI",
+                      "crest": "https://crests.football-data.org/115.png"
+                    },
+                    "playedGames": 13,
+                    "form": null,
+                    "won": 2,
+                    "draw": 3,
+                    "lost": 8,
+                    "points": 9,
+                    "goalsFor": 14,
+                    "goalsAgainst": 26,
+                    "goalDifference": -12
+                  },
+                  {
+                    "position": 18,
                     "team": {
                       "id": 471,
                       "name": "US Sassuolo Calcio",
@@ -27357,7 +27376,7 @@
                     "goalDifference": -15
                   },
                   {
-                    "position": 18,
+                    "position": 19,
                     "team": {
                       "id": 112,
                       "name": "Parma Calcio 1913",
@@ -27376,7 +27395,7 @@
                     "goalDifference": -15
                   },
                   {
-                    "position": 19,
+                    "position": 20,
                     "team": {
                       "id": 454,
                       "name": "Venezia FC",
@@ -27393,25 +27412,6 @@
                     "goalsFor": 8,
                     "goalsAgainst": 25,
                     "goalDifference": -17
-                  },
-                  {
-                    "position": 20,
-                    "team": {
-                      "id": 115,
-                      "name": "Udinese Calcio",
-                      "shortName": "Udinese",
-                      "tla": "UDI",
-                      "crest": "https://crests.football-data.org/115.png"
-                    },
-                    "playedGames": 12,
-                    "form": null,
-                    "won": 1,
-                    "draw": 3,
-                    "lost": 8,
-                    "points": 6,
-                    "goalsFor": 13,
-                    "goalsAgainst": 26,
-                    "goalDifference": -13
                   }
                 ]
               }
@@ -27912,16 +27912,27 @@
         {
           "position": 16,
           "team": "ACF Fiorentina",
-          "played": 12,
+          "played": 13,
           "won": 2,
           "draw": 3,
-          "lost": 7,
+          "lost": 8,
           "points": 9,
           "gf": 17,
-          "ga": 28
+          "ga": 29
         },
         {
           "position": 17,
+          "team": "Udinese Calcio",
+          "played": 13,
+          "won": 2,
+          "draw": 3,
+          "lost": 8,
+          "points": 9,
+          "gf": 14,
+          "ga": 26
+        },
+        {
+          "position": 18,
           "team": "US Sassuolo Calcio",
           "played": 12,
           "won": 2,
@@ -27932,7 +27943,7 @@
           "ga": 31
         },
         {
-          "position": 18,
+          "position": 19,
           "team": "Parma Calcio 1913",
           "played": 13,
           "won": 2,
@@ -27943,7 +27954,7 @@
           "ga": 25
         },
         {
-          "position": 19,
+          "position": 20,
           "team": "Venezia FC",
           "played": 13,
           "won": 2,
@@ -27952,17 +27963,6 @@
           "points": 7,
           "gf": 8,
           "ga": 25
-        },
-        {
-          "position": 20,
-          "team": "Udinese Calcio",
-          "played": 12,
-          "won": 1,
-          "draw": 3,
-          "lost": 8,
-          "points": 6,
-          "gf": 13,
-          "ga": 26
         }
       ],
       "last_season": [
@@ -28264,7 +28264,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2026-11-29T06:06:11.376771+00:00",
+          "retrieved_at": "2026-11-29T13:03:24.223098+00:00",
           "payload": {
             "matches": [
               {
@@ -34620,7 +34620,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2026-11-29T06:06:11.668955+00:00",
+          "retrieved_at": "2026-11-29T13:03:24.529848+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -35773,7 +35773,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2026-11-29T06:06:13.337998+00:00",
+          "retrieved_at": "2026-11-29T13:03:26.007205+00:00",
           "payload": {
             "matches": [
               {
@@ -35803,7 +35803,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 516,
                   "name": "Olympique de Marseille",
@@ -35869,7 +35869,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 546,
                   "name": "Racing Club de Lens",
@@ -35935,7 +35935,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 535,
                   "name": "Le Mans FC",
@@ -36001,7 +36001,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 531,
                   "name": "ES Troyes AC",
@@ -36067,7 +36067,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 522,
                   "name": "OGC Nice",
@@ -36133,7 +36133,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 511,
                   "name": "Toulouse FC",
@@ -36199,7 +36199,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 532,
                   "name": "Angers SCO",
@@ -36265,7 +36265,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 533,
                   "name": "Le Havre AC",
@@ -36331,7 +36331,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 529,
                   "name": "Stade Rennais FC 1901",
@@ -36397,7 +36397,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 521,
                   "name": "Lille OSC",
@@ -36463,7 +36463,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 576,
                   "name": "RC Strasbourg Alsace",
@@ -36529,7 +36529,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 525,
                   "name": "FC Lorient",
@@ -36595,7 +36595,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 523,
                   "name": "Olympique Lyonnais",
@@ -36661,7 +36661,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 519,
                   "name": "AJ Auxerre",
@@ -36727,7 +36727,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 512,
                   "name": "Stade Brestois 29",
@@ -36793,7 +36793,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 1045,
                   "name": "Paris FC",
@@ -36859,7 +36859,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 529,
                   "name": "Stade Rennais FC 1901",
@@ -36925,7 +36925,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 548,
                   "name": "AS Monaco FC",
@@ -36991,7 +36991,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 511,
                   "name": "Toulouse FC",
@@ -37057,7 +37057,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 523,
                   "name": "Olympique Lyonnais",
@@ -37123,7 +37123,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 524,
                   "name": "Paris Saint-Germain FC",
@@ -37189,7 +37189,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 546,
                   "name": "Racing Club de Lens",
@@ -37255,7 +37255,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 533,
                   "name": "Le Havre AC",
@@ -37321,7 +37321,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 522,
                   "name": "OGC Nice",
@@ -37387,7 +37387,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 531,
                   "name": "ES Troyes AC",
@@ -37453,7 +37453,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 532,
                   "name": "Angers SCO",
@@ -37519,7 +37519,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 516,
                   "name": "Olympique de Marseille",
@@ -37585,7 +37585,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 529,
                   "name": "Stade Rennais FC 1901",
@@ -37651,7 +37651,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 576,
                   "name": "RC Strasbourg Alsace",
@@ -37717,7 +37717,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 525,
                   "name": "FC Lorient",
@@ -37783,7 +37783,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 519,
                   "name": "AJ Auxerre",
@@ -37849,7 +37849,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 533,
                   "name": "Le Havre AC",
@@ -37915,7 +37915,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 1045,
                   "name": "Paris FC",
@@ -37981,7 +37981,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 521,
                   "name": "Lille OSC",
@@ -38047,7 +38047,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 535,
                   "name": "Le Mans FC",
@@ -38113,7 +38113,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 512,
                   "name": "Stade Brestois 29",
@@ -38179,7 +38179,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 548,
                   "name": "AS Monaco FC",
@@ -38245,7 +38245,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 1045,
                   "name": "Paris FC",
@@ -38311,7 +38311,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 535,
                   "name": "Le Mans FC",
@@ -38377,7 +38377,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 511,
                   "name": "Toulouse FC",
@@ -38443,7 +38443,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 532,
                   "name": "Angers SCO",
@@ -38509,7 +38509,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 523,
                   "name": "Olympique Lyonnais",
@@ -38575,7 +38575,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 519,
                   "name": "AJ Auxerre",
@@ -38641,7 +38641,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 522,
                   "name": "OGC Nice",
@@ -38707,7 +38707,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 516,
                   "name": "Olympique de Marseille",
@@ -38773,7 +38773,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 546,
                   "name": "Racing Club de Lens",
@@ -38839,7 +38839,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 521,
                   "name": "Lille OSC",
@@ -38905,7 +38905,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 512,
                   "name": "Stade Brestois 29",
@@ -38971,7 +38971,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 525,
                   "name": "FC Lorient",
@@ -39037,7 +39037,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 524,
                   "name": "Paris Saint-Germain FC",
@@ -39103,7 +39103,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 548,
                   "name": "AS Monaco FC",
@@ -39169,7 +39169,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 522,
                   "name": "OGC Nice",
@@ -39235,7 +39235,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 529,
                   "name": "Stade Rennais FC 1901",
@@ -39301,7 +39301,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 531,
                   "name": "ES Troyes AC",
@@ -39367,7 +39367,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 535,
                   "name": "Le Mans FC",
@@ -39433,7 +39433,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 576,
                   "name": "RC Strasbourg Alsace",
@@ -39499,7 +39499,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 531,
                   "name": "ES Troyes AC",
@@ -39565,7 +39565,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 521,
                   "name": "Lille OSC",
@@ -39631,7 +39631,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 532,
                   "name": "Angers SCO",
@@ -39697,7 +39697,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 525,
                   "name": "FC Lorient",
@@ -39763,7 +39763,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 1045,
                   "name": "Paris FC",
@@ -39829,7 +39829,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 533,
                   "name": "Le Havre AC",
@@ -39895,7 +39895,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 523,
                   "name": "Olympique Lyonnais",
@@ -39961,7 +39961,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 512,
                   "name": "Stade Brestois 29",
@@ -40027,7 +40027,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 546,
                   "name": "Racing Club de Lens",
@@ -40093,7 +40093,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 548,
                   "name": "AS Monaco FC",
@@ -40159,7 +40159,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 516,
                   "name": "Olympique de Marseille",
@@ -40225,7 +40225,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 529,
                   "name": "Stade Rennais FC 1901",
@@ -40291,7 +40291,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 532,
                   "name": "Angers SCO",
@@ -40357,7 +40357,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 511,
                   "name": "Toulouse FC",
@@ -40423,7 +40423,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 519,
                   "name": "AJ Auxerre",
@@ -40489,7 +40489,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 524,
                   "name": "Paris Saint-Germain FC",
@@ -40555,7 +40555,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 533,
                   "name": "Le Havre AC",
@@ -40621,7 +40621,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 522,
                   "name": "OGC Nice",
@@ -40687,7 +40687,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 521,
                   "name": "Lille OSC",
@@ -40753,7 +40753,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 531,
                   "name": "ES Troyes AC",
@@ -40819,7 +40819,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 576,
                   "name": "RC Strasbourg Alsace",
@@ -40885,7 +40885,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 523,
                   "name": "Olympique Lyonnais",
@@ -40951,7 +40951,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 1045,
                   "name": "Paris FC",
@@ -41017,7 +41017,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 516,
                   "name": "Olympique de Marseille",
@@ -41083,7 +41083,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 525,
                   "name": "FC Lorient",
@@ -41149,7 +41149,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 511,
                   "name": "Toulouse FC",
@@ -41215,7 +41215,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 519,
                   "name": "AJ Auxerre",
@@ -41281,7 +41281,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 524,
                   "name": "Paris Saint-Germain FC",
@@ -41347,7 +41347,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 529,
                   "name": "Stade Rennais FC 1901",
@@ -41413,7 +41413,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 535,
                   "name": "Le Mans FC",
@@ -41479,7 +41479,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 512,
                   "name": "Stade Brestois 29",
@@ -41545,7 +41545,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 533,
                   "name": "Le Havre AC",
@@ -41611,7 +41611,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 532,
                   "name": "Angers SCO",
@@ -41677,7 +41677,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 546,
                   "name": "Racing Club de Lens",
@@ -41743,7 +41743,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 531,
                   "name": "ES Troyes AC",
@@ -41809,7 +41809,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 522,
                   "name": "OGC Nice",
@@ -41875,7 +41875,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 548,
                   "name": "AS Monaco FC",
@@ -41941,7 +41941,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 546,
                   "name": "Racing Club de Lens",
@@ -42007,7 +42007,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 521,
                   "name": "Lille OSC",
@@ -42073,7 +42073,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:25Z",
                 "homeTeam": {
                   "id": 576,
                   "name": "RC Strasbourg Alsace",
@@ -42139,7 +42139,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:26Z",
                 "homeTeam": {
                   "id": 1045,
                   "name": "Paris FC",
@@ -42205,7 +42205,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:26Z",
                 "homeTeam": {
                   "id": 525,
                   "name": "FC Lorient",
@@ -42271,7 +42271,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:26Z",
                 "homeTeam": {
                   "id": 516,
                   "name": "Olympique de Marseille",
@@ -42337,7 +42337,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-11-28T00:20:29Z",
+                "lastUpdated": "2026-11-29T00:20:26Z",
                 "homeTeam": {
                   "id": 512,
                   "name": "Stade Brestois 29",
@@ -42375,13 +42375,343 @@
                     "nationality": "France"
                   }
                 ]
+              },
+              {
+                "area": {
+                  "id": 2081,
+                  "name": "France",
+                  "code": "FRA",
+                  "flag": "https://crests.football-data.org/773.svg"
+                },
+                "competition": {
+                  "id": 2015,
+                  "name": "Ligue 1",
+                  "code": "FL1",
+                  "type": "LEAGUE",
+                  "emblem": "https://crests.football-data.org/FL1.png"
+                },
+                "season": {
+                  "id": 2497,
+                  "startDate": "2026-08-22",
+                  "endDate": "2027-05-29",
+                  "currentMatchday": 12,
+                  "winner": null
+                },
+                "id": 559612,
+                "utcDate": "2026-11-28T16:15:00Z",
+                "status": "FINISHED",
+                "matchday": 12,
+                "stage": "REGULAR_SEASON",
+                "group": null,
+                "lastUpdated": "2026-11-29T00:20:26Z",
+                "homeTeam": {
+                  "id": 532,
+                  "name": "Angers SCO",
+                  "shortName": "Angers SCO",
+                  "tla": "ANG",
+                  "crest": "https://crests.football-data.org/532.png"
+                },
+                "awayTeam": {
+                  "id": 546,
+                  "name": "Racing Club de Lens",
+                  "shortName": "RC Lens",
+                  "tla": "RCL",
+                  "crest": "https://crests.football-data.org/546.png"
+                },
+                "score": {
+                  "winner": "AWAY_TEAM",
+                  "duration": "REGULAR",
+                  "fullTime": {
+                    "home": 2,
+                    "away": 5
+                  },
+                  "halfTime": {
+                    "home": 1,
+                    "away": 1
+                  }
+                },
+                "odds": {
+                  "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+                },
+                "referees": [
+                  {
+                    "id": 57087,
+                    "name": "Romain Lissorgue",
+                    "type": "REFEREE",
+                    "nationality": "France"
+                  }
+                ]
+              },
+              {
+                "area": {
+                  "id": 2081,
+                  "name": "France",
+                  "code": "FRA",
+                  "flag": "https://crests.football-data.org/773.svg"
+                },
+                "competition": {
+                  "id": 2015,
+                  "name": "Ligue 1",
+                  "code": "FL1",
+                  "type": "LEAGUE",
+                  "emblem": "https://crests.football-data.org/FL1.png"
+                },
+                "season": {
+                  "id": 2497,
+                  "startDate": "2026-08-22",
+                  "endDate": "2027-05-29",
+                  "currentMatchday": 12,
+                  "winner": null
+                },
+                "id": 559617,
+                "utcDate": "2026-11-28T19:45:00Z",
+                "status": "FINISHED",
+                "matchday": 12,
+                "stage": "REGULAR_SEASON",
+                "group": null,
+                "lastUpdated": "2026-11-29T00:20:26Z",
+                "homeTeam": {
+                  "id": 535,
+                  "name": "Le Mans FC",
+                  "shortName": "Le Mans",
+                  "tla": "LMF",
+                  "crest": "https://crests.football-data.org/535.png"
+                },
+                "awayTeam": {
+                  "id": 521,
+                  "name": "Lille OSC",
+                  "shortName": "Lille",
+                  "tla": "LIL",
+                  "crest": "https://crests.football-data.org/521.png"
+                },
+                "score": {
+                  "winner": "HOME_TEAM",
+                  "duration": "REGULAR",
+                  "fullTime": {
+                    "home": 2,
+                    "away": 1
+                  },
+                  "halfTime": {
+                    "home": 1,
+                    "away": 0
+                  }
+                },
+                "odds": {
+                  "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+                },
+                "referees": [
+                  {
+                    "id": 57054,
+                    "name": "Mathieu Vernice",
+                    "type": "REFEREE",
+                    "nationality": "France"
+                  }
+                ]
+              },
+              {
+                "area": {
+                  "id": 2081,
+                  "name": "France",
+                  "code": "FRA",
+                  "flag": "https://crests.football-data.org/773.svg"
+                },
+                "competition": {
+                  "id": 2015,
+                  "name": "Ligue 1",
+                  "code": "FL1",
+                  "type": "LEAGUE",
+                  "emblem": "https://crests.football-data.org/FL1.png"
+                },
+                "season": {
+                  "id": 2497,
+                  "startDate": "2026-08-22",
+                  "endDate": "2027-05-29",
+                  "currentMatchday": 12,
+                  "winner": null
+                },
+                "id": 559620,
+                "utcDate": "2026-11-28T19:45:00Z",
+                "status": "FINISHED",
+                "matchday": 12,
+                "stage": "REGULAR_SEASON",
+                "group": null,
+                "lastUpdated": "2026-11-29T00:20:26Z",
+                "homeTeam": {
+                  "id": 522,
+                  "name": "OGC Nice",
+                  "shortName": "Nice",
+                  "tla": "NIC",
+                  "crest": "https://crests.football-data.org/522.png"
+                },
+                "awayTeam": {
+                  "id": 531,
+                  "name": "ES Troyes AC",
+                  "shortName": "Troyes",
+                  "tla": "ETR",
+                  "crest": "https://crests.football-data.org/531.png"
+                },
+                "score": {
+                  "winner": "HOME_TEAM",
+                  "duration": "REGULAR",
+                  "fullTime": {
+                    "home": 4,
+                    "away": 1
+                  },
+                  "halfTime": {
+                    "home": 2,
+                    "away": 1
+                  }
+                },
+                "odds": {
+                  "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+                },
+                "referees": [
+                  {
+                    "id": 57062,
+                    "name": "Aurélien Petit",
+                    "type": "REFEREE",
+                    "nationality": "France"
+                  }
+                ]
+              },
+              {
+                "area": {
+                  "id": 2081,
+                  "name": "France",
+                  "code": "FRA",
+                  "flag": "https://crests.football-data.org/773.svg"
+                },
+                "competition": {
+                  "id": 2015,
+                  "name": "Ligue 1",
+                  "code": "FL1",
+                  "type": "LEAGUE",
+                  "emblem": "https://crests.football-data.org/FL1.png"
+                },
+                "season": {
+                  "id": 2497,
+                  "startDate": "2026-08-22",
+                  "endDate": "2027-05-29",
+                  "currentMatchday": 12,
+                  "winner": null
+                },
+                "id": 559613,
+                "utcDate": "2026-11-28T19:45:00Z",
+                "status": "FINISHED",
+                "matchday": 12,
+                "stage": "REGULAR_SEASON",
+                "group": null,
+                "lastUpdated": "2026-11-29T00:20:26Z",
+                "homeTeam": {
+                  "id": 533,
+                  "name": "Le Havre AC",
+                  "shortName": "Le Havre",
+                  "tla": "HAC",
+                  "crest": "https://crests.football-data.org/533.png"
+                },
+                "awayTeam": {
+                  "id": 576,
+                  "name": "RC Strasbourg Alsace",
+                  "shortName": "Strasbourg",
+                  "tla": "RC ",
+                  "crest": "https://crests.football-data.org/576.png"
+                },
+                "score": {
+                  "winner": "AWAY_TEAM",
+                  "duration": "REGULAR",
+                  "fullTime": {
+                    "home": 1,
+                    "away": 3
+                  },
+                  "halfTime": {
+                    "home": 0,
+                    "away": 1
+                  }
+                },
+                "odds": {
+                  "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+                },
+                "referees": [
+                  {
+                    "id": 76682,
+                    "name": "Geoffrey Kubler",
+                    "type": "REFEREE",
+                    "nationality": "France"
+                  }
+                ]
+              },
+              {
+                "area": {
+                  "id": 2081,
+                  "name": "France",
+                  "code": "FRA",
+                  "flag": "https://crests.football-data.org/773.svg"
+                },
+                "competition": {
+                  "id": 2015,
+                  "name": "Ligue 1",
+                  "code": "FL1",
+                  "type": "LEAGUE",
+                  "emblem": "https://crests.football-data.org/FL1.png"
+                },
+                "season": {
+                  "id": 2497,
+                  "startDate": "2026-08-22",
+                  "endDate": "2027-05-29",
+                  "currentMatchday": 12,
+                  "winner": null
+                },
+                "id": 559614,
+                "utcDate": "2026-11-28T19:45:00Z",
+                "status": "FINISHED",
+                "matchday": 12,
+                "stage": "REGULAR_SEASON",
+                "group": null,
+                "lastUpdated": "2026-11-29T00:20:26Z",
+                "homeTeam": {
+                  "id": 524,
+                  "name": "Paris Saint-Germain FC",
+                  "shortName": "PSG",
+                  "tla": "PSG",
+                  "crest": "https://crests.football-data.org/524.png"
+                },
+                "awayTeam": {
+                  "id": 525,
+                  "name": "FC Lorient",
+                  "shortName": "Lorient",
+                  "tla": "FCL",
+                  "crest": "https://crests.football-data.org/525.png"
+                },
+                "score": {
+                  "winner": "HOME_TEAM",
+                  "duration": "REGULAR",
+                  "fullTime": {
+                    "home": 2,
+                    "away": 0
+                  },
+                  "halfTime": {
+                    "home": 1,
+                    "away": 0
+                  }
+                },
+                "odds": {
+                  "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+                },
+                "referees": [
+                  {
+                    "id": 57088,
+                    "name": "Bastien Dechepy",
+                    "type": "REFEREE",
+                    "nationality": "France"
+                  }
+                ]
               }
             ]
           }
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2026-11-29T06:06:13.630001+00:00",
+          "retrieved_at": "2026-11-29T13:03:26.486712+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -42647,7 +42977,7 @@
                       "name": "Le Mans FC",
                       "shortName": "Le Mans",
                       "tla": "LMF",
-                      "crest": "https://crests.football-data.org/535.png"
+                      "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
                     },
                     "playedGames": 12,
                     "form": null,
@@ -43533,7 +43863,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2026-11-29T06:06:16.977573+00:00",
+          "retrieved_at": "2026-11-29T13:03:29.591973+00:00",
           "payload": {
             "matches": [
               {
@@ -49481,7 +49811,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2026-11-29T06:07:17.992825+00:00",
+          "retrieved_at": "2026-11-29T13:04:30.377844+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -50126,7 +50456,7 @@
                       "id": 10233,
                       "name": "Sabah FK",
                       "shortName": "Sabah FK",
-                      "tla": "SAB",
+                      "tla": null,
                       "crest": "https://crests.football-data.org/10233.png"
                     },
                     "playedGames": 5,
