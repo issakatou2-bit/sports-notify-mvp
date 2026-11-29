@@ -1,5 +1,6 @@
 {
-  "day": "2026-11-28",
+  "day": "2026-11-29",
+  "state": "ready",
   "topics": [
     {
       "key": "offseason_transactions_2026_bf4b7822de6e",
@@ -15,7 +16,7 @@
       "intro_as_is": true,
       "style": "v3",
       "source": "MLB公式 / 受賞・取引記録",
-      "source_url": "https://statsapi.mlb.com/api/v1/transactions?playerId=831664&startDate=2026-11-22&endDate=2026-11-28",
+      "source_url": "https://statsapi.mlb.com/api/v1/transactions?playerId=831664&startDate=2026-11-23&endDate=2026-11-29",
       "items": [
         [
           "佐藤輝明｜FA契約",
@@ -28,7 +29,7 @@
       ],
       "offseason": {
         "kind": "transactions",
-        "day": "2026-11-28",
+        "day": "2026-11-29",
         "season": 2026,
         "events": [
           {
@@ -57,7 +58,7 @@
               "typeDesc": "Signed as Free Agent",
               "description": "Chicago Cubs signed free agent 3B Teruaki Sato."
             },
-            "source": "https://statsapi.mlb.com/api/v1/transactions?playerId=831664&startDate=2026-11-22&endDate=2026-11-28"
+            "source": "https://statsapi.mlb.com/api/v1/transactions?playerId=831664&startDate=2026-11-23&endDate=2026-11-29"
           },
           {
             "event_id": "transaction:951269",
@@ -85,7 +86,7 @@
               "typeDesc": "Signed as Free Agent",
               "description": "Toronto Blue Jays signed free agent RHP Kaima Taira."
             },
-            "source": "https://statsapi.mlb.com/api/v1/transactions?playerId=838343&startDate=2026-11-22&endDate=2026-11-28"
+            "source": "https://statsapi.mlb.com/api/v1/transactions?playerId=838343&startDate=2026-11-23&endDate=2026-11-29"
           }
         ],
         "series_number": 9,
@@ -93,6 +94,5 @@
       },
       "description_line": "連載「日本人選手の来季」では、MLB公式に確定した移籍・契約などの動きを追います。"
     }
-  ],
-  "state": "ready"
+  ]
 }
