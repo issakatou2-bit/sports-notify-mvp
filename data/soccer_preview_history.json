@@ -2917,5 +2917,418 @@
         }
       }
     ]
+  },
+  "2026-11-29": {
+    "day": "2026-11-29",
+    "video_id": "fv1NgddEw8E",
+    "title": "【欧州サッカー】エバートンが勝点5差の4位リバプールと対戦 #Shorts",
+    "published_at": "2026-11-29T10:11:06.391093+00:00",
+    "binding": {
+      "material_sha256": "bc52127950d2264930b7a5599447fa142f6be8b2400263a0762d08a4f437dde5",
+      "narration_sha256": "643351966a2b9ff2fdc46b737aa8f63b8099b5a5bacc018d5d62d27011d3484f"
+    },
+    "games": [
+      {
+        "game_id": "560656",
+        "espn_event_id": "401879229",
+        "league": "プレミアリーグ",
+        "competition_code": "PL",
+        "home": "エバートン",
+        "away": "リバプール",
+        "start_utc": "2026-11-29T21:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "プレミアリーグではエバートンは勝点16、リバプールは4位で勝点21で、両チームの勝点差は5です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-11-29T10:03:23.804606+00:00",
+            "values": {
+              "competition": "PL",
+              "gap": 5,
+              "rows": {
+                "home": {
+                  "team_id": "368",
+                  "rank": 9,
+                  "points": 16,
+                  "played": 11,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "364",
+                  "rank": 4,
+                  "points": 21,
+                  "played": 11,
+                  "tied": false
+                }
+              },
+              "league": "プレミアリーグ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "エバートンはプレミアリーグの直近5試合で2勝0分3敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PL/matches",
+            "retrieved_at": "2026-11-29T10:02:29.722336+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "L",
+                "W",
+                "W",
+                "L",
+                "L"
+              ],
+              "match_ids": [
+                560649,
+                560634,
+                560622,
+                560616,
+                560603
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年4月19日のエバートン対リバプールで1対2でした。",
+            "source": "https://api.football-data.org/v4/matches/560656/head2head",
+            "retrieved_at": "2026-11-29T10:02:36.337031+00:00",
+            "values": {
+              "match_id": 538109,
+              "score": {
+                "home": 1,
+                "away": 2
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間21時、エバートン対リバプール。プレミアリーグではエバートンは勝点16、リバプールは4位で勝点21で、両チームの勝点差は5よ。エバートンはプレミアリーグの直近5試合で2勝0分3敗よ。前回の対戦は2026年4月19日のエバートン対リバプールで1対2だったわ。",
+        "standings": {
+          "home": {
+            "team_id": "368",
+            "rank": 9,
+            "points": 16,
+            "played": 11,
+            "tied": true,
+            "as_of": "2026-11-29T09:53:53.500864+00:00",
+            "competition": "PL",
+            "season": null
+          },
+          "away": {
+            "team_id": "364",
+            "rank": 4,
+            "points": 21,
+            "played": 11,
+            "tied": false,
+            "as_of": "2026-11-29T09:53:53.500864+00:00",
+            "competition": "PL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "560654",
+        "espn_event_id": "401878753",
+        "league": "プレミアリーグ",
+        "competition_code": "PL",
+        "home": "アーセナル",
+        "away": "マンチェスター・シティ",
+        "start_utc": "2026-11-30T01:30:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "プレミアリーグではアーセナルは1位で勝点28、マンチェスターCは勝点22で、両チームの勝点差は6です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-11-29T10:03:23.804606+00:00",
+            "values": {
+              "competition": "PL",
+              "gap": 6,
+              "rows": {
+                "home": {
+                  "team_id": "359",
+                  "rank": 1,
+                  "points": 28,
+                  "played": 11,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "382",
+                  "rank": 3,
+                  "points": 22,
+                  "played": 11,
+                  "tied": true
+                }
+              },
+              "league": "プレミアリーグ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "アーセナルはプレミアリーグの直近5試合で4勝1分0敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PL/matches",
+            "retrieved_at": "2026-11-29T10:02:29.722336+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "D",
+                "W",
+                "W",
+                "W",
+                "W"
+              ],
+              "match_ids": [
+                560651,
+                560640,
+                560631,
+                560616,
+                560608
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年4月19日のマンチェスターC対アーセナルで2対1でした。",
+            "source": "https://api.football-data.org/v4/matches/560654/head2head",
+            "retrieved_at": "2026-11-29T10:02:42.959516+00:00",
+            "values": {
+              "match_id": 538111,
+              "score": {
+                "home": 2,
+                "away": 1
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間11月30日1時30分、アーセナル対マンチェスターC。",
+        "standings": {
+          "home": {
+            "team_id": "359",
+            "rank": 1,
+            "points": 28,
+            "played": 11,
+            "tied": false,
+            "as_of": "2026-11-29T09:53:53.500864+00:00",
+            "competition": "PL",
+            "season": null
+          },
+          "away": {
+            "team_id": "382",
+            "rank": 3,
+            "points": 22,
+            "played": 11,
+            "tied": true,
+            "as_of": "2026-11-29T09:53:53.500864+00:00",
+            "competition": "PL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "564766",
+        "espn_event_id": "401882794",
+        "league": "ラ・リーガ",
+        "competition_code": "PD",
+        "home": "デポルティボ",
+        "away": "バルセロナ",
+        "start_utc": "2026-11-30T00:15:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "ラ・リーガではデポルティボは勝点15、バルセロナは1位で勝点36で、両チームの勝点差は21です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+            "retrieved_at": "2026-11-29T10:03:23.683909+00:00",
+            "values": {
+              "competition": "PD",
+              "gap": 21,
+              "rows": {
+                "home": {
+                  "team_id": "90",
+                  "rank": 12,
+                  "points": 15,
+                  "played": 13,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "83",
+                  "rank": 1,
+                  "points": 36,
+                  "played": 13,
+                  "tied": false
+                }
+              },
+              "league": "ラ・リーガ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "デポルティボはラ・リーガの直近5試合で1勝2分2敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PD/matches",
+            "retrieved_at": "2026-11-29T10:02:56.032525+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "L",
+                "D",
+                "W",
+                "L",
+                "D"
+              ],
+              "match_ids": [
+                564755,
+                564745,
+                564731,
+                564724,
+                564716
+              ]
+            }
+          },
+          {
+            "kind": "above",
+            "score": 75,
+            "text": "デポルティボとすぐ上のエスパニョールの勝点差は0です。",
+            "source": "https://api.football-data.org/v4/competitions/PD/standings",
+            "retrieved_at": "2026-11-29T10:02:49.439233+00:00",
+            "values": {
+              "side": "home",
+              "gap": 0
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間11月30日0時15分、デポルティボ対バルセロナ。",
+        "standings": {
+          "home": {
+            "team_id": "90",
+            "rank": 12,
+            "points": 15,
+            "played": 13,
+            "tied": true,
+            "as_of": "2026-11-29T09:53:53.500864+00:00",
+            "competition": "PD",
+            "season": null
+          },
+          "away": {
+            "team_id": "83",
+            "rank": 1,
+            "points": 36,
+            "played": 13,
+            "tied": false,
+            "as_of": "2026-11-29T09:53:53.500864+00:00",
+            "competition": "PD",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "565872",
+        "espn_event_id": "401884727",
+        "league": "ブンデスリーガ",
+        "competition_code": "BL1",
+        "home": "ドルトムント",
+        "away": "レバークーゼン",
+        "start_utc": "2026-11-30T03:30:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "ブンデスリーガではドルトムントは1位で勝点24、レバークーゼンは勝点19で、両チームの勝点差は5です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+            "retrieved_at": "2026-11-29T10:03:23.553692+00:00",
+            "values": {
+              "competition": "BL1",
+              "gap": 5,
+              "rows": {
+                "home": {
+                  "team_id": "124",
+                  "rank": 1,
+                  "points": 24,
+                  "played": 10,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "131",
+                  "rank": 5,
+                  "points": 19,
+                  "played": 10,
+                  "tied": true
+                }
+              },
+              "league": "ブンデスリーガ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "ドルトムントはブンデスリーガの直近5試合で3勝2分0敗です。",
+            "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+            "retrieved_at": "2026-11-29T10:03:15.732376+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "W",
+                "W",
+                "D",
+                "W",
+                "D"
+              ],
+              "match_ids": [
+                565862,
+                565850,
+                565845,
+                565837,
+                565821
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年4月11日のドルトムント対レバークーゼンで0対1でした。",
+            "source": "https://api.football-data.org/v4/matches/565872/head2head",
+            "retrieved_at": "2026-11-29T10:03:23.425900+00:00",
+            "values": {
+              "match_id": 540659,
+              "score": {
+                "home": 0,
+                "away": 1
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間11月30日3時30分、ドルトムント対レバークーゼン。",
+        "standings": {
+          "home": {
+            "team_id": "124",
+            "rank": 1,
+            "points": 24,
+            "played": 10,
+            "tied": false,
+            "as_of": "2026-11-29T09:53:53.500864+00:00",
+            "competition": "BL1",
+            "season": null
+          },
+          "away": {
+            "team_id": "131",
+            "rank": 5,
+            "points": 19,
+            "played": 10,
+            "tied": true,
+            "as_of": "2026-11-29T09:53:53.500864+00:00",
+            "competition": "BL1",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }

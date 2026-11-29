@@ -10072,6 +10072,55 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-11-29": {
+      "video_id": "fv1NgddEw8E",
+      "url": "https://youtu.be/fv1NgddEw8E",
+      "title": "【欧州サッカー】エバートンが勝点5差の4位リバプールと対戦 #Shorts",
+      "published_at": "2026-11-29T10:11:06.391093+00:00",
+      "publish_at": "2026-11-29T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "bc52127950d2264930b7a5599447fa142f6be8b2400263a0762d08a4f437dde5",
+        "narration_sha256": "643351966a2b9ff2fdc46b737aa8f63b8099b5a5bacc018d5d62d27011d3484f"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-11-29",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-11-30",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 55.0,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-11-29",
+        "kind": "daily_soccer",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 46,
+        "weekday": 6
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-11-29T10:04:19.414674+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_deadline_crosses_live",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "weekly": {
