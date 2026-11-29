@@ -1204,6 +1204,12 @@
     }
   },
   "movements": {
+    "ger.1:goals": [
+      {
+        "kind": "gap_opened",
+        "gap": 2
+      }
+    ],
     "esp.1:goals": [
       {
         "kind": "gap_closed",
