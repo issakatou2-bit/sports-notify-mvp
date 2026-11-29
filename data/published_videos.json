@@ -23999,6 +23999,62 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-11-28": {
+      "video_id": "hEBCptdAjtY",
+      "url": "https://youtu.be/hEBCptdAjtY",
+      "title": "上田がゴール｜ルマン対リール 2-1 #Shorts",
+      "published_at": "2026-11-29T03:08:33.195334+00:00",
+      "publish_at": "2026-11-29T03:23:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-11-29",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-11-30",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "event_ids": [
+        "401876387",
+        "401879227",
+        "401878752",
+        "401884722",
+        "401884723",
+        "401884719",
+        "401884726",
+        "401876391",
+        "401876390"
+      ],
+      "duration_seconds": 22.43,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-11-29",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 46,
+        "weekday": 6
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-11-29T03:05:35.582985+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_worker_stale",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {
