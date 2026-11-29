@@ -1,28 +1,64 @@
 {
-  "updated_at": "2026-11-28T06:01:50.998135+00:00",
+  "updated_at": "2026-11-29T06:01:47.754305+00:00",
   "sources": [
     {
       "name": "MLB公式",
       "items": 23
+    },
+    {
+      "name": "ESPN",
+      "items": 9
     }
   ],
-  "titles_count": 23,
+  "titles_count": 32,
   "teams": [
-    {
-      "team_id": "112",
-      "name": "カブス",
-      "name_en": "Chicago Cubs",
-      "mentions": 5,
-      "tone": "話題",
-      "gist": "伊藤がカブスと合意、Yarbroughとも契約"
-    },
     {
       "team_id": "141",
       "name": "ブルージェイズ",
       "name_en": "Toronto Blue Jays",
+      "mentions": 5,
+      "tone": "好調",
+      "gist": "モレホンと5年1.15億ドルで契約、チザムも1年契約"
+    },
+    {
+      "team_id": "144",
+      "name": "ブレーブス",
+      "name_en": "Atlanta Braves",
+      "mentions": 4,
+      "tone": "好調",
+      "gist": "ドゥボン3年3000万、マーリー2年4000万で残留"
+    },
+    {
+      "team_id": "121",
+      "name": "メッツ",
+      "name_en": "New York Mets",
+      "mentions": 4,
+      "tone": "好調",
+      "gist": "ベンジと8年1.3億ドルで延長、ベシアも獲得"
+    },
+    {
+      "team_id": "145",
+      "name": "ホワイトソックス",
+      "name_en": "Chicago White Sox",
       "mentions": 2,
-      "tone": "話題",
-      "gist": "ジャズと1年契約、チザムの適性に注目"
+      "tone": "好調",
+      "gist": "マルティネスと2年4400万ドルで契約"
+    },
+    {
+      "team_id": "147",
+      "name": "ヤンキース",
+      "name_en": "New York Yankees",
+      "mentions": 2,
+      "tone": "不振",
+      "gist": "左腕救援2人の獲得に失敗、次の一手は"
+    },
+    {
+      "team_id": "112",
+      "name": "カブス",
+      "name_en": "Chicago Cubs",
+      "mentions": 2,
+      "tone": "好調",
+      "gist": "NPB三羽烏の伊藤と契約、先発補強"
     },
     {
       "team_id": "138",
@@ -30,15 +66,7 @@
       "name_en": "St. Louis Cardinals",
       "mentions": 1,
       "tone": "話題",
-      "gist": "今井・ビーバーらの移籍噂にカージナルス"
-    },
-    {
-      "team_id": "111",
-      "name": "レッドソックス",
-      "name_en": "Boston Red Sox",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "レッドソックスに合う右腕先発は誰か"
+      "gist": "右腕キャニングが1年契約で加入"
     },
     {
       "team_id": "134",
@@ -46,36 +74,12 @@
       "name_en": "Pittsburgh Pirates",
       "mentions": 1,
       "tone": "話題",
-      "gist": "D-backsが2021年全体1位指名を獲得"
-    },
-    {
-      "team_id": "140",
-      "name": "レンジャーズ",
-      "name_en": "Texas Rangers",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "ヒメネスがレンジャーズとマイナー契約"
-    },
-    {
-      "team_id": "147",
-      "name": "ヤンキース",
-      "name_en": "New York Yankees",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "投手は豊富だが課題が残るヤンキース"
-    },
-    {
-      "team_id": "135",
-      "name": "パドレス",
-      "name_en": "San Diego Padres",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "今井・ビーバーらの移籍噂にパドレス"
+      "gist": "元全体1位指名のデービスをDバックスへ放出"
     }
   ],
   "players": [
     {
-      "name": "今永昇太",
+      "name": "鈴木誠也",
       "mentions": 1
     }
   ]
