@@ -49,7 +49,7 @@
       "away_has_jp": false,
       "score": 2,
       "game_type": "R",
-      "is_notable": true,
+      "is_notable": false,
       "reasons": [
         {
           "tag": "jp_team",
@@ -69,7 +69,46 @@
       ],
       "log_notes": [],
       "ai_summary": "セリエA第12節を消化した時点で、【首位と勝ち点差8】のACミランが敵地カリアリを訪れる一戦である。ホーム側のカリアリは首位との差が19に開いており、降格圏に近い苦しい状況にある一方、昨季セリエA5位のACミランは上位争いを続けている。同じく昨季セリエA14位だったカリアリとの対比から見ても、両チームのシーズン成績の明暗が分かれている。またカリアリに所属する菅原由勢の活躍にも注目したい。",
-      "notification_hook": "首位と8差のACミラン、降格圏に迫るカリアリとの対戦"
+      "notification_hook": "首位と8差のACミラン、降格圏に迫るカリアリとの対戦",
+      "fixture_sources": [
+        "ESPN",
+        "football-data.org"
+      ],
+      "espn_event_id": "401875019",
+      "espn_team_ids": {
+        "home": "espn-2925",
+        "away": "espn-103"
+      },
+      "competition_code": "SA",
+      "start_time_utc": "2026-12-01T04:45:00+09:00",
+      "season_players": [],
+      "preview_out_names": [],
+      "preview_rating": {
+        "score": 20,
+        "factors": [
+          {
+            "key": "competition",
+            "points": 10,
+            "evidence": "セリエA"
+          },
+          {
+            "key": "marquee_away",
+            "points": 10,
+            "evidence": "AC Milan"
+          }
+        ],
+        "interest": {
+          "reasons": [
+            {
+              "kind": "points",
+              "text": "勝点差11",
+              "gap": 11.0
+            }
+          ],
+          "player": null
+        },
+        "japanese": false
+      }
     },
     {
       "game_id": "558516",
@@ -119,7 +158,7 @@
       "away_has_jp": false,
       "score": 0,
       "game_type": "R",
-      "is_notable": true,
+      "is_notable": false,
       "reasons": [
         {
           "tag": "quality",
@@ -129,7 +168,63 @@
       ],
       "log_notes": [],
       "ai_summary": "昨季セリエA17位から今季リーグ15位へと順位を上げたレッチェが、昨季7位のアタランタを本拠地に迎える。現在【首位との勝ち点差25】で下位に位置するレッチェに対し、勝ち点差20のアタランタは相対的に上位圏に近い立場にある。両チームは12試合を消化した段階での対戦であり、シーズン中盤戦におけるレッチェの昇格チームらしい戦いぶりと、前季の好成績を維持しようとするアタランタの実力がどう表れるかに注目したい。",
-      "notification_hook": "昇格2年目のレッチェ、昨季7位アタランタを本拠地で迎撃"
+      "notification_hook": "昇格2年目のレッチェ、昨季7位アタランタを本拠地で迎撃",
+      "fixture_sources": [
+        "ESPN",
+        "football-data.org"
+      ],
+      "espn_event_id": "401875095",
+      "espn_team_ids": {
+        "home": "espn-113",
+        "away": "espn-105"
+      },
+      "competition_code": "SA",
+      "start_time_utc": "2026-12-01T02:30:00+09:00",
+      "season_players": [],
+      "preview_out_names": [],
+      "preview_rating": {
+        "score": 20,
+        "factors": [
+          {
+            "key": "competition",
+            "points": 10,
+            "evidence": "セリエA"
+          },
+          {
+            "key": "rank",
+            "points": 10,
+            "evidence": {
+              "kind": "rank",
+              "text": "15位レッチェ対12位アタランタ、順位差3の直接対決",
+              "ranks": [
+                15,
+                12
+              ],
+              "rank_difference": 3
+            }
+          }
+        ],
+        "interest": {
+          "reasons": [
+            {
+              "kind": "rank",
+              "text": "15位レッチェ対12位アタランタ、順位差3の直接対決",
+              "ranks": [
+                15,
+                12
+              ],
+              "rank_difference": 3
+            },
+            {
+              "kind": "points",
+              "text": "勝点差5",
+              "gap": 5.0
+            }
+          ],
+          "player": null
+        },
+        "japanese": false
+      }
     },
     {
       "game_id": "564763",
@@ -179,7 +274,7 @@
       "away_has_jp": false,
       "score": 0,
       "game_type": "R",
-      "is_notable": true,
+      "is_notable": false,
       "reasons": [
         {
           "tag": "quality",
@@ -189,7 +284,4040 @@
       ],
       "log_notes": [],
       "ai_summary": "ラ・リーガの下位争いに位置する両チームの対戦である。ホームのエスパニョール（12位）は首位との勝ち点差が24と大きく離れており、敵地を訪れるヘタフェ（18位）はさらに首位との差が27となっている。昨季はヘタフェがラ・リーガ7位で、エスパニョールが11位だったことを考えると、両チームの今季の成績は前年からの大きな変動を示している。現在のランキングではエスパニョールがヘタフェを上回っているが、両チームとも挽回を急務とする立場にあり、ここからの勝ち越しがシーズン後半へ向けた弾みになるかが見どころになる。",
-      "notification_hook": "下位チーム同士、エスパニョール12位 vs ヘタフェ18位の下克上戦。"
+      "notification_hook": "下位チーム同士、エスパニョール12位 vs ヘタフェ18位の下克上戦。",
+      "fixture_sources": [
+        "ESPN",
+        "football-data.org"
+      ],
+      "espn_event_id": "401882792",
+      "espn_team_ids": {
+        "home": "espn-88",
+        "away": "espn-2922"
+      },
+      "competition_code": "PD",
+      "start_time_utc": "2026-12-01T05:00:00+09:00",
+      "season_players": [],
+      "preview_out_names": [],
+      "preview_rating": {
+        "score": 15,
+        "factors": [
+          {
+            "key": "competition",
+            "points": 10,
+            "evidence": "ラ・リーガ"
+          },
+          {
+            "key": "points_close",
+            "points": 5,
+            "evidence": {
+              "kind": "points",
+              "text": "勝点差3",
+              "gap": 3.0
+            }
+          }
+        ],
+        "interest": {
+          "reasons": [
+            {
+              "kind": "points",
+              "text": "勝点差3",
+              "gap": 3.0
+            }
+          ],
+          "player": null
+        },
+        "japanese": false
+      }
+    },
+    {
+      "game_id": "espn-401879221",
+      "espn_event_id": "401879221",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-01T20:00:00+00:00",
+      "start_time_jst": "12/02 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Coventry City FC",
+      "home_team_id": "espn-388",
+      "away_team_name": "Ipswich Town FC",
+      "away_team_id": "espn-373",
+      "espn_team_ids": {
+        "home": "espn-388",
+        "away": "espn-373"
+      },
+      "jp_by_side": {
+        "home": [
+          "坂元達裕"
+        ],
+        "away": [
+          "前田大然"
+        ]
+      },
+      "home_has_jp": true,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "坂元達裕",
+          "club": "コベントリー",
+          "scope": "season",
+          "goals": 2,
+          "assists": 0,
+          "minutes": 551,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        },
+        {
+          "name": "前田大然",
+          "club": "イプスウィッチ",
+          "scope": "season",
+          "goals": 1,
+          "assists": 0,
+          "minutes": 565,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879222",
+      "espn_event_id": "401879222",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-02T19:30:00+00:00",
+      "start_time_jst": "12/03 04:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Chelsea FC",
+      "home_team_id": "espn-363",
+      "away_team_name": "Crystal Palace FC",
+      "away_team_id": "espn-384",
+      "espn_team_ids": {
+        "home": "espn-363",
+        "away": "espn-384"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "鎌田大地",
+          "冨安健洋"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "鎌田大地",
+          "club": "クリスタル・パレス",
+          "scope": "season",
+          "goals": 1,
+          "assists": 3,
+          "minutes": 1038,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        },
+        {
+          "name": "冨安健洋",
+          "club": "クリスタル・パレス",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 189,
+          "out": true,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879220",
+      "espn_event_id": "401879220",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-02T19:30:00+00:00",
+      "start_time_jst": "12/03 04:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Hull City AFC",
+      "home_team_id": "espn-306",
+      "away_team_name": "Nottingham Forest FC",
+      "away_team_id": "espn-393",
+      "espn_team_ids": {
+        "home": "espn-306",
+        "away": "espn-393"
+      },
+      "jp_by_side": {
+        "home": [
+          "守田英正"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": [
+        {
+          "name": "守田英正",
+          "club": "ハル・シティ",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 106,
+          "out": true,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879219",
+      "espn_event_id": "401879219",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-02T19:30:00+00:00",
+      "start_time_jst": "12/03 04:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Liverpool FC",
+      "home_team_id": "espn-364",
+      "away_team_name": "Sunderland AFC",
+      "away_team_id": "espn-366",
+      "espn_team_ids": {
+        "home": "espn-364",
+        "away": "espn-366"
+      },
+      "jp_by_side": {
+        "home": [
+          "遠藤航"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": [
+        {
+          "name": "遠藤航",
+          "club": "リバプール",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879218",
+      "espn_event_id": "401879218",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-02T19:30:00+00:00",
+      "start_time_jst": "12/03 04:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Manchester City FC",
+      "home_team_id": "espn-382",
+      "away_team_name": "Leeds United FC",
+      "away_team_id": "espn-357",
+      "espn_team_ids": {
+        "home": "espn-382",
+        "away": "espn-357"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "田中碧"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "田中碧",
+          "club": "リーズ",
+          "scope": "season",
+          "goals": 0,
+          "assists": 2,
+          "minutes": 787,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879223",
+      "espn_event_id": "401879223",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-02T20:15:00+00:00",
+      "start_time_jst": "12/03 05:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "AFC Bournemouth",
+      "home_team_id": "espn-349",
+      "away_team_name": "Brighton & Hove Albion FC",
+      "away_team_id": "espn-331",
+      "espn_team_ids": {
+        "home": "espn-349",
+        "away": "espn-331"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "三笘薫"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "三笘薫",
+          "club": "ブライトン",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0,
+          "out": true,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401878751",
+      "espn_event_id": "401878751",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-02T20:15:00+00:00",
+      "start_time_jst": "12/03 05:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Aston Villa FC",
+      "home_team_id": "espn-362",
+      "away_team_name": "Everton FC",
+      "away_team_id": "espn-368",
+      "espn_team_ids": {
+        "home": "espn-362",
+        "away": "espn-368"
+      },
+      "jp_by_side": {
+        "home": [
+          "鈴木彩艶"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": [
+        {
+          "name": "鈴木彩艶",
+          "club": "アストンヴィラ",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 990,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401878750",
+      "espn_event_id": "401878750",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-02T20:15:00+00:00",
+      "start_time_jst": "12/03 05:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Brentford FC",
+      "home_team_id": "espn-337",
+      "away_team_name": "Arsenal FC",
+      "away_team_id": "espn-359",
+      "espn_team_ids": {
+        "home": "espn-337",
+        "away": "espn-359"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401879217",
+      "espn_event_id": "401879217",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-02T20:15:00+00:00",
+      "start_time_jst": "12/03 05:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Newcastle United FC",
+      "home_team_id": "espn-361",
+      "away_team_name": "Manchester United FC",
+      "away_team_id": "espn-360",
+      "espn_team_ids": {
+        "home": "espn-361",
+        "away": "espn-360"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401878749",
+      "espn_event_id": "401878749",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-03T20:00:00+00:00",
+      "start_time_jst": "12/04 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Tottenham Hotspur FC",
+      "home_team_id": "espn-367",
+      "away_team_name": "Fulham FC",
+      "away_team_id": "espn-370",
+      "espn_team_ids": {
+        "home": "espn-367",
+        "away": "espn-370"
+      },
+      "jp_by_side": {
+        "home": [
+          "高井幸大"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401879213",
+      "espn_event_id": "401879213",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-05T12:30:00+00:00",
+      "start_time_jst": "12/05 21:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Chelsea FC",
+      "home_team_id": "espn-363",
+      "away_team_name": "Liverpool FC",
+      "away_team_id": "espn-364",
+      "espn_team_ids": {
+        "home": "espn-363",
+        "away": "espn-364"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "遠藤航"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "遠藤航",
+          "club": "リバプール",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879216",
+      "espn_event_id": "401879216",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "AFC Bournemouth",
+      "home_team_id": "espn-349",
+      "away_team_name": "Hull City AFC",
+      "away_team_id": "espn-306",
+      "espn_team_ids": {
+        "home": "espn-349",
+        "away": "espn-306"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "守田英正"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "守田英正",
+          "club": "ハル・シティ",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 106,
+          "out": true,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879215",
+      "espn_event_id": "401879215",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Aston Villa FC",
+      "home_team_id": "espn-362",
+      "away_team_name": "Crystal Palace FC",
+      "away_team_id": "espn-384",
+      "espn_team_ids": {
+        "home": "espn-362",
+        "away": "espn-384"
+      },
+      "jp_by_side": {
+        "home": [
+          "鈴木彩艶"
+        ],
+        "away": [
+          "鎌田大地",
+          "冨安健洋"
+        ]
+      },
+      "home_has_jp": true,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "鈴木彩艶",
+          "club": "アストンヴィラ",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 990,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        },
+        {
+          "name": "鎌田大地",
+          "club": "クリスタル・パレス",
+          "scope": "season",
+          "goals": 1,
+          "assists": 3,
+          "minutes": 1038,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        },
+        {
+          "name": "冨安健洋",
+          "club": "クリスタル・パレス",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 189,
+          "out": true,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879211",
+      "espn_event_id": "401879211",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Leeds United FC",
+      "home_team_id": "espn-357",
+      "away_team_name": "Ipswich Town FC",
+      "away_team_id": "espn-373",
+      "espn_team_ids": {
+        "home": "espn-357",
+        "away": "espn-373"
+      },
+      "jp_by_side": {
+        "home": [
+          "田中碧"
+        ],
+        "away": [
+          "前田大然"
+        ]
+      },
+      "home_has_jp": true,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "田中碧",
+          "club": "リーズ",
+          "scope": "season",
+          "goals": 0,
+          "assists": 2,
+          "minutes": 787,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        },
+        {
+          "name": "前田大然",
+          "club": "イプスウィッチ",
+          "scope": "season",
+          "goals": 1,
+          "assists": 0,
+          "minutes": 565,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879210",
+      "espn_event_id": "401879210",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Manchester United FC",
+      "home_team_id": "espn-360",
+      "away_team_name": "Coventry City FC",
+      "away_team_id": "espn-388",
+      "espn_team_ids": {
+        "home": "espn-360",
+        "away": "espn-388"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "坂元達裕"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "坂元達裕",
+          "club": "コベントリー",
+          "scope": "season",
+          "goals": 2,
+          "assists": 0,
+          "minutes": 551,
+          "out": false,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401878747",
+      "espn_event_id": "401878747",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-05T17:30:00+00:00",
+      "start_time_jst": "12/06 02:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Nottingham Forest FC",
+      "home_team_id": "espn-393",
+      "away_team_name": "Brighton & Hove Albion FC",
+      "away_team_id": "espn-331",
+      "espn_team_ids": {
+        "home": "espn-393",
+        "away": "espn-331"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "三笘薫"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": [
+        {
+          "name": "三笘薫",
+          "club": "ブライトン",
+          "scope": "season",
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0,
+          "out": true,
+          "as_of": "2026-11-30T10:01:39.252931+00:00",
+          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ]
+    },
+    {
+      "game_id": "espn-401879214",
+      "espn_event_id": "401879214",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-05T20:00:00+00:00",
+      "start_time_jst": "12/06 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Brentford FC",
+      "home_team_id": "espn-337",
+      "away_team_name": "Manchester City FC",
+      "away_team_id": "espn-382",
+      "espn_team_ids": {
+        "home": "espn-337",
+        "away": "espn-382"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401879212",
+      "espn_event_id": "401879212",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-06T14:00:00+00:00",
+      "start_time_jst": "12/06 23:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Everton FC",
+      "home_team_id": "espn-368",
+      "away_team_name": "Fulham FC",
+      "away_team_id": "espn-370",
+      "espn_team_ids": {
+        "home": "espn-368",
+        "away": "espn-370"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401878748",
+      "espn_event_id": "401878748",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-06T14:00:00+00:00",
+      "start_time_jst": "12/06 23:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Newcastle United FC",
+      "home_team_id": "espn-361",
+      "away_team_name": "Sunderland AFC",
+      "away_team_id": "espn-366",
+      "espn_team_ids": {
+        "home": "espn-361",
+        "away": "espn-366"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401879209",
+      "espn_event_id": "401879209",
+      "competition_code": "PL",
+      "league": "プレミアリーグ",
+      "start_time_utc": "2026-12-06T16:30:00+00:00",
+      "start_time_jst": "12/07 01:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Tottenham Hotspur FC",
+      "home_team_id": "espn-367",
+      "away_team_name": "Arsenal FC",
+      "away_team_id": "espn-359",
+      "espn_team_ids": {
+        "home": "espn-367",
+        "away": "espn-359"
+      },
+      "jp_by_side": {
+        "home": [
+          "高井幸大"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882698",
+      "espn_event_id": "401882698",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-02T18:00:00+00:00",
+      "start_time_jst": "12/03 03:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Real Sociedad de Fútbol",
+      "home_team_id": "espn-89",
+      "away_team_name": "Real Madrid CF",
+      "away_team_id": "espn-86",
+      "espn_team_ids": {
+        "home": "espn-89",
+        "away": "espn-86"
+      },
+      "jp_by_side": {
+        "home": [
+          "久保建英"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882700",
+      "espn_event_id": "401882700",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-02T20:30:00+00:00",
+      "start_time_jst": "12/03 05:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "FC Barcelona",
+      "home_team_id": "espn-83",
+      "away_team_name": "Club Atlético de Madrid",
+      "away_team_id": "espn-1068",
+      "espn_team_ids": {
+        "home": "espn-83",
+        "away": "espn-1068"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882786",
+      "espn_event_id": "401882786",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-04T20:00:00+00:00",
+      "start_time_jst": "12/05 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Deportivo Alavés",
+      "home_team_id": "espn-96",
+      "away_team_name": "RCD Espanyol de Barcelona",
+      "away_team_id": "espn-88",
+      "espn_team_ids": {
+        "home": "espn-96",
+        "away": "espn-88"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882780",
+      "espn_event_id": "401882780",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-05T13:00:00+00:00",
+      "start_time_jst": "12/05 22:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Real Racing Club de Santander",
+      "home_team_id": "espn-87",
+      "away_team_name": "RC Deportivo La Coruña",
+      "away_team_id": "espn-90",
+      "espn_team_ids": {
+        "home": "espn-87",
+        "away": "espn-90"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882779",
+      "espn_event_id": "401882779",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-05T15:15:00+00:00",
+      "start_time_jst": "12/06 00:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Rayo Vallecano de Madrid",
+      "home_team_id": "espn-101",
+      "away_team_name": "Levante UD",
+      "away_team_id": "espn-1538",
+      "espn_team_ids": {
+        "home": "espn-101",
+        "away": "espn-1538"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882777",
+      "espn_event_id": "401882777",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-05T17:30:00+00:00",
+      "start_time_jst": "12/06 02:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Villarreal CF",
+      "home_team_id": "espn-102",
+      "away_team_name": "Real Sociedad de Fútbol",
+      "away_team_id": "espn-89",
+      "espn_team_ids": {
+        "home": "espn-102",
+        "away": "espn-89"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "久保建英"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882783",
+      "espn_event_id": "401882783",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-05T20:00:00+00:00",
+      "start_time_jst": "12/06 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "FC Barcelona",
+      "home_team_id": "espn-83",
+      "away_team_name": "RC Celta de Vigo",
+      "away_team_id": "espn-85",
+      "espn_team_ids": {
+        "home": "espn-83",
+        "away": "espn-85"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882781",
+      "espn_event_id": "401882781",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-06T13:00:00+00:00",
+      "start_time_jst": "12/06 22:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "CA Osasuna",
+      "home_team_id": "espn-97",
+      "away_team_name": "Elche CF",
+      "away_team_id": "espn-3751",
+      "espn_team_ids": {
+        "home": "espn-97",
+        "away": "espn-3751"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882785",
+      "espn_event_id": "401882785",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-06T15:15:00+00:00",
+      "start_time_jst": "12/07 00:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Athletic Club",
+      "home_team_id": "espn-93",
+      "away_team_name": "Real Madrid CF",
+      "away_team_id": "espn-86",
+      "espn_team_ids": {
+        "home": "espn-93",
+        "away": "espn-86"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882782",
+      "espn_event_id": "401882782",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-06T17:30:00+00:00",
+      "start_time_jst": "12/07 02:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Getafe CF",
+      "home_team_id": "espn-2922",
+      "away_team_name": "Valencia CF",
+      "away_team_id": "espn-94",
+      "espn_team_ids": {
+        "home": "espn-2922",
+        "away": "espn-94"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "佐藤龍之介"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882784",
+      "espn_event_id": "401882784",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-06T20:00:00+00:00",
+      "start_time_jst": "12/07 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Club Atlético de Madrid",
+      "home_team_id": "espn-1068",
+      "away_team_name": "Real Betis Balompié",
+      "away_team_id": "espn-244",
+      "espn_team_ids": {
+        "home": "espn-1068",
+        "away": "espn-244"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401882778",
+      "espn_event_id": "401882778",
+      "competition_code": "PD",
+      "league": "ラ・リーガ",
+      "start_time_utc": "2026-12-07T20:00:00+00:00",
+      "start_time_jst": "12/08 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Sevilla FC",
+      "home_team_id": "espn-243",
+      "away_team_name": "Málaga CF",
+      "away_team_id": "espn-99",
+      "espn_team_ids": {
+        "home": "espn-243",
+        "away": "espn-99"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884718",
+      "espn_event_id": "401884718",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-04T19:30:00+00:00",
+      "start_time_jst": "12/05 04:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "FC Bayern München",
+      "home_team_id": "espn-132",
+      "away_team_name": "SC Paderborn 07",
+      "away_team_id": "espn-3307",
+      "espn_team_ids": {
+        "home": "espn-132",
+        "away": "espn-3307"
+      },
+      "jp_by_side": {
+        "home": [
+          "伊藤洋輝"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884712",
+      "espn_event_id": "401884712",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-05T14:30:00+00:00",
+      "start_time_jst": "12/05 23:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "1. FC Union Berlin",
+      "home_team_id": "espn-598",
+      "away_team_name": "Hamburger SV",
+      "away_team_id": "espn-127",
+      "espn_team_ids": {
+        "home": "espn-598",
+        "away": "espn-127"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884716",
+      "espn_event_id": "401884716",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-05T14:30:00+00:00",
+      "start_time_jst": "12/05 23:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Bayer 04 Leverkusen",
+      "home_team_id": "espn-131",
+      "away_team_name": "Borussia Mönchengladbach",
+      "away_team_id": "espn-268",
+      "espn_team_ids": {
+        "home": "espn-131",
+        "away": "espn-268"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "町野修斗",
+          "宇野禅斗",
+          "橋岡大樹",
+          "板倉滉"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884713",
+      "espn_event_id": "401884713",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-05T14:30:00+00:00",
+      "start_time_jst": "12/05 23:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "FC Augsburg",
+      "home_team_id": "espn-3841",
+      "away_team_name": "1. FC Köln",
+      "away_team_id": "espn-122",
+      "espn_team_ids": {
+        "home": "espn-3841",
+        "away": "espn-122"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884717",
+      "espn_event_id": "401884717",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-05T14:30:00+00:00",
+      "start_time_jst": "12/05 23:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "RB Leipzig",
+      "home_team_id": "espn-11420",
+      "away_team_name": "1. FSV Mainz 05",
+      "away_team_id": "espn-2950",
+      "espn_team_ids": {
+        "home": "espn-11420",
+        "away": "espn-2950"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "佐野海舟",
+          "川﨑颯太"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884715",
+      "espn_event_id": "401884715",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-05T14:30:00+00:00",
+      "start_time_jst": "12/05 23:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "SC Freiburg",
+      "home_team_id": "espn-126",
+      "away_team_name": "TSG 1899 Hoffenheim",
+      "away_team_id": "espn-7911",
+      "espn_team_ids": {
+        "home": "espn-126",
+        "away": "espn-7911"
+      },
+      "jp_by_side": {
+        "home": [
+          "鈴木唯人",
+          "後藤啓介",
+          "山本理仁"
+        ],
+        "away": [
+          "町田浩樹"
+        ]
+      },
+      "home_has_jp": true,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884714",
+      "espn_event_id": "401884714",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-05T17:30:00+00:00",
+      "start_time_jst": "12/06 02:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Eintracht Frankfurt",
+      "home_team_id": "espn-125",
+      "away_team_name": "SV Werder Bremen",
+      "away_team_id": "espn-137",
+      "espn_team_ids": {
+        "home": "espn-125",
+        "away": "espn-137"
+      },
+      "jp_by_side": {
+        "home": [
+          "堂安律",
+          "小杉啓太"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884711",
+      "espn_event_id": "401884711",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-06T14:30:00+00:00",
+      "start_time_jst": "12/06 23:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "FC Schalke 04",
+      "home_team_id": "espn-133",
+      "away_team_name": "Borussia Dortmund",
+      "away_team_id": "espn-124",
+      "espn_team_ids": {
+        "home": "espn-133",
+        "away": "espn-124"
+      },
+      "jp_by_side": {
+        "home": [
+          "田中聡"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401884710",
+      "espn_event_id": "401884710",
+      "competition_code": "BL1",
+      "league": "ブンデスリーガ",
+      "start_time_utc": "2026-12-06T16:30:00+00:00",
+      "start_time_jst": "12/07 01:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "SV 07 Elversberg",
+      "home_team_id": "espn-10388",
+      "away_team_name": "VfB Stuttgart",
+      "away_team_id": "espn-134",
+      "espn_team_ids": {
+        "home": "espn-10388",
+        "away": "espn-134"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401874984",
+      "espn_event_id": "401874984",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-04T19:45:00+00:00",
+      "start_time_jst": "12/05 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Bologna FC 1909",
+      "home_team_id": "espn-107",
+      "away_team_name": "AS Roma",
+      "away_team_id": "espn-104",
+      "espn_team_ids": {
+        "home": "espn-107",
+        "away": "espn-104"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401874975",
+      "espn_event_id": "401874975",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-05T14:00:00+00:00",
+      "start_time_jst": "12/05 23:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "AC Monza",
+      "home_team_id": "espn-4007",
+      "away_team_name": "Como 1907",
+      "away_team_id": "espn-2572",
+      "espn_team_ids": {
+        "home": "espn-4007",
+        "away": "espn-2572"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401875023",
+      "espn_event_id": "401875023",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-05T17:00:00+00:00",
+      "start_time_jst": "12/06 02:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Frosinone Calcio",
+      "home_team_id": "espn-4057",
+      "away_team_name": "FC Internazionale Milano",
+      "away_team_id": "espn-110",
+      "espn_team_ids": {
+        "home": "espn-4057",
+        "away": "espn-110"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401874788",
+      "espn_event_id": "401874788",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-05T19:45:00+00:00",
+      "start_time_jst": "12/06 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "SSC Napoli",
+      "home_team_id": "espn-114",
+      "away_team_name": "US Lecce",
+      "away_team_id": "espn-113",
+      "espn_team_ids": {
+        "home": "espn-114",
+        "away": "espn-113"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401875017",
+      "espn_event_id": "401875017",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-06T11:30:00+00:00",
+      "start_time_jst": "12/06 20:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Genoa CFC",
+      "home_team_id": "espn-3263",
+      "away_team_name": "Torino FC",
+      "away_team_id": "espn-239",
+      "espn_team_ids": {
+        "home": "espn-3263",
+        "away": "espn-239"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401875029",
+      "espn_event_id": "401875029",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-06T14:00:00+00:00",
+      "start_time_jst": "12/06 23:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "SS Lazio",
+      "home_team_id": "espn-112",
+      "away_team_name": "Atalanta BC",
+      "away_team_id": "espn-105",
+      "espn_team_ids": {
+        "home": "espn-112",
+        "away": "espn-105"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401875006",
+      "espn_event_id": "401875006",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-06T17:00:00+00:00",
+      "start_time_jst": "12/07 02:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Juventus FC",
+      "home_team_id": "espn-111",
+      "away_team_name": "Udinese Calcio",
+      "away_team_id": "espn-118",
+      "espn_team_ids": {
+        "home": "espn-111",
+        "away": "espn-118"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401874995",
+      "espn_event_id": "401874995",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-06T19:45:00+00:00",
+      "start_time_jst": "12/07 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "AC Milan",
+      "home_team_id": "espn-103",
+      "away_team_name": "Parma Calcio 1913",
+      "away_team_id": "espn-115",
+      "espn_team_ids": {
+        "home": "espn-103",
+        "away": "espn-115"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401875011",
+      "espn_event_id": "401875011",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-07T17:30:00+00:00",
+      "start_time_jst": "12/08 02:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Venezia FC",
+      "home_team_id": "espn-17530",
+      "away_team_name": "US Sassuolo Calcio",
+      "away_team_id": "espn-3997",
+      "espn_team_ids": {
+        "home": "espn-17530",
+        "away": "espn-3997"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401875107",
+      "espn_event_id": "401875107",
+      "competition_code": "SA",
+      "league": "セリエA",
+      "start_time_utc": "2026-12-07T19:45:00+00:00",
+      "start_time_jst": "12/08 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "ACF Fiorentina",
+      "home_team_id": "espn-109",
+      "away_team_name": "Cagliari Calcio",
+      "away_team_id": "espn-2925",
+      "espn_team_ids": {
+        "home": "espn-109",
+        "away": "espn-2925"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "菅原由勢"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876378",
+      "espn_event_id": "401876378",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-04T19:45:00+00:00",
+      "start_time_jst": "12/05 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Toulouse FC",
+      "home_team_id": "espn-179",
+      "away_team_name": "Paris Saint-Germain FC",
+      "away_team_id": "espn-160",
+      "espn_team_ids": {
+        "home": "espn-179",
+        "away": "espn-160"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876384",
+      "espn_event_id": "401876384",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-05T16:15:00+00:00",
+      "start_time_jst": "12/06 01:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Lille OSC",
+      "home_team_id": "espn-166",
+      "away_team_name": "AJ Auxerre",
+      "away_team_id": "espn-172",
+      "espn_team_ids": {
+        "home": "espn-166",
+        "away": "espn-172"
+      },
+      "jp_by_side": {
+        "home": [
+          "上田綺世"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876382",
+      "espn_event_id": "401876382",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-05T19:45:00+00:00",
+      "start_time_jst": "12/06 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "AS Monaco FC",
+      "home_team_id": "espn-174",
+      "away_team_name": "Angers SCO",
+      "away_team_id": "espn-7868",
+      "espn_team_ids": {
+        "home": "espn-174",
+        "away": "espn-7868"
+      },
+      "jp_by_side": {
+        "home": [
+          "南野拓実"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876385",
+      "espn_event_id": "401876385",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-05T19:45:00+00:00",
+      "start_time_jst": "12/06 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Racing Club de Lens",
+      "home_team_id": "espn-175",
+      "away_team_name": "Le Havre AC",
+      "away_team_id": "espn-3236",
+      "espn_team_ids": {
+        "home": "espn-175",
+        "away": "espn-3236"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "瀬古歩夢",
+          "中村草太",
+          "水多海斗"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876381",
+      "espn_event_id": "401876381",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-05T19:45:00+00:00",
+      "start_time_jst": "12/06 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Paris FC",
+      "home_team_id": "espn-6851",
+      "away_team_name": "Le Mans FC",
+      "away_team_id": "espn-2697",
+      "espn_team_ids": {
+        "home": "espn-6851",
+        "away": "espn-2697"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876379",
+      "espn_event_id": "401876379",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-05T19:45:00+00:00",
+      "start_time_jst": "12/06 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "RC Strasbourg Alsace",
+      "home_team_id": "espn-180",
+      "away_team_name": "FC Lorient",
+      "away_team_id": "espn-273",
+      "espn_team_ids": {
+        "home": "espn-180",
+        "away": "espn-273"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876377",
+      "espn_event_id": "401876377",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-06T14:00:00+00:00",
+      "start_time_jst": "12/06 23:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "ES Troyes AC",
+      "home_team_id": "espn-170",
+      "away_team_name": "Olympique Lyonnais",
+      "away_team_id": "espn-167",
+      "espn_team_ids": {
+        "home": "espn-170",
+        "away": "espn-167"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876380",
+      "espn_event_id": "401876380",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-06T16:15:00+00:00",
+      "start_time_jst": "12/07 01:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Stade Rennais FC 1901",
+      "home_team_id": "espn-169",
+      "away_team_name": "Stade Brestois 29",
+      "away_team_id": "espn-6997",
+      "espn_team_ids": {
+        "home": "espn-169",
+        "away": "espn-6997"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401876383",
+      "espn_event_id": "401876383",
+      "competition_code": "FL1",
+      "league": "リーグ・アン",
+      "start_time_utc": "2026-12-06T19:45:00+00:00",
+      "start_time_jst": "12/07 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Olympique de Marseille",
+      "home_team_id": "espn-176",
+      "away_team_name": "OGC Nice",
+      "away_team_id": "espn-2502",
+      "espn_team_ids": {
+        "home": "espn-176",
+        "away": "espn-2502"
+      },
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933793",
+      "espn_event_id": "401933793",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-04T19:30:00+00:00",
+      "start_time_jst": "12/05 04:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Wimborne Town",
+      "home_team_id": "espn-133370",
+      "away_team_name": "Bradford City",
+      "away_team_id": "espn-387",
+      "espn_team_ids": {
+        "home": "espn-133370",
+        "away": "espn-387"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933818",
+      "espn_event_id": "401933818",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-04T19:45:00+00:00",
+      "start_time_jst": "12/05 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Wycombe Wanderers",
+      "home_team_id": "espn-344",
+      "away_team_name": "Milton Keynes Dons",
+      "away_team_id": "espn-390",
+      "espn_team_ids": {
+        "home": "espn-344",
+        "away": "espn-390"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933817",
+      "espn_event_id": "401933817",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Chesterfield",
+      "home_team_id": "espn-343",
+      "away_team_name": "Cheltenham Town",
+      "away_team_id": "espn-320",
+      "espn_team_ids": {
+        "home": "espn-343",
+        "away": "espn-320"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933790",
+      "espn_event_id": "401933790",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Colchester United",
+      "home_team_id": "espn-339",
+      "away_team_name": "Mansfield Town",
+      "away_team_id": "espn-304",
+      "espn_team_ids": {
+        "home": "espn-339",
+        "away": "espn-304"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933816",
+      "espn_event_id": "401933816",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Exeter City",
+      "home_team_id": "espn-324",
+      "away_team_name": "Stevenage",
+      "away_team_id": "espn-285",
+      "espn_team_ids": {
+        "home": "espn-324",
+        "away": "espn-285"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933797",
+      "espn_event_id": "401933797",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Grimsby Town",
+      "home_team_id": "espn-386",
+      "away_team_name": "Oldham Athletic",
+      "away_team_id": "espn-332",
+      "espn_team_ids": {
+        "home": "espn-386",
+        "away": "espn-332"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933788",
+      "espn_event_id": "401933788",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Port Vale",
+      "home_team_id": "espn-348",
+      "away_team_name": "Leyton Orient",
+      "away_team_id": "espn-309",
+      "espn_team_ids": {
+        "home": "espn-348",
+        "away": "espn-309"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933819",
+      "espn_event_id": "401933819",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Reading",
+      "home_team_id": "espn-338",
+      "away_team_name": "Stockport County",
+      "away_team_id": "espn-400",
+      "espn_team_ids": {
+        "home": "espn-338",
+        "away": "espn-400"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933798",
+      "espn_event_id": "401933798",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Rochdale",
+      "home_team_id": "espn-303",
+      "away_team_name": "Newport County",
+      "away_team_id": "espn-635",
+      "espn_team_ids": {
+        "home": "espn-303",
+        "away": "espn-635"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933802",
+      "espn_event_id": "401933802",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Rotherham United",
+      "home_team_id": "espn-402",
+      "away_team_name": "Bristol Rovers",
+      "away_team_id": "espn-308",
+      "espn_team_ids": {
+        "home": "espn-402",
+        "away": "espn-308"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933796",
+      "espn_event_id": "401933796",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Shrewsbury Town",
+      "home_team_id": "espn-302",
+      "away_team_name": "Burton Albion",
+      "away_team_id": "espn-2567",
+      "espn_team_ids": {
+        "home": "espn-302",
+        "away": "espn-2567"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933800",
+      "espn_event_id": "401933800",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Wigan Athletic",
+      "home_team_id": "espn-350",
+      "away_team_name": "Barnsley",
+      "away_team_id": "espn-397",
+      "espn_team_ids": {
+        "home": "espn-350",
+        "away": "espn-397"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933799",
+      "espn_event_id": "401933799",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T15:00:00+00:00",
+      "start_time_jst": "12/06 00:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "York City",
+      "home_team_id": "espn-315",
+      "away_team_name": "Carlisle United",
+      "away_team_id": "espn-322",
+      "espn_team_ids": {
+        "home": "espn-315",
+        "away": "espn-322"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933789",
+      "espn_event_id": "401933789",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T17:15:00+00:00",
+      "start_time_jst": "12/06 02:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Dover Athletic",
+      "home_team_id": "espn-293",
+      "away_team_name": "Leicester City",
+      "away_team_id": "espn-375",
+      "espn_team_ids": {
+        "home": "espn-293",
+        "away": "espn-375"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933791",
+      "espn_event_id": "401933791",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-05T20:00:00+00:00",
+      "start_time_jst": "12/06 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Barrow",
+      "home_team_id": "espn-642",
+      "away_team_name": "Kidderminster Harriers",
+      "away_team_id": "espn-319",
+      "espn_team_ids": {
+        "home": "espn-642",
+        "away": "espn-319"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933795",
+      "espn_event_id": "401933795",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-06T12:15:00+00:00",
+      "start_time_jst": "12/06 21:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Salisbury FC",
+      "home_team_id": "espn-132144",
+      "away_team_name": "Blackpool",
+      "away_team_id": "espn-346",
+      "espn_team_ids": {
+        "home": "espn-132144",
+        "away": "espn-346"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933792",
+      "espn_event_id": "401933792",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-06T14:30:00+00:00",
+      "start_time_jst": "12/06 23:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "AFC Fylde",
+      "home_team_id": "espn-13884",
+      "away_team_name": "Luton Town",
+      "away_team_id": "espn-301",
+      "espn_team_ids": {
+        "home": "espn-13884",
+        "away": "espn-301"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933794",
+      "espn_event_id": "401933794",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-06T15:15:00+00:00",
+      "start_time_jst": "12/07 00:15",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Crewe Alexandra",
+      "home_team_id": "espn-396",
+      "away_team_name": "Plymouth Argyle",
+      "away_team_id": "espn-307",
+      "espn_team_ids": {
+        "home": "espn-396",
+        "away": "espn-307"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933815",
+      "espn_event_id": "401933815",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-06T17:30:00+00:00",
+      "start_time_jst": "12/07 02:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Plymouth Parkway",
+      "home_team_id": "espn-132948",
+      "away_team_name": "Barnet",
+      "away_team_id": "espn-280",
+      "espn_team_ids": {
+        "home": "espn-132948",
+        "away": "espn-280"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401933801",
+      "espn_event_id": "401933801",
+      "competition_code": "FAC",
+      "league": "FA杯",
+      "start_time_utc": "2026-12-07T19:30:00+00:00",
+      "start_time_jst": "12/08 04:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Guiseley",
+      "home_team_id": "espn-2588",
+      "away_team_name": "Notts County",
+      "away_team_id": "espn-340",
+      "espn_team_ids": {
+        "home": "espn-2588",
+        "away": "espn-340"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936411",
+      "espn_event_id": "401936411",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T18:00:00+00:00",
+      "start_time_jst": "12/02 03:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Antequera CF",
+      "home_team_id": "espn-9449",
+      "away_team_name": "Levante UD",
+      "away_team_id": "espn-1538",
+      "espn_team_ids": {
+        "home": "espn-9449",
+        "away": "espn-1538"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936401",
+      "espn_event_id": "401936401",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T18:00:00+00:00",
+      "start_time_jst": "12/02 03:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Reus FC Reddis",
+      "home_team_id": "espn-131470",
+      "away_team_name": "Real Racing Club de Santander",
+      "away_team_id": "espn-87",
+      "espn_team_ids": {
+        "home": "espn-131470",
+        "away": "espn-87"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936417",
+      "espn_event_id": "401936417",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T18:30:00+00:00",
+      "start_time_jst": "12/02 03:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Huesca",
+      "home_team_id": "espn-5413",
+      "away_team_name": "Girona",
+      "away_team_id": "espn-9812",
+      "espn_team_ids": {
+        "home": "espn-5413",
+        "away": "espn-9812"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936424",
+      "espn_event_id": "401936424",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T19:00:00+00:00",
+      "start_time_jst": "12/02 04:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Albacete",
+      "home_team_id": "espn-2737",
+      "away_team_name": "Las Palmas",
+      "away_team_id": "espn-98",
+      "espn_team_ids": {
+        "home": "espn-2737",
+        "away": "espn-98"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936422",
+      "espn_event_id": "401936422",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T19:00:00+00:00",
+      "start_time_jst": "12/02 04:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Ponferradina",
+      "home_team_id": "espn-5463",
+      "away_team_name": "FC Andorra",
+      "away_team_id": "espn-20179",
+      "espn_team_ids": {
+        "home": "espn-5463",
+        "away": "espn-20179"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936406",
+      "espn_event_id": "401936406",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T20:00:00+00:00",
+      "start_time_jst": "12/02 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "CD Extremadura",
+      "home_team_id": "espn-22430",
+      "away_team_name": "Real Betis Balompié",
+      "away_team_id": "espn-244",
+      "espn_team_ids": {
+        "home": "espn-22430",
+        "away": "espn-244"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936400",
+      "espn_event_id": "401936400",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T20:00:00+00:00",
+      "start_time_jst": "12/02 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "CE Europa",
+      "home_team_id": "espn-21290",
+      "away_team_name": "Rayo Vallecano de Madrid",
+      "away_team_id": "espn-101",
+      "espn_team_ids": {
+        "home": "espn-21290",
+        "away": "espn-101"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936408",
+      "espn_event_id": "401936408",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T20:00:00+00:00",
+      "start_time_jst": "12/02 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "FC Cartagena",
+      "home_team_id": "espn-5419",
+      "away_team_name": "Elche CF",
+      "away_team_id": "espn-3751",
+      "espn_team_ids": {
+        "home": "espn-5419",
+        "away": "espn-3751"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936397",
+      "espn_event_id": "401936397",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T20:00:00+00:00",
+      "start_time_jst": "12/02 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Gimnástica Torrelavega",
+      "home_team_id": "espn-17570",
+      "away_team_name": "Deportivo Alavés",
+      "away_team_id": "espn-96",
+      "espn_team_ids": {
+        "home": "espn-17570",
+        "away": "espn-96"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936399",
+      "espn_event_id": "401936399",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-01T20:00:00+00:00",
+      "start_time_jst": "12/02 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Numancia",
+      "home_team_id": "espn-100",
+      "away_team_name": "Athletic Club",
+      "away_team_id": "espn-93",
+      "espn_team_ids": {
+        "home": "espn-100",
+        "away": "espn-93"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936412",
+      "espn_event_id": "401936412",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T17:30:00+00:00",
+      "start_time_jst": "12/03 02:30",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Ceuta",
+      "home_team_id": "espn-5404",
+      "away_team_name": "Cádiz",
+      "away_team_id": "espn-3842",
+      "espn_team_ids": {
+        "home": "espn-5404",
+        "away": "espn-3842"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936415",
+      "espn_event_id": "401936415",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T18:00:00+00:00",
+      "start_time_jst": "12/03 03:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Portugalete",
+      "home_team_id": "espn-5464",
+      "away_team_name": "RC Deportivo La Coruña",
+      "away_team_id": "espn-90",
+      "espn_team_ids": {
+        "home": "espn-5464",
+        "away": "espn-90"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936423",
+      "espn_event_id": "401936423",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T18:00:00+00:00",
+      "start_time_jst": "12/03 03:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Sant Andreu",
+      "home_team_id": "espn-5424",
+      "away_team_name": "Eibar",
+      "away_team_id": "espn-3752",
+      "espn_team_ids": {
+        "home": "espn-5424",
+        "away": "espn-3752"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936425",
+      "espn_event_id": "401936425",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T19:00:00+00:00",
+      "start_time_jst": "12/03 04:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Almería",
+      "home_team_id": "espn-6832",
+      "away_team_name": "Granada",
+      "away_team_id": "espn-3747",
+      "espn_team_ids": {
+        "home": "espn-6832",
+        "away": "espn-3747"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936402",
+      "espn_event_id": "401936402",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T19:00:00+00:00",
+      "start_time_jst": "12/03 04:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "CD Sabadell",
+      "home_team_id": "espn-11487",
+      "away_team_name": "Sporting Gijón",
+      "away_team_id": "espn-3788",
+      "espn_team_ids": {
+        "home": "espn-11487",
+        "away": "espn-3788"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936405",
+      "espn_event_id": "401936405",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T19:00:00+00:00",
+      "start_time_jst": "12/03 04:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Cultural Leonesa",
+      "home_team_id": "espn-10629",
+      "away_team_name": "Castellón",
+      "away_team_id": "espn-4438",
+      "espn_team_ids": {
+        "home": "espn-10629",
+        "away": "espn-4438"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936433",
+      "espn_event_id": "401936433",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T19:00:00+00:00",
+      "start_time_jst": "12/03 04:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Eldense",
+      "home_team_id": "espn-7320",
+      "away_team_name": "Tenerife",
+      "away_team_id": "espn-245",
+      "espn_team_ids": {
+        "home": "espn-7320",
+        "away": "espn-245"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936403",
+      "espn_event_id": "401936403",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T19:00:00+00:00",
+      "start_time_jst": "12/03 04:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Mirandés",
+      "home_team_id": "espn-4515",
+      "away_team_name": "Leganés",
+      "away_team_id": "espn-17534",
+      "espn_team_ids": {
+        "home": "espn-4515",
+        "away": "espn-17534"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936404",
+      "espn_event_id": "401936404",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T19:00:00+00:00",
+      "start_time_jst": "12/03 04:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Zamora CF",
+      "home_team_id": "espn-17565",
+      "away_team_name": "Real Valladolid",
+      "away_team_id": "espn-95",
+      "espn_team_ids": {
+        "home": "espn-17565",
+        "away": "espn-95"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936416",
+      "espn_event_id": "401936416",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T20:00:00+00:00",
+      "start_time_jst": "12/03 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Arosa",
+      "home_team_id": "espn-22080",
+      "away_team_name": "RC Celta de Vigo",
+      "away_team_id": "espn-85",
+      "espn_team_ids": {
+        "home": "espn-22080",
+        "away": "espn-85"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936421",
+      "espn_event_id": "401936421",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T20:00:00+00:00",
+      "start_time_jst": "12/03 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Rayo Majadahonda",
+      "home_team_id": "espn-9028",
+      "away_team_name": "Mallorca",
+      "away_team_id": "espn-84",
+      "espn_team_ids": {
+        "home": "espn-9028",
+        "away": "espn-84"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936398",
+      "espn_event_id": "401936398",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-02T20:00:00+00:00",
+      "start_time_jst": "12/03 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Sestao",
+      "home_team_id": "espn-6856",
+      "away_team_name": "Villarreal CF",
+      "away_team_id": "espn-102",
+      "espn_team_ids": {
+        "home": "espn-6856",
+        "away": "espn-102"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936409",
+      "espn_event_id": "401936409",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-03T18:00:00+00:00",
+      "start_time_jst": "12/04 03:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Atlético Paso",
+      "home_team_id": "espn-21717",
+      "away_team_name": "Sevilla FC",
+      "away_team_id": "espn-243",
+      "espn_team_ids": {
+        "home": "espn-21717",
+        "away": "espn-243"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936420",
+      "espn_event_id": "401936420",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-03T18:00:00+00:00",
+      "start_time_jst": "12/04 03:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Real Ávila",
+      "home_team_id": "espn-22439",
+      "away_team_name": "Getafe CF",
+      "away_team_id": "espn-2922",
+      "espn_team_ids": {
+        "home": "espn-22439",
+        "away": "espn-2922"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936418",
+      "espn_event_id": "401936418",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-03T20:00:00+00:00",
+      "start_time_jst": "12/04 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Amorebieta",
+      "home_team_id": "espn-12587",
+      "away_team_name": "CA Osasuna",
+      "away_team_id": "espn-97",
+      "espn_team_ids": {
+        "home": "espn-12587",
+        "away": "espn-97"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936407",
+      "espn_event_id": "401936407",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-03T20:00:00+00:00",
+      "start_time_jst": "12/04 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Coria",
+      "home_team_id": "espn-20821",
+      "away_team_name": "Málaga CF",
+      "away_team_id": "espn-99",
+      "espn_team_ids": {
+        "home": "espn-20821",
+        "away": "espn-99"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936410",
+      "espn_event_id": "401936410",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-03T20:00:00+00:00",
+      "start_time_jst": "12/04 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Real Jaen CF",
+      "home_team_id": "espn-5401",
+      "away_team_name": "Valencia CF",
+      "away_team_id": "espn-94",
+      "espn_team_ids": {
+        "home": "espn-5401",
+        "away": "espn-94"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "佐藤龍之介"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401936419",
+      "espn_event_id": "401936419",
+      "competition_code": "CDR",
+      "league": "コパ・デル・レイ",
+      "start_time_utc": "2026-12-03T20:00:00+00:00",
+      "start_time_jst": "12/04 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Real Zaragoza",
+      "home_team_id": "espn-91",
+      "away_team_name": "Burgos",
+      "away_team_id": "espn-12597",
+      "espn_team_ids": {
+        "home": "espn-91",
+        "away": "espn-12597"
+      },
+      "phase": "knockout",
+      "phase_source": "second round",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401932919",
+      "espn_event_id": "401932919",
+      "competition_code": "DFB",
+      "league": "DFBポカール",
+      "start_time_utc": "2026-12-01T17:00:00+00:00",
+      "start_time_jst": "12/02 02:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Holstein Kiel",
+      "home_team_id": "espn-7884",
+      "away_team_name": "1. FC Köln",
+      "away_team_id": "espn-122",
+      "espn_team_ids": {
+        "home": "espn-7884",
+        "away": "espn-122"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401932937",
+      "espn_event_id": "401932937",
+      "competition_code": "DFB",
+      "league": "DFBポカール",
+      "start_time_utc": "2026-12-01T17:00:00+00:00",
+      "start_time_jst": "12/02 02:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "VfB Stuttgart",
+      "home_team_id": "espn-134",
+      "away_team_name": "Dynamo Dresden",
+      "away_team_id": "espn-7017",
+      "espn_team_ids": {
+        "home": "espn-134",
+        "away": "espn-7017"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401932935",
+      "espn_event_id": "401932935",
+      "competition_code": "DFB",
+      "league": "DFBポカール",
+      "start_time_utc": "2026-12-01T19:45:00+00:00",
+      "start_time_jst": "12/02 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "FC Bayern München",
+      "home_team_id": "espn-132",
+      "away_team_name": "Hertha Berlin",
+      "away_team_id": "espn-129",
+      "espn_team_ids": {
+        "home": "espn-132",
+        "away": "espn-129"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [
+          "伊藤洋輝"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401932915",
+      "espn_event_id": "401932915",
+      "competition_code": "DFB",
+      "league": "DFBポカール",
+      "start_time_utc": "2026-12-01T19:45:00+00:00",
+      "start_time_jst": "12/02 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Borussia Mönchengladbach",
+      "home_team_id": "espn-268",
+      "away_team_name": "SV Darmstadt 98",
+      "away_team_id": "espn-3812",
+      "espn_team_ids": {
+        "home": "espn-268",
+        "away": "espn-3812"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [
+          "町野修斗",
+          "宇野禅斗",
+          "橋岡大樹",
+          "板倉滉"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401932936",
+      "espn_event_id": "401932936",
+      "competition_code": "DFB",
+      "league": "DFBポカール",
+      "start_time_utc": "2026-12-02T17:00:00+00:00",
+      "start_time_jst": "12/03 02:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Bayer 04 Leverkusen",
+      "home_team_id": "espn-131",
+      "away_team_name": "RB Leipzig",
+      "away_team_id": "espn-11420",
+      "espn_team_ids": {
+        "home": "espn-131",
+        "away": "espn-11420"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401932917",
+      "espn_event_id": "401932917",
+      "competition_code": "DFB",
+      "league": "DFBポカール",
+      "start_time_utc": "2026-12-02T17:00:00+00:00",
+      "start_time_jst": "12/03 02:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Kaiserslautern",
+      "home_team_id": "espn-130",
+      "away_team_name": "SC Freiburg",
+      "away_team_id": "espn-126",
+      "espn_team_ids": {
+        "home": "espn-130",
+        "away": "espn-126"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [],
+        "away": [
+          "鈴木唯人",
+          "後藤啓介",
+          "山本理仁"
+        ]
+      },
+      "home_has_jp": false,
+      "away_has_jp": true,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401932916",
+      "espn_event_id": "401932916",
+      "competition_code": "DFB",
+      "league": "DFBポカール",
+      "start_time_utc": "2026-12-02T19:45:00+00:00",
+      "start_time_jst": "12/03 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Eintracht Frankfurt",
+      "home_team_id": "espn-125",
+      "away_team_name": "Borussia Dortmund",
+      "away_team_id": "espn-124",
+      "espn_team_ids": {
+        "home": "espn-125",
+        "away": "espn-124"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [
+          "堂安律",
+          "小杉啓太"
+        ],
+        "away": []
+      },
+      "home_has_jp": true,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401932918",
+      "espn_event_id": "401932918",
+      "competition_code": "DFB",
+      "league": "DFBポカール",
+      "start_time_utc": "2026-12-02T19:45:00+00:00",
+      "start_time_jst": "12/03 04:45",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "VfL Bochum",
+      "home_team_id": "espn-121",
+      "away_team_name": "FC Augsburg",
+      "away_team_id": "espn-3841",
+      "espn_team_ids": {
+        "home": "espn-121",
+        "away": "espn-3841"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401912257",
+      "espn_event_id": "401912257",
+      "competition_code": "CI",
+      "league": "コッパ・イタリア",
+      "start_time_utc": "2026-12-01T20:00:00+00:00",
+      "start_time_jst": "12/02 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "FC Internazionale Milano",
+      "home_team_id": "espn-110",
+      "away_team_name": "Genoa CFC",
+      "away_team_id": "espn-3263",
+      "espn_team_ids": {
+        "home": "espn-110",
+        "away": "espn-3263"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401912495",
+      "espn_event_id": "401912495",
+      "competition_code": "CI",
+      "league": "コッパ・イタリア",
+      "start_time_utc": "2026-12-02T20:00:00+00:00",
+      "start_time_jst": "12/03 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Como 1907",
+      "home_team_id": "espn-2572",
+      "away_team_name": "Cremonese",
+      "away_team_id": "espn-4050",
+      "espn_team_ids": {
+        "home": "espn-2572",
+        "away": "espn-4050"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
+    },
+    {
+      "game_id": "espn-401912261",
+      "espn_event_id": "401912261",
+      "competition_code": "CI",
+      "league": "コッパ・イタリア",
+      "start_time_utc": "2026-12-03T20:00:00+00:00",
+      "start_time_jst": "12/04 05:00",
+      "is_notable": false,
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/scoreboard",
+      "home_standing": null,
+      "away_standing": null,
+      "fixture_sources": [
+        "ESPN"
+      ],
+      "home_team_name": "Juventus FC",
+      "home_team_id": "espn-111",
+      "away_team_name": "US Sassuolo Calcio",
+      "away_team_id": "espn-3997",
+      "espn_team_ids": {
+        "home": "espn-111",
+        "away": "espn-3997"
+      },
+      "phase": "knockout",
+      "phase_source": "round of 16",
+      "jp_by_side": {
+        "home": [],
+        "away": []
+      },
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "season_players": []
     }
   ],
   "ai_status": {
@@ -202,31 +4330,31 @@
     {
       "competition": "PL",
       "status": "success",
-      "events": 26,
+      "events": 20,
       "label": "取得成功"
     },
     {
       "competition": "PD",
       "status": "success",
-      "events": 16,
+      "events": 13,
       "label": "取得成功"
     },
     {
       "competition": "BL1",
       "status": "success",
-      "events": 12,
+      "events": 9,
       "label": "取得成功"
     },
     {
       "competition": "SA",
       "status": "success",
-      "events": 14,
+      "events": 12,
       "label": "取得成功"
     },
     {
       "competition": "FL1",
       "status": "success",
-      "events": 12,
+      "events": 9,
       "label": "取得成功"
     },
     {
@@ -250,7 +4378,7 @@
     {
       "competition": "FAC",
       "status": "success",
-      "events": 19,
+      "events": 20,
       "label": "取得成功"
     },
     {
@@ -279,15 +4407,22 @@
     },
     {
       "competition": "CDF",
-      "status": "success",
-      "events": 11,
-      "label": "取得成功"
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
     }
   ],
   "club_registration_check": {
     "days": 7,
-    "checked_at": "2026-11-29T19:02:15.339828+09:00",
+    "checked_at": "2026-11-30T19:01:47.409169+09:00",
     "missing": [
+      {
+        "club": "AFC Fylde",
+        "game_ids": [
+          "espn-401933792"
+        ],
+        "candidates": []
+      },
       {
         "club": "Albacete",
         "game_ids": [
@@ -306,20 +4441,6 @@
         "club": "Amorebieta",
         "game_ids": [
           "espn-401936418"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Anglet Genets",
-        "game_ids": [
-          "espn-401934513"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Angouleme",
-        "game_ids": [
-          "espn-401934510"
         ],
         "candidates": []
       },
@@ -350,6 +4471,13 @@
         ]
       },
       {
+        "club": "Barnet",
+        "game_ids": [
+          "espn-401933815"
+        ],
+        "candidates": []
+      },
+      {
         "club": "Barnsley",
         "game_ids": [
           "espn-401933800"
@@ -364,9 +4492,9 @@
         "candidates": []
       },
       {
-        "club": "Biesheim",
+        "club": "Blackpool",
         "game_ids": [
-          "espn-401934504"
+          "espn-401933795"
         ],
         "candidates": []
       },
@@ -441,13 +4569,6 @@
         "candidates": []
       },
       {
-        "club": "Chassieu Declines FC",
-        "game_ids": [
-          "espn-401934517"
-        ],
-        "candidates": []
-      },
-      {
         "club": "Cheltenham Town",
         "game_ids": [
           "espn-401933817"
@@ -483,6 +4604,13 @@
         "candidates": []
       },
       {
+        "club": "Crewe Alexandra",
+        "game_ids": [
+          "espn-401933794"
+        ],
+        "candidates": []
+      },
+      {
         "club": "Cultural Leonesa",
         "game_ids": [
           "espn-401936405"
@@ -507,13 +4635,6 @@
             "display": "アスレティック・ビルバオ"
           }
         ]
-      },
-      {
-        "club": "ESA Linas-Montlhery",
-        "game_ids": [
-          "espn-401934492"
-        ],
-        "candidates": []
       },
       {
         "club": "Eibar",
@@ -551,20 +4672,6 @@
         "candidates": []
       },
       {
-        "club": "FC Limonest",
-        "game_ids": [
-          "espn-401934519"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Frejus",
-        "game_ids": [
-          "espn-401934488"
-        ],
-        "candidates": []
-      },
-      {
         "club": "Gimnástica Torrelavega",
         "game_ids": [
           "espn-401936397"
@@ -591,18 +4698,6 @@
           "espn-401933797"
         ],
         "candidates": []
-      },
-      {
-        "club": "Hauts Lyonnais",
-        "game_ids": [
-          "espn-401934519"
-        ],
-        "candidates": [
-          {
-            "id": "Olympique Lyonnais",
-            "display": "リヨン"
-          }
-        ]
       },
       {
         "club": "Hertha Berlin",
@@ -633,13 +4728,6 @@
         "candidates": []
       },
       {
-        "club": "La Tamponnaise",
-        "game_ids": [
-          "espn-401934510"
-        ],
-        "candidates": []
-      },
-      {
         "club": "Las Palmas",
         "game_ids": [
           "espn-401936424"
@@ -661,16 +4749,16 @@
         "candidates": []
       },
       {
-        "club": "Les Ulis",
+        "club": "Leyton Orient",
         "game_ids": [
-          "espn-401934492"
+          "espn-401933788"
         ],
         "candidates": []
       },
       {
-        "club": "Leyton Orient",
+        "club": "Luton Town",
         "game_ids": [
-          "espn-401933788"
+          "espn-401933792"
         ],
         "candidates": []
       },
@@ -703,13 +4791,6 @@
         "candidates": []
       },
       {
-        "club": "Nantes",
-        "game_ids": [
-          "espn-401934486"
-        ],
-        "candidates": []
-      },
-      {
         "club": "Newport County",
         "game_ids": [
           "espn-401933798"
@@ -717,23 +4798,9 @@
         "candidates": []
       },
       {
-        "club": "Nueillaubiers",
-        "game_ids": [
-          "espn-401934486"
-        ],
-        "candidates": []
-      },
-      {
         "club": "Numancia",
         "game_ids": [
           "espn-401936399"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Oberlauterbach",
-        "game_ids": [
-          "espn-401934481"
         ],
         "candidates": []
       },
@@ -748,6 +4815,20 @@
             "display": "アスレティック・ビルバオ"
           }
         ]
+      },
+      {
+        "club": "Plymouth Argyle",
+        "game_ids": [
+          "espn-401933794"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Plymouth Parkway",
+        "game_ids": [
+          "espn-401933815"
+        ],
+        "candidates": []
       },
       {
         "club": "Ponferradina",
@@ -767,20 +4848,6 @@
         "club": "Portugalete",
         "game_ids": [
           "espn-401936415"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Racing Besancon",
-        "game_ids": [
-          "espn-401934504"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Racing Chambery",
-        "game_ids": [
-          "espn-401934513"
         ],
         "candidates": []
       },
@@ -846,13 +4913,6 @@
         "candidates": []
       },
       {
-        "club": "Rochefort FC",
-        "game_ids": [
-          "espn-401934509"
-        ],
-        "candidates": []
-      },
-      {
         "club": "Rotherham United",
         "game_ids": [
           "espn-401933802"
@@ -867,9 +4927,9 @@
         "candidates": []
       },
       {
-        "club": "Saint-Die Kellermann",
+        "club": "Salisbury FC",
         "game_ids": [
-          "espn-401934503"
+          "espn-401933795"
         ],
         "candidates": []
       },
@@ -895,30 +4955,9 @@
         "candidates": []
       },
       {
-        "club": "Sochaux",
-        "game_ids": [
-          "espn-401934503"
-        ],
-        "candidates": []
-      },
-      {
         "club": "Sporting Gijón",
         "game_ids": [
           "espn-401936402"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "St Paul en Jarez",
-        "game_ids": [
-          "espn-401934517"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Stade Bordelais",
-        "game_ids": [
-          "espn-401934509"
         ],
         "candidates": []
       },
@@ -937,30 +4976,11 @@
         "candidates": []
       },
       {
-        "club": "Talange",
-        "game_ids": [
-          "espn-401934481"
-        ],
-        "candidates": []
-      },
-      {
         "club": "Tenerife",
         "game_ids": [
           "espn-401936433"
         ],
         "candidates": []
-      },
-      {
-        "club": "US Marseille Endoume",
-        "game_ids": [
-          "espn-401934488"
-        ],
-        "candidates": [
-          {
-            "id": "Olympique de Marseille",
-            "display": "マルセイユ"
-          }
-        ]
       },
       {
         "club": "Wigan Athletic",
@@ -1007,66 +5027,16 @@
   },
   "source": "ESPN・football-data.org",
   "preview_selection": {
-    "day": "2026-11-29",
+    "day": "2026-11-30",
     "threshold": 30,
     "max_games": 4,
     "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
-    "selected_ids": [
-      "560656",
-      "560654",
-      "564766",
-      "565872"
-    ],
-    "count": 4,
-    "reason": "",
-    "rejected": [
-      {
-        "id": "espn-401934492",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934513",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934509",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934517",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934481",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934503",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934504",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934519",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934488",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934510",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401934486",
-        "reason": "クラブの表示名/読みが未登録"
-      }
-    ],
-    "source_errors": [],
-    "rescued": []
+    "selected_ids": [],
+    "count": 0,
+    "reason": "注目度がしきい値以上の試合なし",
+    "rejected": [],
+    "rescued": [],
+    "source_errors": []
   },
   "schedule_date": "2026-11-30",
   "preview_angles_version": 1
