@@ -1,5 +1,6 @@
 """保存済み応答による在庫・市場・週間長編の通し試験。"""
 from datetime import date, datetime, timedelta
+import re
 from decimal import Decimal
 from pathlib import Path
 
@@ -166,6 +167,21 @@ def test_next_asset_selects_two_distinct_players(tmp_path):
     assert pick(True) == []
 
 
+
+def test_late_schedule_skips_instead_of_failing():
+    """11/28 土曜の定期実行が日曜1:49に動いて止まった。遅れ・作成済み・間に合わない時刻は見送る。"""
+    sat = datetime(2026, 11, 28, 12, 7, tzinfo=long.JST)
+    assert long.scheduled_skip(long.MARKET, sat, {}) is None
+    assert '曜日' in long.scheduled_skip(long.MARKET, datetime(2026, 11, 29, 1, 49, tzinfo=long.JST), {})
+    assert '済み' in long.scheduled_skip(long.MARKET, sat, {long.MARKET: {'2026-11-28': {'video_id': 'x'}}})
+    assert '間に合わない' in long.scheduled_skip(long.MARKET, sat.replace(hour=19), {})
+    assert long.scheduled_skip(long.CUP, datetime(2026, 12, 3, 16, 40, tzinfo=long.JST), {}) is None
+    flow = (Path(__file__).resolve().parents[1] / '.github/workflows/scheduled_longs.yml').read_text(encoding='utf-8')
+    crons = re.findall(r"cron: '([^']+)'", flow)
+    assert sum(c.endswith('* * 4') for c in crons) == 3 and sum(c.endswith('* * 6') for c in crons) == 3
+    assert "endsWith(github.event.schedule, '* * 4')" in flow
+
+
 if __name__ == '__main__':
     import sys
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('build/test_scheduled_longs')
@@ -176,4 +192,5 @@ if __name__ == '__main__':
     test_long_skips_empty_weeks_and_runs_from_saved_sources()
     test_highlight_answer_and_related_list(root)
     test_next_asset_selects_two_distinct_players(root)
-    print('6件すべて通過')
+    test_late_schedule_skips_instead_of_failing()
+    print('7件すべて通過')
