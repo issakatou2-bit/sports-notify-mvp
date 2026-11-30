@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-11-30T09:53:49.247130+00:00",
+  "games": [
+    {
+      "game_id": "558516",
+      "league": "セリエA",
+      "home_team_id": "SA-5890",
+      "away_team_id": "SA-102",
+      "home_team_name": "レッチェ",
+      "away_team_name": "アタランタ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "アタランタ vs レッチェ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/01 02:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 15,
+        "games_back": 8.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 25.0
+      },
+      "away_standing": {
+        "rank": 12,
+        "games_back": 6.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 20.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "レッチェ（昨季セリエA17位）とアタランタ（昨季セリエA7位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "昨季セリエA17位から今季リーグ15位へと順位を上げたレッチェが、昨季7位のアタランタを本拠地に迎える。現在【首位との勝ち点差25】で下位に位置するレッチェに対し、勝ち点差20のアタランタは相対的に上位圏に近い立場にある。両チームは12試合を消化した段階での対戦であり、シーズン中盤戦におけるレッチェの昇格チームらしい戦いぶりと、前季の好成績を維持しようとするアタランタの実力がどう表れるかに注目したい。",
+      "notification_hook": "昇格2年目のレッチェ、昨季7位アタランタを本拠地で迎撃"
+    },
+    {
+      "game_id": "558510",
+      "league": "セリエA",
+      "home_team_id": "SA-104",
+      "away_team_id": "SA-98",
+      "home_team_name": "カリアリ",
+      "away_team_name": "ACミラン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ACミラン vs カリアリ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/01 04:45",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 11,
+        "games_back": 6.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 19.0
+      },
+      "away_standing": {
+        "rank": 5,
+        "games_back": 2.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 8.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "カリアリには菅原由勢が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ACミラン の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "カリアリ（昨季セリエA14位）とACミラン（昨季セリエA5位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "セリエA第12節を消化した時点で、【首位と勝ち点差8】のACミランが敵地カリアリを訪れる一戦である。ホーム側のカリアリは首位との差が19に開いており、降格圏に近い苦しい状況にある一方、昨季セリエA5位のACミランは上位争いを続けている。同じく昨季セリエA14位だったカリアリとの対比から見ても、両チームのシーズン成績の明暗が分かれている。またカリアリに所属する菅原由勢の活躍にも注目したい。",
+      "notification_hook": "首位と8差のACミラン、降格圏に迫るカリアリとの対戦"
+    },
+    {
+      "game_id": "564763",
+      "league": "ラ・リーガ",
+      "home_team_id": "PD-80",
+      "away_team_id": "PD-82",
+      "home_team_name": "エスパニョール",
+      "away_team_name": "ヘタフェ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ヘタフェ vs エスパニョール",
+      "abbr_matchup": null,
+      "start_time_jst": "12/01 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 12,
+        "games_back": 8.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 24.0
+      },
+      "away_standing": {
+        "rank": 18,
+        "games_back": 9.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 27.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "エスパニョール（昨季ラ・リーガ11位）とヘタフェ（昨季ラ・リーガ7位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "ラ・リーガの下位争いに位置する両チームの対戦である。ホームのエスパニョール（12位）は首位との勝ち点差が24と大きく離れており、敵地を訪れるヘタフェ（18位）はさらに首位との差が27となっている。昨季はヘタフェがラ・リーガ7位で、エスパニョールが11位だったことを考えると、両チームの今季の成績は前年からの大きな変動を示している。現在のランキングではエスパニョールがヘタフェを上回っているが、両チームとも挽回を急務とする立場にあり、ここからの勝ち越しがシーズン後半へ向けた弾みになるかが見どころになる。",
+      "notification_hook": "下位チーム同士、エスパニョール12位 vs ヘタフェ18位の下克上戦。"
+    }
+  ],
+  "schedule_date": "2026-11-30",
+  "ai_status": {
+    "targets": 3,
+    "succeeded": 3,
+    "cost_usd": 0.01151
+  }
+}
