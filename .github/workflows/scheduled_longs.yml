@@ -2,7 +2,13 @@ name: 欧州カップとMLB移籍市場の長編
 
 on:
   schedule:
+    # GitHub の定期実行は数時間遅れることがある（11/28 は約9時間遅れて日曜に動いた）。
+    # 同じ曜日に3回試し、作った日は scheduled_longs.py が見送る。
+    - cron: '7 3 * * 4' # 木曜12:07 JST
+    - cron: '37 5 * * 4' # 木曜14:37 JST
     - cron: '40 7 * * 4' # 木曜16:40 JSTに制作、20:30に公開予約
+    - cron: '7 3 * * 6' # 土曜12:07 JST
+    - cron: '37 5 * * 6' # 土曜14:37 JST
     - cron: '5 8 * * 6' # 土曜17:05 JSTに制作、20:30に公開予約
   workflow_dispatch:
     inputs:
@@ -47,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      KIND: ${{ inputs.kind || (github.event.schedule == '40 7 * * 4' && 'soccer_cup_long' || 'mlb_market_long') }}
+      KIND: ${{ inputs.kind || (endsWith(github.event.schedule, '* * 4') && 'soccer_cup_long' || 'mlb_market_long') }}
       TARGET_DATE: ${{ inputs.date }}
     steps:
       - uses: actions/checkout@v4

@@ -427,6 +427,22 @@ def validate_upload(args, now=None):
         raise ValueError('台帳で長編の公開を確認できません')
 
 
+# 11/28 土曜17:05の定期実行が GitHub 側で約9時間遅れ、日曜1:49に動いて曜日違いで止まった。
+# 定期実行は同じ曜日に3回試す。作った日・曜日が過ぎた日・予約に間に合わない時刻は止めずに見送る。
+LATEST_SCHEDULED_START = time(19, 0)
+
+
+def scheduled_skip(kind, now, ledger):
+    """定期実行で作らない理由。作ってよいときは None。"""
+    if now.weekday() != WEEKDAY[kind]:
+        return '定期実行が遅れ、公開曜日を過ぎました'
+    if now.date().isoformat() in (ledger.get(kind) or {}):
+        return 'この日の長編はもう予約・公開済みです'
+    if now.time() >= LATEST_SCHEDULED_START:
+        return '20:30の予約に間に合わない時刻です'
+    return None
+
+
 def prepare_long(kind, day, out):
     if day.weekday() != WEEKDAY[kind]:
         raise ValueError('指定した日は長編の公開曜日と異なります')
@@ -479,7 +495,11 @@ def main():
     if args.kind == 'highlights':
         outputs = dict(count=prepare_highlights(args.out, now))
     else:
-        can_make = prepare_long(args.kind, day, args.out)
+        skip = (scheduled_skip(args.kind, now, load(LEDGER))
+                if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and not args.date else None)
+        if skip:
+            print('見送り | ' + skip)
+        can_make = False if skip else prepare_long(args.kind, day, args.out)
         outputs = dict(can_make=str(can_make).lower(), key=day.isoformat())
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as stream:
