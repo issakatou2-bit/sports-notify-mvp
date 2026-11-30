@@ -253,7 +253,19 @@ def headline(data):
         if p['goals'] or p['assists']:
             bits = [f"{p[k]}{unit}" for k, unit in (('goals', '得点'), ('assists', 'アシスト')) if p[k]]
             return p['name']+'が'+'・'.join(bits)
-    return ''
+    # 得点・アシストが無い週も、題に名前を置く（11/30 本人「タイトルとかも改善して」）。
+    starters = [p['name'] for p in data['players'] if any(m['status'] == 'starter' for m in p['matches'])][:2]
+    return '・'.join(starters)+'が先発' if starters else ''
+
+
+def cover(data):
+    """longform_cover.render に渡す中身。見出しは題と同じ言葉。"""
+    lead = headline(data)
+    head = lead.split('が', 1) if 'が' in lead else [lead or '日本人選手']
+    if len(head) == 2:
+        head = [head[0]+'が', head[1]]
+    return dict(sport='soccer', tag='欧州サッカー', period=period(data), head=head,
+                sub='日本人選手の1週間', mood='驚き' if 'が先発' not in lead else '指さし')
 
 
 def title(data):
@@ -462,7 +474,7 @@ def dialogue(data):
     public = title(data)+' '.join(s['text'] for s in segments)+' '.join(p['heading']+' '+' '.join(p['rows']) for p in panels.values())
     check_public_names(public)
     return dict(kind='soccer_weekly', label=data['key'], top='日本人選手の1週間 '+period(data),
-                title=title(data), chapters=chapters, panels=panels,
+                title=title(data), cover=cover(data), chapters=chapters, panels=panels,
                 sanity_materials=[dict(source='soccer_weekly_material', sport='soccer', date_jst=data['key'],
                                        games=data['games'], players=data['players'], source_url=results.SOURCE)],
                 segments=call('intro')+segments+call('outro'), soccer_weekly_material=data)
