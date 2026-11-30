@@ -1,0 +1,79 @@
+name: 道具　長編の表紙を作り直して付け直す
+
+# 11/30 本人「長編のサムネどれも腕が無いんですけど！？差し替えできますか？」。
+# 表 data/longform_covers.json から新しい表紙（腕つきの2人と見出し）を描き、公開済みの長編へ付け直す。
+# 末尾が「｜」で終わる題（7本）も、titles を true にすると直す。
+# 既定は下読みだけ（描いた絵の一覧 sheet.png を保存物に残す）。write: true で実際に設定する。
+# 使用枠: 1本で約51単位（サムネ）。46本で約2,350単位なので、offset・limit で2日に分けてもよい。
+
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: '表の何本目から（0から数える）'
+        required: false
+        default: '0'
+      limit:
+        description: '何本まで（0なら残り全部）'
+        required: false
+        default: '0'
+      titles:
+        description: 'true にすると末尾が「｜」の題も直す'
+        required: false
+        default: 'false'
+      write:
+        description: 'true にすると実際に設定する(既定は下読みだけ)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          pip install -r scripts/requirements.txt
+          pip install pillow google-api-python-client google-auth
+          if ! ls /usr/share/fonts/opentype/noto/NotoSansCJK-*.ttc >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+          fi
+      - name: Draw covers
+        env:
+          OFFSET: ${{ inputs.offset }}
+          LIMIT: ${{ inputs.limit }}
+        run: python scripts/longform_cover_backfill.py --out build/longform_covers --offset "$OFFSET" --limit "$LIMIT" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longform-covers
+          path: build/longform_covers/
+          retention-days: 14
+      - name: Set thumbnails
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          WRITE=""
+          if [ "${{ inputs.write }}" = "true" ]; then WRITE="--write"; fi
+          mapfile -t PAIRS < build/longform_covers/pairs.txt
+          python scripts/reset_thumbnail.py "${PAIRS[@]}" $WRITE --quota-warning
+      - name: Fix titles
+        if: inputs.titles == 'true'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          WRITE=""
+          if [ "${{ inputs.write }}" = "true" ]; then WRITE="--write"; fi
+          while IFS=$'\t' read -r vid title; do
+            [ -n "$vid" ] || continue
+            python scripts/retitle.py --video "$vid" --title "$title" $WRITE
+          done < build/longform_covers/titles.txt

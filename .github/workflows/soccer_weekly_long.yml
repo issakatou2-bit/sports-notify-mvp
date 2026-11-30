@@ -94,7 +94,10 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           WEEK_KEY: ${{ steps.material.outputs.key }}
         run: |
-          python scripts/upload_youtube.py --video build/soccer_weekly/collespo_longform.mp4 --games build/soccer_weekly/material.json --narration build/soccer_weekly/dialogue.json --kind soccer_weekly --sport soccer --video-date "$WEEK_KEY" --thumbnail build/soccer_weekly/frames/opening.png --privacy public --publish-at '20:30'
+          # 長編の表紙（腕つきの2人と見出し。11/30 本人「長編のサムネどれも腕が無い」）。作れなければ冒頭の画面。
+          python scripts/longform_cover.py --doc build/soccer_weekly/dialogue.json --out build/soccer_weekly/thumb.png \
+            || { echo "::warning::表紙を作れず冒頭の画面を使います"; cp build/soccer_weekly/frames/opening.png build/soccer_weekly/thumb.png; }
+          python scripts/upload_youtube.py --video build/soccer_weekly/collespo_longform.mp4 --games build/soccer_weekly/material.json --narration build/soccer_weekly/dialogue.json --kind soccer_weekly --sport soccer --video-date "$WEEK_KEY" --thumbnail build/soccer_weekly/thumb.png --privacy public --publish-at '20:30'
           python scripts/verify_published.py --kind soccer_weekly --video-date "$WEEK_KEY" --hold-record build/sanity_hold_soccer_weekly.json
       - name: Commit video record
         if: always() && vars.COLLESPO_SOCCER_WEEKLY_LONG == 'on' && (github.event_name != 'workflow_dispatch' || !inputs.render_only)

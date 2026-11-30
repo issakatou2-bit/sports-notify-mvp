@@ -106,8 +106,11 @@ jobs:
           p=build/scheduled_long
           SPORT=mlb
           if [ "$KIND" = soccer_cup_long ]; then SPORT=soccer; fi
+          # 長編の表紙（腕つきの2人と見出し。11/30 本人「長編のサムネどれも腕が無い」）。作れなければ冒頭の画面。
+          python scripts/longform_cover.py --doc "$p/dialogue.json" --out "$p/thumb.png" \
+            || { echo "::warning::表紙を作れず冒頭の画面を使います"; cp "$p/frames/opening.png" "$p/thumb.png"; }
           python scripts/upload_youtube.py --video "$p/collespo_longform.mp4" --games "$p/material.json" --narration "$p/dialogue.json" \
-            --kind "$KIND" --sport "$SPORT" --video-date "$VIDEO_DAY" --thumbnail "$p/frames/opening.png" --privacy public --publish-at 20:30
+            --kind "$KIND" --sport "$SPORT" --video-date "$VIDEO_DAY" --thumbnail "$p/thumb.png" --privacy public --publish-at 20:30
           python scripts/verify_published.py --kind "$KIND" --video-date "$VIDEO_DAY" --hold-record "$p/sanity_hold.json"
       - name: 公開台帳を保存
         if: always() && steps.publish.outcome != 'skipped' && steps.publish.outcome != ''

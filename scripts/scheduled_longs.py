@@ -274,6 +274,41 @@ def market_story(row):
     return data['hook']['score'] + 'の移籍', sections
 
 
+def lead(data):
+    """題とサムネの見出し。誰が何をしたかを先に置く（11/30 本人「タイトルとかも改善して」）。"""
+    if data['kind'] == CUP:
+        people = [p for g in data['rows'] for p in g['players'] if appearance(p)]
+        best = sorted((p for p in people if p.get('goals') or p.get('assists')),
+                      key=lambda p: (-p.get('goals', 0), -p.get('assists', 0)))
+        if best:
+            p = best[0]
+            bits = [f'{p[k]}{unit}' for k, unit in (('goals', '得点'), ('assists', 'アシスト')) if p.get(k)]
+            return [p['name'] + 'が', '・'.join(bits)]
+        return ['・'.join(list(dict.fromkeys(p['name'] for p in people))[:2]), 'が出場']
+    # 公開済みの日本人選手の続報を先に。
+    rows = sorted(data['rows'], key=lambda r: r['key'].removeprefix('followup-') not in short.MLB_TEAMS)
+    return list(dict.fromkeys(r['data']['hook']['score'] for r in rows))[:2]
+
+
+def cover(data):
+    """longform_cover.render に渡す中身。"""
+    start, end = (date.fromisoformat(str(data[k])[:10]) for k in ('start', 'key'))
+    head = lead(data)
+    return dict(sport='soccer' if data['kind'] == CUP else 'mlb',
+                tag='欧州カップ' if data['kind'] == CUP else 'MLB移籍',
+                period=f'{start.month}/{start.day}〜{end.month}/{end.day}', head=head,
+                sub='CL・ELの日本人選手' if data['kind'] == CUP else '移籍市場の1週間',
+                mood='驚き' if data['kind'] == CUP and head[-1] != 'が出場' else '指さし')
+
+
+def title(data):
+    period = day_words(data['start']) + '〜' + day_words(data['key'])
+    head = lead(data)
+    if data['kind'] == CUP:
+        return f'【欧州カップ】{"".join(head)}｜CL・ELの日本人選手（{period}）'
+    return f'【MLB移籍】{"・".join(head)}｜移籍市場の1週間（{period}）'
+
+
 def dialogue(data):
     if not data['can_make']:
         raise ValueError(data['reason'])
@@ -312,7 +347,7 @@ def dialogue(data):
         chapters.append(dict(id=chapter, title=heading))
         for page, (facts, lines) in enumerate(sections):
             scene(f'{chapter}_{page}', chapter, heading, facts, lines)
-    return dict(kind=kind, label=data['key'], top=label, title=f'{label} {period}',
+    return dict(kind=kind, label=data['key'], top=label, title=title(data), cover=cover(data),
                 chapters=chapters, panels=panels, segments=segments, scheduled_long_material=data,
                 sanity_materials=[dict(source='保存した公式成績・確認済み報道',
                                        sport='soccer' if kind == CUP else 'mlb', facts=data)])

@@ -1704,7 +1704,8 @@ def build_metadata(games_path: str, date_label: str, kind: str = "daily",
                 title = (f"【MLB】{'・'.join(jp)}の今日｜"
                          f"成績と{race} {date_label}")
             else:
-                title = f"【MLB】{longform_subject or race + 'の最新情勢'}｜{date_label}"
+                # 日付が空の日に「…｜」で終わる題になっていた（10/2〜10/29 の9本）。
+                title = f"【MLB】{longform_subject or race + 'の最新情勢'}" + (f"｜{date_label}" if date_label else "")
         elif jp:
             who = "・".join(jp)
             title = (f"【海外の反応】{who}への現地の声｜"

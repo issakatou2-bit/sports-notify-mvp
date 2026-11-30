@@ -70,6 +70,11 @@ class WeeklyTests(unittest.TestCase):
         self.assertEqual(w.title(self.data), '【欧州サッカー】坂元達裕が1得点｜日本人選手の1週間（10/28〜11/2）')
         for p in self.data['players']:
             p['goals'] = p['assists'] = 0
+        # 得点の無い週も先発した選手の名前を題に置く（11/30 本人「タイトルとかも改善して」）。
+        self.assertEqual(w.title(self.data), '【欧州サッカー】坂元達裕・中村草太が先発｜日本人選手の1週間（10/28〜11/2）')
+        for p in self.data['players']:
+            for m in p['matches']:
+                m['status'] = 'none'
         self.assertEqual(w.title(self.data), '【欧州サッカー】日本人選手の1週間（10/28〜11/2）')
 
     def test_script_and_cards_reject_invented_numbers(self):

@@ -332,7 +332,9 @@ def _lf_art(who: str, portrait_dir: str):
                 spec = json.loads(
                     (base_dir / who / "parts.json").read_text(
                         encoding="utf-8"))
-                for g, tag in (("眉", "基本"), ("目", "開"), ("口", "笑")):
+                # 腕も重ねる。無いと腕の無い立ち絵になる（11/22・11/30 本人の指摘）。
+                for g, tag in (("右腕", "基本"), ("左腕", "基本"),
+                               ("眉", "基本"), ("目", "開"), ("口", "笑")):
                     fn = (spec.get(g) or {}).get(tag)
                     if fn:
                         art = Image.alpha_composite(
