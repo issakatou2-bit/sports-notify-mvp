@@ -200,7 +200,8 @@ def render(data,narr,audio,out):
             for i,(seg,duration) in enumerate(zip(narr['segments'],times)):
                 timeline.select(audio[i],i)
                 r3.set_program_clock(clock)
-                r3.set_caption(seg['text'],duration,sum(times),speaker=2,duo=False,hide_caption=seg['kind']=='outro')
+                r3.set_caption(seg['text'],duration,sum(times),speaker=2,duo=False,hide_caption=seg['kind']=='outro',
+                               short_expression=timeline.short_expression(i))
                 seen=set()
                 for k in range(round(duration*FPS)):
                     t=k/FPS;r3.set_program_clock(clock+t);im=frame(t,seg,data,clubs)

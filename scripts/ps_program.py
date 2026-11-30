@@ -787,7 +787,8 @@ def movie(program, audio_dir, out):
             speech=float(audio[i]['duration']) or duration
             if v3:
                 unified.r3.set_program_clock(program_frame/30)
-                unified.r3.set_caption('' if seg['meta']['card'].get('outro') else seg.get('text',''),speech,sum(durations))
+                unified.r3.set_caption('' if seg['meta']['card'].get('outro') else seg.get('text',''), speech, sum(durations),
+                                       short_expression=timeline.short_expression(i))
             for n in range(round(duration * 30)):
                 display_card=seg['meta']['card']
                 display_time=n/30

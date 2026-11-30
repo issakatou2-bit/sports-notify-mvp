@@ -1,5 +1,6 @@
 """見本の実書き出しフレームと配置を記録する。APSC scripts/check_sample.py を参考にした。"""
 import base64
+from collections import Counter
 from copy import deepcopy
 import zlib
 
@@ -57,7 +58,33 @@ def portraits(info):
     return result
 
 
-def save(video, fps, segments, rows, *, size=(1080, 1920), stride=3):
+def face_usage(runs_by_speaker, frames):
+    """実際に描画された眉・目・閉じた時の口・頬を、まばたきと口パクを除いて数える。"""
+    if not runs_by_speaker:
+        return {}
+    import video_common
+
+    usage = {}
+    for who, runs in runs_by_speaker.items():
+        poses, faces = Counter(), Counter()
+        for run in runs:
+            count = min(run['end_frame'], frames) - run['start_frame']
+            if count <= 0:
+                continue
+            mood = run['mood']
+            brow, eye, mouth, _, _, layers = video_common.face_parts(f'v4_{mood}:mouth0')
+            poses[mood] += count
+            faces[(brow, eye, mouth, *layers)] += count
+        if faces:
+            face, count = faces.most_common(1)[0]
+            total = sum(faces.values())
+            usage[who] = dict(face=list(face), frames=count, total_frames=total,
+                              ratio=count / total, poses=dict(poses))
+    return usage
+
+
+def save(video, fps, segments, rows, *, size=(1080, 1920), stride=3, face_usage=None):
     write_json(video.with_suffix('.sample-check.json'),
                dict(video_sha256=sha256(video), fps=fps, size=list(size), stride=stride,
-                    reference_size=list(REFERENCE_SIZE), segments=segments, frames=rows))
+                    reference_size=list(REFERENCE_SIZE), segments=segments, frames=rows,
+                    face_usage=face_usage or {}))

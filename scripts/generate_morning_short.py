@@ -4600,7 +4600,8 @@ def main():
                 r3.set_caption((narration['segments'][seg_i].get('text') or '')
                                if meta.get('duo') or kind!='outro' else '',
                                float(seg.get("duration") or dur), sum(durations),
-                               speaker=seg.get('speaker',2),duo=meta.get('duo',False),hide_caption=kind=='outro')
+                               speaker=seg.get('speaker',2),duo=meta.get('duo',False),hide_caption=kind=='outro',
+                               short_expression=timeline.short_expression(seg_i))
                 r3._CAPTION['scene_elapsed']=duo_scene_elapsed
             for k in range(n):
                 if daily_design or bn_plan:
