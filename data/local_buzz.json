@@ -1,83 +1,83 @@
 {
-  "updated_at": "2026-11-29T06:01:47.754305+00:00",
+  "updated_at": "2026-11-30T06:01:46.813461+00:00",
   "sources": [
     {
       "name": "MLB公式",
       "items": 23
-    },
-    {
-      "name": "ESPN",
-      "items": 9
     }
   ],
-  "titles_count": 32,
+  "titles_count": 23,
   "teams": [
     {
-      "team_id": "141",
-      "name": "ブルージェイズ",
-      "name_en": "Toronto Blue Jays",
-      "mentions": 5,
+      "team_id": "140",
+      "name": "レンジャーズ",
+      "name_en": "Texas Rangers",
+      "mentions": 3,
       "tone": "好調",
-      "gist": "モレホンと5年1.15億ドルで契約、チザムも1年契約"
+      "gist": "今永ら獲得、先発外野を補強"
     },
     {
-      "team_id": "144",
-      "name": "ブレーブス",
-      "name_en": "Atlanta Braves",
-      "mentions": 4,
+      "team_id": "135",
+      "name": "パドレス",
+      "name_en": "San Diego Padres",
+      "mentions": 3,
       "tone": "好調",
-      "gist": "ドゥボン3年3000万、マーリー2年4000万で残留"
-    },
-    {
-      "team_id": "121",
-      "name": "メッツ",
-      "name_en": "New York Mets",
-      "mentions": 4,
-      "tone": "好調",
-      "gist": "ベンジと8年1.3億ドルで延長、ベシアも獲得"
-    },
-    {
-      "team_id": "145",
-      "name": "ホワイトソックス",
-      "name_en": "Chicago White Sox",
-      "mentions": 2,
-      "tone": "好調",
-      "gist": "マルティネスと2年4400万ドルで契約"
-    },
-    {
-      "team_id": "147",
-      "name": "ヤンキース",
-      "name_en": "New York Yankees",
-      "mentions": 2,
-      "tone": "不振",
-      "gist": "左腕救援2人の獲得に失敗、次の一手は"
-    },
-    {
-      "team_id": "112",
-      "name": "カブス",
-      "name_en": "Chicago Cubs",
-      "mentions": 2,
-      "tone": "好調",
-      "gist": "NPB三羽烏の伊藤と契約、先発補強"
+      "gist": "鈴木誠也ら獲得、キング4年契約"
     },
     {
       "team_id": "138",
       "name": "カージナルス",
       "name_en": "St. Louis Cardinals",
-      "mentions": 1,
+      "mentions": 2,
       "tone": "話題",
-      "gist": "右腕キャニングが1年契約で加入"
+      "gist": "バーレソン契約延長、補強噂も"
     },
     {
-      "team_id": "134",
-      "name": "パイレーツ",
-      "name_en": "Pittsburgh Pirates",
+      "team_id": "141",
+      "name": "ブルージェイズ",
+      "name_en": "Toronto Blue Jays",
+      "mentions": 2,
+      "tone": "好調",
+      "gist": "モレホン5年1.15億ドルで獲得"
+    },
+    {
+      "team_id": "121",
+      "name": "メッツ",
+      "name_en": "New York Mets",
+      "mentions": 2,
+      "tone": "好調",
+      "gist": "ヴェシア3年契約、ベンジ延長"
+    },
+    {
+      "team_id": "145",
+      "name": "ホワイトソックス",
+      "name_en": "Chicago White Sox",
       "mentions": 1,
       "tone": "話題",
-      "gist": "元全体1位指名のデービスをDバックスへ放出"
+      "gist": "ベテランのマルティネスと2年契約"
+    },
+    {
+      "team_id": "144",
+      "name": "ブレーブス",
+      "name_en": "Atlanta Braves",
+      "mentions": 1,
+      "tone": "好調",
+      "gist": "デュボン3年3000万ドルで残留"
+    },
+    {
+      "team_id": "147",
+      "name": "ヤンキース",
+      "name_en": "New York Yankees",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ブルージェイズやヤンキースの噂"
     }
   ],
   "players": [
+    {
+      "name": "今永昇太",
+      "mentions": 1
+    },
     {
       "name": "鈴木誠也",
       "mentions": 1
