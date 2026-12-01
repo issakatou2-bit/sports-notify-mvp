@@ -10121,6 +10121,55 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-01": {
+      "video_id": "j8i-qaKsRdQ",
+      "url": "https://youtu.be/j8i-qaKsRdQ",
+      "title": "【欧州サッカー】伊藤洋輝のバイエルン対Hertha Berlin DFBポカールの決勝トーナメント #Shorts",
+      "published_at": "2026-12-01T10:08:40.939295+00:00",
+      "publish_at": "2026-12-01T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "e08e741cbc491868003aa9b194b5b4190ef5c547176bc7f877460aefd411b260",
+        "narration_sha256": "403735d8f48fdcc4fc90ee9a59a76b5b544c42cac7c4b364820e624c350fb79a"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-01",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-02",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 43.03,
+      "short_information_count": 3,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-01",
+        "kind": "daily_soccer",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 47,
+        "weekday": 1
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-01T10:03:13.416183+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_deadline_crosses_live",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "weekly": {

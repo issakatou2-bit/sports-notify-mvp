@@ -3330,5 +3330,186 @@
         }
       }
     ]
+  },
+  "2026-12-01": {
+    "day": "2026-12-01",
+    "video_id": "j8i-qaKsRdQ",
+    "title": "【欧州サッカー】伊藤洋輝のバイエルン対Hertha Berlin DFBポカールの決勝トーナメント #Shorts",
+    "published_at": "2026-12-01T10:08:40.939295+00:00",
+    "binding": {
+      "material_sha256": "e08e741cbc491868003aa9b194b5b4190ef5c547176bc7f877460aefd411b260",
+      "narration_sha256": "403735d8f48fdcc4fc90ee9a59a76b5b544c42cac7c4b364820e624c350fb79a"
+    },
+    "games": [
+      {
+        "game_id": "espn-401932935",
+        "espn_event_id": "401932935",
+        "league": "DFBポカール",
+        "competition_code": "DFB",
+        "home": "FC Bayern München",
+        "away": "Hertha Berlin",
+        "start_utc": "2026-12-02T04:45:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はDFBポカールの決勝トーナメントです。",
+            "source": "round of 16",
+            "retrieved_at": "2026-12-01T09:53:50.053257+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "domestic_home",
+            "score": 55,
+            "text": "バイエルンはブンデスリーガで勝点23です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+            "retrieved_at": "2026-12-01T10:02:31.106405+00:00",
+            "values": {
+              "competition": "BL1",
+              "side": "home",
+              "team_id": "132",
+              "rank": 2,
+              "points": 23,
+              "played": 11,
+              "tied": true
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月2日4時45分、バイエルン対アウェーのクラブ。この試合はDFBポカールの決勝トーナメントよ。バイエルンはブンデスリーガで勝点23よ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-01T09:53:50.053257+00:00",
+            "competition": "DFB",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-01T09:53:50.053257+00:00",
+            "competition": "DFB",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "espn-401932915",
+        "espn_event_id": "401932915",
+        "league": "DFBポカール",
+        "competition_code": "DFB",
+        "home": "Borussia Mönchengladbach",
+        "away": "SV Darmstadt 98",
+        "start_utc": "2026-12-02T04:45:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はDFBポカールの決勝トーナメントです。",
+            "source": "round of 16",
+            "retrieved_at": "2026-12-01T09:53:50.053257+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "domestic_home",
+            "score": 55,
+            "text": "ボルシアMGはブンデスリーガで現在18位、勝点5です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+            "retrieved_at": "2026-12-01T10:02:31.106405+00:00",
+            "values": {
+              "competition": "BL1",
+              "side": "home",
+              "team_id": "268",
+              "rank": 18,
+              "points": 5,
+              "played": 11,
+              "tied": false
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月2日4時45分、ボルシアMG対アウェーのクラブ。この試合はDFBポカールの決勝トーナメントよ。ボルシアMGはブンデスリーガで現在18位、勝点5よ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-01T09:53:50.053257+00:00",
+            "competition": "DFB",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-01T09:53:50.053257+00:00",
+            "competition": "DFB",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "espn-401912257",
+        "espn_event_id": "401912257",
+        "league": "コッパ・イタリア",
+        "competition_code": "CI",
+        "home": "FC Internazionale Milano",
+        "away": "Genoa CFC",
+        "start_utc": "2026-12-02T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はコッパ・イタリアの決勝トーナメントです。",
+            "source": "round of 16",
+            "retrieved_at": "2026-12-01T09:53:50.053257+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "domestic_away",
+            "score": 55,
+            "text": "ジェノアはセリエAで勝点16です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings",
+            "retrieved_at": "2026-12-01T10:02:31.227142+00:00",
+            "values": {
+              "competition": "SA",
+              "side": "away",
+              "team_id": "3263",
+              "rank": 11,
+              "points": 16,
+              "played": 13,
+              "tied": true
+            }
+          },
+          {
+            "kind": "domestic_home",
+            "score": 55,
+            "text": "インテルはセリエAで現在3位、勝点32です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings",
+            "retrieved_at": "2026-12-01T10:02:31.227142+00:00",
+            "values": {
+              "competition": "SA",
+              "side": "home",
+              "team_id": "110",
+              "rank": 3,
+              "points": 32,
+              "played": 13,
+              "tied": false
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月2日5時、インテル対ジェノア。この試合はコッパ・イタリアの決勝トーナメントよ。ジェノアはセリエAで勝点16よ。インテルはセリエAで現在3位、勝点32よ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-01T09:53:50.053257+00:00",
+            "competition": "CI",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-01T09:53:50.053257+00:00",
+            "competition": "CI",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,34 @@
+{
+  "publication_id": "soccer:daily:2026-12-01",
+  "domain": "soccer",
+  "kind": "daily",
+  "key_parts": {
+    "material_day": "2026-12-01"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/daily_soccer/2026-12-01",
+      "service": "youtube",
+      "video_id": "j8i-qaKsRdQ",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-01T10:30:00Z",
+      "event_day": null,
+      "material_day": "2026-12-01",
+      "edition_day": "2026-12-01",
+      "run_at": "2026-12-01T10:08:40.939295+00:00",
+      "details": {
+        "privacy": "public",
+        "preview_binding": {
+          "material_sha256": "e08e741cbc491868003aa9b194b5b4190ef5c547176bc7f877460aefd411b260",
+          "narration_sha256": "403735d8f48fdcc4fc90ee9a59a76b5b544c42cac7c4b364820e624c350fb79a"
+        }
+      },
+      "run_id": "46622420898",
+      "attempt": "1",
+      "recorded_at": "2026-12-01T10:08:40.979013+00:00",
+      "fingerprint": "f633fb30be56e2ab729fd9a1d5787adf526b9df6b078c5ebbaeffd400d5b448d",
+      "event_id": "eb8345e6e6e9e8e9745f5c88a835c779ac73606464575ed970182605e101d73b"
+    }
+  ]
+}
