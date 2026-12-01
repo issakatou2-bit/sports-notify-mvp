@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T10:02:38.625411+00:00",
+  "updated_at": "2026-12-01T10:10:17.001428+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -121,7 +121,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
@@ -198,10 +198,10 @@
         },
         {
           "rank": 7,
-          "name": "Sergio Camello",
+          "name": "Roberto Fernández",
           "name_jp": null,
-          "team": "Rayo Vallecano",
-          "team_jp": "ラージョ・バジェカーノ",
+          "team": "Espanyol",
+          "team_jp": "エスパニョール",
           "value": 7,
           "matches": 14,
           "jp": false,
@@ -209,12 +209,12 @@
         },
         {
           "rank": 7,
-          "name": "Roberto Fernández",
+          "name": "Sergio Camello",
           "name_jp": null,
-          "team": "Espanyol",
-          "team_jp": "エスパニョール",
+          "team": "Rayo Vallecano",
+          "team_jp": "ラージョ・バジェカーノ",
           "value": 7,
-          "matches": 13,
+          "matches": 14,
           "jp": false,
           "rank_size": 3
         },
@@ -242,7 +242,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "ger.1:goals": {
       "leader": "Niclas Füllkrug",
@@ -363,7 +363,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
@@ -396,6 +396,17 @@
         },
         {
           "rank": 3,
+          "name": "Nikola Krstovic",
+          "name_jp": "クルストヴィッチ",
+          "team": "Atalanta",
+          "team_jp": "アタランタ",
+          "value": 8,
+          "matches": 13,
+          "jp": false,
+          "rank_size": 3
+        },
+        {
+          "rank": 3,
           "name": "Marcus Thuram",
           "name_jp": null,
           "team": "Internazionale",
@@ -403,7 +414,7 @@
           "value": 8,
           "matches": 12,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 3
         },
         {
           "rank": 3,
@@ -414,10 +425,10 @@
           "value": 8,
           "matches": 10,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 3
         },
         {
-          "rank": 5,
+          "rank": 6,
           "name": "Tasos Douvikas",
           "name_jp": null,
           "team": "Como",
@@ -425,18 +436,7 @@
           "value": 7,
           "matches": 13,
           "jp": false,
-          "rank_size": 2
-        },
-        {
-          "rank": 5,
-          "name": "Nikola Krstovic",
-          "name_jp": "クルストヴィッチ",
-          "team": "Atalanta",
-          "team_jp": "アタランタ",
-          "value": 7,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 2
+          "rank_size": 1
         },
         {
           "rank": 7,
@@ -447,7 +447,7 @@
           "value": 6,
           "matches": 13,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 7,
@@ -458,7 +458,7 @@
           "value": 6,
           "matches": 12,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 7,
@@ -469,22 +469,22 @@
           "value": 6,
           "matches": 12,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 7,
-          "name": "Alphadjo Cissè",
-          "name_jp": null,
+          "name": "Adrien Rabiot",
+          "name_jp": "アドリアン・ラビオ",
           "team": "AC Milan",
           "team_jp": "ACミラン",
           "value": 6,
-          "matches": 10,
+          "matches": 11,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "fra.1:goals": {
       "leader": "Amine Gouiri",
@@ -605,7 +605,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "eng.1:assists": {
       "leader": "Evanilson",
@@ -726,7 +726,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
@@ -753,7 +753,7 @@
           "team": "Espanyol",
           "team_jp": "エスパニョール",
           "value": 6,
-          "matches": 13,
+          "matches": 14,
           "jp": false,
           "rank_size": 1
         },
@@ -847,7 +847,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "ger.1:assists": {
       "leader": "Harry Kane",
@@ -968,14 +968,14 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "ita.1:assists": {
       "leader": "Mattia Zaccagni",
       "leader_jp": "マッティア・ザッカーニ",
       "leader_value": 7,
-      "second_value": 6,
-      "gap": 1,
+      "second_value": 7,
+      "gap": 0,
       "top": [
         {
           "rank": 1,
@@ -986,21 +986,32 @@
           "value": 7,
           "matches": 11,
           "jp": false,
-          "rank_size": 1
+          "rank_size": 2
         },
         {
-          "rank": 2,
+          "rank": 1,
+          "name": "Nicola Zalewski",
+          "name_jp": "ニコラ・ザレフスキ",
+          "team": "Atalanta",
+          "team_jp": "アタランタ",
+          "value": 7,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 3,
           "name": "Adrien Rabiot",
           "name_jp": "アドリアン・ラビオ",
           "team": "AC Milan",
           "team_jp": "ACミラン",
           "value": 6,
-          "matches": 10,
+          "matches": 11,
           "jp": false,
           "rank_size": 1
         },
         {
-          "rank": 3,
+          "rank": 4,
           "name": "Wesley",
           "name_jp": "ウェズレイ",
           "team": "AS Roma",
@@ -1008,10 +1019,10 @@
           "value": 5,
           "matches": 12,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
-          "rank": 3,
+          "rank": 4,
           "name": "Juan Miranda",
           "name_jp": "フアン・ミランダ",
           "team": "Bologna",
@@ -1019,18 +1030,7 @@
           "value": 5,
           "matches": 10,
           "jp": false,
-          "rank_size": 3
-        },
-        {
-          "rank": 3,
-          "name": "Nicola Zalewski",
-          "name_jp": "ニコラ・ザレフスキ",
-          "team": "Atalanta",
-          "team_jp": "アタランタ",
-          "value": 5,
-          "matches": 10,
-          "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
           "rank": 6,
@@ -1089,7 +1089,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1210,7 +1210,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-11-30"
+      "snapshot_date": "2026-12-01"
     }
   }
 }

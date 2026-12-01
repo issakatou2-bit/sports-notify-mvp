@@ -1,6 +1,6 @@
 {
-  "date_jst": "2026-11-30",
-  "updated_at": "2026-11-30T10:02:38.623486+00:00",
+  "date_jst": "2026-12-01",
+  "updated_at": "2026-12-01T10:10:16.998914+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -197,10 +197,10 @@
         },
         {
           "rank": 7,
-          "name": "Sergio Camello",
+          "name": "Roberto Fernández",
           "name_jp": null,
-          "team": "Rayo Vallecano",
-          "team_jp": "ラージョ・バジェカーノ",
+          "team": "Espanyol",
+          "team_jp": "エスパニョール",
           "value": 7,
           "matches": 14,
           "jp": false,
@@ -208,12 +208,12 @@
         },
         {
           "rank": 7,
-          "name": "Roberto Fernández",
+          "name": "Sergio Camello",
           "name_jp": null,
-          "team": "Espanyol",
-          "team_jp": "エスパニョール",
+          "team": "Rayo Vallecano",
+          "team_jp": "ラージョ・バジェカーノ",
           "value": 7,
-          "matches": 13,
+          "matches": 14,
           "jp": false,
           "rank_size": 3
         },
@@ -393,6 +393,17 @@
         },
         {
           "rank": 3,
+          "name": "Nikola Krstovic",
+          "name_jp": "クルストヴィッチ",
+          "team": "Atalanta",
+          "team_jp": "アタランタ",
+          "value": 8,
+          "matches": 13,
+          "jp": false,
+          "rank_size": 3
+        },
+        {
+          "rank": 3,
           "name": "Marcus Thuram",
           "name_jp": null,
           "team": "Internazionale",
@@ -400,7 +411,7 @@
           "value": 8,
           "matches": 12,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 3
         },
         {
           "rank": 3,
@@ -411,10 +422,10 @@
           "value": 8,
           "matches": 10,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 3
         },
         {
-          "rank": 5,
+          "rank": 6,
           "name": "Tasos Douvikas",
           "name_jp": null,
           "team": "Como",
@@ -422,18 +433,7 @@
           "value": 7,
           "matches": 13,
           "jp": false,
-          "rank_size": 2
-        },
-        {
-          "rank": 5,
-          "name": "Nikola Krstovic",
-          "name_jp": "クルストヴィッチ",
-          "team": "Atalanta",
-          "team_jp": "アタランタ",
-          "value": 7,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 2
+          "rank_size": 1
         },
         {
           "rank": 7,
@@ -444,7 +444,7 @@
           "value": 6,
           "matches": 13,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 7,
@@ -455,7 +455,7 @@
           "value": 6,
           "matches": 12,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 7,
@@ -466,18 +466,18 @@
           "value": 6,
           "matches": 12,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 7,
-          "name": "Alphadjo Cissè",
-          "name_jp": null,
+          "name": "Adrien Rabiot",
+          "name_jp": "アドリアン・ラビオ",
           "team": "AC Milan",
           "team_jp": "ACミラン",
           "value": 6,
-          "matches": 10,
+          "matches": 11,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         }
       ],
       "jp": []
@@ -747,7 +747,7 @@
           "team": "Espanyol",
           "team_jp": "エスパニョール",
           "value": 6,
-          "matches": 13,
+          "matches": 14,
           "jp": false,
           "rank_size": 1
         },
@@ -966,8 +966,8 @@
       "leader": "Mattia Zaccagni",
       "leader_jp": "マッティア・ザッカーニ",
       "leader_value": 7,
-      "second_value": 6,
-      "gap": 1,
+      "second_value": 7,
+      "gap": 0,
       "top": [
         {
           "rank": 1,
@@ -978,21 +978,32 @@
           "value": 7,
           "matches": 11,
           "jp": false,
-          "rank_size": 1
+          "rank_size": 2
         },
         {
-          "rank": 2,
+          "rank": 1,
+          "name": "Nicola Zalewski",
+          "name_jp": "ニコラ・ザレフスキ",
+          "team": "Atalanta",
+          "team_jp": "アタランタ",
+          "value": 7,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 3,
           "name": "Adrien Rabiot",
           "name_jp": "アドリアン・ラビオ",
           "team": "AC Milan",
           "team_jp": "ACミラン",
           "value": 6,
-          "matches": 10,
+          "matches": 11,
           "jp": false,
           "rank_size": 1
         },
         {
-          "rank": 3,
+          "rank": 4,
           "name": "Wesley",
           "name_jp": "ウェズレイ",
           "team": "AS Roma",
@@ -1000,10 +1011,10 @@
           "value": 5,
           "matches": 12,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
-          "rank": 3,
+          "rank": 4,
           "name": "Juan Miranda",
           "name_jp": "フアン・ミランダ",
           "team": "Bologna",
@@ -1011,18 +1022,7 @@
           "value": 5,
           "matches": 10,
           "jp": false,
-          "rank_size": 3
-        },
-        {
-          "rank": 3,
-          "name": "Nicola Zalewski",
-          "name_jp": "ニコラ・ザレフスキ",
-          "team": "Atalanta",
-          "team_jp": "アタランタ",
-          "value": 5,
-          "matches": 10,
-          "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
           "rank": 6,
@@ -1204,330 +1204,291 @@
     }
   },
   "movements": {
-    "ger.1:goals": [
-      {
-        "kind": "gap_closed",
-        "gap": 1
-      }
-    ],
-    "esp.1:goals": [
-      {
-        "kind": "gap_opened",
-        "gap": 4
-      }
-    ],
-    "fra.1:goals": [
-      {
-        "kind": "leader_changed",
-        "overtaken_jp": "ラシーヌ・シナヨコ"
-      }
-    ],
     "ita.1:assists": [
       {
-        "kind": "leader_changed",
-        "overtaken_jp": "アドリアン・ラビオ"
-      }
-    ],
-    "fra.1:assists": [
-      {
-        "kind": "gap_opened",
-        "gap": 2
-      }
-    ],
-    "ita.1:goals": [
-      {
-        "kind": "gap_opened",
-        "gap": 2
-      }
-    ],
-    "eng.1:assists": [
-      {
-        "kind": "leader_changed",
-        "overtaken_jp": "デクラン・ライス"
+        "kind": "tied_lead"
       }
     ]
   },
   "picked": [
-    "eng.1:assists"
+    "ita.1:assists"
   ],
   "story": {
-    "key": "eng.1:assists",
-    "league": "eng.1",
-    "code": "PL",
+    "key": "ita.1:assists",
+    "league": "ita.1",
+    "code": "SA",
     "section": "assists",
-    "league_jp": "プレミアリーグ",
+    "league_jp": "セリエA",
     "snap": {
-      "leader": "Evanilson",
-      "leader_jp": "エヴァニウソン",
-      "leader_value": 5,
-      "second_value": 5,
+      "leader": "Mattia Zaccagni",
+      "leader_jp": "マッティア・ザッカーニ",
+      "leader_value": 7,
+      "second_value": 7,
       "gap": 0,
       "top": [
         {
           "rank": 1,
-          "name": "Evanilson",
-          "name_jp": "エヴァニウソン",
-          "team": "AFC Bournemouth",
-          "team_jp": "ボーンマス",
-          "value": 5,
-          "matches": 12,
+          "name": "Mattia Zaccagni",
+          "name_jp": "マッティア・ザッカーニ",
+          "team": "Lazio",
+          "team_jp": "ラツィオ",
+          "value": 7,
+          "matches": 11,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
           "rank": 1,
-          "name": "Florian Wirtz",
-          "name_jp": "フロリアン・ヴィルツ",
-          "team": "Liverpool",
-          "team_jp": "リバプール",
+          "name": "Nicola Zalewski",
+          "name_jp": "ニコラ・ザレフスキ",
+          "team": "Atalanta",
+          "team_jp": "アタランタ",
+          "value": 7,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 3,
+          "name": "Adrien Rabiot",
+          "name_jp": "アドリアン・ラビオ",
+          "team": "AC Milan",
+          "team_jp": "ACミラン",
+          "value": 6,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 1
+        },
+        {
+          "rank": 4,
+          "name": "Wesley",
+          "name_jp": "ウェズレイ",
+          "team": "AS Roma",
+          "team_jp": "ローマ",
           "value": 5,
           "matches": 12,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
-          "rank": 1,
-          "name": "Declan Rice",
-          "name_jp": "デクラン・ライス",
-          "team": "Arsenal",
-          "team_jp": "アーセナル",
+          "rank": 4,
+          "name": "Juan Miranda",
+          "name_jp": "フアン・ミランダ",
+          "team": "Bologna",
+          "team_jp": "ボローニャ",
           "value": 5,
-          "matches": 11,
-          "jp": false,
-          "rank_size": 3
-        },
-        {
-          "rank": 4,
-          "name": "Pascal Gross",
-          "name_jp": "パスカル・グロス",
-          "team": "Brighton & Hove Albion",
-          "team_jp": "ブライトン",
-          "value": 4,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 4,
-          "name": "John McGinn",
-          "name_jp": "ジョン・マッギン",
-          "team": "Aston Villa",
-          "team_jp": "アストンヴィラ",
-          "value": 4,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 4,
-          "name": "Josko Gvardiol",
-          "name_jp": null,
-          "team": "Manchester City",
-          "team_jp": "マンチェスター・シティ",
-          "value": 4,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 4,
-          "name": "Jaidon Anthony",
-          "name_jp": null,
-          "team": "Brentford",
-          "team_jp": "ブレントフォード",
-          "value": 4,
-          "matches": 11,
-          "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 4,
-          "name": "Bradley Barcola",
-          "name_jp": null,
-          "team": "Liverpool",
-          "team_jp": "リバプール",
-          "value": 4,
           "matches": 10,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 2
         },
         {
-          "rank": 4,
-          "name": "Johan Manzambi",
+          "rank": 6,
+          "name": "Giorgi Kvernadze",
           "name_jp": null,
-          "team": "Aston Villa",
-          "team_jp": "アストンヴィラ",
+          "team": "Frosinone",
+          "team_jp": "フロジノーネ",
           "value": 4,
-          "matches": 9,
+          "matches": 13,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 9
         },
         {
-          "rank": 10,
-          "name": "Oliver McBurnie",
+          "rank": 6,
+          "name": "Romano Schmid",
           "name_jp": null,
-          "team": "Hull City",
-          "team_jp": "ハル・シティ",
-          "value": 3,
+          "team": "Frosinone",
+          "team_jp": "フロジノーネ",
+          "value": 4,
+          "matches": 13,
+          "jp": false,
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Yan Couto",
+          "name_jp": null,
+          "team": "Como",
+          "team_jp": "コモ",
+          "value": 4,
           "matches": 12,
           "jp": false,
-          "rank_size": 14
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Nico Paz",
+          "name_jp": null,
+          "team": "Como",
+          "team_jp": "コモ",
+          "value": 4,
+          "matches": 12,
+          "jp": false,
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Tijjani Noslin",
+          "name_jp": null,
+          "team": "Lazio",
+          "team_jp": "ラツィオ",
+          "value": 4,
+          "matches": 12,
+          "jp": false,
+          "rank_size": 9
         }
       ],
       "jp": []
     },
     "movements": [
       {
-        "kind": "leader_changed",
-        "overtaken_jp": "デクラン・ライス"
+        "kind": "tied_lead"
       }
     ],
-    "baseline_date": "2026-11-29",
-    "title": "プレミアリーグ アシスト王争い｜エヴァニウソンが5アシストで首位、2位と並ぶ"
+    "baseline_date": "2026-11-30",
+    "title": "セリエA アシスト王争い｜マッティア・ザッカーニが7アシストで首位、2位と並ぶ"
   },
-  "title": "プレミアリーグ アシスト王争い｜エヴァニウソンが5アシストで首位、2位と並ぶ",
+  "title": "セリエA アシスト王争い｜マッティア・ザッカーニが7アシストで首位、2位と並ぶ",
   "race": {
-    "date_jst": "2026-11-30",
+    "date_jst": "2026-12-01",
     "frame_label": "欧州サッカー　得点王・アシスト王争い",
-    "ticker_head": "プレミアリーグ アシスト王争い",
+    "ticker_head": "セリエA アシスト王争い",
     "picked": [
-      "PL"
+      "SA"
     ],
     "leaders": {
-      "key": "eng.1:assists",
-      "code": "PL",
+      "key": "ita.1:assists",
+      "code": "SA",
       "section": "assists",
       "section_jp": "アシスト王",
       "unit": "アシスト",
-      "league_jp": "プレミアリーグ",
-      "baseline_date": "2026-11-29",
+      "league_jp": "セリエA",
+      "baseline_date": "2026-11-30",
       "movements": [
         {
-          "kind": "leader_changed",
-          "overtaken_jp": "デクラン・ライス"
+          "kind": "tied_lead"
         }
       ],
-      "title": "プレミアリーグ アシスト王争い｜エヴァニウソンが5アシストで首位、2位と並ぶ",
+      "title": "セリエA アシスト王争い｜マッティア・ザッカーニが7アシストで首位、2位と並ぶ",
       "top": [
         {
           "rank": 1,
-          "name": "Evanilson",
-          "name_jp": "エヴァニウソン",
-          "team": "AFC Bournemouth",
-          "team_jp": "ボーンマス",
-          "value": 5,
-          "matches": 12,
+          "name": "Mattia Zaccagni",
+          "name_jp": "マッティア・ザッカーニ",
+          "team": "Lazio",
+          "team_jp": "ラツィオ",
+          "value": 7,
+          "matches": 11,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
           "rank": 1,
-          "name": "Florian Wirtz",
-          "name_jp": "フロリアン・ヴィルツ",
-          "team": "Liverpool",
-          "team_jp": "リバプール",
+          "name": "Nicola Zalewski",
+          "name_jp": "ニコラ・ザレフスキ",
+          "team": "Atalanta",
+          "team_jp": "アタランタ",
+          "value": 7,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 3,
+          "name": "Adrien Rabiot",
+          "name_jp": "アドリアン・ラビオ",
+          "team": "AC Milan",
+          "team_jp": "ACミラン",
+          "value": 6,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 1
+        },
+        {
+          "rank": 4,
+          "name": "Wesley",
+          "name_jp": "ウェズレイ",
+          "team": "AS Roma",
+          "team_jp": "ローマ",
           "value": 5,
           "matches": 12,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
-          "rank": 1,
-          "name": "Declan Rice",
-          "name_jp": "デクラン・ライス",
-          "team": "Arsenal",
-          "team_jp": "アーセナル",
+          "rank": 4,
+          "name": "Juan Miranda",
+          "name_jp": "フアン・ミランダ",
+          "team": "Bologna",
+          "team_jp": "ボローニャ",
           "value": 5,
-          "matches": 11,
-          "jp": false,
-          "rank_size": 3
-        },
-        {
-          "rank": 4,
-          "name": "Pascal Gross",
-          "name_jp": "パスカル・グロス",
-          "team": "Brighton & Hove Albion",
-          "team_jp": "ブライトン",
-          "value": 4,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 4,
-          "name": "John McGinn",
-          "name_jp": "ジョン・マッギン",
-          "team": "Aston Villa",
-          "team_jp": "アストンヴィラ",
-          "value": 4,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 4,
-          "name": "Josko Gvardiol",
-          "name_jp": null,
-          "team": "Manchester City",
-          "team_jp": "マンチェスター・シティ",
-          "value": 4,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 4,
-          "name": "Jaidon Anthony",
-          "name_jp": null,
-          "team": "Brentford",
-          "team_jp": "ブレントフォード",
-          "value": 4,
-          "matches": 11,
-          "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 4,
-          "name": "Bradley Barcola",
-          "name_jp": null,
-          "team": "Liverpool",
-          "team_jp": "リバプール",
-          "value": 4,
           "matches": 10,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 2
         },
         {
-          "rank": 4,
-          "name": "Johan Manzambi",
+          "rank": 6,
+          "name": "Giorgi Kvernadze",
           "name_jp": null,
-          "team": "Aston Villa",
-          "team_jp": "アストンヴィラ",
+          "team": "Frosinone",
+          "team_jp": "フロジノーネ",
           "value": 4,
-          "matches": 9,
+          "matches": 13,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 9
         },
         {
-          "rank": 10,
-          "name": "Oliver McBurnie",
+          "rank": 6,
+          "name": "Romano Schmid",
           "name_jp": null,
-          "team": "Hull City",
-          "team_jp": "ハル・シティ",
-          "value": 3,
+          "team": "Frosinone",
+          "team_jp": "フロジノーネ",
+          "value": 4,
+          "matches": 13,
+          "jp": false,
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Yan Couto",
+          "name_jp": null,
+          "team": "Como",
+          "team_jp": "コモ",
+          "value": 4,
           "matches": 12,
           "jp": false,
-          "rank_size": 14
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Nico Paz",
+          "name_jp": null,
+          "team": "Como",
+          "team_jp": "コモ",
+          "value": 4,
+          "matches": 12,
+          "jp": false,
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Tijjani Noslin",
+          "name_jp": null,
+          "team": "Lazio",
+          "team_jp": "ラツィオ",
+          "value": 4,
+          "matches": 12,
+          "jp": false,
+          "rank_size": 9
         }
       ],
       "shown": [
-        "Evanilson",
-        "Florian Wirtz",
-        "Declan Rice",
-        "Pascal Gross"
+        "Mattia Zaccagni",
+        "Nicola Zalewski",
+        "Adrien Rabiot",
+        "Wesley"
       ]
     },
     "source": "ESPN / statistics",
-    "retrieved_at": "2026-11-30T10:02:38.623486+00:00"
+    "retrieved_at": "2026-12-01T10:10:16.998914+00:00"
   }
 }
