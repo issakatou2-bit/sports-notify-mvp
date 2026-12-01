@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-01T09:53:50.053257+00:00",
+  "games": [
+    {
+      "game_id": "560668",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-1076",
+      "away_team_id": "PL-349",
+      "home_team_name": "コベントリー",
+      "away_team_name": "イプスウィッチ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "イプスウィッチ vs コベントリー",
+      "abbr_matchup": null,
+      "start_time_jst": "12/02 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 16,
+        "games_back": 5.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 17.0
+      },
+      "away_standing": {
+        "rank": 15,
+        "games_back": 5.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 17.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "コベントリーには坂元達裕が所属",
+          "weight": 1
+        },
+        {
+          "tag": "jp_team",
+          "text": "イプスウィッチには前田大然が所属",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "プレミアリーグ第12節を消化した時点で、コベントリーとイプスウィッチは【首位から17勝ち点差の15位と16位】に位置する。両チームは厳しい状況にあり、ここからの戦いぶりが重要になる局面である。この敵地での一戦では、坂元達裕と前田大然という日本人選手がどのようなプレーを見せるかに注目したい。",
+      "notification_hook": "坂元達裕vs前田大然。日本人選手の対戦が実現する。"
+    }
+  ],
+  "schedule_date": "2026-12-01",
+  "ai_status": {
+    "targets": 1,
+    "succeeded": 1,
+    "cost_usd": 0.00763
+  }
+}
