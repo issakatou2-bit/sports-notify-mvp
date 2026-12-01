@@ -113,6 +113,11 @@ class Screen:
             self.im.info['unknown_club_badge'] = True
         height = c.measure(name, size)[2][3]-c.measure(name, size)[2][1]
         rows = c.lines(name, size, width-c.tag_width(club, height)-16)
+        if len(rows) > 1 and not short:
+            # 「レアル・ソシエ／ダ」と途中で折れた（12/1 順位争い）。1行に入る短い名前があれば使う。
+            brief = c.club_display_names.display(club, short=True)
+            if brief != name and len(c.lines(brief, size, width-c.tag_width(club, height)-16)) == 1:
+                name, rows = brief, [brief]
         if len(rows) > 2:
             raise ValueError('クラブ名は次画面が必要: '+name)
         # 継続行にも同じ札を付け、名前の字体と行高を維持する。
