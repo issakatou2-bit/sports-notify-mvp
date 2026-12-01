@@ -220,3 +220,18 @@ def test_january_transfer_window_tag_is_based_on_the_news_date():
     row = espn('Brighton sign player in £52m transfer', '')
     row['published'] = '2027-01-01T00:01:00Z'
     assert soccer.article_record(row, 'eng.1', {}, soccer.instant('2027-01-01T00:10:00Z'))['january']
+
+
+def test_asking_for_headline_is_not_an_agreement():
+    """11/27 の「1億2000万ドル超を求めている」を合意と数えていた。"""
+    names, _, japanese = mlb.known_players(watch.load_data)
+    stamp = 'Tue, 25 Nov 2026 05:25:11 +0000'
+    def feed(title, lead):
+        return f'''<?xml version="1.0"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><item>
+<title>{title}</title><link>https://www.mlbtraderumors.com/2026/11/x.html</link><pubDate>{stamp}</pubDate>
+<dc:creator>MLBTR</dc:creator><description>{lead}</description></item></channel></rss>'''
+    lead = 'Seiya Suzuki and the Cubs agreed in 2022 on a five-year, $85MM deal.'
+    asking = list(mlb.reports(feed('Seiya Suzuki Reportedly Asking For More Than $120MM', lead), 'MLBTR', names, japanese, NOW))
+    signed = list(mlb.reports(feed('Padres To Sign Seiya Suzuki', lead), 'MLBTR', names, japanese, NOW))
+    assert all(not row['agreement'] for row in asking)
+    assert any(row['agreement'] for row in signed)

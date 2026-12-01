@@ -13,7 +13,7 @@ import mlb_trends
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 AGREEMENT = re.compile(r'\b(?:agree(?:d|s|ment)?|to sign|signs?|signed|announced the signing|acquired|traded)\b', re.I)
-UNCERTAIN = re.compile(r'\b(?:asking price|projected|offered?|could|may sign|up to|annually|per year|AAV|in talks|discussing|close to|expected to sign)\b', re.I)
+UNCERTAIN = re.compile(r'\b(?:asking price|asking for|seeking|looking for|projected|offered?|could|may sign|up to|annually|per year|AAV|in talks|discussing|close to|expected to sign)\b', re.I)
 ATTRIBUTION = re.compile(r'\b(?:reported|reports|confirmed|according to|per|first on|sources told|via)\b', re.I)
 TERM_WORDS = re.compile(r'\b(?:financial terms|contract terms|terms of the (?:contract|deal)|guarantee[ds]?|agreement|contract|deal)\b', re.I)
 OTHER_TERMS = re.compile(r'\b(?:signing bonus|deferrals|annual salaries|posting fee)\b', re.I)
@@ -117,7 +117,8 @@ def reports(raw, feed, players, japanese, now):
         if len(roster) != 1:
             continue
         name_en, name = roster[0]
-        agreed = any(AGREEMENT.search(p) for p in intro) and not UNCERTAIN.search(main_clause)
+        # 「〜以上を求めている」（11/27 鈴木誠也）のような題は合意ではない。
+        agreed = any(AGREEMENT.search(p) for p in intro) and not UNCERTAIN.search(main_clause) and not UNCERTAIN.search(title)
         if not agreed and (name not in japanese or not rss.classify(' '.join(intro))):
             continue
         trade = re.search(r'\b(?:trade[ds]?|acquired)\b', title, re.I)
