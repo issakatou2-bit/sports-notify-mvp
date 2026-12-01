@@ -88,8 +88,12 @@ class Screen:
     def text(self, x, y, value, size=44, width=800, color=None, number=False, role='text'):
         if c.screen_text(value, number) != str(value):
             raise ValueError('欠字を省略しません: '+str(value))
+        # 長い選手名・言葉で描画が止まり、その日の回が出なかった（12/1 ザッカーニ・順位争い）。
+        # 字は2割まで、読める大きさの下限（本文40・補足30）を割らない範囲で小さくする。
+        floor = 30 if role in ('source', 'supplement') else 40
+        minimum = min(size, max(floor, round(size * 0.8)))
         return c.text(self.im, x, y, value, size, color or c.CHALK,
-                      width=width, number=number, role=role, minimum=size)
+                      width=width, number=number, role=role, minimum=minimum)
 
     def panel(self, y, bottom, x=L, right=R):
         ImageDraw.Draw(self.im).rounded_rectangle((x, y, right, bottom), radius=12, fill=c.BOARD)
@@ -109,6 +113,11 @@ class Screen:
             self.im.info['unknown_club_badge'] = True
         height = c.measure(name, size)[2][3]-c.measure(name, size)[2][1]
         rows = c.lines(name, size, width-c.tag_width(club, height)-16)
+        if len(rows) > 1 and not short:
+            # 「レアル・ソシエ／ダ」と途中で折れた（12/1 順位争い）。1行に入る短い名前があれば使う。
+            brief = c.club_display_names.display(club, short=True)
+            if brief != name and len(c.lines(brief, size, width-c.tag_width(club, height)-16)) == 1:
+                name, rows = brief, [brief]
         if len(rows) > 2:
             raise ValueError('クラブ名は次画面が必要: '+name)
         # 継続行にも同じ札を付け、名前の字体と行高を維持する。
@@ -610,7 +619,11 @@ class Screen:
             if spec.get('progressive_rows'):self.im.info['preview_body'][3]=BODY_BOTTOM
             self.panel(BODY_BOTTOM-94,BODY_BOTTOM)
             self.name(100,BODY_BOTTOM-85,spec['focus'],400,40)
-            self.text(520,BODY_BOTTOM-70,spec['gap'],30,390,c.LIME,role='supplement')
+            # 「EL圏内と勝点で並んでいる」が390pxに入らず止まった（12/1）。右端まで使い、入らなければ2行にする。
+            if len(c.lines(spec['gap'],30,R-520))==1:
+                self.text(520,BODY_BOTTOM-70,spec['gap'],30,R-520,c.LIME,role='supplement')
+            else:
+                self.lines(520,BODY_BOTTOM-86,spec['gap'],30,R-520,c.LIME,role='supplement')
         return self.finish(spec)
 
     def score(self, game, spec, title='試合結果', person=None, score_only=False, compact_goals=None):
