@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-30T10:02:36.081940+00:00",
-  "date_jst": "2026-11-30",
-  "source_at": "2026-11-30T06:07:58.147916+00:00",
+  "updated_at": "2026-12-01T10:10:12.918345+00:00",
+  "date_jst": "2026-12-01",
+  "source_at": "2026-12-01T06:08:27.544760+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -193,7 +193,7 @@
           "position": 20,
           "points": 7,
           "out": true,
-          "out_note": "Calf injury - Expected back 2 Dec",
+          "out_note": "Calf injury - Expected back 5 Dec",
           "lines": []
         }
       ],
@@ -492,8 +492,8 @@
     },
     {
       "code": "SA",
-      "round": 12,
-      "round_complete": false,
+      "round": 13,
+      "round_complete": true,
       "name_jp": "セリエA",
       "played": 13,
       "clubs": 20,
@@ -502,7 +502,7 @@
         {
           "name": "菅原由勢",
           "club_jp": "カリアリ",
-          "position": 11,
+          "position": 12,
           "points": 16,
           "out": false,
           "out_note": "",
@@ -526,24 +526,24 @@
             },
             {
               "position": 4,
-              "team": "コモ",
-              "team_en": "Como 1907",
+              "team": "ACミラン",
+              "team_en": "AC Milan",
               "played": 13,
-              "points": 29,
-              "gf": 23,
-              "ga": 10,
+              "points": 30,
+              "gf": 29,
+              "ga": 14,
               "jp": []
             }
           ],
           "outside": [
             {
               "position": 5,
-              "team": "ACミラン",
-              "team_en": "AC Milan",
-              "played": 12,
-              "points": 27,
-              "gf": 28,
-              "ga": 14,
+              "team": "コモ",
+              "team_en": "Como 1907",
+              "played": 13,
+              "points": 29,
+              "gf": 23,
+              "ga": 10,
               "jp": []
             },
             {
@@ -557,7 +557,7 @@
               "jp": []
             }
           ],
-          "diff": 2,
+          "diff": 1,
           "moved": {
             "line": 4,
             "in": [],
@@ -571,22 +571,22 @@
           "inside": [
             {
               "position": 4,
+              "team": "ACミラン",
+              "team_en": "AC Milan",
+              "played": 13,
+              "points": 30,
+              "gf": 29,
+              "ga": 14,
+              "jp": []
+            },
+            {
+              "position": 5,
               "team": "コモ",
               "team_en": "Como 1907",
               "played": 13,
               "points": 29,
               "gf": 23,
               "ga": 10,
-              "jp": []
-            },
-            {
-              "position": 5,
-              "team": "ACミラン",
-              "team_en": "AC Milan",
-              "played": 12,
-              "points": 27,
-              "gf": 28,
-              "ga": 14,
               "jp": []
             }
           ],
@@ -612,7 +612,7 @@
               "jp": []
             }
           ],
-          "diff": 4,
+          "diff": 6,
           "moved": {
             "line": 5,
             "in": [],
