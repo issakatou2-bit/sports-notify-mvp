@@ -1,85 +1,81 @@
 {
-  "updated_at": "2026-11-30T06:01:46.813461+00:00",
+  "updated_at": "2026-12-01T06:01:56.836545+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 23
+      "items": 24
     }
   ],
-  "titles_count": 23,
+  "titles_count": 24,
   "teams": [
     {
-      "team_id": "140",
-      "name": "レンジャーズ",
-      "name_en": "Texas Rangers",
-      "mentions": 3,
-      "tone": "好調",
-      "gist": "今永ら獲得、先発外野を補強"
+      "team_id": "147",
+      "name": "ヤンキース",
+      "name_en": "New York Yankees",
+      "mentions": 2,
+      "tone": "話題",
+      "gist": "CaballeroをMarinersへ、Hiroikeを獲得"
     },
     {
-      "team_id": "135",
-      "name": "パドレス",
-      "name_en": "San Diego Padres",
-      "mentions": 3,
+      "team_id": "142",
+      "name": "ツインズ",
+      "name_en": "Minnesota Twins",
+      "mentions": 2,
       "tone": "好調",
-      "gist": "鈴木誠也ら獲得、キング4年契約"
+      "gist": "Bradleyが5年延長、Okertが1年契約で復帰"
+    },
+    {
+      "team_id": "139",
+      "name": "レイズ",
+      "name_en": "Tampa Bay Rays",
+      "mentions": 2,
+      "tone": "好調",
+      "gist": "Rasmussenが3年延長、Boydを1年契約で獲得"
     },
     {
       "team_id": "138",
       "name": "カージナルス",
       "name_en": "St. Louis Cardinals",
-      "mentions": 2,
-      "tone": "話題",
-      "gist": "バーレソン契約延長、補強噂も"
-    },
-    {
-      "team_id": "141",
-      "name": "ブルージェイズ",
-      "name_en": "Toronto Blue Jays",
-      "mentions": 2,
-      "tone": "好調",
-      "gist": "モレホン5年1.15億ドルで獲得"
-    },
-    {
-      "team_id": "121",
-      "name": "メッツ",
-      "name_en": "New York Mets",
-      "mentions": 2,
-      "tone": "好調",
-      "gist": "ヴェシア3年契約、ベンジ延長"
-    },
-    {
-      "team_id": "145",
-      "name": "ホワイトソックス",
-      "name_en": "Chicago White Sox",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ベテランのマルティネスと2年契約"
+      "gist": "Canningが1年契約でCardinalsに加入"
     },
     {
-      "team_id": "144",
-      "name": "ブレーブス",
-      "name_en": "Atlanta Braves",
-      "mentions": 1,
-      "tone": "好調",
-      "gist": "デュボン3年3000万ドルで残留"
-    },
-    {
-      "team_id": "147",
-      "name": "ヤンキース",
-      "name_en": "New York Yankees",
+      "team_id": "136",
+      "name": "マリナーズ",
+      "name_en": "Seattle Mariners",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ブルージェイズやヤンキースの噂"
+      "gist": "Caballero、Yankeesとの3選手トレードで加入"
+    },
+    {
+      "team_id": "119",
+      "name": "ドジャース",
+      "name_en": "Los Angeles Dodgers",
+      "mentions": 1,
+      "tone": "好調",
+      "gist": "Holmesを2年3400万ドルで獲得"
+    },
+    {
+      "team_id": "140",
+      "name": "レンジャーズ",
+      "name_en": "Texas Rangers",
+      "mentions": 1,
+      "tone": "好調",
+      "gist": "Imanagaが3年契約で先発陣に加入"
+    },
+    {
+      "team_id": "118",
+      "name": "ロイヤルズ",
+      "name_en": "Kansas City Royals",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "外野手Strawと合意"
     }
   ],
   "players": [
     {
       "name": "今永昇太",
-      "mentions": 1
-    },
-    {
-      "name": "鈴木誠也",
       "mentions": 1
     }
   ]
