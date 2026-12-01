@@ -126,7 +126,7 @@ def finish_mlb(im, t, footer):
     im.info['short_cast'] = True
     speaker, elapsed, line, clock = footer['presenter']
     ctx = r3._CAPTION
-    characters.corner_busts(im, speaker, line, elapsed, clock, ctx['duration'])
+    characters.corner_busts(im, speaker, line, elapsed, clock, ctx['duration'], caption=ctx)
     if footer.get('source'):
         source(im, *footer['source'])
     # この配置では流れる帯を使わない。切替で前の帯が復活するのも防ぐ。

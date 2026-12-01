@@ -54,7 +54,7 @@ class LipsyncTest(unittest.TestCase):
             self.assertEqual(ls.at(.2, 2, volume=True), 2)
 
     def test_portrait_stays_in_place_and_uses_audio_only_for_speaker(self):
-        with patch.object(ls, 'at', return_value=2):
+        with patch.dict('os.environ', {'COLLESPO_EXPR_PARTS': 'on'}), patch.object(ls, 'at', return_value=2):
             a = Image.new('RGB', (1080, 1920))
             b = a.copy()
             before = c.place_busts(a, 'metan', '自己最多よ。', .7, 4)
@@ -64,7 +64,7 @@ class LipsyncTest(unittest.TestCase):
         self.assertTrue(0 < abs(before[0]['box'][1] - after[0]['box'][1]) <= 6)
         a_faces = {r['who']: r['face'] for r in a.info['duo_layer']}
         b_faces = {r['who']: r['face'] for r in b.info['duo_layer']}
-        self.assertEqual(a_faces, {'zundamon': 'listen:mouth0', 'metan': 'surprise:mouth2'})
+        self.assertEqual(a_faces, {'zundamon': 'surprise_eyes:mouth0', 'metan': 'metan_surprise:mouth2'})
         self.assertEqual(b_faces['zundamon'], 'base:mouth0')
         self.assertEqual(c.expression('metan', 'zundamon', '', 0, 3.41), 'base:mouth0:blink')
 

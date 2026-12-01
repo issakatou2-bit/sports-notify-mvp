@@ -34,6 +34,7 @@ def setup():
 def render(narr, frame, out, *, voiced, filename='preview.mp4', reuse_audio=False):
     setup()
     import review_render_v3 as r3
+    import render_timeline
     import soccer_results_render as rr
     import synthesize_narration as sn
     import video_common as vc
@@ -83,11 +84,16 @@ def render(narr, frame, out, *, voiced, filename='preview.mp4', reuse_audio=Fals
     if track: cmd += ['-i', str(track), '-c:a', 'aac']
     cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-t', str(sum(times)), '-movflags', '+faststart', str(out/filename)]
     images = []; clock = 0; previous_frame=None
+    timeline = render_timeline.Recorder(30, narr['segments'])
     with (out/'ffmpeg.log').open('w', encoding='utf8') as log:
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=log)
         try:
             for i, (seg, duration) in enumerate(zip(narr['segments'], times)):
-                r3.set_caption(seg.get('caption_en',seg['text']), duration, sum(times), speaker=2, duo=False, hide_caption=seg['kind']=='outro')
+                timeline.select(seg, i)
+                r3.set_program_clock(clock)
+                r3.set_caption(seg.get('caption_en',seg['text']), duration, sum(times), speaker=2,
+                               duo=False, hide_caption=seg['kind']=='outro',
+                               short_expression=timeline.short_expression(i))
                 r3.set_program_clock(clock+1.8)
                 im = frame(1.8, seg)
                 errors = rules.check_layout(im)+rules.check_spacing(im)
@@ -97,12 +103,13 @@ def render(narr, frame, out, *, voiced, filename='preview.mp4', reuse_audio=Fals
                     r3.set_program_clock(clock+k/30)
                     image=frame(k/30,seg)
                     raw=motion.transition(previous_frame,image,k,30) if motion.enabled() else image.tobytes()
-                    proc.stdin.write(raw)
+                    timeline.write(proc.stdin, raw, image)
                 previous_frame=image.tobytes()
                 clock += duration
         finally:
             proc.stdin.close(); code = proc.wait(); r3.set_program_clock(None)
     if code: raise ValueError('動画生成失敗: ffmpeg.log')
+    timeline.save_sample(out/filename)
     if track:
         __import__('sound_mix').verify_short_video(out/filename)
     manifest = [dict(a,index=i,duration=duration,speech_duration=a['duration']) for i,(a,duration) in enumerate(zip(audio,times))]

@@ -49,6 +49,14 @@ def script_issues(segments, *, respect_solo_host=True):
 def intersects(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
+def face_warnings(evidence):
+    stats = evidence.get('face_usage')
+    for who, usage in stats.items() if isinstance(stats, dict) else ():
+        ratio = usage.get('ratio') if isinstance(usage, dict) else None
+        if isinstance(ratio, (int, float)) and ratio > .60:
+            name = {'metan': '四国めたん', 'zundamon': 'ずんだもん'}.get(who, who)
+            yield f'{name} の一番多い顔が {ratio:.1%}（同じ顔が60%超）'
+
 
 def geometry_issues(frame, size):
     layout = frame['layout']
@@ -213,11 +221,13 @@ def main(argv=None):
     parser.add_argument('target', type=Path)
     parser.add_argument('--evidence', type=Path)
     args = parser.parse_args(argv)
+    record = {}
     try:
         if args.target.suffix.lower() == '.mp4':
             evidence = args.evidence or args.target.with_suffix('.sample-check.json')
             if evidence.is_file():
-                issues = video_issues(args.target, read(evidence))
+                record = read(evidence)
+                issues = video_issues(args.target, record)
             else:
                 issues = ['動画に紐づいた描画記録がありません。向き・見切れ・揺れは未検査です']
                 legacy = args.target.parent / 'layout_checks.json'
@@ -226,14 +236,17 @@ def main(argv=None):
                                   for row in read(legacy) for problem in geometry_issues(
                                       dict(layout=row.get('layout') or []), [1080, 1920]))
         else:
-            data = read(args.target)
-            segments = data.get('segments')
+            record = read(args.target)
+            segments = record.get('segments')
             if not isinstance(segments, list) or not segments:
                 raise ValueError('台本に segments がありません')
             issues = script_issues(segments)
             print('検査対象は台本。画面の検査は動画が必要です。')
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
         issues = [str(exc)]
+    if isinstance(record, dict):
+        for warning in face_warnings(record):
+            print(f'警告 {warning}')
     for issue in dict.fromkeys(issues):
         print(issue)
     print(f'指摘 {len(set(issues))}件')

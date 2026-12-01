@@ -1830,14 +1830,15 @@ def plan_durations(segs: list) -> list:
             for s in segs]
 
 
-def set_asset_caption(segment, duration, total, spec):
+def set_asset_caption(segment, duration, total, spec, *, short_expression=None):
     """字幕を隠す締めでも、札を選ぶための録音済み文章は渡す。"""
     import review_render_v3 as r3
     meta = segment.get('meta') or {}
     r3.set_caption(segment.get('text', ''), duration, total,
                    speaker=segment.get('speaker', 2), duo=meta.get('duo', False),
                    hide_caption=segment.get('kind') == 'outro',
-                   phrase_wrap=__import__('offseason_public').applies(spec or {}))
+                   phrase_wrap=__import__('offseason_public').applies(spec or {}),
+                   short_expression=short_expression)
 
 
 def main():
@@ -2008,7 +2009,8 @@ def main():
             still = None
             import review_render_v3 as _r3
             _r3.set_program_clock(total / FPS)
-            set_asset_caption(seg, dur, sum(durations), LIST_TOPICS.get(args.topic))
+            set_asset_caption(seg, dur, sum(durations), LIST_TOPICS.get(args.topic),
+                              short_expression=timeline.short_expression(seg_index))
             screen=meta.get('screen',seg_index)
             changed=screen!=previous_screen
             if changed:scene_elapsed=0.0

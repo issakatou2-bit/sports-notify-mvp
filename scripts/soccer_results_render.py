@@ -318,7 +318,8 @@ def render_video(data,narr,audio,out):
         try:
             for i,(seg,duration) in enumerate(zip(narr['segments'],times)):
                 timeline.select(audio[i],i)
-                r3.set_program_clock(clock);r3.set_caption(seg['text'],duration,sum(times),speaker=seg['speaker'],duo=False,hide_caption=seg['kind']=='outro',caption_units=seg.get('caption_units'))
+                r3.set_program_clock(clock);r3.set_caption(seg['text'],duration,sum(times),speaker=seg['speaker'],duo=False,hide_caption=seg['kind']=='outro',caption_units=seg.get('caption_units'),
+                               short_expression=timeline.short_expression(i))
                 snap=min(3,duration*.6) if seg['kind']=='outro' else min(1.4,duration*.6)
                 r3.set_program_clock(clock+snap);im=frame(snap,seg,data,clubs)
                 errors=validate_frame(im,data,clubs)

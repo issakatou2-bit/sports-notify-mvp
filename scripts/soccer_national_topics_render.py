@@ -98,7 +98,7 @@ def topic_transition_cues(segments, frame_counts, hook_end):
     return short_common.transition_cues(screens, lengths, core_only=True)
 
 
-def club_cast(im, speaker, line, elapsed, clock, duration):
+def club_cast(im, speaker, line, elapsed, clock, duration, *, caption=None):
     """既存の内向き素材の胸上を、字幕と出典の下で左右に置く。"""
     import characters
     import review_render_v3 as r3
@@ -106,7 +106,7 @@ def club_cast(im, speaker, line, elapsed, clock, duration):
     layers, portraits = [], []
     for who, (side, _, _, face_ratio) in characters.CORNERS.items():
         active = who == speaker
-        face = characters.expression(who, speaker, line, elapsed, clock, volume=True)
+        face = characters.expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
         dy = characters.speaking_offset(elapsed, active and bool(line) and 0 <= elapsed < duration)
         art = characters.bust(who, face, height, side=side)
         x = r3.LEFT if side == 'left' else r3.SAFE_RIGHT - art.width
@@ -134,7 +134,7 @@ def club_outro(t, doc):
     finally:
         short_cast.DEFERRED.reset(token)
     speaker, elapsed, line, clock = footer['presenter']
-    club_cast(im, speaker, line, elapsed, clock, r3._CAPTION['duration'])
+    club_cast(im, speaker, line, elapsed, clock, r3._CAPTION['duration'], caption=r3._CAPTION)
     text, color = footer['source']
     text = text.removeprefix('音声: ').replace('　出典: ', ' / ')
     short_cast.source(im, text+'　立ち絵: 坂本アヒル', color)
@@ -691,7 +691,8 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
             for i, (seg, duration, count) in enumerate(zip(segments, times, frame_counts)):
                 timeline.select(audio[i], i)
                 r3.set_program_clock(clock)
-                r3.set_caption(seg['text'], duration, sum(times), speaker=seg['speaker'], duo=False, hide_caption=seg['kind'] == 'outro')
+                r3.set_caption(seg['text'], duration, sum(times), speaker=seg['speaker'], duo=False, hide_caption=seg['kind'] == 'outro',
+                               short_expression=timeline.short_expression(i))
                 seen = set()
                 for k in range(count):
                     t = k / FPS

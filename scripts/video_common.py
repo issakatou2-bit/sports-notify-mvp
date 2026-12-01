@@ -922,11 +922,18 @@ _PARTS_CACHE: dict = {}
 _FACE_CACHE: dict = {}
 
 
-# 立ち絵の部品の並び。短編は眉・目・口だけ使い、長編は腕も動かす。
+# 立ち絵の部品を、体と共通の座標で扱う。
 PART_GROUPS = ("眉", "目", "口", "右腕", "左腕")
 
+NEG_WORDS = (
+    "負け", "敗れ", "悪い", "悪か", "ひどい", "厳し", "苦し", "残念",
+    "心配", "難し", "イライラ", "貧弱", "だめ", "ダメ", "怒", "打たれ",
+    "失点", "不振", "終わって", "ハズレ", "情けない", "疲弊", "休ませ",
+    "足を引っ張", "受け入れ難い", "調子が落ち", "離脱", "けが", "怪我", "敗戦",
+)
 
-def _parts(who: str, portrait_dir: str):
+
+def _parts(who: str, portrait_dir: str, variants=()):
     """立ち絵の部品一式。部品が無ければ1枚絵、それも無ければ None。
 
     部品ごとに透明の余白を落とすと、部品ごとに位置がずれる。
@@ -938,48 +945,66 @@ def _parts(who: str, portrait_dir: str):
     """
     from PIL import Image
     ck = (who, portrait_dir)
-    if ck in _PARTS_CACHE:
-        return _PARTS_CACHE[ck]
-    got = None
-    if portrait_dir:
-        d = pathlib.Path(portrait_dir) / who
-        meta = d / "parts.json"
-        if meta.exists():
-            try:
-                spec = json.loads(meta.read_text(encoding="utf-8"))
-                got = {"体": Image.open(d / spec["体"]).convert("RGBA")}
+    if ck not in _PARTS_CACHE:
+        got = None
+        if portrait_dir:
+            d = pathlib.Path(portrait_dir) / who
+            meta = d / "parts.json"
+            if meta.exists():
+                try:
+                    spec = json.loads(meta.read_text(encoding="utf-8"))
+                    got = {"体": Image.open(d / spec["体"]).convert("RGBA")}
+                    for g in PART_GROUPS:
+                        got[g] = {k: Image.open(d / v).convert("RGBA")
+                                  for k, v in (spec.get(g) or {}).items()}
+                except Exception as e:               # noqa: BLE001
+                    print(f"[warn] {who} の部品を読めません({e})。1枚絵で描きます")
+                    got = None
+            if got is None:
+                for ext in (".png", ".webp"):
+                    one = pathlib.Path(portrait_dir) / (who + ext)
+                    if one.exists():
+                        try:
+                            got = {"1枚": Image.open(one).convert("RGBA")}
+                        except Exception:            # noqa: BLE001
+                            got = None
+                        break
+        if got and "1枚" not in got:
+            box = None
+            for im in [got["体"]] + [x for g in PART_GROUPS
+                                     for x in (got.get(g) or {}).values()]:
+                b = im.getbbox()
+                if not b:
+                    continue
+                box = b if box is None else (
+                    min(box[0], b[0]), min(box[1], b[1]),
+                    max(box[2], b[2]), max(box[3], b[3]))
+            got.update(size=got["体"].size, crop=box or (0, 0, *got["体"].size), 差分={})
+            if box:
+                got["体"] = got["体"].crop(box)
                 for g in PART_GROUPS:
-                    got[g] = {k: Image.open(d / v).convert("RGBA")
-                              for k, v in (spec.get(g) or {}).items()}
-            except Exception as e:               # noqa: BLE001
-                print(f"[warn] {who} の部品を読めません({e})。1枚絵で描きます")
-                got = None
-        if got is None:
-            for ext in (".png", ".webp"):
-                one = pathlib.Path(portrait_dir) / (who + ext)
-                if one.exists():
-                    try:
-                        got = {"1枚": Image.open(one).convert("RGBA")}
-                    except Exception:            # noqa: BLE001
-                        got = None
-                    break
-    if got and "1枚" not in got:
-        box = None
-        for im in [got["体"]] + [x for g in PART_GROUPS
-                                 for x in (got.get(g) or {}).values()]:
-            b = im.getbbox()
-            if not b:
+                    if g in got:
+                        got[g] = {k: v.crop(box) for k, v in got[g].items()}
+        _PARTS_CACHE[ck] = got
+    got = _PARTS_CACHE[ck]
+    if variants and got and "体" in got:
+        d = pathlib.Path(portrait_dir) / who
+        for name in variants:
+            if name in got["差分"]:
                 continue
-            box = b if box is None else (
-                min(box[0], b[0]), min(box[1], b[1]),
-                max(box[2], b[2]), max(box[3], b[3]))
-        if box:
-            got["体"] = got["体"].crop(box)
-            for g in PART_GROUPS:
-                if g in got:
-                    got[g] = {k: v.crop(box) for k, v in got[g].items()}
-    _PARTS_CACHE[ck] = got
+            with Image.open(d / (name + ".png")) as image:
+                if image.size != got["size"]:
+                    raise ValueError(f"{who}/{name}: 体と部品の寸法が一致しません")
+                got["差分"][name] = image.convert("RGBA").crop(got["crop"])
     return got
+
+
+def face_parts(expr):
+    """従来の3つ組にも左右の基本腕と空の重ねを補う。"""
+    spec = FACES.get(expr) or FACES["基本"]
+    if len(spec) == 3:
+        return (*spec, "基本", "基本", ())
+    return spec
 
 
 def face(who: str, height: int, expr: str = "基本",
@@ -998,7 +1023,9 @@ def face(who: str, height: int, expr: str = "基本",
     ck = (who, height, expr, portrait_dir, flip)
     if ck in _FACE_CACHE:
         return _FACE_CACHE[ck]
-    parts = _parts(who, portrait_dir)
+    br, ey, mo, right, left, overlays = face_parts(expr)
+    variants = tuple(tag for tag in (br, ey, mo, right, left, *overlays) if tag.startswith("差分_"))
+    parts = _parts(who, portrait_dir, variants)
     if not parts:
         _FACE_CACHE[ck] = None
         return None
@@ -1007,12 +1034,12 @@ def face(who: str, height: int, expr: str = "基本",
         art = portrait(who, height, portrait_dir, flip)
         _FACE_CACHE[ck] = art
         return art
-    br, ey, mo = FACES.get(expr) or FACES["基本"]
     art = parts["体"]
     # 腕は体と別の部品。重ねないと腕の無い立ち絵になる（11/22 本人の指摘）。
-    for g, tag in (("右腕", "基本"), ("左腕", "基本"),
+    for g, tag in (("右腕", right), ("左腕", left), *(("差分", tag) for tag in overlays),
                    ("眉", br), ("目", ey), ("口", mo)):
-        part = (parts.get(g) or {}).get(tag)
+        group = "差分" if tag.startswith("差分_") else g
+        part = parts.get(group, {}).get(tag)
         if part is not None:
             art = Image.alpha_composite(art, part)
     w = max(1, int(art.width * height / max(1, art.height)))

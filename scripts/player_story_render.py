@@ -150,7 +150,8 @@ def render(narr, audio, out):
         try:
             for i, (seg, seconds) in enumerate(zip(narr['segments'], times)):
                 timeline.select(audio[i], i)
-                r3.set_caption(seg['text'], seconds, sum(times), speaker=2, duo=False, hide_caption=seg['kind']=='outro')
+                r3.set_caption(seg['text'], seconds, sum(times), speaker=2, duo=False, hide_caption=seg['kind']=='outro',
+                               short_expression=timeline.short_expression(i))
                 r3.set_program_clock(clock+1.4)
                 im = frame(1.4, seg, narr)
                 verify_frame(im)

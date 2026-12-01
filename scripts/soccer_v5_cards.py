@@ -323,7 +323,7 @@ def _presenter(im,t):
     line=r3.current_sentence(elapsed,ctx['text'],ctx['duration']) if ctx['text'] else ''
     import solo_host
     speaker,cast=solo_host.presentation('metan',('metan',))
-    characters.place_busts(im,speaker,line,elapsed,ctx['duration'] or 1,cast)
+    characters.place_busts(im, speaker, line, elapsed, ctx['duration'] or 1, cast, caption=ctx)
     # 新しい見た目では古い画面でも字幕を暗い真っ直ぐな帯にそろえる（白い吹き出しを残さない）
     styled = os.environ.get('COLLESPO_BUBBLE') in ('slant','glass') or STYLE_V2
     if line and not ctx.get('hide_caption') and styled:

@@ -41,6 +41,31 @@ for _k, _v in FACE_PARTS.items():
         vc.FACES.setdefault(f'v4_{_k}:mouth{_level}', (_v[0], _v[1], _mouth))
         vc.FACES.setdefault(f'v4_{_k}:mouth{_level}:blink', (_v[0], '閉', _mouth))
 
+_ZP = "差分_頭_正面向き_"
+# 短編の表情（眉、目、閉じた時の口、右腕、左腕、重ね）。
+SHORT_FACES = {
+    # 驚きはばんざい。手が画面の端で少し見切れるのは構わない（12/1 本人）。
+    "zundamon_surprise": ("上げ", "見開", "大", "上げ", "上げ", ()),
+    "zundamon_exclaim": ("上げ", "開", _ZP+"口_ほあ", "基本", "基本", ()),
+    "zundamon_question": ("上げ", "開", _ZP+"口_んー", "考え", "基本", ()),
+    "zundamon_impressed": ("基本", _ZP+"目_にっこり", _ZP+"口_むふ", "基本", "基本",
+                          (_ZP+"顔色_ほっぺ赤め",)),
+    "zundamon_sad": ("困り", _ZP+"目_＞＜", _ZP+"口_んえー", "基本", "基本", ()),
+    "zundamon_retort": (_ZP+"眉_怒り眉", "開", _ZP+"口_むくー", "指", "基本", ()),
+    "zundamon_retort_eyes": (_ZP+"眉_怒り眉", "開", "閉", "基本", "基本", ()),
+    "metan_number": ("基本", "開", "閉", "指", "基本", ()),
+    # 数字の説明が続く時は、2回目ごとにこの顔にして同じ顔が続かないようにする（12/1）。
+    "metan_number_alt": ("差分_眉_ごきげん", "開", "差分_口_ほほえみ", "指", "基本", ()),
+    "metan_lecture": ("差分_眉_ごきげん", "差分_目_目閉じ", "差分_口_ほほえみ", "基本", "考え", ()),
+    "metan_ahem": ("基本", "差分_目_目閉じ", "差分_口_む", "基本", "基本", ()),
+    "metan_surprise": ("上げ", "見開", "差分_口_わあー", "上げ", "上げ", ()),
+    "metan_sad": ("差分_眉_こまり", "開", "差分_口_△", "考え", "基本", ()),
+    "surprise_eyes": ("上げ", "見開", "閉", "基本", "基本", ()),
+}
+for _mood, (_brow, _eye, _closed, _right, _left, _overlays) in SHORT_FACES.items():
+    for _level, _mouth in enumerate((_closed, "開", "大")):
+        vc.FACES[f"v4_{_mood}:mouth{_level}"] = (_brow, _eye, _mouth, _right, _left, _overlays)
+
 # 配置（案1）。吹き出しは横いっぱい、2人の上半身は吹き出しの右上に立つ。
 BUBBLE = (r3.LEFT, 1230, r3.SAFE_RIGHT, 1396)
 BUST_ACTIVE, BUST_IDLE = 192, 192        # 交代しても位置を固定し、本文の下に収める
@@ -102,12 +127,12 @@ CORNERS = {
 }
 
 
-def corner_busts(im, speaker, line, elapsed, clock, duration):
+def corner_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
     portraits, layers = [], []
     for who, (side, x, base_y, facial) in CORNERS.items():
         active = who == speaker
         speaking = active and bool(line) and 0 <= elapsed < duration
-        face = expression(who, speaker, line, elapsed, clock, volume=True)
+        face = expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
         dy = speaking_offset(elapsed, speaking)
         y = base_y + dy
         # 顔の位置は保ち、同じ部品付き立ち絵の下半分までキャンバスに描く。
@@ -168,7 +193,7 @@ def zunda_face(line):
     return "base"
 
 
-def expression(who, speaker, line, elapsed, clock, *, volume=False):
+def expression(who, speaker, line, elapsed, clock, *, volume=False, short=False, caption=None):
     """散歩と同様、話し始めだけ聞き手が反応する。体の位置は固定。"""
     import lipsync
     active = who == speaker
@@ -179,8 +204,16 @@ def expression(who, speaker, line, elapsed, clock, *, volume=False):
         else:
             mood = "base"
     level = lipsync.at(clock, 3 if who == "zundamon" else 2, volume=volume) if active and line else 0
+    if short and who in PORTRAIT_CAST and speaker in PORTRAIT_CAST and short_parts_enabled():
+        selected = caption.get("short_expression") if caption and line else None
+        if selected is None:
+            selected = short_mood(speaker, caption["text"] if caption and line else line)
+        if active:
+            mood = selected
+        elif mood == "listen" and selected in ("zundamon_surprise", "metan_surprise", "surprise_eyes"):
+            mood = "surprise_eyes"
     blink = (clock + (0.5 if who == "metan" else 1.1)) % 3.9 < .13
-    return f"{mood}:mouth{level}" + (":blink" if blink else "")
+    return f"{mood}:mouth{level}" + (":blink" if blink and mood not in SHORT_FACES else "")
 
 
 def speaking_offset(elapsed, speaking):
@@ -188,7 +221,7 @@ def speaking_offset(elapsed, speaking):
     return round(3 * math.sin(max(0, elapsed) * math.tau / 2.6)) if speaking else 0
 
 
-def place_busts(im, speaker, line, elapsed, duration, cast=("zundamon", "metan")):
+def place_busts(im, speaker, line, elapsed, duration, cast=("zundamon", "metan"), *, caption=None):
     """右下に上半身を並べ、話者の口と位置、聞き手の表情を更新する。"""
     import lipsync
     voice_mode = lipsync.enabled()
@@ -212,8 +245,9 @@ def place_busts(im, speaker, line, elapsed, duration, cast=("zundamon", "metan")
             mood = fan[0]
         if mood == "talk":
             mood = "base"
-        face = expression(who, speaker, line, elapsed, clock if clock is not None else elapsed)
-        if fan and who != 'ui':
+        face = expression(who, speaker, line, elapsed, clock if clock is not None else elapsed,
+                          short=True, caption=caption)
+        if fan and who != 'ui' and face.split(':', 1)[0] not in SHORT_FACES:
             face = face.replace(face.split(':', 1)[0], fan[0], 1)
         if who == 'ui':
             ui_fan = fan
@@ -277,6 +311,68 @@ FAN_RULES = (  # 上から順に見る。(表情, 効果, 言葉)
     ("sad", None, ("無安打", "0安打", "敗戦投手", "黒星", "降板", "失点", "敗れ", "敗退", "出場なし")),
     ("smile", "sparkle", ("先発", "登板予定", "出場予定", "スタメン", "期待")),
 )
+_FAN_WORDS = {face: words for face, _, words in FAN_RULES}
+_SHORT_SAD_WORDS = vc.NEG_WORDS + _FAN_WORDS["sad"]
+
+def short_parts_enabled():
+    return os.environ.get("COLLESPO_EXPR_PARTS", "on").lower() != "off"
+
+
+def short_mood(speaker, line, meta=None):
+    """台詞全体と台本の印から、ショートの話者の表情を選ぶ。"""
+    from topic_dialogue import REACTIONS
+
+    text = str(line or "").strip()
+    meta = meta or {}
+    if not text or speaker not in PORTRAIT_CAST:
+        return "base"
+    if speaker == "zundamon" and "また始まったのだ" in text:
+        return "zundamon_retort"
+    if speaker == "metan" and "こほん" in text:
+        return "metan_ahem"
+    reaction = speaker == "zundamon" and (meta.get("reaction_word") or text.startswith(REACTIONS))
+    if reaction or any(word in text for word in _FAN_WORDS["surprise"]):
+        return f"{speaker}_surprise"
+    if any(word in text for word in _SHORT_SAD_WORDS):
+        return f"{speaker}_sad"
+    if speaker == "metan":
+        if meta.get("lecture", text.startswith("ちなみに")):
+            return "metan_lecture"
+        return "metan_number" if meta.get("big") else "base"
+    if any(word in text for word in ("なるほど", "さすが", "すごい")):
+        return "zundamon_impressed"
+    if text.endswith(("？", "?")):
+        return "zundamon_question"
+    if "！" in text or "!" in text:
+        return "zundamon_exclaim"
+    return "smile" if zunda_face(text) == "smile" else "base"
+
+
+class ShortExpressionPlan:
+    """動画ごとに、台詞順で大きな身振りを1回ずつ選ぶ。"""
+
+    def __init__(self, segments):
+        self.moods = []
+        used = set()
+        numbers = 0
+        speakers = {2: "metan", 3: "zundamon", "2": "metan", "3": "zundamon",
+                    "metan": "metan", "zundamon": "zundamon"}
+        for row in segments:
+            speaker = speakers.get(row.get("speaker", 2))
+            mood = short_mood(speaker, row.get("text"), row.get("meta"))
+            if mood in ("zundamon_surprise", "metan_surprise"):
+                mood = "surprise_eyes" if "surprise" in used else mood
+                used.add("surprise")
+            elif mood == "zundamon_retort":
+                mood = "zundamon_retort_eyes" if "retort" in used else mood
+                used.add("retort")
+            elif mood == "metan_number":
+                mood = "metan_number_alt" if numbers % 2 else mood
+                numbers += 1
+            self.moods.append(mood)
+
+    def at(self, index):
+        return self.moods[index] if 0 <= index < len(self.moods) else None
 
 
 @functools.lru_cache(maxsize=1)
@@ -438,7 +534,7 @@ def presenter(im, t, cast=("metan",)):
     if deferred is not None and speaker in PORTRAIT_CAST:
         deferred['presenter'] = (speaker, elapsed, line, clock if clock is not None else elapsed)
         return
-    place_busts(im, speaker, line, elapsed, ctx["duration"] or 1, cast)
+    place_busts(im, speaker, line, elapsed, ctx["duration"] or 1, cast, caption=ctx)
     if line and not ctx.get("hide_caption") and not im.info.get('v3_outro') and not short_common.duplicate_caption(im, line):
         bubble(im, speaker, line)
     r3.progress(ImageDraw.Draw(im))

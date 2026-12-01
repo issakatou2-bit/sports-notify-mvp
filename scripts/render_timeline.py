@@ -50,6 +50,9 @@ class Recorder:
         self.sample_last = None
         self.sample_error = None
         sample_source = (narration or {}).get('segments') or segments
+        self.expression_source = sample_source if not landscape else ()
+        self.expression_plan = None
+        self.expression_runs = {}
         self.sample_segments = [
             dict(text=row.get('text', ''), speaker=row.get('speaker'),
                  **({'voice_host': row['voice_host']} if row.get('voice_host') else {}),
@@ -57,6 +60,12 @@ class Recorder:
                        if key in (row.get('meta') or {})})
             for row in sample_source
         ]
+
+    def short_expression(self, index):
+        if self.expression_plan is None:
+            from characters import ShortExpressionPlan
+            self.expression_plan = ShortExpressionPlan(self.expression_source)
+        return self.expression_plan.at(index)
 
     def select(self, segment, index, page=None):
         self.previous_subtitle = self.last_subtitle
@@ -130,7 +139,17 @@ class Recorder:
             old = self.previous_subtitle
             _append(self.overlaps, (tuple(old['source_line_ids']), old['subtitle']), self.frames,
                     dict(old, intentional='前画面の字幕が既存のクロスフェードで重なる'))
+        if self.sample_size == (1080, 1920):
+            for layer in info.get('duo_layer', ()):
+                who, expression = layer['who'], layer.get('face')
+                if who in ('metan', 'zundamon') and expression:
+                    mood = expression.split(':', 1)[0]
+                    _append(self.expression_runs.setdefault(who, []), mood, self.frames, {'mood': mood})
         self.frames += 1
+
+    def face_usage(self, frames):
+        from sample_evidence import face_usage
+        return face_usage(self.expression_runs, frames)
 
     def repeat(self, stream, raw, overlap=False):
         if self.last_image is None:
@@ -224,7 +243,7 @@ class Recorder:
         used = {n for r in lines for n in r['source_line_ids']}
         payload = dict(version=1, fps=self.fps, frame_count=frames, written_frame_count=self.frames,
                        video_sha256=sha256(video), lines=lines, cuts=cuts, subtitles=subtitles,
-                       opening_card=self.opening_card,
+                       opening_card=self.opening_card, face_usage=self.face_usage(frames),
                        source_lines=[dict(line_id=n, **r, rendered=n in used) for n, r in self.sources.items()],
                        voice_manifest_sha256=sha256(record_dir / 'voice_manifest.json'),
                        provenance_review='未実施。素材の送信許可を意味しない',
@@ -245,6 +264,6 @@ class Recorder:
             if frames == self.frames and observed and observed[-1]['frame'] != frames - 1:
                 observed.append(sample_evidence.record(*self.sample_last))
             sample_evidence.save(video, self.fps, self.sample_segments, observed,
-                                 size=self.sample_size, stride=self.sample_stride)
+                                 size=self.sample_size, stride=self.sample_stride, face_usage=self.face_usage(frames))
         except (ValueError, TypeError, OSError) as exc:
             print(f'::warning::見本検査の記録を保存できませんでした（{exc}）')
