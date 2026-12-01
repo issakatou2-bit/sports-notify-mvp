@@ -919,6 +919,255 @@
           ]
         }
       ]
+    },
+    "imanaga-rangers": {
+      "checked_on": "2026-12-01",
+      "title": "今永昇太 レンジャーズと3年5100万ドルで契約 1年あたりは今季より約500万ドル少なく",
+      "readings": {
+        "今永昇太": "イマナガショウタ",
+        "今永": "イマナガ"
+      },
+      "reading_sources": [
+        "https://www.espn.com/mlb/player/stats/_/id/5134630/shota-imanaga"
+      ],
+      "hook": {
+        "score": "今永昇太",
+        "result": "レンジャーズと契約",
+        "subject": "3年総額",
+        "big": "5100",
+        "unit": "万ドル",
+        "note": "金額は米報道"
+      },
+      "items": [
+        {
+          "ask": "今永昇太、行き先が決まったのだ！",
+          "text": "レンジャーズと3年契約を結んだわ。総額は5100万ドルと報じられているの。",
+          "head": "レンジャーズと契約",
+          "rows": [
+            [
+              "球団",
+              "レンジャーズ"
+            ],
+            [
+              "契約",
+              "3年 総額5100万ドル（報道）"
+            ],
+            [
+              "2030年",
+              "球団と選手の双方に選択権"
+            ]
+          ],
+          "big": {
+            "label": "3年の総額",
+            "value": "5100",
+            "unit": "万ドル"
+          },
+          "source_names": "MLB公式・MLBTR",
+          "sources": [
+            "https://www.mlb.com/rangers/news/shota-imanaga-rangers-contract",
+            "https://www.mlbtraderumors.com/2026/11/rangers-to-sign-shota-imanaga.html"
+          ]
+        },
+        {
+          "ask": "カブスにいた今季より、増えたのだ？",
+          "text": "1年あたりは1700万ドルよ。今季はカブスの1年2202万5000ドルの提示を受けていたから、約500万ドル少ないわ。",
+          "head": "今季との比べ",
+          "rows": [
+            [
+              "2026年（カブス）",
+              "1年 2202万5000ドル"
+            ],
+            [
+              "2027年から（レンジャーズ）",
+              "1年あたり 1700万ドル"
+            ]
+          ],
+          "big": {
+            "label": "1年あたり",
+            "value": "1700",
+            "unit": "万ドル"
+          },
+          "source_names": "MLB公式・MLBTR",
+          "sources": [
+            "https://www.mlb.com/rangers/news/shota-imanaga-rangers-contract",
+            "https://www.mlbtraderumors.com/2026/11/rangers-to-sign-shota-imanaga.html"
+          ]
+        },
+        {
+          "ask": "今季の成績は、どうだったのだ？",
+          "text": "32試合に先発して11勝10敗、防御率3.77。174回1/3を投げたわ。",
+          "head": "2026年の成績",
+          "rows": [
+            [
+              "先発",
+              "32"
+            ],
+            [
+              "勝敗",
+              "11勝10敗"
+            ],
+            [
+              "投球回",
+              "174 1/3"
+            ],
+            [
+              "奪三振",
+              "174"
+            ]
+          ],
+          "big": {
+            "label": "防御率",
+            "value": "3.77",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/684007/stats?stats=season&season=2026&group=pitching",
+            "https://www.espn.com/mlb/player/stats/_/id/5134630/shota-imanaga"
+          ]
+        }
+      ],
+      "ending": [
+        "お金より、長い約束を取ったのだ。",
+        "そうね。1年あたりは減っても、3年で5100万ドルが約束されたわ。デグロム・イオバルディのいる先発陣で何番手になるかね。"
+      ]
+    },
+    "suzuki-padres": {
+      "checked_on": "2026-12-01",
+      "title": "鈴木誠也 パドレスと5年1億1000万ドルで合意と米報道 1年あたりはカブス入団時の1700万から2200万へ",
+      "readings": {
+        "鈴木誠也": "スズキセイヤ",
+        "鈴木": "スズキ",
+        "佐藤輝明": "サトウテルアキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2026/stats/bat_c.html"
+      ],
+      "hook": {
+        "score": "鈴木誠也",
+        "result": "パドレスと合意と米報道",
+        "subject": "5年総額",
+        "big": "1億1000",
+        "unit": "万ドル",
+        "note": "正式発表はまだ"
+      },
+      "items": [
+        {
+          "ask": "鈴木誠也、カブスを出るのだ！",
+          "text": "パドレスと5年総額1億1000万ドルで合意したと、アメリカで報じられているわ。球団の正式発表はまだよ。",
+          "head": "パドレスと合意と報道",
+          "rows": [
+            [
+              "球団",
+              "パドレス"
+            ],
+            [
+              "契約",
+              "5年 総額1億1000万ドル"
+            ],
+            [
+              "報道",
+              "11月30日（日本時間）"
+            ]
+          ],
+          "big": {
+            "label": "5年の総額",
+            "value": "1億1000",
+            "unit": "万ドル"
+          },
+          "source_names": "MLB公式・MLBTR",
+          "sources": [
+            "https://www.mlb.com/padres/news/seiya-suzuki-padres-free-agent-contract",
+            "https://www.mlbtraderumors.com/2026/11/padres-to-sign-seiya-suzuki.html"
+          ]
+        },
+        {
+          "ask": "カブスに入った時より、増えたのだ？",
+          "text": "1年あたり2200万ドルよ。2022年にカブスと結んだ契約は、5年8500万ドルで1年あたり1700万ドルだったわ。",
+          "head": "カブス入団時との比べ",
+          "rows": [
+            [
+              "2022年（カブス）",
+              "5年8500万ドル（年1700万）"
+            ],
+            [
+              "2027年から（パドレス）",
+              "5年1億1000万ドル（年2200万）"
+            ]
+          ],
+          "big": {
+            "label": "1年あたり",
+            "value": "2200",
+            "unit": "万ドル"
+          },
+          "source_names": "MLB公式・CBS",
+          "sources": [
+            "https://www.mlb.com/padres/news/seiya-suzuki-padres-free-agent-contract",
+            "https://www.cbssports.com/mlb/news/cubs-sign-seiya-suzuki-japanese-slugger-gets-five-year-85-million-deal-with-chicago"
+          ]
+        },
+        {
+          "ask": "今季はよく打っていたのだ？",
+          "text": "143試合で打率2割7分、26本塁打、86打点。出塁率は3割6分8厘よ。",
+          "head": "2026年の成績",
+          "rows": [
+            [
+              "試合",
+              "143"
+            ],
+            [
+              "打率",
+              ".270"
+            ],
+            [
+              "本塁打",
+              "26"
+            ],
+            [
+              "打点",
+              "86"
+            ],
+            [
+              "出塁率",
+              ".368"
+            ]
+          ],
+          "big": {
+            "label": "本塁打",
+            "value": "26",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=season&season=2026&group=hitting",
+            "https://www.mlbtraderumors.com/2026/11/padres-to-sign-seiya-suzuki.html"
+          ]
+        },
+        {
+          "ask": "カブスの右翼は、佐藤輝明が継ぐのだ。",
+          "text": "佐藤輝明は、カブスと6年1億2000万ドルで合意と報じられているわ。1年あたりは2000万ドルよ。",
+          "head": "右翼の入れ替わり",
+          "rows": [
+            [
+              "鈴木誠也（パドレス）",
+              "年2200万ドル"
+            ],
+            [
+              "佐藤輝明（カブス）",
+              "年2000万ドル"
+            ]
+          ],
+          "source_names": "ESPN・MLB公式",
+          "sources": [
+            "https://www.espn.com/mlb/story/_/id/50583163/sources-cubs-teruaki-sato-reach-6-year-120m-deal",
+            "https://www.mlb.com/cubs/news/teruaki-sato-cubs-contract"
+          ]
+        }
+      ],
+      "ending": [
+        "今度はカリフォルニアの球団なのだ。",
+        "そうね。2人の日本人の右翼手、来季はどちらの数字が上か見ていきましょう。"
+      ]
     }
   }
 }
