@@ -40,7 +40,7 @@ class ShortExpressionsTest(unittest.TestCase):
             ('zundamon', 'どうなるのだ？', {}, 'zundamon_question'),
             ('zundamon', '誰なのだ?', {}, 'zundamon_question'),
             ('zundamon', 'どうなのだ？次を見るのだ。', {}, 'base'),
-            ('zundamon', 'そうなのだ！', {}, 'base'),
+            ('zundamon', 'そうなのだ！', {}, 'zundamon_exclaim'),
             ('zundamon', 'また始まったのだ。', {}, 'zundamon_retort'),
             *(('zundamon', w + 'なのだ。', {}, 'zundamon_impressed') for w in ('なるほど', 'さすが', 'すごい')),
             *((who, w + 'だ。', {}, who+'_sad') for who in c.PORTRAIT_CAST
@@ -62,6 +62,30 @@ class ShortExpressionsTest(unittest.TestCase):
             self.assertEqual([plan.short_expression(i) for i in range(len(rows))], expected)
         for mood in ('surprise_eyes', 'zundamon_retort_eyes'):
             self.assertEqual(vc.face_parts(f'v4_{mood}:mouth0')[2:], ('閉', '基本', '基本', ()))
+
+    def test_metan_number_alternates_its_face(self):
+        rows = [dict(speaker=2, text=f'値は{n}よ。', meta={'big': True}) for n in (1, 2, 3)]
+        plan = c.ShortExpressionPlan(rows)
+        self.assertEqual([plan.at(i) for i in range(3)], ['metan_number', 'metan_number_alt', 'metan_number'])
+        self.assertNotEqual(vc.face_parts('v4_metan_number:mouth0')[:3],
+                            vc.face_parts('v4_metan_number_alt:mouth0')[:3])
+
+    def test_raised_arms_stay_inside_the_frame(self):
+        """驚きなどで上げた手が画面の端で切れない（12/1 サッカーの驚きで左手が切れた）。"""
+        width = 1080
+        for who, (side, x, _y, _f) in c.CORNERS.items():
+            height = c.CORNER_HEIGHTS[who]
+            def hidden(face):
+                art = c.bust(who, face, height, side=side, full=True)
+                alpha = art.getchannel('A').crop((0, 0, art.width, height // 2))
+                lo, hi = max(0, -x), min(art.width, width - x)
+                return sum(alpha.crop((0, 0, lo, alpha.height)).histogram()[128:]) +                     sum(alpha.crop((hi, 0, art.width, alpha.height)).histogram()[128:]) if (lo or hi < art.width) else 0
+            base = hidden('base:mouth0')
+            for mood in c.SHORT_FACES:
+                if not (mood.startswith(who) or mood == 'surprise_eyes'):
+                    continue
+                with self.subTest(who=who, mood=mood):
+                    self.assertLessEqual(hidden(f'{mood}:mouth0'), base + 200)
 
     def test_selection_stays_through_pages_and_lipsync(self):
         text = 'なるほど。そういうことなのだ。'

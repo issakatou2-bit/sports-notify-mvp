@@ -44,17 +44,21 @@ for _k, _v in FACE_PARTS.items():
 _ZP = "差分_頭_正面向き_"
 # 短編の表情（眉、目、閉じた時の口、右腕、左腕、重ね）。
 SHORT_FACES = {
-    "zundamon_surprise": ("上げ", "見開", "大", "上げ", "上げ", ()),
-    "zundamon_question": ("上げ", "開", "閉", "考え", "基本", ()),
+    # 驚きで上げるのは内側（画面の中央の側）の腕だけ。外側を上げると手が画面の端で切れる（12/1）。
+    "zundamon_surprise": ("上げ", "見開", "大", "上げ", "基本", ()),
+    "zundamon_exclaim": ("上げ", "開", _ZP+"口_ほあ", "基本", "基本", ()),
+    "zundamon_question": ("上げ", "開", _ZP+"口_んー", "考え", "基本", ()),
     "zundamon_impressed": ("基本", _ZP+"目_にっこり", _ZP+"口_むふ", "基本", "基本",
                           (_ZP+"顔色_ほっぺ赤め",)),
     "zundamon_sad": ("困り", _ZP+"目_＞＜", _ZP+"口_んえー", "基本", "基本", ()),
     "zundamon_retort": (_ZP+"眉_怒り眉", "開", _ZP+"口_むくー", "指", "基本", ()),
     "zundamon_retort_eyes": (_ZP+"眉_怒り眉", "開", "閉", "基本", "基本", ()),
     "metan_number": ("基本", "開", "閉", "指", "基本", ()),
+    # 数字の説明が続く時は、2回目ごとにこの顔にして同じ顔が続かないようにする（12/1）。
+    "metan_number_alt": ("差分_眉_ごきげん", "開", "差分_口_ほほえみ", "指", "基本", ()),
     "metan_lecture": ("差分_眉_ごきげん", "差分_目_目閉じ", "差分_口_ほほえみ", "基本", "考え", ()),
     "metan_ahem": ("基本", "差分_目_目閉じ", "差分_口_む", "基本", "基本", ()),
-    "metan_surprise": ("上げ", "見開", "差分_口_わあー", "上げ", "上げ", ()),
+    "metan_surprise": ("上げ", "見開", "差分_口_わあー", "上げ", "基本", ()),
     "metan_sad": ("差分_眉_こまり", "開", "差分_口_△", "考え", "基本", ()),
     "surprise_eyes": ("上げ", "見開", "閉", "基本", "基本", ()),
 }
@@ -339,6 +343,8 @@ def short_mood(speaker, line, meta=None):
         return "zundamon_impressed"
     if text.endswith(("？", "?")):
         return "zundamon_question"
+    if "！" in text or "!" in text:
+        return "zundamon_exclaim"
     return "smile" if zunda_face(text) == "smile" else "base"
 
 
@@ -348,6 +354,7 @@ class ShortExpressionPlan:
     def __init__(self, segments):
         self.moods = []
         used = set()
+        numbers = 0
         speakers = {2: "metan", 3: "zundamon", "2": "metan", "3": "zundamon",
                     "metan": "metan", "zundamon": "zundamon"}
         for row in segments:
@@ -359,6 +366,9 @@ class ShortExpressionPlan:
             elif mood == "zundamon_retort":
                 mood = "zundamon_retort_eyes" if "retort" in used else mood
                 used.add("retort")
+            elif mood == "metan_number":
+                mood = "metan_number_alt" if numbers % 2 else mood
+                numbers += 1
             self.moods.append(mood)
 
     def at(self, index):
