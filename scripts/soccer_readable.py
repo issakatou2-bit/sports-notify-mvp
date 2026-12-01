@@ -614,7 +614,11 @@ class Screen:
             if spec.get('progressive_rows'):self.im.info['preview_body'][3]=BODY_BOTTOM
             self.panel(BODY_BOTTOM-94,BODY_BOTTOM)
             self.name(100,BODY_BOTTOM-85,spec['focus'],400,40)
-            self.text(520,BODY_BOTTOM-70,spec['gap'],30,390,c.LIME,role='supplement')
+            # 「EL圏内と勝点で並んでいる」が390pxに入らず止まった（12/1）。右端まで使い、入らなければ2行にする。
+            if len(c.lines(spec['gap'],30,R-520))==1:
+                self.text(520,BODY_BOTTOM-70,spec['gap'],30,R-520,c.LIME,role='supplement')
+            else:
+                self.lines(520,BODY_BOTTOM-86,spec['gap'],30,R-520,c.LIME,role='supplement')
         return self.finish(spec)
 
     def score(self, game, spec, title='試合結果', person=None, score_only=False, compact_goals=None):
