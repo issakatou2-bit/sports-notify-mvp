@@ -155,5 +155,967 @@
       "reason": "終了実時刻なし"
     }
   ],
+  "preview_expectation_results": {},
+  "preview_next_fixtures": [
+    {
+      "home": "FC Bayern München",
+      "away": "SC Paderborn 07",
+      "start_utc": "2026-12-04T19:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "1. FC Union Berlin",
+      "away": "Hamburger SV",
+      "start_utc": "2026-12-05T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "Bayer 04 Leverkusen",
+      "away": "Borussia Mönchengladbach",
+      "start_utc": "2026-12-05T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "RB Leipzig",
+      "away": "1. FSV Mainz 05",
+      "start_utc": "2026-12-05T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "SC Freiburg",
+      "away": "TSG 1899 Hoffenheim",
+      "start_utc": "2026-12-05T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "FC Augsburg",
+      "away": "1. FC Köln",
+      "start_utc": "2026-12-05T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "Eintracht Frankfurt",
+      "away": "SV Werder Bremen",
+      "start_utc": "2026-12-05T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "FC Schalke 04",
+      "away": "Borussia Dortmund",
+      "start_utc": "2026-12-06T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "SV 07 Elversberg",
+      "away": "VfB Stuttgart",
+      "start_utc": "2026-12-06T16:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "Hamburger SV",
+      "away": "FC Schalke 04",
+      "start_utc": "2026-12-11T19:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "SC Paderborn 07",
+      "away": "SV 07 Elversberg",
+      "start_utc": "2026-12-12T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "VfB Stuttgart",
+      "away": "1. FC Union Berlin",
+      "start_utc": "2026-12-12T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "start_utc": "2026-12-12T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "1. FC Köln",
+      "away": "RB Leipzig",
+      "start_utc": "2026-12-12T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "start_utc": "2026-12-12T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "1. FSV Mainz 05",
+      "away": "SC Freiburg",
+      "start_utc": "2026-12-13T14:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "TSG 1899 Hoffenheim",
+      "away": "FC Bayern München",
+      "start_utc": "2026-12-13T16:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "SV Werder Bremen",
+      "away": "Bayer 04 Leverkusen",
+      "start_utc": "2026-12-13T18:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+      "competition": "BL1"
+    },
+    {
+      "home": "RCD Espanyol de Barcelona",
+      "away": "Getafe CF",
+      "start_utc": "2026-11-30T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Sociedad de Fútbol",
+      "away": "Real Madrid CF",
+      "start_utc": "2026-12-02T18:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "FC Barcelona",
+      "away": "Club Atlético de Madrid",
+      "start_utc": "2026-12-02T20:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Deportivo Alavés",
+      "away": "RCD Espanyol de Barcelona",
+      "start_utc": "2026-12-04T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Racing Club de Santander",
+      "away": "RC Deportivo La Coruña",
+      "start_utc": "2026-12-05T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Levante UD",
+      "start_utc": "2026-12-05T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Villarreal CF",
+      "away": "Real Sociedad de Fútbol",
+      "start_utc": "2026-12-05T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "FC Barcelona",
+      "away": "RC Celta de Vigo",
+      "start_utc": "2026-12-05T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "CA Osasuna",
+      "away": "Elche CF",
+      "start_utc": "2026-12-06T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Athletic Club",
+      "away": "Real Madrid CF",
+      "start_utc": "2026-12-06T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Getafe CF",
+      "away": "Valencia CF",
+      "start_utc": "2026-12-06T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Club Atlético de Madrid",
+      "away": "Real Betis Balompié",
+      "start_utc": "2026-12-06T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Sevilla FC",
+      "away": "Málaga CF",
+      "start_utc": "2026-12-07T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Athletic Club",
+      "start_utc": "2026-12-09T19:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "start_utc": "2026-12-11T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Levante UD",
+      "away": "Deportivo Alavés",
+      "start_utc": "2026-12-12T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Villarreal CF",
+      "away": "Rayo Vallecano de Madrid",
+      "start_utc": "2026-12-12T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "start_utc": "2026-12-12T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "start_utc": "2026-12-12T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Club Atlético de Madrid",
+      "away": "Valencia CF",
+      "start_utc": "2026-12-13T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "RC Deportivo La Coruña",
+      "away": "Athletic Club",
+      "start_utc": "2026-12-13T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Sociedad de Fútbol",
+      "away": "Getafe CF",
+      "start_utc": "2026-12-13T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Madrid CF",
+      "away": "CA Osasuna",
+      "start_utc": "2026-12-13T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "start_utc": "2026-12-14T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Coventry City FC",
+      "away": "Ipswich Town FC",
+      "start_utc": "2026-12-01T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Liverpool FC",
+      "away": "Sunderland AFC",
+      "start_utc": "2026-12-02T19:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Hull City AFC",
+      "away": "Nottingham Forest FC",
+      "start_utc": "2026-12-02T19:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Chelsea FC",
+      "away": "Crystal Palace FC",
+      "start_utc": "2026-12-02T19:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Manchester City FC",
+      "away": "Leeds United FC",
+      "start_utc": "2026-12-02T19:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Aston Villa FC",
+      "away": "Everton FC",
+      "start_utc": "2026-12-02T20:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Brentford FC",
+      "away": "Arsenal FC",
+      "start_utc": "2026-12-02T20:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Newcastle United FC",
+      "away": "Manchester United FC",
+      "start_utc": "2026-12-02T20:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "AFC Bournemouth",
+      "away": "Brighton & Hove Albion FC",
+      "start_utc": "2026-12-02T20:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Tottenham Hotspur FC",
+      "away": "Fulham FC",
+      "start_utc": "2026-12-03T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Chelsea FC",
+      "away": "Liverpool FC",
+      "start_utc": "2026-12-05T12:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Manchester United FC",
+      "away": "Coventry City FC",
+      "start_utc": "2026-12-05T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Leeds United FC",
+      "away": "Ipswich Town FC",
+      "start_utc": "2026-12-05T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "AFC Bournemouth",
+      "away": "Hull City AFC",
+      "start_utc": "2026-12-05T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Aston Villa FC",
+      "away": "Crystal Palace FC",
+      "start_utc": "2026-12-05T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Nottingham Forest FC",
+      "away": "Brighton & Hove Albion FC",
+      "start_utc": "2026-12-05T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Brentford FC",
+      "away": "Manchester City FC",
+      "start_utc": "2026-12-05T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Newcastle United FC",
+      "away": "Sunderland AFC",
+      "start_utc": "2026-12-06T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Everton FC",
+      "away": "Fulham FC",
+      "start_utc": "2026-12-06T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Tottenham Hotspur FC",
+      "away": "Arsenal FC",
+      "start_utc": "2026-12-06T16:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Ipswich Town FC",
+      "away": "Newcastle United FC",
+      "start_utc": "2026-12-12T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Liverpool FC",
+      "away": "Leeds United FC",
+      "start_utc": "2026-12-12T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "start_utc": "2026-12-12T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Manchester City FC",
+      "away": "Chelsea FC",
+      "start_utc": "2026-12-12T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "start_utc": "2026-12-13T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Brighton & Hove Albion FC",
+      "away": "Everton FC",
+      "start_utc": "2026-12-13T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "start_utc": "2026-12-13T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Coventry City FC",
+      "away": "Aston Villa FC",
+      "start_utc": "2026-12-13T16:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Crystal Palace FC",
+      "away": "Manchester United FC",
+      "start_utc": "2026-12-13T19:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Hull City AFC",
+      "away": "Tottenham Hotspur FC",
+      "start_utc": "2026-12-14T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    }
+  ],
+  "preview_followup": {
+    "day": "2026-11-29",
+    "video_id": "fv1NgddEw8E",
+    "games": [
+      {
+        "event_id": "401879229",
+        "forecast": {
+          "game_id": "560656",
+          "espn_event_id": "401879229",
+          "league": "プレミアリーグ",
+          "competition_code": "PL",
+          "home": "エバートン",
+          "away": "リバプール",
+          "start_utc": "2026-11-29T21:00:00+09:00",
+          "reasons": [
+            {
+              "kind": "points",
+              "score": 100,
+              "text": "プレミアリーグではエバートンは勝点16、リバプールは4位で勝点21で、両チームの勝点差は5です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+              "retrieved_at": "2026-11-29T10:03:23.804606+00:00",
+              "values": {
+                "competition": "PL",
+                "gap": 5,
+                "rows": {
+                  "home": {
+                    "team_id": "368",
+                    "rank": 9,
+                    "points": 16,
+                    "played": 11,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "364",
+                    "rank": 4,
+                    "points": 21,
+                    "played": 11,
+                    "tied": false
+                  }
+                },
+                "league": "プレミアリーグ"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "エバートンはプレミアリーグの直近5試合で2勝0分3敗です。",
+              "source": "https://api.football-data.org/v4/competitions/PL/matches",
+              "retrieved_at": "2026-11-29T10:02:29.722336+00:00",
+              "values": {
+                "side": "home",
+                "form": [
+                  "L",
+                  "W",
+                  "W",
+                  "L",
+                  "L"
+                ],
+                "match_ids": [
+                  560649,
+                  560634,
+                  560622,
+                  560616,
+                  560603
+                ]
+              }
+            },
+            {
+              "kind": "h2h",
+              "score": 80,
+              "text": "前回の対戦は2026年4月19日のエバートン対リバプールで1対2でした。",
+              "source": "https://api.football-data.org/v4/matches/560656/head2head",
+              "retrieved_at": "2026-11-29T10:02:36.337031+00:00",
+              "values": {
+                "match_id": 538109,
+                "score": {
+                  "home": 1,
+                  "away": 2
+                }
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間21時、エバートン対リバプール。プレミアリーグではエバートンは勝点16、リバプールは4位で勝点21で、両チームの勝点差は5よ。エバートンはプレミアリーグの直近5試合で2勝0分3敗よ。前回の対戦は2026年4月19日のエバートン対リバプールで1対2だったわ。",
+          "standings": {
+            "home": {
+              "team_id": "368",
+              "rank": 9,
+              "points": 16,
+              "played": 11,
+              "tied": true,
+              "as_of": "2026-11-29T09:53:53.500864+00:00",
+              "competition": "PL",
+              "season": null
+            },
+            "away": {
+              "team_id": "364",
+              "rank": 4,
+              "points": 21,
+              "played": 11,
+              "tied": false,
+              "as_of": "2026-11-29T09:53:53.500864+00:00",
+              "competition": "PL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": {
+          "home": "Liverpool FC",
+          "away": "Sunderland AFC",
+          "start_utc": "2026-12-02T19:30:00Z",
+          "source": "https://api.football-data.org/v4/competitions/PL/matches",
+          "competition": "PL"
+        }
+      },
+      {
+        "event_id": "401878753",
+        "forecast": {
+          "game_id": "560654",
+          "espn_event_id": "401878753",
+          "league": "プレミアリーグ",
+          "competition_code": "PL",
+          "home": "アーセナル",
+          "away": "マンチェスター・シティ",
+          "start_utc": "2026-11-30T01:30:00+09:00",
+          "reasons": [
+            {
+              "kind": "points",
+              "score": 100,
+              "text": "プレミアリーグではアーセナルは1位で勝点28、マンチェスターCは勝点22で、両チームの勝点差は6です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+              "retrieved_at": "2026-11-29T10:03:23.804606+00:00",
+              "values": {
+                "competition": "PL",
+                "gap": 6,
+                "rows": {
+                  "home": {
+                    "team_id": "359",
+                    "rank": 1,
+                    "points": 28,
+                    "played": 11,
+                    "tied": false
+                  },
+                  "away": {
+                    "team_id": "382",
+                    "rank": 3,
+                    "points": 22,
+                    "played": 11,
+                    "tied": true
+                  }
+                },
+                "league": "プレミアリーグ"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "アーセナルはプレミアリーグの直近5試合で4勝1分0敗です。",
+              "source": "https://api.football-data.org/v4/competitions/PL/matches",
+              "retrieved_at": "2026-11-29T10:02:29.722336+00:00",
+              "values": {
+                "side": "home",
+                "form": [
+                  "D",
+                  "W",
+                  "W",
+                  "W",
+                  "W"
+                ],
+                "match_ids": [
+                  560651,
+                  560640,
+                  560631,
+                  560616,
+                  560608
+                ]
+              }
+            },
+            {
+              "kind": "h2h",
+              "score": 80,
+              "text": "前回の対戦は2026年4月19日のマンチェスターC対アーセナルで2対1でした。",
+              "source": "https://api.football-data.org/v4/matches/560654/head2head",
+              "retrieved_at": "2026-11-29T10:02:42.959516+00:00",
+              "values": {
+                "match_id": 538111,
+                "score": {
+                  "home": 2,
+                  "away": 1
+                }
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間11月30日1時30分、アーセナル対マンチェスターC。",
+          "standings": {
+            "home": {
+              "team_id": "359",
+              "rank": 1,
+              "points": 28,
+              "played": 11,
+              "tied": false,
+              "as_of": "2026-11-29T09:53:53.500864+00:00",
+              "competition": "PL",
+              "season": null
+            },
+            "away": {
+              "team_id": "382",
+              "rank": 3,
+              "points": 22,
+              "played": 11,
+              "tied": true,
+              "as_of": "2026-11-29T09:53:53.500864+00:00",
+              "competition": "PL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": {
+          "home": "Manchester City FC",
+          "away": "Leeds United FC",
+          "start_utc": "2026-12-02T19:30:00Z",
+          "source": "https://api.football-data.org/v4/competitions/PL/matches",
+          "competition": "PL"
+        }
+      },
+      {
+        "event_id": "401882794",
+        "forecast": {
+          "game_id": "564766",
+          "espn_event_id": "401882794",
+          "league": "ラ・リーガ",
+          "competition_code": "PD",
+          "home": "デポルティボ",
+          "away": "バルセロナ",
+          "start_utc": "2026-11-30T00:15:00+09:00",
+          "reasons": [
+            {
+              "kind": "points",
+              "score": 100,
+              "text": "ラ・リーガではデポルティボは勝点15、バルセロナは1位で勝点36で、両チームの勝点差は21です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+              "retrieved_at": "2026-11-29T10:03:23.683909+00:00",
+              "values": {
+                "competition": "PD",
+                "gap": 21,
+                "rows": {
+                  "home": {
+                    "team_id": "90",
+                    "rank": 12,
+                    "points": 15,
+                    "played": 13,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "83",
+                    "rank": 1,
+                    "points": 36,
+                    "played": 13,
+                    "tied": false
+                  }
+                },
+                "league": "ラ・リーガ"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "デポルティボはラ・リーガの直近5試合で1勝2分2敗です。",
+              "source": "https://api.football-data.org/v4/competitions/PD/matches",
+              "retrieved_at": "2026-11-29T10:02:56.032525+00:00",
+              "values": {
+                "side": "home",
+                "form": [
+                  "L",
+                  "D",
+                  "W",
+                  "L",
+                  "D"
+                ],
+                "match_ids": [
+                  564755,
+                  564745,
+                  564731,
+                  564724,
+                  564716
+                ]
+              }
+            },
+            {
+              "kind": "above",
+              "score": 75,
+              "text": "デポルティボとすぐ上のエスパニョールの勝点差は0です。",
+              "source": "https://api.football-data.org/v4/competitions/PD/standings",
+              "retrieved_at": "2026-11-29T10:02:49.439233+00:00",
+              "values": {
+                "side": "home",
+                "gap": 0
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間11月30日0時15分、デポルティボ対バルセロナ。",
+          "standings": {
+            "home": {
+              "team_id": "90",
+              "rank": 12,
+              "points": 15,
+              "played": 13,
+              "tied": true,
+              "as_of": "2026-11-29T09:53:53.500864+00:00",
+              "competition": "PD",
+              "season": null
+            },
+            "away": {
+              "team_id": "83",
+              "rank": 1,
+              "points": 36,
+              "played": 13,
+              "tied": false,
+              "as_of": "2026-11-29T09:53:53.500864+00:00",
+              "competition": "PD",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": {
+          "home": "FC Barcelona",
+          "away": "Club Atlético de Madrid",
+          "start_utc": "2026-12-02T20:30:00Z",
+          "source": "https://api.football-data.org/v4/competitions/PD/matches",
+          "competition": "PD"
+        }
+      },
+      {
+        "event_id": "401884727",
+        "forecast": {
+          "game_id": "565872",
+          "espn_event_id": "401884727",
+          "league": "ブンデスリーガ",
+          "competition_code": "BL1",
+          "home": "ドルトムント",
+          "away": "レバークーゼン",
+          "start_utc": "2026-11-30T03:30:00+09:00",
+          "reasons": [
+            {
+              "kind": "points",
+              "score": 100,
+              "text": "ブンデスリーガではドルトムントは1位で勝点24、レバークーゼンは勝点19で、両チームの勝点差は5です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+              "retrieved_at": "2026-11-29T10:03:23.553692+00:00",
+              "values": {
+                "competition": "BL1",
+                "gap": 5,
+                "rows": {
+                  "home": {
+                    "team_id": "124",
+                    "rank": 1,
+                    "points": 24,
+                    "played": 10,
+                    "tied": false
+                  },
+                  "away": {
+                    "team_id": "131",
+                    "rank": 5,
+                    "points": 19,
+                    "played": 10,
+                    "tied": true
+                  }
+                },
+                "league": "ブンデスリーガ"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "ドルトムントはブンデスリーガの直近5試合で3勝2分0敗です。",
+              "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+              "retrieved_at": "2026-11-29T10:03:15.732376+00:00",
+              "values": {
+                "side": "home",
+                "form": [
+                  "W",
+                  "W",
+                  "D",
+                  "W",
+                  "D"
+                ],
+                "match_ids": [
+                  565862,
+                  565850,
+                  565845,
+                  565837,
+                  565821
+                ]
+              }
+            },
+            {
+              "kind": "h2h",
+              "score": 80,
+              "text": "前回の対戦は2026年4月11日のドルトムント対レバークーゼンで0対1でした。",
+              "source": "https://api.football-data.org/v4/matches/565872/head2head",
+              "retrieved_at": "2026-11-29T10:03:23.425900+00:00",
+              "values": {
+                "match_id": 540659,
+                "score": {
+                  "home": 0,
+                  "away": 1
+                }
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間11月30日3時30分、ドルトムント対レバークーゼン。",
+          "standings": {
+            "home": {
+              "team_id": "124",
+              "rank": 1,
+              "points": 24,
+              "played": 10,
+              "tied": false,
+              "as_of": "2026-11-29T09:53:53.500864+00:00",
+              "competition": "BL1",
+              "season": null
+            },
+            "away": {
+              "team_id": "131",
+              "rank": 5,
+              "points": 19,
+              "played": 10,
+              "tied": true,
+              "as_of": "2026-11-29T09:53:53.500864+00:00",
+              "competition": "BL1",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": {
+          "home": "Bayer 04 Leverkusen",
+          "away": "Borussia Mönchengladbach",
+          "start_utc": "2026-12-05T14:30:00Z",
+          "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+          "competition": "BL1"
+        }
+      }
+    ]
+  },
   "short_content_version": "1108"
 }
