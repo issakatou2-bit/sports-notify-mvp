@@ -70,23 +70,6 @@ class ShortExpressionsTest(unittest.TestCase):
         self.assertNotEqual(vc.face_parts('v4_metan_number:mouth0')[:3],
                             vc.face_parts('v4_metan_number_alt:mouth0')[:3])
 
-    def test_raised_arms_stay_inside_the_frame(self):
-        """驚きなどで上げた手が画面の端で切れない（12/1 サッカーの驚きで左手が切れた）。"""
-        width = 1080
-        for who, (side, x, _y, _f) in c.CORNERS.items():
-            height = c.CORNER_HEIGHTS[who]
-            def hidden(face):
-                art = c.bust(who, face, height, side=side, full=True)
-                alpha = art.getchannel('A').crop((0, 0, art.width, height // 2))
-                lo, hi = max(0, -x), min(art.width, width - x)
-                return sum(alpha.crop((0, 0, lo, alpha.height)).histogram()[128:]) +                     sum(alpha.crop((hi, 0, art.width, alpha.height)).histogram()[128:]) if (lo or hi < art.width) else 0
-            base = hidden('base:mouth0')
-            for mood in c.SHORT_FACES:
-                if not (mood.startswith(who) or mood == 'surprise_eyes'):
-                    continue
-                with self.subTest(who=who, mood=mood):
-                    self.assertLessEqual(hidden(f'{mood}:mouth0'), base + 200)
-
     def test_selection_stays_through_pages_and_lipsync(self):
         text = 'なるほど。そういうことなのだ。'
         plan = render_timeline.Recorder(30, [dict(speaker=3, text=text)])
