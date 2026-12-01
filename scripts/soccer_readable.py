@@ -88,8 +88,12 @@ class Screen:
     def text(self, x, y, value, size=44, width=800, color=None, number=False, role='text'):
         if c.screen_text(value, number) != str(value):
             raise ValueError('欠字を省略しません: '+str(value))
+        # 長い選手名・言葉で描画が止まり、その日の回が出なかった（12/1 ザッカーニ・順位争い）。
+        # 字は2割まで、読める大きさの下限（本文40・補足30）を割らない範囲で小さくする。
+        floor = 30 if role in ('source', 'supplement') else 40
+        minimum = min(size, max(floor, round(size * 0.8)))
         return c.text(self.im, x, y, value, size, color or c.CHALK,
-                      width=width, number=number, role=role, minimum=size)
+                      width=width, number=number, role=role, minimum=minimum)
 
     def panel(self, y, bottom, x=L, right=R):
         ImageDraw.Draw(self.im).rounded_rectangle((x, y, right, bottom), radius=12, fill=c.BOARD)
