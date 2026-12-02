@@ -1,0 +1,680 @@
+{
+  "generated_at": "2026-12-02T09:53:49.271521+00:00",
+  "games": [
+    {
+      "game_id": "564855",
+      "league": "ラ・リーガ",
+      "home_team_id": "PD-92",
+      "away_team_id": "PD-86",
+      "home_team_name": "レアル・ソシエダ",
+      "away_team_name": "レアル・マドリード",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "レアル・マドリード vs レアル・ソシエダ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 03:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 6,
+        "games_back": 5.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 17.0
+      },
+      "away_standing": {
+        "rank": 3,
+        "games_back": 2.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 6.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 4,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "レアル・ソシエダには久保建英が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "レアル・マドリード の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "レアル・ソシエダ（昨季ラ・リーガ10位）とレアル・マドリード（昨季ラ・リーガ2位）の対戦",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "レアル・ソシエダ6位 と レアル・マドリード3位",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "レアル・マドリードは首位との勝ち点差が6に迫るなか、現在6位のレアル・ソシエダを訪れる。昨季ラ・リーガ2位の王者マドリードと昨季10位から順位を上げたソシエダが14試合を消化した段階で対戦する意味は大きい。【首位との勝ち点差6】という立場にあるマドリードにとって、ここからの勝ち負けが順位争いを左右する局面である。また、ソシエダの一員である久保建英がどのようなプレーを見せるかにも注目したい。",
+      "notification_hook": "久保建英が敵地で活躍するか、首位との差6で迫るマドリードの真価問われる一戦"
+    },
+    {
+      "game_id": "560663",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-64",
+      "away_team_id": "PL-71",
+      "home_team_name": "リバプール",
+      "away_team_name": "サンダーランド",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "サンダーランド vs リバプール",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 04:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 4,
+        "games_back": 2.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 7.0
+      },
+      "away_standing": {
+        "rank": 18,
+        "games_back": 6.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 20.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "リバプールには遠藤航が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リバプール の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リバプール（昨季プレミアリーグ5位）とサンダーランド（昨季プレミアリーグ7位）の対戦",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "リバプールはリーグ4位で首位との勝ち点差が7となっており、昨季プレミアリーグ5位から順位を上げている。一方、敵地から訪れるサンダーランドは18位で首位との勝ち点差が20であり、昨季プレミアリーグ7位から順位を下げている状況である。両チームともまだ12試合の消化にとどまるシーズン序盤だが、順位争いにおける立場の差は明確になってきた。リバプール所属の日本人選手・遠藤航のプレーがどう発揮されるかに注目したい。",
+      "notification_hook": "遠藤航在籍のリバプール、4位から首位奪還を狙う。"
+    },
+    {
+      "game_id": "560665",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-61",
+      "away_team_id": "PL-354",
+      "home_team_name": "チェルシー",
+      "away_team_name": "クリスタル・パレス",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "クリスタル・パレス vs チェルシー",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 04:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 11,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
+      },
+      "away_standing": {
+        "rank": 20,
+        "games_back": 7.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 22.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "クリスタル・パレスには鎌田大地・冨安健洋が所属",
+          "weight": 2
+        },
+        {
+          "tag": "quality",
+          "text": "チェルシー の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "チェルシー（昨季プレミアリーグ10位）とクリスタル・パレス（昨季プレミアリーグ15位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "560669",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-65",
+      "away_team_id": "PL-341",
+      "home_team_name": "マンチェスター・シティ",
+      "away_team_name": "リーズ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "リーズ vs マンチェスター・シティ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 04:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 2,
+        "games_back": 2.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 6.0
+      },
+      "away_standing": {
+        "rank": 7,
+        "games_back": 3.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 9.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "リーズには田中碧が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "マンチェスター・シティ の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "マンチェスター・シティ（昨季プレミアリーグ2位）とリーズ（昨季プレミアリーグ14位）の対戦",
+          "weight": 0
+        },
+        {
+          "tag": "quality",
+          "text": "マンチェスター・シティ2位 と リーズ7位",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "game_id": "560664",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-322",
+      "away_team_id": "PL-351",
+      "home_team_name": "ハル・シティ",
+      "away_team_name": "ノッティンガム・フォレスト",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ノッティンガム・フォレスト vs ハル・シティ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 04:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 9,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "away_standing": {
+        "rank": 15,
+        "games_back": 5.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 17.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "ハル・シティには守田英正が所属",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "game_id": "560667",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-402",
+      "away_team_id": "PL-57",
+      "home_team_name": "ブレントフォード",
+      "away_team_name": "アーセナル",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "アーセナル vs ブレントフォード",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 05:15",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 6,
+        "games_back": 3.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 9.0
+      },
+      "away_standing": {
+        "rank": 1,
+        "games_back": 0.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 0.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "アーセナル の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ブレントフォード（昨季プレミアリーグ9位）とアーセナル（昨季プレミアリーグ1位）の対戦",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ブレントフォード6位 と アーセナル1位",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "game_id": "560671",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-1044",
+      "away_team_id": "PL-397",
+      "home_team_name": "ボーンマス",
+      "away_team_name": "ブライトン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ブライトン vs ボーンマス",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 05:15",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 5,
+        "games_back": 2.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 8.0
+      },
+      "away_standing": {
+        "rank": 3,
+        "games_back": 2.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 7.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "ブライトンには三笘薫が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ボーンマス（昨季プレミアリーグ6位）とブライトン（昨季プレミアリーグ8位）の対戦",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ボーンマス5位 と ブライトン3位",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "game_id": "560666",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-58",
+      "away_team_id": "PL-62",
+      "home_team_name": "アストンヴィラ",
+      "away_team_name": "エバートン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "エバートン vs アストンヴィラ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 05:15",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 13,
+        "games_back": 4.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 14.0
+      },
+      "away_standing": {
+        "rank": 10,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "アストンヴィラには鈴木彩艶が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "アストンヴィラ（昨季プレミアリーグ4位）とエバートン（昨季プレミアリーグ13位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "560670",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-67",
+      "away_team_id": "PL-66",
+      "home_team_name": "ニューカッスル",
+      "away_team_name": "マンチェスター・ユナイテッド",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "マンチェスター・ユナイテッド vs ニューカッスル",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 05:15",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 12,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
+      },
+      "away_standing": {
+        "rank": 19,
+        "games_back": 7.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 21.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "マンチェスター・ユナイテッド の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ニューカッスル（昨季プレミアリーグ12位）とマンチェスター・ユナイテッド（昨季プレミアリーグ3位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "564857",
+      "league": "ラ・リーガ",
+      "home_team_id": "PD-81",
+      "away_team_id": "PD-78",
+      "home_team_name": "バルセロナ",
+      "away_team_name": "アトレティコ・マドリード",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "アトレティコ・マドリード vs バルセロナ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/03 05:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 1,
+        "games_back": 0.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 0.0
+      },
+      "away_standing": {
+        "rank": 2,
+        "games_back": 1.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 5.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 9,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "バルセロナ と アトレティコ・マドリード の対戦",
+          "weight": 3
+        },
+        {
+          "tag": "quality",
+          "text": "バルセロナ（昨季ラ・リーガ1位）とアトレティコ・マドリード（昨季ラ・リーガ4位）",
+          "weight": 3
+        },
+        {
+          "tag": "quality",
+          "text": "バルセロナが1位、アトレティコ・マドリードが2位の上位対決",
+          "weight": 3
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "ラ・リーガ首位のバルセロナと2位のアトレティコ・マドリードが対戦する。両チームは14試合を消化した段階で、バルセロナが【勝ち点差5で首位を守る】状況にある。昨季ラ・リーガ1位のバルセロナと同4位のアトレティコ・マドリードによる上位対決であり、シーズンの順位争いを左右する一戦となる。試合では、両チームの攻撃陣がどのような仕掛けを見せるのか、また各チームのディフェンス（守備）がそれにどう対応するかが注視される。",
+      "notification_hook": "勝ち点差5の首位・バルセロナ、2位アトレティコ・マドリード相手に得点できるか。"
+    }
+  ],
+  "schedule_date": "2026-12-02",
+  "ai_status": {
+    "targets": 3,
+    "succeeded": 3,
+    "cost_usd": 0.01973
+  }
+}
