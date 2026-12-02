@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-01T10:10:12.918345+00:00",
-  "date_jst": "2026-12-01",
-  "source_at": "2026-12-01T06:08:27.544760+00:00",
+  "updated_at": "2026-12-02T10:10:30.968042+00:00",
+  "date_jst": "2026-12-02",
+  "source_at": "2026-12-02T06:08:03.521442+00:00",
   "competitions": [
     {
       "code": "PL",
       "round": 12,
-      "round_complete": true,
+      "round_complete": false,
       "name_jp": "プレミアリーグ",
-      "played": 12,
+      "played": 13,
       "clubs": 20,
       "ready": true,
       "jp": [
@@ -161,17 +161,26 @@
           ]
         },
         {
-          "name": "前田大然",
-          "club_jp": "イプスウィッチ",
-          "position": 15,
-          "points": 12,
-          "out": false,
-          "out_note": "",
-          "lines": []
-        },
-        {
           "name": "坂元達裕",
           "club_jp": "コベントリー",
+          "position": 14,
+          "points": 15,
+          "out": false,
+          "out_note": "",
+          "lines": [
+            {
+              "line": 5,
+              "position": 14,
+              "side": "outside",
+              "diff": 6,
+              "label": "EL圏内",
+              "text": "EL圏内まで勝点6"
+            }
+          ]
+        },
+        {
+          "name": "前田大然",
+          "club_jp": "イプスウィッチ",
           "position": 16,
           "points": 12,
           "out": false,
@@ -192,8 +201,8 @@
           "club_jp": "クリスタル・パレス",
           "position": 20,
           "points": 7,
-          "out": true,
-          "out_note": "Calf injury - Expected back 5 Dec",
+          "out": false,
+          "out_note": "",
           "lines": []
         }
       ],
