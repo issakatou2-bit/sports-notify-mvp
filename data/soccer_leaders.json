@@ -1203,9 +1203,193 @@
       "jp": []
     }
   },
-  "movements": {},
+  "movements": {
+    "ger.1:goals": [
+      {
+        "kind": "gap_closed",
+        "gap": 1
+      }
+    ],
+    "esp.1:goals": [
+      {
+        "kind": "gap_opened",
+        "gap": 4
+      }
+    ],
+    "fra.1:goals": [
+      {
+        "kind": "leader_changed",
+        "overtaken_jp": "ラシーヌ・シナヨコ"
+      }
+    ],
+    "ita.1:assists": [
+      {
+        "kind": "tied_lead"
+      }
+    ],
+    "fra.1:assists": [
+      {
+        "kind": "gap_opened",
+        "gap": 2
+      }
+    ],
+    "ita.1:goals": [
+      {
+        "kind": "gap_opened",
+        "gap": 2
+      }
+    ],
+    "eng.1:assists": [
+      {
+        "kind": "leader_changed",
+        "overtaken_jp": "デクラン・ライス"
+      }
+    ]
+  },
   "picked": [],
   "story": null,
   "title": "",
-  "race": {}
+  "race": {
+    "date_jst": "2026-12-01",
+    "frame_label": "欧州サッカー　得点王・アシスト王争い",
+    "ticker_head": "セリエA アシスト王争い",
+    "picked": [
+      "SA"
+    ],
+    "leaders": {
+      "key": "ita.1:assists",
+      "code": "SA",
+      "section": "assists",
+      "section_jp": "アシスト王",
+      "unit": "アシスト",
+      "league_jp": "セリエA",
+      "baseline_date": "2026-11-30",
+      "movements": [
+        {
+          "kind": "tied_lead"
+        }
+      ],
+      "title": "セリエA アシスト王争い｜マッティア・ザッカーニが7アシストで首位、2位と並ぶ",
+      "top": [
+        {
+          "rank": 1,
+          "name": "Mattia Zaccagni",
+          "name_jp": "マッティア・ザッカーニ",
+          "team": "Lazio",
+          "team_jp": "ラツィオ",
+          "value": 7,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 1,
+          "name": "Nicola Zalewski",
+          "name_jp": "ニコラ・ザレフスキ",
+          "team": "Atalanta",
+          "team_jp": "アタランタ",
+          "value": 7,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 3,
+          "name": "Adrien Rabiot",
+          "name_jp": "アドリアン・ラビオ",
+          "team": "AC Milan",
+          "team_jp": "ACミラン",
+          "value": 6,
+          "matches": 11,
+          "jp": false,
+          "rank_size": 1
+        },
+        {
+          "rank": 4,
+          "name": "Wesley",
+          "name_jp": "ウェズレイ",
+          "team": "AS Roma",
+          "team_jp": "ローマ",
+          "value": 5,
+          "matches": 12,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 4,
+          "name": "Juan Miranda",
+          "name_jp": "フアン・ミランダ",
+          "team": "Bologna",
+          "team_jp": "ボローニャ",
+          "value": 5,
+          "matches": 10,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 6,
+          "name": "Giorgi Kvernadze",
+          "name_jp": null,
+          "team": "Frosinone",
+          "team_jp": "フロジノーネ",
+          "value": 4,
+          "matches": 13,
+          "jp": false,
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Romano Schmid",
+          "name_jp": null,
+          "team": "Frosinone",
+          "team_jp": "フロジノーネ",
+          "value": 4,
+          "matches": 13,
+          "jp": false,
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Yan Couto",
+          "name_jp": null,
+          "team": "Como",
+          "team_jp": "コモ",
+          "value": 4,
+          "matches": 12,
+          "jp": false,
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Nico Paz",
+          "name_jp": null,
+          "team": "Como",
+          "team_jp": "コモ",
+          "value": 4,
+          "matches": 12,
+          "jp": false,
+          "rank_size": 9
+        },
+        {
+          "rank": 6,
+          "name": "Tijjani Noslin",
+          "name_jp": null,
+          "team": "Lazio",
+          "team_jp": "ラツィオ",
+          "value": 4,
+          "matches": 12,
+          "jp": false,
+          "rank_size": 9
+        }
+      ],
+      "shown": [
+        "Mattia Zaccagni",
+        "Nicola Zalewski",
+        "Adrien Rabiot",
+        "Wesley"
+      ]
+    },
+    "source": "ESPN / statistics",
+    "retrieved_at": "2026-12-01T10:10:16.998914+00:00"
+  }
 }
