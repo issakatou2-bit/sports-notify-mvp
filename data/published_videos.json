@@ -10170,6 +10170,55 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-02": {
+      "video_id": "Rldw0SocjjY",
+      "url": "https://youtu.be/Rldw0SocjjY",
+      "title": "【欧州サッカー】堂安フランクフルト対ドルトムント DFBポカールの決勝トーナメント #Shorts",
+      "published_at": "2026-12-02T10:09:07.556702+00:00",
+      "publish_at": "2026-12-02T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "2a93ee366c23a54d09307b7475257187a2a8c6e768ea9adfe3ce9963cfd44e5e",
+        "narration_sha256": "023e615e980f53bb673c40697fdcd24899a25c62a1e9adf88c39d3bafbb5d034"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-02",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-03",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月3日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/3 19:30の欧州サッカー"
+      },
+      "duration_seconds": 51.47,
+      "short_information_count": 6,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-02",
+        "kind": "daily_soccer",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 47,
+        "weekday": 2
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-02T19:03:41.904449+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "weekly": {

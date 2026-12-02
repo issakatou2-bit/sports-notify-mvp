@@ -3511,5 +3511,321 @@
         }
       }
     ]
+  },
+  "2026-12-02": {
+    "day": "2026-12-02",
+    "video_id": "Rldw0SocjjY",
+    "title": "【欧州サッカー】堂安フランクフルト対ドルトムント DFBポカールの決勝トーナメント #Shorts",
+    "published_at": "2026-12-02T10:09:07.556702+00:00",
+    "binding": {
+      "material_sha256": "2a93ee366c23a54d09307b7475257187a2a8c6e768ea9adfe3ce9963cfd44e5e",
+      "narration_sha256": "023e615e980f53bb673c40697fdcd24899a25c62a1e9adf88c39d3bafbb5d034"
+    },
+    "games": [
+      {
+        "game_id": "espn-401932916",
+        "espn_event_id": "401932916",
+        "league": "DFBポカール",
+        "competition_code": "DFB",
+        "home": "Eintracht Frankfurt",
+        "away": "Borussia Dortmund",
+        "start_utc": "2026-12-03T04:45:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はDFBポカールの決勝トーナメントです。",
+            "source": "round of 16",
+            "retrieved_at": "2026-12-02T09:53:49.271521+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "domestic_home",
+            "score": 55,
+            "text": "フランクフルトはブンデスリーガで現在7位、勝点16です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+            "retrieved_at": "2026-12-02T10:02:32.026174+00:00",
+            "values": {
+              "competition": "BL1",
+              "side": "home",
+              "team_id": "125",
+              "rank": 7,
+              "points": 16,
+              "played": 11,
+              "tied": false
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月3日4時45分、フランクフルト対ドルトムント。この試合はDFBポカールの決勝トーナメントよ。フランクフルトはブンデスリーガで現在7位、勝点16よ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-02T09:53:49.271521+00:00",
+            "competition": "DFB",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-02T09:53:49.271521+00:00",
+            "competition": "DFB",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "espn-401932917",
+        "espn_event_id": "401932917",
+        "league": "DFBポカール",
+        "competition_code": "DFB",
+        "home": "Kaiserslautern",
+        "away": "SC Freiburg",
+        "start_utc": "2026-12-03T02:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はDFBポカールの決勝トーナメントです。",
+            "source": "round of 16",
+            "retrieved_at": "2026-12-02T09:53:49.271521+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "domestic_away",
+            "score": 55,
+            "text": "フライブルクはブンデスリーガで勝点23です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+            "retrieved_at": "2026-12-02T10:02:32.026174+00:00",
+            "values": {
+              "competition": "BL1",
+              "side": "away",
+              "team_id": "126",
+              "rank": 3,
+              "points": 23,
+              "played": 11,
+              "tied": true
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月3日2時、ホームのクラブ対フライブルク。この試合はDFBポカールの決勝トーナメントよ。フライブルクはブンデスリーガで勝点23よ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-02T09:53:49.271521+00:00",
+            "competition": "DFB",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-02T09:53:49.271521+00:00",
+            "competition": "DFB",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "564857",
+        "espn_event_id": "401882700",
+        "league": "ラ・リーガ",
+        "competition_code": "PD",
+        "home": "バルセロナ",
+        "away": "アトレティコ・マドリード",
+        "start_utc": "2026-12-03T05:30:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "ラ・リーガではバルセロナは1位で勝点39、アトレティコ・マドリードは2位で勝点34で、両チームの勝点差は5です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+            "retrieved_at": "2026-12-02T10:02:32.131940+00:00",
+            "values": {
+              "competition": "PD",
+              "gap": 5,
+              "rows": {
+                "home": {
+                  "team_id": "83",
+                  "rank": 1,
+                  "points": 39,
+                  "played": 14,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "1068",
+                  "rank": 2,
+                  "points": 34,
+                  "played": 14,
+                  "tied": false
+                }
+              },
+              "league": "ラ・リーガ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "アトレティコ・マドリードはラ・リーガの直近5試合で4勝0分1敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PD/matches",
+            "retrieved_at": "2026-12-02T10:02:18.691349+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "W",
+                "W",
+                "L",
+                "W",
+                "W"
+              ],
+              "match_ids": [
+                564759,
+                564753,
+                564746,
+                564730,
+                564724
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年11月8日のアトレティコ・マドリード対バルセロナで1対2でした。",
+            "source": "https://api.football-data.org/v4/matches/564857/head2head",
+            "retrieved_at": "2026-12-02T10:02:25.268038+00:00",
+            "values": {
+              "match_id": 564746,
+              "score": {
+                "home": 1,
+                "away": 2
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月3日5時30分、バルセロナ対アトレティコ・マドリード。ラ・リーガではバルセロナは1位で勝点39、アトレティコ・マドリードは2位で勝点34で、両チームの勝点差は5よ。",
+        "standings": {
+          "home": {
+            "team_id": "83",
+            "rank": 1,
+            "points": 39,
+            "played": 14,
+            "tied": false,
+            "as_of": "2026-12-02T09:53:49.271521+00:00",
+            "competition": "PD",
+            "season": null
+          },
+          "away": {
+            "team_id": "1068",
+            "rank": 2,
+            "points": 34,
+            "played": 14,
+            "tied": false,
+            "as_of": "2026-12-02T09:53:49.271521+00:00",
+            "competition": "PD",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "564855",
+        "espn_event_id": "401882698",
+        "league": "ラ・リーガ",
+        "competition_code": "PD",
+        "home": "レアル・ソシエダ",
+        "away": "レアル・マドリード",
+        "start_utc": "2026-12-03T03:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "ラ・リーガではレアル・ソシエダは勝点22、レアル・マドリードは3位で勝点33で、両チームの勝点差は11です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+            "retrieved_at": "2026-12-02T10:02:32.131940+00:00",
+            "values": {
+              "competition": "PD",
+              "gap": 11,
+              "rows": {
+                "home": {
+                  "team_id": "89",
+                  "rank": 6,
+                  "points": 22,
+                  "played": 14,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "86",
+                  "rank": 3,
+                  "points": 33,
+                  "played": 14,
+                  "tied": false
+                }
+              },
+              "league": "ラ・リーガ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "レアル・ソシエダはラ・リーガの直近5試合で2勝0分3敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PD/matches",
+            "retrieved_at": "2026-12-02T10:02:18.691349+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "L",
+                "L",
+                "W",
+                "L",
+                "W"
+              ],
+              "match_ids": [
+                564764,
+                564750,
+                564743,
+                564729,
+                564726
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年8月26日のレアル・マドリード対レアル・ソシエダで4対1でした。",
+            "source": "https://api.football-data.org/v4/matches/564855/head2head",
+            "retrieved_at": "2026-12-02T10:02:31.865186+00:00",
+            "values": {
+              "match_id": 564631,
+              "score": {
+                "home": 4,
+                "away": 1
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月3日3時、レアル・ソシエダ対レアル・マドリード。",
+        "standings": {
+          "home": {
+            "team_id": "89",
+            "rank": 6,
+            "points": 22,
+            "played": 14,
+            "tied": true,
+            "as_of": "2026-12-02T09:53:49.271521+00:00",
+            "competition": "PD",
+            "season": null
+          },
+          "away": {
+            "team_id": "86",
+            "rank": 3,
+            "points": 33,
+            "played": 14,
+            "tied": false,
+            "as_of": "2026-12-02T09:53:49.271521+00:00",
+            "competition": "PD",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }
