@@ -180,6 +180,9 @@ def test_late_schedule_skips_instead_of_failing():
     crons = re.findall(r"cron: '([^']+)'", flow)
     assert sum(c.endswith('* * 4') for c in crons) == 3 and sum(c.endswith('* * 6') for c in crons) == 3
     assert "endsWith(github.event.schedule, '* * 4')" in flow
+    # 12/3 は定期実行が1回も来なかった。外部の時計で毎日起きる「夕方の4本」の完了も合図にする。
+    assert 'workflow_run:' in flow and '毎日 17:00-20:00　夕方の4本' in flow
+    assert 'TZ=Asia/Tokyo date +%u' in flow
 
 
 if __name__ == '__main__':

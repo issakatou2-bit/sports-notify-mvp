@@ -10,6 +10,11 @@ on:
     - cron: '7 3 * * 6' # 土曜12:07 JST
     - cron: '37 5 * * 6' # 土曜14:37 JST
     - cron: '5 8 * * 6' # 土曜17:05 JSTに制作、20:30に公開予約
+  # 12/3 は木曜の3回とも GitHub の定期実行が来なかった。外部の時計（cron-job.org）で毎日15:00に
+  # 起こしている「夕方の4本」の完了（15:04ごろ）も合図にする。木・土以外は最初の手順で終える。
+  workflow_run:
+    workflows: ["毎日 17:00-20:00　夕方の4本"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       kind:
@@ -53,18 +58,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      KIND: ${{ inputs.kind || (endsWith(github.event.schedule, '* * 4') && 'soccer_cup_long' || 'mlb_market_long') }}
+      KIND_GIVEN: ${{ inputs.kind || (github.event_name == 'schedule' && (endsWith(github.event.schedule, '* * 4') && 'soccer_cup_long' || 'mlb_market_long') || '') }}
       TARGET_DATE: ${{ inputs.date }}
     steps:
+      - name: 曜日で長編の種類を決める（合図で起きたとき）
+        id: kind
+        run: |
+          KIND="$KIND_GIVEN"
+          if [ -z "$KIND" ]; then
+            case "$(TZ=Asia/Tokyo date +%u)" in
+              4) KIND=soccer_cup_long ;;
+              6) KIND=mlb_market_long ;;
+            esac
+          fi
+          echo "KIND=$KIND" >> "$GITHUB_ENV"
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          if [ -z "$KIND" ]; then echo "長編の曜日ではありません" | tee -a "$GITHUB_STEP_SUMMARY"; fi
       - uses: actions/checkout@v4
+        if: steps.kind.outputs.kind != ''
         with:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+        if: steps.kind.outputs.kind != ''
       - run: pip install -r scripts/requirements.txt
+        if: steps.kind.outputs.kind != ''
       - name: 保存材料で長編を組み立てる
         id: material
+        if: steps.kind.outputs.kind != ''
         run: |
           set -o pipefail
           ARGS=()
