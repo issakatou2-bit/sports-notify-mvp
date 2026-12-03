@@ -1715,6 +1715,22 @@
       ],
       "reason": "冠詞と名を続ける新聞表記を採用。",
       "source": "https://www.nikkansports.com/soccer/world/france/data/standings/"
+    },
+    {
+      "id": "Hertha BSC",
+      "league": "DFB",
+      "current": "ヘルタ・ベルリン",
+      "display": "ヘルタ・ベルリン",
+      "short": "ヘルタ",
+      "reading": "ヘルタベルリン",
+      "legacy": "ヘルタ・ベルリン",
+      "aliases": [
+        "Hertha BSC",
+        "Hertha Berlin",
+        "Hertha BSC Berlin"
+      ],
+      "reason": "杯戦のAPI表記を登録。日本語出典の通常の呼称を使用。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/ヘルタ・ベルリン"
     }
   ],
   "extra_clubs": [
