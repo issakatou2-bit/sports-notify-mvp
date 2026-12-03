@@ -585,7 +585,7 @@ def main():
         outputs = dict(count=prepare_highlights(args.out, now))
     else:
         skip = (scheduled_skip(args.kind, now, load(LEDGER))
-                if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and not args.date else None)
+                if os.getenv('GITHUB_EVENT_NAME') in ('schedule', 'workflow_run') and not args.date else None)
         if skip:
             print('見送り | ' + skip)
         can_make = False if skip else prepare_long(args.kind, day, args.out)
