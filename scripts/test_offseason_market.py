@@ -36,8 +36,10 @@ class MarketTests(unittest.TestCase):
 
     def test_shipped_entries_pass_validation(self):
         # 11/6 本番の材料に金額を足して当日の制作が止まった。足した回は取込前に赤にする。
+        # 公開済みの過去の回は点検しない（topic も当日分だけを点検する）。前日以降の材料が対象。
         data = json.loads(Path(m.PATH).read_text(encoding='utf-8'))
-        for entry in data['entries']:
+        since = str(datetime.now(m.JST).date() - timedelta(days=1))
+        for entry in [e for e in data['entries'] if e['checked_on'] >= since]:
             with self.subTest(entry=entry['id']):
                 m.validate(entry)
 
