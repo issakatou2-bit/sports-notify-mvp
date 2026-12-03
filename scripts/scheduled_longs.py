@@ -190,9 +190,62 @@ def market_highlights(row):
                        for line, answer, head, rows, _ in short.market_panels(data, row['key'])])
 
 
+def contract_terms(data):
+    """材料の最初の項目の「契約」行（例「5年 総額1億1000万ドル」）から年数と総額（万ドル）を読む。"""
+    first = (data.get('items') or [{}])[0]
+    row = next((v for k, v in first.get('rows', []) if k == '契約'), '')
+    m = re.match(r'(\d+)年\s*総額(?:(\d+)億)?(\d*)万ドル', row)
+    team = next((v for k, v in first.get('rows', []) if k == '球団'), '')
+    if not m or not team or not (m[2] or m[3]):
+        return None
+    return dict(years=int(m[1]), total=int(m[2] or 0) * 10000 + int(m[3] or 0), team=team)
+
+
+def man_dollars(value):
+    oku, rest = divmod(value, 10000)
+    return (f'{oku}億' if oku else '') + (f'{rest}万' if rest else '') + 'ドル'
+
+
+def market_week_highlight(data):
+    """移籍市場の長編へ誘う1本：その週の日本人選手の契約を1年あたりで並べる。"""
+    deals = []
+    for row in data['rows']:
+        d = row['data']
+        terms = contract_terms(d)
+        name = (d.get('hook') or {}).get('score')
+        if not terms or not name or terms['total'] % terms['years']:
+            continue
+        deals.append(dict(terms, name=name, per=terms['total'] // terms['years'],
+                          reported='正式発表はまだ' in (d.get('hook') or {}).get('note', ''),
+                          credit=d['items'][0]['source_names'], sources=d['items'][0]['sources']))
+    if len(deals) < 2:
+        return
+    deals = sorted(deals, key=lambda x: -x['per'])[:3]
+    names = '・'.join(x['name'] for x in deals)
+    signed = '、'.join(f'{x["name"]}が{x["team"]}と{x["years"]}年総額{man_dollars(x["total"])}' for x in deals)
+    pending = '・'.join(x['name'] for x in deals if x['reported'])
+    note = f'{pending}は報道の段階で、正式発表はまだよ。' if pending else ''
+    pers = '、'.join(f'{x["name"]}が{man_dollars(x["per"])}' for x in deals)
+    gap = man_dollars(deals[0]['per'] - deals[-1]['per'])
+    yield dict(key='week-per-year', label='MLB', credit='・'.join(dict.fromkeys(x['credit'] for x in deals)),
+               sources=list(dict.fromkeys(u for x in deals for u in x['sources'])),
+               title=f'{names}の契約を1年あたりで比べると ' + '・'.join(man_dollars(x['per']) for x in deals),
+               ending=('並べてみると、違いがはっきりするのだ。', f'ええ。1年あたりの差は{gap}よ。'),
+               panels=[('日本人選手の契約が相次いだのだ！',
+                        f'ええ、{signed}よ。{note}', '日本人選手の契約',
+                        [[x['name'], f'{x["team"]} {x["years"]}年 {man_dollars(x["total"])}'] for x in deals]),
+                       ('年数が違うと、総額だけでは比べにくいのだ。',
+                        f'そうね。総額を年数で割ると、1年あたりは{pers}になるわ。', '1年あたり',
+                        [[x['name'], man_dollars(x['per'])] for x in deals])])
+
+
 def highlights(data):
     builder = cup_highlights if data['kind'] == CUP else market_highlights
-    return [h for row in data['rows'] for h in builder(row)][:3]
+    found = [h for row in data['rows'] for h in builder(row)]
+    if data['kind'] == MARKET:
+        # 1億ドル超の契約が無い週も、長編へ誘う1本を作る（12/5 今永・鈴木の週は0本だった）。
+        found = list(market_week_highlight(data)) + found
+    return found[:3]
 
 
 def highlight_narration(data, key, long_video_id):
