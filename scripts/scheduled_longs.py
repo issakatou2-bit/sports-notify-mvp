@@ -191,11 +191,12 @@ def market_highlights(row):
 
 
 def contract_terms(data):
-    """材料の最初の項目の「契約」行（例「5年 総額1億1000万ドル」）から年数と総額（万ドル）を読む。"""
-    first = (data.get('items') or [{}])[0]
-    row = next((v for k, v in first.get('rows', []) if k == '契約'), '')
+    """材料の「契約」行（例「5年 総額1億1000万ドル」）から年数と総額（万ドル）を読む。
+    日がたった回は冒頭を成績にするので、契約の項目は2つ目以降にもある（12/3）。"""
+    rows = [r for item in data.get('items') or [] for r in item.get('rows', [])]
+    row = next((v for k, v in rows if k == '契約'), '')
     m = re.match(r'(\d+)年\s*総額(?:(\d+)億)?(\d*)万ドル', row)
-    team = next((v for k, v in first.get('rows', []) if k == '球団'), '')
+    team = next((v for k, v in rows if k == '球団'), '')
     if not m or not team or not (m[2] or m[3]):
         return None
     return dict(years=int(m[1]), total=int(m[2] or 0) * 10000 + int(m[3] or 0), team=team)

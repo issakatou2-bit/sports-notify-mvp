@@ -1,4 +1,5 @@
 """保存材料の話題に合わせて掛け合いを組み立てる共通部品。"""
+from datetime import date
 import re
 from zlib import crc32
 
@@ -104,11 +105,47 @@ def material_ending(data, *, kind=None, subject=None):
     return reaction, summary
 
 
+# 発表から日がたった回を、いま決まった知らせのように始めない（12/3 本人「12/1のニュースを今日出すなら、
+# 補足や日本での成績を主に」「移籍が決まった伊藤について、の始まりのほうが自然」）。この日以降に確かめた材料から。
+LATE_FROM = date(2026, 12, 4)
+LATE_DAYS = 2
+
+
+def announced_on(data):
+    """材料の「発表」行（例「12月1日（現地）」）の日付。無ければ None。"""
+    checked = date.fromisoformat(data['checked_on'])
+    for item in data.get('items') or []:
+        for label, value in item.get('rows', []):
+            m = re.match(r'(\d+)月(\d+)日', str(value)) if label == '発表' else None
+            if m:
+                day = date(checked.year, int(m[1]), int(m[2]))
+                return day if day <= checked else day.replace(year=checked.year - 1)
+    return None
+
+
+def late_news(data):
+    """確かめた日が発表から LATE_DAYS 日以上あとなら、速報ではなく補足の回として作る。"""
+    checked = date.fromisoformat(data['checked_on'])
+    day = announced_on(data)
+    return checked >= LATE_FROM and day is not None and (checked - day).days >= LATE_DAYS
+
+
+def late_news_problem(data):
+    """日がたった回の冒頭が契約の知らせ（「発表」行のある項目）なら、その理由を返す。"""
+    if late_news(data) and any(label == '発表' for label, _ in data['items'][0].get('rows', [])):
+        return '発表から2日以上たった回は、冒頭を契約の知らせではなく成績や補足にしてください（12/3 本人）'
+    return None
+
+
 def market_opening(data, key):
     # 市場の比べのように、決まった型が合わない回は材料に書いた台詞を使う（検査は problems のまま）。
     if data.get('opening'):
         return data['opening']
     name = data['hook']['score']
+    if late_news(data):
+        team = re.match(r'(.+?)と(?:\d+年)?契約', data['hook'].get('result', ''))
+        where = f'{team[1]}に決まった' if team else '移籍が決まった'
+        return pick(key, f'{where}{name}の話なのだ！', f'{where}{name}を見ておきたいのだ！')
     if data.get('large_contract'):
         return pick(key, 'また大型契約なのだ！', f'{name}の大型契約にびっくりなのだ！',
                     '移籍市場が大きく動いたのだ！')

@@ -197,5 +197,30 @@ class DurationLimit(unittest.TestCase):
         self.assertEqual(topic_dialogue.problems(doc['segments']), [])
         self.assertIsNone(doc['team_id'])
 
+    def test_late_news_starts_from_background_not_announcement(self):
+        # 12/3 本人：12/1 の発表を2日後に出すなら、速報の形ではなく成績や補足を主にする。
+        events = topics.national.read(topics.MLB_FOLLOWUPS)['events']
+        data = copy.deepcopy(events['itoh-cubs'])
+        data['checked_on'] = '2026-12-04'
+        self.assertEqual(str(topic_dialogue.announced_on(data)), '2026-12-01')
+        self.assertTrue(topic_dialogue.late_news_problem(data))
+        data['items'] = [data['items'][1], data['items'][0], data['items'][2]]
+        data['hook'] = dict(data['hook'], big='3.18', unit='')
+        self.assertIsNone(topic_dialogue.late_news_problem(data))
+        real = topics.national.read
+        def read(path):
+            if path == topics.MLB_FOLLOWUPS:
+                return {'events': dict(events, **{'itoh-late': data})}
+            return real(path)
+        with patch.object(topics.national, 'read', side_effect=read):
+            doc = topics.mlb_narration('followup-itoh-late')
+        lines = [s['text'] for s in doc['segments']]
+        self.assertIn(lines[0], ('カブスに決まった伊藤大海の話なのだ！', 'カブスに決まった伊藤大海を見ておきたいのだ！'))
+        self.assertIn('3.18', lines[1])
+        self.assertNotIn('発表したの', lines[1])
+        self.assertEqual(topic_dialogue.problems(doc['segments']), [])
+        # 12/3 までに確かめた材料（公開済み）はそのまま作れる。
+        self.assertFalse(topic_dialogue.late_news(events['itoh-cubs']))
+
 if __name__ == '__main__':
     unittest.main(argv=[__file__])
