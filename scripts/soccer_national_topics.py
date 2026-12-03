@@ -599,6 +599,8 @@ def mlb_narration(topic):
         team_id = next((str(i) for i, name in MLB_TEAM_NAME_EN.items()
                         if name == entry['reports'][0]['team_en']), None)
     import topic_dialogue
+    if topic_dialogue.late_news_problem(data):
+        raise Unavailable(topic_dialogue.late_news_problem(data))
     title, _, hook = followup_panels(data, mlb=True)
     panels = market_panels(data, topic)
     if hook['score'] not in data['readings'] or not mlb_big_in_text(
