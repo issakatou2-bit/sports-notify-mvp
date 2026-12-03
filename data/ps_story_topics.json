@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T06:10:03.387759+00:00",
+  "updated_at": "2026-12-03T06:10:15.933701+00:00",
   "source": "MLB Stats API（試合の成績表）・番記者の投稿",
   "topics": [
     {
@@ -118,6 +118,10 @@
         [
           "パドレスの主役",
           "ザンダー・ボガーツ　8打数4安打　1本塁打　2打点"
+        ],
+        [
+          "カブスの番記者の投稿から",
+          "選手会は、オーナー側のロックアウトは「現在好調な産業を不必要に止めている」と批判。キャップ制を含まない制度での交渉は拒否されているという。"
         ]
       ],
       "japanese": [
@@ -133,7 +137,14 @@
       "japanese_lead": "このシリーズの日本人選手は、",
       "ps_ended": true,
       "story": true,
-      "source": null,
+      "source": {
+        "said": "選手会は、オーナー側のロックアウトは「現在好調な産業を不必要に止めている」と批判。キャップ制を含まない制度での交渉は拒否されているという。",
+        "author": "Meghan Montemurro",
+        "outlet": "Chicago Tribune",
+        "text": "The players union says the owners’ lockout is “needlessly halting an industry that is currently thriving” and that they have refused to negotiate over any system that does not include a cap.",
+        "url": "https://bsky.app/profile/mmontemurro.bsky.social/post/3n3njjipdlc2l",
+        "at": "2026-12-02T00:39:08.009Z"
+      },
       "series_key": "F:112-135"
     },
     {
