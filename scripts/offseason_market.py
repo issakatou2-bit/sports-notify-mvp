@@ -103,9 +103,11 @@ def validate(entry, *, sample=False):
 
 def topic(entry, day, state=None, *, episode=None, sample=False):
     import jp_future_catalog as series
-    validate(entry, sample=sample)
-    if entry['checked_on'] != str(day):
+    # 当日の材料だけを点検する。過去の回は公開済みで、FAで名簿や今季のまとめから外れた選手
+    # （12/2 鈴木・今永）を毎日点検し直すと、その日の制作全体が止まっていた（12/2・12/3）。
+    if entry.get('checked_on') != str(day):
         return None
+    validate(entry, sample=sample)
     digest = hashlib.sha256(json.dumps(entry, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
     n = episode or series.number(state or {})
     events = [dict(event_id=f'market:{entry["id"]}:{kind}:{row["id"]}',
