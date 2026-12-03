@@ -78,15 +78,23 @@ jobs:
         if: steps.kind.outputs.kind != ''
         with:
           fetch-depth: 0
+      # 見本だけの「夕方の4本」を合図に本番を作らない（ほかの合図つきの流れと同じ）。
+      - name: Ignore a sample-only source run
+        id: sample_source
+        if: github.event_name == 'workflow_run' && steps.kind.outputs.kind != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+        run: python scripts/sample_source.py --source-run "$SOURCE_RUN" --github-output "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-        if: steps.kind.outputs.kind != ''
+        if: steps.kind.outputs.kind != '' && (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
       - run: pip install -r scripts/requirements.txt
-        if: steps.kind.outputs.kind != ''
+        if: steps.kind.outputs.kind != '' && (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
       - name: 保存材料で長編を組み立てる
         id: material
-        if: steps.kind.outputs.kind != ''
+        if: steps.kind.outputs.kind != '' && (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
         run: |
           set -o pipefail
           ARGS=()
@@ -118,7 +126,7 @@ jobs:
           if [ "$COLLESPO_SAMPLE_ONLY" = true ]; then python scripts/sample_only.py --mark "$p/sample_only.json" --require-video; fi
       - name: 20:30に公開予約
         id: publish
-        if: steps.material.outputs.can_make == 'true' && env.COLLESPO_SAMPLE_ONLY != 'true' && ((env.KIND == 'soccer_cup_long' && env.COLLESPO_CUP_LONG_PUBLISH == 'true') || (env.KIND == 'mlb_market_long' && env.COLLESPO_MARKET_LONG_PUBLISH == 'true'))
+        if: steps.material.outputs.can_make == 'true' && (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && env.COLLESPO_SAMPLE_ONLY != 'true' && ((env.KIND == 'soccer_cup_long' && env.COLLESPO_CUP_LONG_PUBLISH == 'true') || (env.KIND == 'mlb_market_long' && env.COLLESPO_MARKET_LONG_PUBLISH == 'true'))
         env:
           VIDEO_DAY: ${{ steps.material.outputs.key }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -135,7 +143,7 @@ jobs:
             --kind "$KIND" --sport "$SPORT" --video-date "$VIDEO_DAY" --thumbnail "$p/thumb.png" --privacy public --publish-at 20:30
           python scripts/verify_published.py --kind "$KIND" --video-date "$VIDEO_DAY" --hold-record "$p/sanity_hold.json"
       - name: 公開台帳を保存
-        if: always() && steps.publish.outcome != 'skipped' && steps.publish.outcome != ''
+        if: always() && steps.publish.outcome != 'skipped' && steps.publish.outcome != '' && (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
         run: bash scripts/commit_data.sh "scheduled long ${{ github.run_id }}" data/published_videos.json data/scheduled_long_published.json data/playlists.json
       - name: Keep unsaved data records
         if: always() && hashFiles('build/data-save-recovery/**/FAILED') != ''
@@ -157,6 +165,16 @@ jobs:
             !build/**/portrait/**
           retention-days: 3
           if-no-files-found: ignore
+      - name: Preserve inherited sample-only marker
+        if: always() && steps.sample_source.outputs.allowed == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-inherited-${{ github.job }}
+          path: |
+            build/sample_only.json
+            !build/**/portrait/**
+          if-no-files-found: error
+          retention-days: 3
       - name: Save sanity gate records
         if: always()
         uses: actions/upload-artifact@v4
