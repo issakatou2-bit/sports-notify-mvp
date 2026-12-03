@@ -124,6 +124,17 @@ class Angles(unittest.TestCase):
         bad=copy.deepcopy(m);bad['players'][0]['goals']=2
         self.assertEqual(a.ledger_rows(dict(games=[m,bad]),game(),NOW),[])
 
+    def test_unregistered_opponent_is_not_written_in_latin_letters(self):
+        # 12/1「伊藤洋輝のバイエルン対Hertha Berlin」：表にない杯戦の相手を英字のまま題にしない。
+        g=game(); g.update(away_team_name='Unregistered Cup Club', league='DFBポカール', phase='knockout')
+        title=a.headline(g,NOW)
+        self.assertNotIn('Unregistered',title)
+        self.assertTrue(title.endswith('DFBポカールの決勝トーナメント'),title)
+        g['phase']='league'
+        self.assertTrue(a.headline(g,NOW).endswith('DFBポカールの試合'))
+        g=game(); g.update(away_team_name='Hertha BSC')
+        self.assertIn('ヘルタ',a.headline(g,NOW))
+
     def test_previous_season_and_empty_fallback(self):
         g=game(); g['reasons']=[dict(tag='quality',text='レアル・ソシエダ（昨季ラ・リーガ5位）とレアル・マドリード（昨季ラ・リーガ2位）')]
         self.assertTrue(any(r['kind']=='previous_season' for r in self.attached(g)['games'][0]['preview_angles']))

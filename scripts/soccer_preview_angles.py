@@ -1,4 +1,5 @@
 """予告の角度。保存した根拠から再計算し、欠測・別大会・未来の結果を使わない。"""
+import re
 import copy
 import json
 from pathlib import Path
@@ -277,6 +278,9 @@ def headline(game, generated):
         short = soccer_title_v2.player_name(who) if who else ''
         subject = (short+('の' if short == who else '') if who else '')+soccer_title_v2.club_name(game[side+'_team_name'])
         opponent = soccer_title_v2.club_name(game[other+'_team_name'])
+    if clubs.lookup(game[other+'_team_name']) is None and not re.search(r'[ぁ-んァ-ヶ一-龯]', opponent):
+        # 名前の表にない相手（杯戦の下部のクラブなど）を英字のまま題に出さない（12/1「Hertha Berlin」）。
+        return subject+' '+game['league']+('の決勝トーナメント' if game.get('phase') == 'knockout' else 'の試合')
     rows = chosen(game, generated)
     if not rows:
         return subject+'が'+opponent+'と対戦'

@@ -72,7 +72,10 @@ jobs:
           if [ -n "$KIND" ]; then ARGS+=(--kind "$KIND"); fi
           if [ -n "$TOPIC" ]; then ARGS+=(--topic "$TOPIC"); fi
           if [ -n "$TITLE" ]; then
-            case "$TOPIC" in *,*|"") echo "title は topic を1つ指定したときだけ使えます"; exit 1;; esac
+            # asset は topic を1つ、それ以外は kind を指定したときだけ（その日のその種類に付ける）。
+            if [ -z "$KIND" ] || [ "$KIND" = "asset" ]; then
+              case "$TOPIC" in *,*|"") echo "title は asset なら topic を1つ、ほかは kind を指定したときだけ使えます"; exit 1;; esac
+            fi
             ARGS+=(--title "$TITLE")
           fi
           if [ "$ONLY_TEAM_CITY" = "true" ]; then ARGS+=(--only-team-city); fi

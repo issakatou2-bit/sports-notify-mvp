@@ -29,12 +29,12 @@ class Readings(unittest.TestCase):
             self.assertNotIn('、',reading,name)
         self.assertEqual(guard.apply('森保一監督は話しました。'),'モリヤスハジメ監督は話しました。')
 
-    def test_all_roster_players_and_96_clubs_registered(self):
+    def test_all_roster_players_and_97_clubs_registered(self):
         for p in ne.JP_PLAYERS_SOCCER+ne.JP_PLAYERS_MLB:
             self.assertTrue(guard.player_reading(p['name_jp']),p['name_jp'])
             self.assertTrue(guard.player_reading(p['name_en']),p['name_en'])
         table=json.loads((ROOT/'data/club_display_names.json').read_text(encoding='utf8'))
-        self.assertEqual(len(table['clubs']),96)
+        self.assertEqual(len(table['clubs']),97)
         for c in table['clubs']:
             self.assertTrue(c['reading'],c['id'])
             self.assertEqual(clubs.lookup(c['id'])['id'],c['id'])
