@@ -209,7 +209,7 @@ def test_market_week_highlight_compares_per_year_without_large_contracts():
     assert_flow(doc)
     assert not shorts.check(doc)
     text = ''.join(s['text'] for s in doc['segments'])
-    assert '鈴木誠也は報道の段階' in text and '差は500万ドル' in text
+    assert '正式発表はまだ' not in text and '差は500万ドル' in text  # 12/1（現地）に正式発表
     assert long.contract_terms(dict(items=[dict(rows=[['球団', 'X'], ['契約', '5年 総額1億1000万ドル']])])) == \
         dict(years=5, total=11000, team='X')
     assert long.contract_terms(dict(items=[dict(rows=[['契約', '未定']])])) is None
