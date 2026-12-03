@@ -87,4 +87,13 @@ _senga_p = {"player": {"fullName": "Kodai Senga"}, "stat": {"gamesPlayed": 31, "
 _lines = st.jp_lines([_senga_h], [_senga_p], {"Kodai Senga": "千賀滉大"})
 check("打席のない投手は投球の成績", "防御率" in _lines[0]["line"] and "打率" not in _lines[0]["line"], True)
 
+# FAで名簿から外れた日本人選手の、同じ年のまとめは残す（12/2 鈴木・今永・西田が消えた）
+_kept = st.keep_departed(
+    [{"key": "season_player_1", "jp": "鈴木誠也", "label": "鈴木誠也の2026年シーズン"},
+     {"key": "season_player_2", "jp": "旧選手", "label": "旧選手の2025年シーズン"},
+     {"key": "season_team_112", "label": "カブスの2026年シーズン"}],
+    [{"key": "season_player_3", "jp": "大谷翔平", "label": "大谷翔平の2026年シーズン"}])
+check("名簿を離れた同じ年の日本人選手だけ残す", [t["key"] for t in _kept],
+      ["season_player_3", "season_player_1"])
+
 sys.exit(done())

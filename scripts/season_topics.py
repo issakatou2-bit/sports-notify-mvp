@@ -30,6 +30,7 @@
 import argparse
 import json
 import pathlib
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -528,6 +529,25 @@ def saved_insights(root=None):
             + season_stock.player_insights(season_stock.read(root / 'data/jp_player_logs_2026.json')))
 
 
+def keep_departed(saved: list, topics: list) -> list:
+    """FAなどで球団の名簿から外れた日本人選手の、同じ年のまとめを残す。
+
+    12/2 の更新で鈴木誠也・今永昇太・西田陸浮のまとめが消え、移籍の材料の
+    照合と比べの在庫が止まった。終わった年の成績は名簿を離れても変わらない。
+    """
+    keys = {t.get("key") for t in topics}
+    years = {m.group(1) for t in topics if str(t.get("key", "")).startswith("season_player_")
+             for m in [re.search(r"(\d{4})年", t.get("label", ""))] if m}
+    kept = []
+    for t in saved:
+        key = str(t.get("key", ""))
+        m = re.search(r"(\d{4})年", t.get("label", ""))
+        if (key.startswith("season_player_") and key not in keys and t.get("jp")
+                and m and (not years or m.group(1) in years)):
+            kept.append(t)
+    return topics + kept
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--postseason", default="data/postseason.json")
@@ -549,6 +569,12 @@ def main() -> int:
         print(f"[info] ポストシーズンの材料を読めません({e})")
         return 0
     topics = build(ps, args.only)
+    if not args.only:
+        try:
+            saved = json.loads(pathlib.Path(args.out).read_text(encoding="utf-8")).get("topics") or []
+        except (OSError, json.JSONDecodeError):
+            saved = []
+        topics = keep_departed(saved, topics)
     pathlib.Path(args.out).write_text(json.dumps(
         {"updated_at": datetime.now(timezone.utc).isoformat(),
          "source": "MLB Stats API（レギュラーシーズン）",
