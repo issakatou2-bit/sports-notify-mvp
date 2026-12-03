@@ -1288,6 +1288,122 @@
         "来季のカブスは、見どころが変わるのだ。",
         "ええ。伊藤大海は日本ハムの6年間で、1000回以上を投げてきたわ。"
       ]
+    },
+    "lockout-posting": {
+      "checked_on": "2026-12-03",
+      "title": "大リーグのロックアウト 前回は99日 鈴木誠也の契約は明けて8日後 今回のポスティング3人は前に決着",
+      "readings": {
+        "鈴木誠也": "スズキセイヤ",
+        "佐藤輝明": "サトウテルアキ",
+        "平良海馬": "タイラカイマ",
+        "伊藤大海": "イトウヒロミ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2026/stats/idp1_f.html",
+        "https://npb.jp/bis/2026/stats/pit_p.html"
+      ],
+      "hook": {
+        "score": "鈴木誠也",
+        "result": "明けて8日後に契約",
+        "subject": "前回のロックアウト",
+        "big": "99",
+        "unit": "日",
+        "note": "2021〜22年"
+      },
+      "opening": "ロックアウト中の大リーグ、日本から移る選手が気になるのだ！",
+      "ending": [
+        "今回の選手たちは、間に合っていたのだ。",
+        "ええ。ロックアウトの間は、選手の取引が止まっているの。"
+      ],
+      "sub": "数字で読む",
+      "items": [
+        {
+          "ask": "ロックアウト中の大リーグ、日本から移る選手が気になるのだ！",
+          "text": "前回のロックアウトは2021年12月2日に始まって、2022年3月10日に終わったわ。99日続いたの。",
+          "head": "前回のロックアウト",
+          "rows": [
+            [
+              "始まり",
+              "2021年12月2日"
+            ],
+            [
+              "終わり",
+              "2022年3月10日"
+            ],
+            [
+              "日数",
+              "99日"
+            ]
+          ],
+          "big": {
+            "label": "前回の日数",
+            "value": "99",
+            "unit": "日"
+          },
+          "source_names": "MLB公式・CBS",
+          "sources": [
+            "https://www.mlb.com/twins/news/mlb-mlbpa-agree-to-cba",
+            "https://www.cbssports.com/mlb/news/mlb-lockout-ends-a-look-at-leagues-altered-calendar-with-full-162-game-schedule-set-despite-canceled-games",
+            "https://sports.yahoo.com/articles/mlb-sets-dec-1-deadline-154553795.html"
+          ]
+        },
+        {
+          "ask": "そのとき、日本から移る選手はどうなったのだ？",
+          "text": "日本からの交渉の期間が止められたの。鈴木誠也がカブスと契約したのは、明けて8日後の3月18日よ。",
+          "head": "2022年の鈴木誠也",
+          "rows": [
+            [
+              "交渉の期間",
+              "ロックアウト中は停止"
+            ],
+            [
+              "カブスと契約",
+              "2022年3月18日"
+            ],
+            [
+              "明けてから",
+              "8日後"
+            ]
+          ],
+          "big": {
+            "label": "明けてから",
+            "value": "8",
+            "unit": "日後"
+          },
+          "source_names": "MLB取引記録・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/transactions?playerId=673548&startDate=2022-03-01&endDate=2022-03-31",
+            "https://www.mlbtraderumors.com/2026/11/potential-lockout-will-not-pause-npb-negotiating-window.html",
+            "https://sports.yahoo.com/articles/mlb-sets-dec-1-deadline-154553795.html"
+          ]
+        },
+        {
+          "ask": "今回は、どう違うのだ？",
+          "text": "今回は交渉の期間を止めないと決まったの。ポスティングされた佐藤輝明・平良海馬・伊藤大海の3人は、どれもロックアウトの前に契約したわ。",
+          "head": "今回のポスティングの3人",
+          "rows": [
+            [
+              "佐藤輝明",
+              "カブス 11月25日"
+            ],
+            [
+              "平良海馬",
+              "ブルージェイズ 11月27日"
+            ],
+            [
+              "伊藤大海",
+              "カブス 12月1日"
+            ]
+          ],
+          "source_names": "MLB取引記録・MLBTR（日付は現地）",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/transactions?teamId=112&startDate=2026-11-20&endDate=2026-12-02",
+            "https://statsapi.mlb.com/api/v1/transactions?teamId=141&startDate=2026-11-20&endDate=2026-12-02",
+            "https://www.mlbtraderumors.com/2026/11/potential-lockout-will-not-pause-npb-negotiating-window.html",
+            "https://sports.yahoo.com/articles/mlb-sets-dec-1-deadline-154553795.html"
+          ]
+        }
+      ]
     }
   }
 }
