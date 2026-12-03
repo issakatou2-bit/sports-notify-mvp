@@ -1168,6 +1168,126 @@
         "今度はカリフォルニアの球団なのだ。",
         "そうね。2人の日本人の右翼手、来季はどちらの数字が上か見ていきましょう。"
       ]
+    },
+    "itoh-cubs": {
+      "checked_on": "2026-12-03",
+      "title": "伊藤大海 カブスと1年契約 今季の防御率3.18 カブスの日本人選手は鈴木・今永から佐藤・伊藤へ",
+      "readings": {
+        "伊藤大海": "イトウヒロミ",
+        "伊藤": "イトウ",
+        "鈴木誠也": "スズキセイヤ",
+        "今永昇太": "イマナガショウタ",
+        "佐藤輝明": "サトウテルアキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2026/stats/idp1_f.html"
+      ],
+      "hook": {
+        "score": "伊藤大海",
+        "result": "カブスと契約",
+        "subject": "契約",
+        "big": "1",
+        "unit": "年",
+        "note": "2028年は球団に選択権"
+      },
+      "items": [
+        {
+          "ask": "伊藤大海、カブスに決まったのだ！",
+          "text": "カブスと1年契約を結んだわ。球団が12月1日（現地）に発表したの。2028年は、球団が残すかを選べる契約よ。",
+          "head": "カブスと契約",
+          "rows": [
+            [
+              "球団",
+              "カブス"
+            ],
+            [
+              "契約",
+              "1年（2028年は球団に選択権）"
+            ],
+            [
+              "発表",
+              "12月1日（現地）"
+            ]
+          ],
+          "big": {
+            "label": "契約",
+            "value": "1",
+            "unit": "年"
+          },
+          "source_names": "MLB取引記録・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/transactions?teamId=112&startDate=2026-11-25&endDate=2026-12-01",
+            "https://www.espn.com/mlb/story/_/id/50618251/cubs-agree-terms-japanese-pitcher-hiromi-itoh",
+            "https://www.mlbtraderumors.com/2026/12/cubs-to-sign-hiromi-itoh.html"
+          ]
+        },
+        {
+          "ask": "日本では、どんな投手だったのだ？",
+          "text": "今季は日本ハムで26試合に登板して10勝10敗、防御率3.18。172回2/3を投げて、159個の三振を奪ったわ。",
+          "head": "2026年の成績（日本ハム）",
+          "rows": [
+            [
+              "登板",
+              "26"
+            ],
+            [
+              "勝敗",
+              "10勝10敗"
+            ],
+            [
+              "投球回",
+              "172 2/3"
+            ],
+            [
+              "奪三振",
+              "159"
+            ]
+          ],
+          "big": {
+            "label": "防御率",
+            "value": "3.18",
+            "unit": ""
+          },
+          "source_names": "NPB公式・ESPN",
+          "sources": [
+            "https://npb.jp/bis/2026/stats/idp1_f.html",
+            "https://www.espn.com/mlb/story/_/id/50618251/cubs-agree-terms-japanese-pitcher-hiromi-itoh"
+          ]
+        },
+        {
+          "ask": "カブスの日本人選手、顔ぶれががらっと変わるのだ！",
+          "text": "鈴木誠也はパドレス、今永昇太はレンジャーズへ移ったわ。代わりに入ったのが、佐藤輝明と伊藤大海よ。どの契約も、ロックアウトが始まる前に決まったの。",
+          "head": "カブスの日本人選手",
+          "rows": [
+            [
+              "鈴木誠也",
+              "パドレスへ"
+            ],
+            [
+              "今永昇太",
+              "レンジャーズへ"
+            ],
+            [
+              "佐藤輝明",
+              "カブスに加入"
+            ],
+            [
+              "伊藤大海",
+              "カブスに加入"
+            ]
+          ],
+          "source_names": "MLB取引記録・CBS",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/transactions?teamId=112&startDate=2026-11-25&endDate=2026-12-01",
+            "https://statsapi.mlb.com/api/v1/transactions?playerId=673548&startDate=2026-12-01&endDate=2026-12-01",
+            "https://www.cbssports.com/mlb/news/mlb-lockout-owners-mlbpa-salary-cap/"
+          ]
+        }
+      ],
+      "ending": [
+        "来季のカブスは、見どころが変わるのだ。",
+        "ええ。伊藤大海は日本ハムの6年間で、1000回以上を投げてきたわ。"
+      ]
     }
   }
 }
