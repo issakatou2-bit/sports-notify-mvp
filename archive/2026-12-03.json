@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-03T09:54:01.467696+00:00",
+  "games": [
+    {
+      "game_id": "560662",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-73",
+      "away_team_id": "PL-63",
+      "home_team_name": "トッテナム",
+      "away_team_name": "フラム",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "フラム vs トッテナム",
+      "abbr_matchup": null,
+      "start_time_jst": "12/04 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 11,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "away_standing": {
+        "rank": 17,
+        "games_back": 6.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 19.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "トッテナムには高井幸大が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "トッテナム の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "トッテナム（昨季プレミアリーグ17位）とフラム（昨季プレミアリーグ11位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "昨季プレミアリーグで17位だったトッテナムと11位だったフラムが対戦する。現在トッテナムは【リーグ11位で首位と12勝ち点差】、フラムは17位で首位と19勝ち点差という状況の中での一戦である。両チームともシーズン序盤の12試合を消化した段階での対局となり、トッテナムが本拠地で迎える。高井幸大がトッテナムに所属する中での試合であり、順位を上げたいトッテナムがどのようなパフォーマンスを見せるかに注目したい。",
+      "notification_hook": "高井幸大のトッテナム、敵地フラムとの対戦で勝ち点を奪えるか"
+    }
+  ],
+  "schedule_date": "2026-12-03",
+  "ai_status": {
+    "targets": 1,
+    "succeeded": 1,
+    "cost_usd": 0.0038
+  }
+}
