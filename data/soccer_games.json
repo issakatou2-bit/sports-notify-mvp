@@ -34,9 +34,6 @@
       "home_has_jp": false,
       "away_has_jp": true,
       "season_players": [],
-      "preview_name_fallbacks": {
-        "home": "Real Jaen CF"
-      },
       "preview_out_names": [],
       "preview_rating": {
         "score": 39,
@@ -81,7 +78,7 @@
             "PD": {
               "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
               "slug": "esp.1",
-              "retrieved_at": "2026-12-03T10:01:51.510627+00:00",
+              "retrieved_at": "2026-12-03T14:29:22.081476+00:00",
               "payload": {
                 "uid": "s:600~l:740",
                 "id": "15",
@@ -4291,7 +4288,7 @@
             }
           }
         },
-        "evaluated_at": "2026-12-03T10:01:51.510627+00:00",
+        "evaluated_at": "2026-12-03T14:29:22.081476+00:00",
         "snapshot": {
           "source": [
             "ESPN"
@@ -4325,7 +4322,7 @@
           "score": 55,
           "text": "バレンシアはラ・リーガで勝点13です。",
           "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
-          "retrieved_at": "2026-12-03T10:01:51.510627+00:00",
+          "retrieved_at": "2026-12-03T14:29:22.081476+00:00",
           "values": {
             "competition": "PD",
             "side": "away",
@@ -4336,7 +4333,10 @@
             "tied": true
           }
         }
-      ]
+      ],
+      "preview_name_fallbacks": {
+        "home": "Real Jaen CF"
+      }
     },
     {
       "game_id": "espn-401912261",
@@ -4408,7 +4408,7 @@
             "SA": {
               "source": "https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings",
               "slug": "ita.1",
-              "retrieved_at": "2026-12-03T10:01:51.592642+00:00",
+              "retrieved_at": "2026-12-03T14:29:22.141727+00:00",
               "payload": {
                 "uid": "s:600~l:730",
                 "id": "12",
@@ -8621,7 +8621,7 @@
             }
           }
         },
-        "evaluated_at": "2026-12-03T10:01:51.592642+00:00",
+        "evaluated_at": "2026-12-03T14:29:22.141727+00:00",
         "snapshot": {
           "source": [
             "ESPN"
@@ -8655,7 +8655,7 @@
           "score": 55,
           "text": "サッスオーロはセリエAで勝点9です。",
           "source": "https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings",
-          "retrieved_at": "2026-12-03T10:01:51.592642+00:00",
+          "retrieved_at": "2026-12-03T14:29:22.141727+00:00",
           "values": {
             "competition": "SA",
             "side": "away",
@@ -8671,7 +8671,7 @@
           "score": 55,
           "text": "ユベントスはセリエAで現在7位、勝点21です。",
           "source": "https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings",
-          "retrieved_at": "2026-12-03T10:01:51.592642+00:00",
+          "retrieved_at": "2026-12-03T14:29:22.141727+00:00",
           "values": {
             "competition": "SA",
             "side": "home",
@@ -13021,7 +13021,7 @@
   ],
   "club_registration_check": {
     "days": 7,
-    "checked_at": "2026-12-03T19:01:51.016601+09:00",
+    "checked_at": "2026-12-03T23:29:21.665864+09:00",
     "missing": [
       {
         "club": "AFC Fylde",
@@ -13409,7 +13409,6 @@
         "reason": "クラブの表示名/読みが未登録"
       }
     ],
-    "source_errors": [],
     "rescued": [
       {
         "id": "espn-401936410",
@@ -13422,7 +13421,8 @@
         "selected": true,
         "outcome": "selected"
       }
-    ]
+    ],
+    "source_errors": []
   },
   "schedule_date": "2026-12-03",
   "preview_angles_version": 1
