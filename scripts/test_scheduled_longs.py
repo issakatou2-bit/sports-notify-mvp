@@ -194,3 +194,22 @@ if __name__ == '__main__':
     test_next_asset_selects_two_distinct_players(root)
     test_late_schedule_skips_instead_of_failing()
     print('7件すべて通過')
+
+
+def test_market_week_highlight_compares_per_year_without_large_contracts():
+    # 12/5 の週は今永・鈴木とも1億ドル超の一覧に無く、誘導ショートが0本だった。
+    day = date(2026, 12, 5)
+    ledger = {key: dict(video_id=key, privacy='public')
+              for key in ('followup-imanaga-rangers', 'followup-suzuki-padres')}
+    data = long.market_material(day, {}, ledger, {})
+    assert data['can_make']
+    highlight = next(h for h in long.highlights(data) if h['key'] == 'week-per-year')
+    assert '2200万ドル' in highlight['title'] and '1700万ドル' in highlight['title']
+    doc = long.highlight_narration(data, 'week-per-year', 'abcdefghijk')
+    assert_flow(doc)
+    assert not shorts.check(doc)
+    text = ''.join(s['text'] for s in doc['segments'])
+    assert '鈴木誠也は報道の段階' in text and '差は500万ドル' in text
+    assert long.contract_terms(dict(items=[dict(rows=[['球団', 'X'], ['契約', '5年 総額1億1000万ドル']])])) == \
+        dict(years=5, total=11000, team='X')
+    assert long.contract_terms(dict(items=[dict(rows=[['契約', '未定']])])) is None
