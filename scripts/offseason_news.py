@@ -26,8 +26,20 @@ OUTRO_TEXT = __import__('short_common').OUTRO_TEXT
 OUTRO_TEXTS = {text for pair in __import__('metan_tone').OUTROS for text in pair} | {OUTRO_TEXT, __import__('ui_tone').text(OUTRO_TEXT)}
 
 
+SPOKEN = (('記録されました', '記録されたわ'), ('結びました', '結んだわ'), ('載りました', '載ったわ'),
+          ('宣言しました', '宣言したわ'), ('受賞しました', '受賞したわ'))
+
+
+def spoken(text):
+    """読むのはめたん。取引記録の「〜ました」を口調の検査で止めない（12/4 本番が止まった）。
+    市場の回（offseason_market）も item_speech を通るので、ここでは決まり文句だけを直す。"""
+    for polite, plain in SPOKEN:
+        text = text.replace(polite, plain)
+    return text
+
+
 def item_speech(head, body):
-    return body.rstrip('。') + '。'
+    return spoken(body.rstrip('。') + '。')
 
 
 def get(path, **params):
@@ -142,9 +154,13 @@ def season_line(payload, season, person_id):
             patterns = (r'\d+', r'\d+\.\d{2}', r'\d+') if group == 'pitching' else (r'\d+', r'\d+', r'(?:0?\.\d{3}|1\.000)')
             if not all(re.fullmatch(p, v) for p, v in zip(patterns, values)) or int(values[0]) == 0:
                 continue
+            # 12/4 移った先の成績と取られないよう、1球団だけの年は球団名を添える（常識点検の指摘）。
+            team = (rows[0].get('team') or {}).get('id')
+            where = __import__('notability_engine').MLB_TEAM_NAME_JP.get(str(team), '') if team else ''
+            where = f'{where}で' if where else ''
             if group == 'pitching':
-                return f'{season}年は{values[0]}登板、防御率{values[1]}、{values[2]}奪三振'
-            return f'{season}年は{values[0]}試合、{values[1]}本塁打、打率{values[2]}'
+                return f'{season}年は{where}{values[0]}登板、防御率{values[1]}、{values[2]}奪三振'
+            return f'{season}年は{where}{values[0]}試合、{values[1]}本塁打、打率{values[2]}'
     return ''
 
 
@@ -252,7 +268,7 @@ def topic(kind, rows, day, season=2026):
     return dict(key=f'offseason_{kind}_{season}_{digest}', label=title, heading=title,
         kind_label='MLB', data_credit='MLB.com' if kind == 'schedule' else 'MLB Stats API',
         v3=dict(source='出典: MLB.com / 日付は米東部' if kind == 'schedule' else '出典: MLB公式 / 受賞・取引記録'),
-        hook=title, intro=intro, intro_as_is=True, style='v3',
+        hook=title, intro=__import__('metan_tone').fix(intro), intro_as_is=True, style='v3',
         source='MLB公式｜日付は米東部' if kind == 'schedule' else 'MLB公式 / 受賞・取引記録', source_url=rows[0]['source'],
         items=[(r['head'], r['body']) for r in rows],
         offseason=dict(kind=kind, day=str(day), season=season, events=rows))
