@@ -34,7 +34,7 @@ def topic(rows, day, season, state=None, episode=None):
     spec['offseason']['series_number'] = n
     spec['offseason']['series_title'] = TITLE
     # 材料に応じた結論を冒頭へ。本文は既存の公式照合をそのまま通す。
-    spec['intro'] = f'{heading}です。{"・".join(names)}の{"と".join(actions)}がMLB公式に記録されました。'
+    spec['intro'] = f'{heading}よ。{"・".join(names)}の{"と".join(actions)}がMLB公式に記録されたわ。'
     return spec
 
 
