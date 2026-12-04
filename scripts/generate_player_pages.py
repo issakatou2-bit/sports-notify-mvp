@@ -256,6 +256,7 @@ def render_index(by_player: dict) -> str:
             f'<span class="sub">{html.escape(sub)}</span></li>'
         )
     body.append("</ul>")
+    body.append('<p class="lead"><a href="../topics/">MLBの話題を数字で読む →</a></p>')
     body.append("</body></html>")
     return "\n".join(body)
 

@@ -243,6 +243,11 @@ jobs:
             --archive-dir archive \
             --out-dir public/players
 
+      # 話題ショートの材料から「疑問に答えるページ」（12/4〜）。sitemap より前に作る。
+      - name: Generate topic pages
+        continue-on-error: true
+        run: python scripts/generate_topic_pages.py --out-dir public/topics
+
       # アーカイブを「日付ごとの静的HTML」として生成する。
       # public/ に出力することで、蓄積したデータが公開サイトから
       # 日付ごとの独立したURLで読める状態になる。
