@@ -62,6 +62,15 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python scripts/fetch_analytics.py --days 28
 
+      # 動画ごとの表示回数とクリック率（Reporting API、12/4〜）。Analytics API では動画ごとのクリック率が取れない。
+      - name: Fetch impressions and click-through
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/youtube_reach.py --out data/reach.json
+
       # 上が落ちても回は緑になる。だから落ちたことを別に見張る。
       #
       # 実際 data/analytics.json は8/19の1回きりで、そのあと2日ぶん
@@ -143,7 +152,7 @@ jobs:
       - name: Commit the numbers
         if: always()
         run: |
-          bash scripts/commit_data.sh             "analytics: ${{ github.run_id }}"             data/analytics.json data/published_videos.json data/early_views.json
+          bash scripts/commit_data.sh             "analytics: ${{ github.run_id }}"             data/analytics.json data/published_videos.json data/early_views.json data/reach.json
 
       - name: Keep unsaved data records
         if: always() && hashFiles('build/data-save-recovery/**/FAILED') != ''
