@@ -653,6 +653,13 @@ def render_sitemap(entries: list, site_root: pathlib.Path = None) -> str:
         for f in sorted(players_dir.glob("*.html")):
             if f.name != "index.html":
                 urls.append((f"{SITE_URL}players/{f.name}", None))
+    # 話題のページ（generate_topic_pages.py、12/4〜）。公開済みの回だけが public/topics にある。
+    topics_dir = (site_root or pathlib.Path("public")) / "topics"
+    if (topics_dir / "index.html").exists():
+        urls.append((f"{SITE_URL}topics/", None))
+        for f in sorted(topics_dir.glob("*.html")):
+            if f.name != "index.html":
+                urls.append((f"{SITE_URL}topics/{f.name}", None))
     urls += [(f"{SITE_URL}archive/{d}.html", None) for d, _ in entries]
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
