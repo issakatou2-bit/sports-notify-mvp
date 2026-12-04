@@ -202,5 +202,274 @@
       "reason": "日本人選手を当日の登録名簿で照合できず"
     }
   ],
+  "preview_expectation_results": {},
+  "preview_next_fixtures": [
+    {
+      "home": "Deportivo Alavés",
+      "away": "RCD Espanyol de Barcelona",
+      "start_utc": "2026-12-04T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Racing Club de Santander",
+      "away": "RC Deportivo La Coruña",
+      "start_utc": "2026-12-05T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Levante UD",
+      "start_utc": "2026-12-05T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Villarreal CF",
+      "away": "Real Sociedad de Fútbol",
+      "start_utc": "2026-12-05T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "FC Barcelona",
+      "away": "RC Celta de Vigo",
+      "start_utc": "2026-12-05T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "CA Osasuna",
+      "away": "Elche CF",
+      "start_utc": "2026-12-06T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Athletic Club",
+      "away": "Real Madrid CF",
+      "start_utc": "2026-12-06T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Getafe CF",
+      "away": "Valencia CF",
+      "start_utc": "2026-12-06T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Club Atlético de Madrid",
+      "away": "Real Betis Balompié",
+      "start_utc": "2026-12-06T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Sevilla FC",
+      "away": "Málaga CF",
+      "start_utc": "2026-12-07T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Athletic Club",
+      "start_utc": "2026-12-09T19:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "start_utc": "2026-12-11T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Levante UD",
+      "away": "Deportivo Alavés",
+      "start_utc": "2026-12-12T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Villarreal CF",
+      "away": "Rayo Vallecano de Madrid",
+      "start_utc": "2026-12-12T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "start_utc": "2026-12-12T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "start_utc": "2026-12-12T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Club Atlético de Madrid",
+      "away": "Valencia CF",
+      "start_utc": "2026-12-13T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "RC Deportivo La Coruña",
+      "away": "Athletic Club",
+      "start_utc": "2026-12-13T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Sociedad de Fútbol",
+      "away": "Getafe CF",
+      "start_utc": "2026-12-13T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Madrid CF",
+      "away": "CA Osasuna",
+      "start_utc": "2026-12-13T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "start_utc": "2026-12-14T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    }
+  ],
+  "preview_followup": {
+    "day": "2026-12-02",
+    "video_id": "Rldw0SocjjY",
+    "games": [
+      {
+        "event_id": "401882698",
+        "forecast": {
+          "game_id": "564855",
+          "espn_event_id": "401882698",
+          "league": "ラ・リーガ",
+          "competition_code": "PD",
+          "home": "レアル・ソシエダ",
+          "away": "レアル・マドリード",
+          "start_utc": "2026-12-03T03:00:00+09:00",
+          "reasons": [
+            {
+              "kind": "points",
+              "score": 100,
+              "text": "ラ・リーガではレアル・ソシエダは勝点22、レアル・マドリードは3位で勝点33で、両チームの勝点差は11です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+              "retrieved_at": "2026-12-02T10:02:32.131940+00:00",
+              "values": {
+                "competition": "PD",
+                "gap": 11,
+                "rows": {
+                  "home": {
+                    "team_id": "89",
+                    "rank": 6,
+                    "points": 22,
+                    "played": 14,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "86",
+                    "rank": 3,
+                    "points": 33,
+                    "played": 14,
+                    "tied": false
+                  }
+                },
+                "league": "ラ・リーガ"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "レアル・ソシエダはラ・リーガの直近5試合で2勝0分3敗です。",
+              "source": "https://api.football-data.org/v4/competitions/PD/matches",
+              "retrieved_at": "2026-12-02T10:02:18.691349+00:00",
+              "values": {
+                "side": "home",
+                "form": [
+                  "L",
+                  "L",
+                  "W",
+                  "L",
+                  "W"
+                ],
+                "match_ids": [
+                  564764,
+                  564750,
+                  564743,
+                  564729,
+                  564726
+                ]
+              }
+            },
+            {
+              "kind": "h2h",
+              "score": 80,
+              "text": "前回の対戦は2026年8月26日のレアル・マドリード対レアル・ソシエダで4対1でした。",
+              "source": "https://api.football-data.org/v4/matches/564855/head2head",
+              "retrieved_at": "2026-12-02T10:02:31.865186+00:00",
+              "values": {
+                "match_id": 564631,
+                "score": {
+                  "home": 4,
+                  "away": 1
+                }
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月3日3時、レアル・ソシエダ対レアル・マドリード。",
+          "standings": {
+            "home": {
+              "team_id": "89",
+              "rank": 6,
+              "points": 22,
+              "played": 14,
+              "tied": true,
+              "as_of": "2026-12-02T09:53:49.271521+00:00",
+              "competition": "PD",
+              "season": null
+            },
+            "away": {
+              "team_id": "86",
+              "rank": 3,
+              "points": 33,
+              "played": 14,
+              "tied": false,
+              "as_of": "2026-12-02T09:53:49.271521+00:00",
+              "competition": "PD",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": {
+          "home": "Villarreal CF",
+          "away": "Real Sociedad de Fútbol",
+          "start_utc": "2026-12-05T17:30:00Z",
+          "source": "https://api.football-data.org/v4/competitions/PD/matches",
+          "competition": "PD"
+        }
+      }
+    ]
+  },
   "short_content_version": "1108"
 }
