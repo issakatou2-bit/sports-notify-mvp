@@ -790,9 +790,11 @@ def reconcile():
             continue
         # Buffer が error と返して2日たったものは、もう出ない。毎回の実行を赤くし続けると、
         # 新しい失敗が見えなくなる（10/7 の Instagram 1件で 10/8〜10/10 の実行がすべて赤だった）。
-        if row.get('state') == 'error' and key[:10] < (datetime.now(JST) - timedelta(days=2)).date().isoformat():
+        # 12/4 rejected（11/8 の6件）は手動のやり直し（RETRY_REJECTED）用に7日まで残し、その後は打ち切る。
+        days = {'error': 2, 'rejected': 7}.get(row.get('state'))
+        if days and key[:10] < (datetime.now(JST) - timedelta(days=days)).date().isoformat():
             ledger.set(key, {**row, 'state': 'gave_up', 'checked_at': datetime.now(timezone.utc).isoformat()})
-            print('::warning::Buffer が失敗のまま2日たったので打ち切ります: ' + key)
+            print(f'::warning::Buffer が失敗のまま{days}日たったので打ち切ります: ' + key)
             continue
         (settling if still_settling(row) else unresolved).append(key)
     if settling:
