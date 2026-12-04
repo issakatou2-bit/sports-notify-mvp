@@ -204,6 +204,21 @@ class JapaneseMaterialDate(unittest.TestCase):
             buffer_daily.reconcile()
         self.assertEqual(ledger.data['deliveries'][key]['state'], 'gave_up')
 
+    def test_buffer_rejected_is_kept_seven_days_then_given_up(self):
+        # 12/4 11/8 の rejected 6件が残り続け、毎回の実行が赤になっていた。
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return datetime(2026, 11, 13, 8, tzinfo=JST).astimezone(tz)
+        recent, old = '2026-11-08:soccer_national:tiktok', '2026-11-05:soccer_national:tiktok'
+        ledger = buffer_daily.Ledger.__new__(buffer_daily.Ledger)
+        ledger.data = dict(deliveries={k: dict(state='rejected', post_id='example', text='example') for k in (recent, old)})
+        ledger.set = lambda k, v: ledger.data['deliveries'].__setitem__(k, v)
+        with patch.object(buffer_daily, 'Ledger', return_value=ledger), patch.object(buffer_daily, 'datetime', Clock),                 patch.object(buffer_daily, 'recent_posts', return_value=[]), self.assertRaises(SystemExit):
+            buffer_daily.reconcile()
+        self.assertEqual(ledger.data['deliveries'][old]['state'], 'gave_up')
+        self.assertEqual(ledger.data['deliveries'][recent]['state'], 'rejected')
+
 
 if __name__ == '__main__':
     unittest.main(argv=[sys.argv[0]])
