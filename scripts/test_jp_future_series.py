@@ -27,6 +27,11 @@ class FutureTest(unittest.TestCase):
         jp,kana=series.targets();kana.pop(rows[0]['raw']['person']['fullName'])
         with patch.object(series,'targets',return_value=(jp,kana)),self.assertRaises(ValueError):
             series.topic(rows,date(2025,12,21),2025,{})
+    def test_every_target_has_a_name(self):
+        # 12/4 菊池・吉田・今井・佐々木・千賀・西田が辞書に無く、15時の回が落ちた。
+        jp,kana=series.targets()
+        self.assertEqual([n for n in jp if not kana.get(n)],[])
+        self.assertEqual(kana['Roki Sasaki'],'佐々木朗希')
     def test_posting_requires_explicit_official_record(self):
         row=dict(id=1, date='2025-12-21', typeCode='unknown',
                  person={'id':808959,'fullName':'Munetaka Murakami'},

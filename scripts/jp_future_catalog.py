@@ -16,7 +16,9 @@ def targets(root=Path('data')):
         if not kana.get(row['name_en']):
             raise ValueError('連載対象の名前がplayer_kanaにありません')
         result[row['name_en']] = kana[row['name_en']]
-    return result, kana
+    # 12/4 今季の話題にいる日本人選手（菊池・吉田・今井・佐々木・千賀・西田）が辞書に無く、連載が落ちた。
+    # 話題の表の日本語名で補う（辞書に名前があればそちらを優先）。
+    return result, {**{en: name for en, name in result.items()}, **{k: v for k, v in kana.items() if v}}
 
 
 def number(state):
