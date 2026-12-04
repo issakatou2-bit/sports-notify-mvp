@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T09:52:40.694547+00:00",
-  "date": "2026-12-02",
+  "updated_at": "2026-12-03T14:29:39.180320+00:00",
+  "date": "2026-12-03",
   "season": "2026",
   "phase": "postseason",
   "series": [
@@ -83,6 +83,7 @@
           "wins": 2,
           "players": [
             "ダルビッシュ有",
+            "鈴木誠也",
             "松井裕樹"
           ]
         },
@@ -233,6 +234,7 @@
           "wins": 1,
           "players": [
             "ダルビッシュ有",
+            "鈴木誠也",
             "松井裕樹"
           ]
         }
@@ -300,7 +302,7 @@
   "final_day": [],
   "headline": "ポストシーズン進出争い",
   "changes": [],
-  "prev_date": "2026-12-01",
+  "prev_date": "2026-12-02",
   "japanese": [
     {
       "team_id": 119,
@@ -350,6 +352,7 @@
       "clinched": true,
       "players": [
         "ダルビッシュ有",
+        "鈴木誠也",
         "松井裕樹"
       ]
     },
@@ -386,6 +389,22 @@
       ]
     },
     {
+      "team_id": 140,
+      "team": "レンジャーズ",
+      "league": 103,
+      "league_jp": "ア・リーグ",
+      "seed": null,
+      "route": "追う",
+      "w": 80,
+      "l": 82,
+      "magic": null,
+      "wc_gb": "4.0",
+      "clinched": false,
+      "players": [
+        "今永昇太"
+      ]
+    },
+    {
       "team_id": 141,
       "team": "ブルージェイズ",
       "league": 103,
@@ -415,6 +434,22 @@
       "clinched": false,
       "players": [
         "ヌートバー"
+      ]
+    },
+    {
+      "team_id": 115,
+      "team": "ロッキーズ",
+      "league": 104,
+      "league_jp": "ナ・リーグ",
+      "seed": null,
+      "route": "圏外",
+      "w": 58,
+      "l": 104,
+      "magic": null,
+      "wc_gb": "30.0",
+      "clinched": false,
+      "players": [
+        "西田陸浮"
       ]
     },
     {
@@ -2336,7 +2371,7 @@
   },
   "editorial": {
     "version": 1,
-    "date_jst": "2026-12-02",
+    "date_jst": "2026-12-03",
     "retrieved_at": "2026-10-29T07:22:54.408150+00:00",
     "stage": "offseason",
     "source_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2026&startDate=2026-09-15&endDate=2026-11-10&gameType=F,D,L,W&hydrate=team,probablePitcher",
