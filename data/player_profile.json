@@ -1,113 +1,87 @@
 {
-  "generated_at": "2026-12-04T06:00:57.487973+00:00",
-  "date_jst": "2026-12-04",
-  "name": "吉田正尚",
-  "player_id": "807799",
-  "team": "レッドソックス",
+  "generated_at": "2026-12-04T20:19:34.030129+00:00",
+  "date_jst": "2026-12-05",
+  "name": "岡本和真",
+  "player_id": "672960",
+  "team": "ブルージェイズ",
   "group": "hitting",
   "why": "順番",
   "headline": "",
   "score": null,
   "bio": {
-    "name_en": "Masataka Yoshida",
-    "age": 33,
-    "birth_city": "Fukui",
+    "name_en": "Kazuma Okamoto",
+    "age": 30,
+    "birth_city": "Gojo",
     "birth_state": null,
     "birth_country": "Japan",
-    "birth_date": "1993-07-15",
-    "debut": "2023-03-30",
+    "birth_date": "1996-06-30",
+    "debut": "2026-03-27",
     "draft_year": null,
-    "bats": "Left",
+    "bats": "Right",
     "throws": "Right",
     "number": "7",
-    "position": "Designated Hitter",
+    "position": "Third Base",
     "nickname": null,
-    "height": "5' 8\"",
-    "weight": 192
+    "height": "6' 1\"",
+    "weight": 220
   },
   "teams": [
     {
-      "team": "レッドソックス",
-      "from": 2023,
+      "team": "ブルージェイズ",
+      "from": 2026,
       "to": 2026
     }
   ],
   "career": {
-    "games": 390,
-    "avg": ".280",
-    "hr": 34,
-    "rbi": 182,
-    "ops": ".759",
-    "sb": 15,
-    "hits": 383,
-    "wins": 12,
-    "losses": 4,
-    "era": "3.17",
-    "so": 198,
-    "ip": "190.0",
-    "whip": "1.22"
+    "games": 156,
+    "avg": ".232",
+    "hr": 33,
+    "rbi": 92,
+    "ops": ".762",
+    "sb": 1,
+    "hits": 132
   },
   "this_season": {
-    "games": 87,
-    "avg": ".274",
-    "hr": 5,
-    "rbi": 28,
-    "ops": ".746",
-    "sb": 2,
-    "hits": 72,
-    "wins": 5,
-    "losses": 1,
-    "era": "1.83",
-    "so": 68,
-    "ip": "64.0",
-    "whip": "1.14"
+    "games": 156,
+    "avg": ".232",
+    "hr": 33,
+    "rbi": 92,
+    "ops": ".762",
+    "sb": 1,
+    "hits": 132
   },
-  "last_season": {
-    "games": 55,
-    "avg": ".266",
-    "hr": 4,
-    "rbi": 26,
-    "ops": ".695",
-    "sb": 3,
-    "hits": 50,
-    "wins": 3,
-    "losses": 1,
-    "era": "3.98",
-    "so": 61,
-    "ip": "63.1",
-    "whip": "1.36"
-  },
+  "last_season": {},
   "recent": [
     {
-      "date": "2026-08-15",
-      "line": "2打数1安打",
-      "opponent": "Pittsburgh Pirates"
+      "date": "2026-09-27",
+      "line": "2打数0安打",
+      "opponent": "Cincinnati Reds"
     },
     {
-      "date": "2026-08-14",
-      "line": "5打数2安打 1打点",
-      "opponent": "Pittsburgh Pirates"
+      "date": "2026-09-26",
+      "line": "3打数0安打",
+      "opponent": "Cincinnati Reds"
     },
     {
-      "date": "2026-08-13",
-      "line": "3打数2安打 1打点",
-      "opponent": "Toronto Blue Jays"
+      "date": "2026-09-25",
+      "line": "3打数2安打 3打点",
+      "opponent": "Cincinnati Reds"
     },
     {
-      "date": "2026-08-12",
+      "date": "2026-09-23",
       "line": "4打数0安打",
-      "opponent": "Toronto Blue Jays"
+      "opponent": "Baltimore Orioles"
     },
     {
-      "date": "2026-08-11",
-      "line": "5打数1安打",
-      "opponent": "Toronto Blue Jays"
+      "date": "2026-09-23",
+      "line": "3打数0安打",
+      "opponent": "Baltimore Orioles"
     }
   ],
   "awards": [
     {
-      "season": "2023",
-      "name": "AL Player of the Week"
+      "season": "2026",
+      "name": "AL Rookie of the Month"
     }
   ],
   "quotes": []
