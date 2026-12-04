@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T09:53:52.190472+00:00",
+  "generated_at": "2026-12-04T20:20:41.725260+00:00",
   "games": [
     {
       "game_id": "565882",
@@ -22,22 +22,22 @@
       "jp_starters": [],
       "jp_players": [],
       "home_standing": {
-        "rank": 2,
-        "games_back": 0.3,
+        "rank": 1,
+        "games_back": 0.0,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 1.0
+        "points_back": 0.0
       },
       "away_standing": {
         "rank": 11,
-        "games_back": 3.7,
+        "games_back": 4.3,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 11.0
+        "points_back": 13.0
       },
       "home_probable": null,
       "away_probable": null,
@@ -68,8 +68,8 @@
         }
       ],
       "log_notes": [],
-      "ai_summary": "ブンデスリーガ11試合を終えた時点で、バイエルンはリーグ2位に位置し、【首位との勝ち点差は1】と上位争いの中心にいる。一方、パーダーボルンは11位で首位との差が11勝ち点と離れた位置にある。昨季ブンデスリーガで1位を獲得したバイエルンにとって、連勝や上位定着を目指す重要な試合となる。日本代表の伊藤洋輝がバイエルンに所属しており、その活躍がどうなるかが見どころである。",
-      "notification_hook": "伊藤洋輝のバイエルンが首位と勝ち点差1の激戦区で勝機を探る"
+      "ai_summary": "ブンデスリーガ首位のバイエルンが、11位のパーダーボルンを本拠地に迎える一戦である。【首位から勝ち点差13】のパーダーボルンにとっては、昨季1位のバイエルンとの対戦がどのような結果になるかが重要になる。バイエルンには日本代表の伊藤洋輝が所属しており、敵地での相手との対抗がどう展開するかに注目したい。",
+      "notification_hook": "伊藤洋輝のバイエルンが首位での戦い、11位パーダーボルンとの力の差は"
     },
     {
       "game_id": "559609",
@@ -93,12 +93,12 @@
       "jp_players": [],
       "home_standing": {
         "rank": 10,
-        "games_back": 4.0,
+        "games_back": 5.0,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 12.0
+        "points_back": 15.0
       },
       "away_standing": {
         "rank": 1,
@@ -133,8 +133,8 @@
         }
       ],
       "log_notes": [],
-      "ai_summary": "リーグ・アン首位のパリ・サンジェルマンが、10位のトゥールーズを敵地に訪れる一戦である。12試合を消化した現在、両チームの勝ち点差は【首位から12差】となっており、パリ・サンジェルマンはリーグの頂点に立つ。昨季もリーグ・アン1位で君臨したパリ・サンジェルマンが、今季も首位を維持できるか、あるいは昨季同様10位だったトゥールーズがどこまで食らいつけるか、両者の現在地を測る試合になる。ホームの利を生かしたトゥールーズの守備が、パリ・サンジェルマンの攻撃をどう機能させるかに注目したい。",
-      "notification_hook": "首位PSGが敵地トゥールーズに降臨、勝ち点差12の実力差は試合でどう映るか。"
+      "ai_summary": "リーグ・アン首位のパリ・サンジェルマンが、10位のトゥールーズを敵地に訪れる一戦である。13試合を終えた現在、首位のパリ・サンジェルマンと10位のトゥールーズの間には【勝ち点差15】という大きな開きが生まれている。昨季リーグ・アン1位のパリ・サンジェルマンが今季も首位を守り続ける一方で、昨季同じく10位だったトゥールーズがどこまで追い上げられるかが焦点となる。攻撃の質で優る訪問側と、ホームの利を生かしたトゥールーズの守備がどう機能するかに注目したい。",
+      "notification_hook": "首位PSGが敵地で勝ち点差15のトゥールーズとの直接対話に挑む。"
     },
     {
       "game_id": "558502",
@@ -157,22 +157,22 @@
       "jp_starters": [],
       "jp_players": [],
       "home_standing": {
-        "rank": 9,
-        "games_back": 5.3,
+        "rank": 8,
+        "games_back": 5.0,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 16.0
+        "points_back": 15.0
       },
       "away_standing": {
         "rank": 2,
-        "games_back": 0.7,
+        "games_back": 0.3,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 2.0
+        "points_back": 1.0
       },
       "home_probable": null,
       "away_probable": null,
@@ -182,7 +182,7 @@
       "venue_runs_note": null,
       "home_has_jp": false,
       "away_has_jp": false,
-      "score": 1,
+      "score": 2,
       "game_type": "R",
       "is_notable": true,
       "reasons": [
@@ -190,11 +190,16 @@
           "tag": "quality",
           "text": "ボローニャ（昨季セリエA8位）とローマ（昨季セリエA3位）の対戦",
           "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ボローニャ8位 と ローマ2位",
+          "weight": 1
         }
       ],
       "log_notes": [],
-      "ai_summary": "【首位との勝ち点差2】で上位争いを繰り広げるローマが、敵地ボローニャを訪問する。昨季セリエA3位から今季2位へと順位を上げたローマに対し、昨季8位のボローニャは現在9位と、両チームの力関係の差が表れている。リーグ戦13試合を消化した現在の段階で、首位との勝ち点差がわずか2に迫るローマにとって、ここでの勝利がシーズン終盤に向けた流れを左右する可能性がある。ボローニャの守備陣がローマの攻撃をどこまで食い止められるかが見どころになる。",
-      "notification_hook": "首位と2点差のローマが敵地ボローニャへ。優勝争いはここからが勝負。"
+      "ai_summary": "セリエAの首位攻略を目指すローマが、敵地ボローニャを訪れる。現在【首位との勝ち点差1】で2位に位置するローマに対し、ボローニャは8位で勝ち点差15と中位に甘んじている。昨季セリエA3位のローマと昨季8位のボローニャの対戦となる本試合は、優勝争いを繰り広げるローマが、勝ち点を積み重ねられるかが焦点である。ボローニャの守備からいかにチャンスを作り出すのか、またボローニャの攻撃がローマの守備陣をどう揺さぶるのかに注目したい。",
+      "notification_hook": "首位との勝ち点差わずか1、ローマが敵地で優勝へ前進なるか"
     },
     {
       "game_id": "564770",
@@ -217,22 +222,22 @@
       "jp_starters": [],
       "jp_players": [],
       "home_standing": {
-        "rank": 9,
-        "games_back": 7.7,
+        "rank": 7,
+        "games_back": 7.3,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 23.0
+        "points_back": 22.0
       },
       "away_standing": {
         "rank": 11,
-        "games_back": 8.7,
+        "games_back": 8.3,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 26.0
+        "points_back": 25.0
       },
       "home_probable": null,
       "away_probable": null,
@@ -258,6 +263,6 @@
   "ai_status": {
     "targets": 3,
     "succeeded": 3,
-    "cost_usd": 0.01576
+    "cost_usd": 0.01523
   }
 }
