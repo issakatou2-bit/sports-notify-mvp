@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-03T14:30:26.502372+00:00",
+  "generated_at": "2026-12-04T09:53:52.190472+00:00",
   "games": [
     {
-      "game_id": "560662",
-      "league": "プレミアリーグ",
-      "home_team_id": "PL-73",
-      "away_team_id": "PL-63",
-      "home_team_name": "トッテナム",
-      "away_team_name": "フラム",
+      "game_id": "565882",
+      "league": "ブンデスリーガ",
+      "home_team_id": "BL1-5",
+      "away_team_id": "BL1-29",
+      "home_team_name": "バイエルン",
+      "away_team_name": "パーダーボルン",
       "home_abbr": null,
       "away_abbr": null,
       "home_color": null,
       "away_color": null,
-      "matchup": "フラム vs トッテナム",
+      "matchup": "パーダーボルン vs バイエルン",
       "abbr_matchup": null,
-      "start_time_jst": "12/04 05:00",
+      "start_time_jst": "12/05 04:30",
       "home_division": null,
       "away_division": null,
       "same_division": false,
@@ -22,7 +22,77 @@
       "jp_starters": [],
       "jp_players": [],
       "home_standing": {
+        "rank": 2,
+        "games_back": 0.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 1.0
+      },
+      "away_standing": {
         "rank": 11,
+        "games_back": 3.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 11.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 4,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "バイエルンには伊藤洋輝が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "バイエルン の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "バイエルン（昨季ブンデスリーガ1位）",
+          "weight": 2
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "ブンデスリーガ11試合を終えた時点で、バイエルンはリーグ2位に位置し、【首位との勝ち点差は1】と上位争いの中心にいる。一方、パーダーボルンは11位で首位との差が11勝ち点と離れた位置にある。昨季ブンデスリーガで1位を獲得したバイエルンにとって、連勝や上位定着を目指す重要な試合となる。日本代表の伊藤洋輝がバイエルンに所属しており、その活躍がどうなるかが見どころである。",
+      "notification_hook": "伊藤洋輝のバイエルンが首位と勝ち点差1の激戦区で勝機を探る"
+    },
+    {
+      "game_id": "559609",
+      "league": "リーグ・アン",
+      "home_team_id": "FL1-511",
+      "away_team_id": "FL1-524",
+      "home_team_name": "トゥールーズ",
+      "away_team_name": "パリ・サンジェルマン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "パリ・サンジェルマン vs トゥールーズ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/05 04:45",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 10,
         "games_back": 4.0,
         "streak": 0,
         "wins": 0,
@@ -31,13 +101,13 @@
         "points_back": 12.0
       },
       "away_standing": {
-        "rank": 17,
-        "games_back": 6.3,
+        "rank": 1,
+        "games_back": 0.0,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 19.0
+        "points_back": 0.0
       },
       "home_probable": null,
       "away_probable": null,
@@ -52,523 +122,142 @@
       "is_notable": true,
       "reasons": [
         {
-          "tag": "jp_team",
-          "text": "トッテナムには高井幸大が所属",
+          "tag": "quality",
+          "text": "パリ・サンジェルマン の試合",
           "weight": 1
         },
         {
           "tag": "quality",
-          "text": "トッテナム の試合",
+          "text": "トゥールーズ（昨季リーグ・アン10位）とパリ・サンジェルマン（昨季リーグ・アン1位）の対戦",
           "weight": 1
-        },
-        {
-          "tag": "quality",
-          "text": "トッテナム（昨季プレミアリーグ17位）とフラム（昨季プレミアリーグ11位）の対戦",
-          "weight": 0
         }
       ],
       "log_notes": [],
-      "ai_summary": "トッテナムはリーグ11位で首位との勝ち点差が12と、順位を上げることが求められる立場にある。一方のフラムは17位で首位との差が19と、より厳しい状況に置かれている。昨季プレミアリーグ17位だったトッテナムと昨季11位だったフラムが対戦するこの試合は、【両チームの現在地の変化】を映す一戦となる。また、トッテナムに所属する高井幸大の活動にも注目が集まる中、敵地を訪れるフラムがどのような戦いを見せるかが見どころである。",
-      "notification_hook": "高井幸大が迎える敵地の試合。17位フラムは11位トッテナムの本拠地でどう立ち向かうか。"
+      "ai_summary": "リーグ・アン首位のパリ・サンジェルマンが、10位のトゥールーズを敵地に訪れる一戦である。12試合を消化した現在、両チームの勝ち点差は【首位から12差】となっており、パリ・サンジェルマンはリーグの頂点に立つ。昨季もリーグ・アン1位で君臨したパリ・サンジェルマンが、今季も首位を維持できるか、あるいは昨季同様10位だったトゥールーズがどこまで食らいつけるか、両者の現在地を測る試合になる。ホームの利を生かしたトゥールーズの守備が、パリ・サンジェルマンの攻撃をどう機能させるかに注目したい。",
+      "notification_hook": "首位PSGが敵地トゥールーズに降臨、勝ち点差12の実力差は試合でどう映るか。"
+    },
+    {
+      "game_id": "558502",
+      "league": "セリエA",
+      "home_team_id": "SA-103",
+      "away_team_id": "SA-100",
+      "home_team_name": "ボローニャ",
+      "away_team_name": "ローマ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ローマ vs ボローニャ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/05 04:45",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 9,
+        "games_back": 5.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 16.0
+      },
+      "away_standing": {
+        "rank": 2,
+        "games_back": 0.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 2.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "ボローニャ（昨季セリエA8位）とローマ（昨季セリエA3位）の対戦",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "【首位との勝ち点差2】で上位争いを繰り広げるローマが、敵地ボローニャを訪問する。昨季セリエA3位から今季2位へと順位を上げたローマに対し、昨季8位のボローニャは現在9位と、両チームの力関係の差が表れている。リーグ戦13試合を消化した現在の段階で、首位との勝ち点差がわずか2に迫るローマにとって、ここでの勝利がシーズン終盤に向けた流れを左右する可能性がある。ボローニャの守備陣がローマの攻撃をどこまで食い止められるかが見どころになる。",
+      "notification_hook": "首位と2点差のローマが敵地ボローニャへ。優勝争いはここからが勝負。"
+    },
+    {
+      "game_id": "564770",
+      "league": "ラ・リーガ",
+      "home_team_id": "PD-263",
+      "away_team_id": "PD-80",
+      "home_team_name": "アラベス",
+      "away_team_name": "エスパニョール",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "エスパニョール vs アラベス",
+      "abbr_matchup": null,
+      "start_time_jst": "12/05 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 9,
+        "games_back": 7.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 23.0
+      },
+      "away_standing": {
+        "rank": 11,
+        "games_back": 8.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 26.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "アラベス（昨季ラ・リーガ14位）とエスパニョール（昨季ラ・リーガ11位）の対戦",
+          "weight": 0
+        }
+      ]
     }
   ],
+  "schedule_date": "2026-12-04",
   "ai_status": {
-    "targets": 1,
-    "succeeded": 1,
-    "cost_usd": 0.00386
-  },
-  "source_errors": [],
-  "fixture_coverage": [
-    {
-      "competition": "PL",
-      "status": "success",
-      "events": 11,
-      "label": "取得成功"
-    },
-    {
-      "competition": "PD",
-      "status": "success",
-      "events": 11,
-      "label": "取得成功"
-    },
-    {
-      "competition": "BL1",
-      "status": "success",
-      "events": 9,
-      "label": "取得成功"
-    },
-    {
-      "competition": "SA",
-      "status": "success",
-      "events": 10,
-      "label": "取得成功"
-    },
-    {
-      "competition": "FL1",
-      "status": "success",
-      "events": 9,
-      "label": "取得成功"
-    },
-    {
-      "competition": "CL",
-      "status": "success",
-      "events": 18,
-      "label": "取得成功"
-    },
-    {
-      "competition": "EL",
-      "status": "success",
-      "events": 18,
-      "label": "取得成功"
-    },
-    {
-      "competition": "UECL",
-      "status": "success",
-      "events": 18,
-      "label": "取得成功"
-    },
-    {
-      "competition": "FAC",
-      "status": "success",
-      "events": 20,
-      "label": "取得成功"
-    },
-    {
-      "competition": "EFL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CDR",
-      "status": "success",
-      "events": 6,
-      "label": "取得成功"
-    },
-    {
-      "competition": "DFB",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CI",
-      "status": "success",
-      "events": 1,
-      "label": "取得成功"
-    },
-    {
-      "competition": "CDF",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    }
-  ],
-  "club_registration_check": {
-    "days": 7,
-    "checked_at": "2026-12-03T23:29:21.665864+09:00",
-    "missing": [
-      {
-        "club": "AFC Fylde",
-        "game_ids": [
-          "espn-401933792"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Amorebieta",
-        "game_ids": [
-          "espn-401936418"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Atlético Paso",
-        "game_ids": [
-          "espn-401936409"
-        ],
-        "candidates": [
-          {
-            "id": "Club Atlético de Madrid",
-            "display": "アトレティコ・マドリード"
-          }
-        ]
-      },
-      {
-        "club": "Barnet",
-        "game_ids": [
-          "espn-401933815"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Barnsley",
-        "game_ids": [
-          "espn-401933800"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Barrow",
-        "game_ids": [
-          "espn-401933791"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Blackpool",
-        "game_ids": [
-          "espn-401933795"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Bradford City",
-        "game_ids": [
-          "espn-401933793"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Bristol Rovers",
-        "game_ids": [
-          "espn-401933802"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Burgos",
-        "game_ids": [
-          "espn-401936419"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Burton Albion",
-        "game_ids": [
-          "espn-401933796"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Carlisle United",
-        "game_ids": [
-          "espn-401933799"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Cheltenham Town",
-        "game_ids": [
-          "espn-401933817"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Chesterfield",
-        "game_ids": [
-          "espn-401933817"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Colchester United",
-        "game_ids": [
-          "espn-401933790"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Coria",
-        "game_ids": [
-          "espn-401936407"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Crewe Alexandra",
-        "game_ids": [
-          "espn-401933794"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Dover Athletic",
-        "game_ids": [
-          "espn-401933789"
-        ],
-        "candidates": [
-          {
-            "id": "Athletic Club",
-            "display": "アスレティック・ビルバオ"
-          }
-        ]
-      },
-      {
-        "club": "Exeter City",
-        "game_ids": [
-          "espn-401933816"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Grimsby Town",
-        "game_ids": [
-          "espn-401933797"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Guiseley",
-        "game_ids": [
-          "espn-401933801"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Kidderminster Harriers",
-        "game_ids": [
-          "espn-401933791"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Leicester City",
-        "game_ids": [
-          "espn-401933789"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Leyton Orient",
-        "game_ids": [
-          "espn-401933788"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Luton Town",
-        "game_ids": [
-          "espn-401933792"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Mansfield Town",
-        "game_ids": [
-          "espn-401933790"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Milton Keynes Dons",
-        "game_ids": [
-          "espn-401933818"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Newport County",
-        "game_ids": [
-          "espn-401933798"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Notts County",
-        "game_ids": [
-          "espn-401933801"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Oldham Athletic",
-        "game_ids": [
-          "espn-401933797"
-        ],
-        "candidates": [
-          {
-            "id": "Athletic Club",
-            "display": "アスレティック・ビルバオ"
-          }
-        ]
-      },
-      {
-        "club": "Plymouth Argyle",
-        "game_ids": [
-          "espn-401933794"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Plymouth Parkway",
-        "game_ids": [
-          "espn-401933815"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Port Vale",
-        "game_ids": [
-          "espn-401933788"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Reading",
-        "game_ids": [
-          "espn-401933819"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Real Jaen CF",
-        "game_ids": [
-          "espn-401936410"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Real Zaragoza",
-        "game_ids": [
-          "espn-401936419"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Real Ávila",
-        "game_ids": [
-          "espn-401936420"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Rochdale",
-        "game_ids": [
-          "espn-401933798"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Rotherham United",
-        "game_ids": [
-          "espn-401933802"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Salisbury FC",
-        "game_ids": [
-          "espn-401933795"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Shrewsbury Town",
-        "game_ids": [
-          "espn-401933796"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Stevenage",
-        "game_ids": [
-          "espn-401933816"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Stockport County",
-        "game_ids": [
-          "espn-401933819"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Wigan Athletic",
-        "game_ids": [
-          "espn-401933800"
-        ],
-        "candidates": [
-          {
-            "id": "Athletic Club",
-            "display": "アスレティック・ビルバオ"
-          }
-        ]
-      },
-      {
-        "club": "Wimborne Town",
-        "game_ids": [
-          "espn-401933793"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Wycombe Wanderers",
-        "game_ids": [
-          "espn-401933818"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "York City",
-        "game_ids": [
-          "espn-401933799"
-        ],
-        "candidates": []
-      }
-    ],
-    "source_errors": []
-  },
-  "source": "ESPN",
-  "preview_selection": {
-    "day": "2026-12-03",
-    "threshold": 30,
-    "max_games": 4,
-    "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
-    "selected_ids": [
-      "espn-401936410",
-      "espn-401912261"
-    ],
-    "count": 2,
-    "reason": "",
-    "rejected": [
-      {
-        "id": "espn-401936409",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401936420",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401936418",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401936407",
-        "reason": "クラブの表示名/読みが未登録"
-      },
-      {
-        "id": "espn-401936419",
-        "reason": "クラブの表示名/読みが未登録"
-      }
-    ],
-    "source_errors": [],
-    "rescued": [
-      {
-        "id": "espn-401936410",
-        "reason": "日本人所属クラブの相手を原語表示で救済",
-        "clubs": {
-          "home": "Real Jaen CF"
-        },
-        "speech": "未確認のクラブ名はホーム/アウェーのクラブと読み上げる",
-        "score": 39,
-        "selected": true,
-        "outcome": "selected"
-      }
-    ]
-  },
-  "schedule_date": "2026-12-03",
-  "preview_angles_version": 1
+    "targets": 3,
+    "succeeded": 3,
+    "cost_usd": 0.01576
+  }
 }
