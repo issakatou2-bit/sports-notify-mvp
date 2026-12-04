@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-sasaki-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-sasaki-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-sasaki-2026",
+      "service": "youtube",
+      "video_id": "Lnar4TBD-YA",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-04T09:03:26Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-04",
+      "run_at": "2026-12-04T08:42:36.869082+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "47298847430",
+      "attempt": "1",
+      "recorded_at": "2026-12-04T08:42:36.900172+00:00",
+      "fingerprint": "656a4f6e32ee22b91befa54a1d40e4f7c2166a260e2dad91fa6e58493e1c0b3d",
+      "event_id": "4c21ba540179a3f588cf542a9d86081d47f1ab981b6e9111debc5e91292bffbf"
+    }
+  ]
+}
