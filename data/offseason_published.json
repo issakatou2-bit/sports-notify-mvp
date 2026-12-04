@@ -90,7 +90,10 @@
     "market:taira-posting-open-20261104:reports:lockout",
     "transaction:947332",
     "transaction:947338",
-    "transaction:947387"
+    "transaction:947387",
+    "transaction:951467",
+    "transaction:951499",
+    "transaction:951537"
   ],
   "topics": {
     "offseason_schedule_2026_35b4bc2c79e5": {
@@ -172,6 +175,10 @@
     "offseason_market_2026_3f1df573c501": {
       "style": "v3",
       "series_number": 8
+    },
+    "offseason_transactions_2026_e06e18db1e8b": {
+      "style": "v3",
+      "series_number": 9
     }
   }
 }

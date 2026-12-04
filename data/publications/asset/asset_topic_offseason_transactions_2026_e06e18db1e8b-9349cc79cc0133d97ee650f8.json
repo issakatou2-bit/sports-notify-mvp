@@ -1,0 +1,49 @@
+{
+  "publication_id": "asset:topic:offseason_transactions_2026_e06e18db1e8b",
+  "domain": "asset",
+  "kind": "topic",
+  "key_parts": {
+    "topic": "offseason_transactions_2026_e06e18db1e8b"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_assets/assets/offseason_transactions_2026_e06e18db1e8b",
+      "service": "youtube",
+      "video_id": "c8TgQ2Xylas",
+      "state": "uploaded",
+      "scheduled_at": null,
+      "event_day": null,
+      "material_day": null,
+      "edition_day": null,
+      "run_at": "2026-12-04T08:37:27.360202+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "47298607193",
+      "attempt": "1",
+      "recorded_at": "2026-12-04T08:37:27.364720+00:00",
+      "fingerprint": "54efaacbd1a18b41f9fb54e695513bbd25ee8ab6132d3d342dc5cc35307ac458",
+      "event_id": "a6c3551da85c8397972b1c3fe2a6b38a64921f0344b7a2ebefb7345ff6cafb90"
+    },
+    {
+      "source": "published_videos/asset/offseason_transactions_2026_e06e18db1e8b",
+      "service": "youtube",
+      "video_id": "c8TgQ2Xylas",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-04T13:30:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-04",
+      "run_at": "2026-12-04T08:37:27.374725+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "47298607193",
+      "attempt": "1",
+      "recorded_at": "2026-12-04T08:37:27.396480+00:00",
+      "fingerprint": "2efed038ce3b65dc444d5e7e91b4b6bcdfcdc7069297881f3a6e823c5e8cc322",
+      "event_id": "4b04b3658cc89eebf19b9ea5128c40fc1dae6552cecb86f4c68d47c4649196f5"
+    }
+  ]
+}

@@ -2420,6 +2420,30 @@
       "duration_seconds": 23.9,
       "short_information_count": 3,
       "short_content_policy": "short-content-20261027-v1"
+    },
+    "offseason_transactions_2026_e06e18db1e8b": {
+      "video_id": "c8TgQ2Xylas",
+      "url": "https://youtu.be/c8TgQ2Xylas",
+      "privacy": "public",
+      "published_at": "2026-12-04T08:37:27.360202+00:00",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-04",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-05",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月5日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/5 19:30の欧州サッカー"
+      },
+      "duration_seconds": 38.21,
+      "short_information_count": 3,
+      "short_content_policy": "short-content-20261027-v1"
     }
   }
 }

@@ -23492,6 +23492,51 @@
       "short_information_count": 3,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "offseason_transactions_2026_e06e18db1e8b": {
+      "video_id": "c8TgQ2Xylas",
+      "url": "https://youtu.be/c8TgQ2Xylas",
+      "title": "【MLB】今永昇太・鈴木誠也・西田陸浮のFA契約とトレード｜日本人選手の来季 第9回 #Shorts",
+      "published_at": "2026-12-04T08:37:27.374725+00:00",
+      "publish_at": "2026-12-04T13:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-04",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-05",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月5日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/5 19:30の欧州サッカー"
+      },
+      "duration_seconds": 38.21,
+      "short_information_count": 3,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-04",
+        "kind": "asset:offseason",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 47,
+        "weekday": 4
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-04T17:35:11.161197+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_results": {
