@@ -1404,6 +1404,121 @@
           ]
         }
       ]
+    },
+    "sasaki-2026": {
+      "checked_on": "2026-12-04",
+      "title": "佐々木朗希の2026年 直球は平均約158キロに上がったのに被打率.321 スプリットは.167",
+      "readings": {
+        "佐々木朗希": "ササキロウキ",
+        "佐々木": "ササキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2024/stats/idp1_m.html"
+      ],
+      "hook": {
+        "score": "佐々木朗希",
+        "result": "直球の被打率は.321",
+        "subject": "2026年の直球",
+        "big": "158",
+        "unit": "キロ",
+        "note": "直球の平均球速（約）"
+      },
+      "opening": "佐々木朗希の直球は、どうだったのか気になるのだ！",
+      "ending": [
+        "直球とスプリットの差が、はっきり出たのだ。",
+        "ええ。来季は、直球をどう生かすかが見どころね。"
+      ],
+      "sub": "数字で読む",
+      "items": [
+        {
+          "ask": "佐々木朗希の直球は、どうだったのか気になるのだ！",
+          "text": "2026年の直球は平均約158キロで、前の年の約155キロより速くなったわ。それでも被打率は.321と打たれたの。",
+          "head": "2026年の直球",
+          "rows": [
+            [
+              "平均球速 2025年",
+              "約155キロ"
+            ],
+            [
+              "平均球速 2026年",
+              "約158キロ"
+            ],
+            [
+              "直球の被打率",
+              ".321"
+            ]
+          ],
+          "big": {
+            "label": "直球の平均球速",
+            "value": "158",
+            "unit": "キロ"
+          },
+          "source_names": "Baseball Savant（MLB公式のデータ）",
+          "sources": [
+            "https://baseballsavant.mlb.com/leaderboard/pitch-arsenals?year=2026&min=1&type=avg_speed",
+            "https://baseballsavant.mlb.com/leaderboard/pitch-arsenals?year=2025&min=1&type=avg_speed",
+            "https://baseballsavant.mlb.com/leaderboard/pitch-arsenal-stats?type=pitcher&year=2026&min=1",
+            "https://baseballsavant.mlb.com/statcast_search?player_type=pitcher&pitchers_lookup%5B%5D=808963&hfSea=2026%7C&hfGT=R%7C"
+          ]
+        },
+        {
+          "ask": "速いのに打たれるのは、意外なのだ。",
+          "text": "決め球のスプリットは被打率.167、スライダーは.218だったわ。直球の.321とは大きな差があったの。",
+          "head": "球種ごとの被打率",
+          "rows": [
+            [
+              "スプリット",
+              ".167"
+            ],
+            [
+              "スライダー",
+              ".218"
+            ],
+            [
+              "直球",
+              ".321"
+            ]
+          ],
+          "source_names": "Baseball Savant（MLB公式のデータ）",
+          "sources": [
+            "https://baseballsavant.mlb.com/leaderboard/pitch-arsenal-stats?type=pitcher&year=2026&min=1",
+            "https://baseballsavant.mlb.com/statcast_search?player_type=pitcher&pitchers_lookup%5B%5D=808963&hfSea=2026%7C&hfGT=R%7C"
+          ]
+        },
+        {
+          "ask": "シーズン全体では、どれくらい投げたのだ？",
+          "text": "26試合に登板して、そのうち23試合が先発よ。122回1/3を投げて、防御率4.49、123奪三振だったわ。前の年の36回1/3の3倍以上を投げたの。",
+          "head": "2026年シーズン",
+          "rows": [
+            [
+              "登板（先発）",
+              "26（23）"
+            ],
+            [
+              "投球回",
+              "122回1/3"
+            ],
+            [
+              "防御率",
+              "4.49"
+            ],
+            [
+              "奪三振",
+              "123"
+            ]
+          ],
+          "big": {
+            "label": "投球回",
+            "value": "122",
+            "unit": "回1/3"
+          },
+          "source_names": "MLB公式の記録",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=yearByYear&group=pitching",
+            "https://www.mlb.com/player/roki-sasaki-808963"
+          ]
+        }
+      ]
     }
   }
 }
