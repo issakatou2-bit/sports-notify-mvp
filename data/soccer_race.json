@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-03T10:04:52.880483+00:00",
-  "date_jst": "2026-12-03",
-  "source_at": "2026-12-03T06:08:12.393968+00:00",
+  "updated_at": "2026-12-04T10:04:48.990663+00:00",
+  "date_jst": "2026-12-04",
+  "source_at": "2026-12-04T06:05:53.491401+00:00",
   "competitions": [
     {
       "code": "PL",
-      "round": 12,
-      "round_complete": false,
+      "round": 13,
+      "round_complete": true,
       "name_jp": "プレミアリーグ",
       "played": 13,
       "clubs": 20,
@@ -91,38 +91,38 @@
           ]
         },
         {
-          "name": "守田英正",
-          "club_jp": "ハル・シティ",
-          "position": 10,
-          "points": 18,
-          "out": true,
-          "out_note": "Groin injury - Unknown return date",
+          "name": "高井幸大",
+          "club_jp": "トッテナム",
+          "position": 8,
+          "points": 19,
+          "out": false,
+          "out_note": "",
           "lines": [
             {
               "line": 5,
-              "position": 10,
+              "position": 8,
               "side": "outside",
-              "diff": 4,
+              "diff": 3,
               "label": "EL圏内",
-              "text": "EL圏内まで勝点4"
+              "text": "EL圏内まで勝点3"
             },
             {
               "line": 4,
-              "position": 10,
+              "position": 8,
               "side": "outside",
-              "diff": 5,
+              "diff": 4,
               "label": "CL圏内",
-              "text": "CL圏内まで勝点5"
+              "text": "CL圏内まで勝点4"
             }
           ]
         },
         {
-          "name": "高井幸大",
-          "club_jp": "トッテナム",
+          "name": "守田英正",
+          "club_jp": "ハル・シティ",
           "position": 11,
           "points": 18,
-          "out": false,
-          "out_note": "",
+          "out": true,
+          "out_note": "Groin injury - Unknown return date",
           "lines": [
             {
               "line": 5,
@@ -180,7 +180,7 @@
         {
           "name": "前田大然",
           "club_jp": "イプスウィッチ",
-          "position": 16,
+          "position": 17,
           "points": 12,
           "out": false,
           "out_note": "",
@@ -1270,7 +1270,7 @@
     }
   ],
   "picked": [
-    "PD"
+    "PL"
   ],
   "moved_count": 0,
   "have_before": true,
