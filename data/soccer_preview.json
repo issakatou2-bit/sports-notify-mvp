@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T06:08:06.026620+00:00",
+  "generated_at": "2026-12-05T13:04:37.383521+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -14,7 +14,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2026-12-05T06:05:50.925975+00:00",
+          "retrieved_at": "2026-12-05T13:02:22.321388+00:00",
           "payload": {
             "matches": [
               {
@@ -8602,7 +8602,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2026-12-05T06:05:51.236654+00:00",
+          "retrieved_at": "2026-12-05T13:02:22.860343+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -8680,15 +8680,15 @@
                       "tla": "LIV",
                       "crest": "https://crests.football-data.org/64.png"
                     },
-                    "playedGames": 13,
+                    "playedGames": 14,
                     "form": null,
                     "won": 7,
                     "draw": 4,
-                    "lost": 2,
+                    "lost": 3,
                     "points": 25,
                     "goalsFor": 21,
-                    "goalsAgainst": 12,
-                    "goalDifference": 9
+                    "goalsAgainst": 13,
+                    "goalDifference": 8
                   },
                   {
                     "position": 4,
@@ -8731,6 +8731,25 @@
                   {
                     "position": 6,
                     "team": {
+                      "id": 61,
+                      "name": "Chelsea FC",
+                      "shortName": "Chelsea",
+                      "tla": "CHE",
+                      "crest": "https://crests.football-data.org/61.png"
+                    },
+                    "playedGames": 14,
+                    "form": null,
+                    "won": 7,
+                    "draw": 1,
+                    "lost": 6,
+                    "points": 22,
+                    "goalsFor": 25,
+                    "goalsAgainst": 24,
+                    "goalDifference": 1
+                  },
+                  {
+                    "position": 7,
+                    "team": {
                       "id": 402,
                       "name": "Brentford FC",
                       "shortName": "Brentford",
@@ -8748,7 +8767,7 @@
                     "goalDifference": 13
                   },
                   {
-                    "position": 7,
+                    "position": 8,
                     "team": {
                       "id": 341,
                       "name": "Leeds United FC",
@@ -8767,7 +8786,7 @@
                     "goalDifference": 6
                   },
                   {
-                    "position": 8,
+                    "position": 9,
                     "team": {
                       "id": 73,
                       "name": "Tottenham Hotspur FC",
@@ -8784,25 +8803,6 @@
                     "goalsFor": 15,
                     "goalsAgainst": 12,
                     "goalDifference": 3
-                  },
-                  {
-                    "position": 9,
-                    "team": {
-                      "id": 61,
-                      "name": "Chelsea FC",
-                      "shortName": "Chelsea",
-                      "tla": "CHE",
-                      "crest": "https://crests.football-data.org/61.png"
-                    },
-                    "playedGames": 13,
-                    "form": null,
-                    "won": 6,
-                    "draw": 1,
-                    "lost": 6,
-                    "points": 19,
-                    "goalsFor": 24,
-                    "goalsAgainst": 24,
-                    "goalDifference": 0
                   },
                   {
                     "position": 10,
@@ -9369,13 +9369,13 @@
         {
           "position": 3,
           "team": "Liverpool FC",
-          "played": 13,
+          "played": 14,
           "won": 7,
           "draw": 4,
-          "lost": 2,
+          "lost": 3,
           "points": 25,
           "gf": 21,
-          "ga": 12
+          "ga": 13
         },
         {
           "position": 4,
@@ -9401,6 +9401,17 @@
         },
         {
           "position": 6,
+          "team": "Chelsea FC",
+          "played": 14,
+          "won": 7,
+          "draw": 1,
+          "lost": 6,
+          "points": 22,
+          "gf": 25,
+          "ga": 24
+        },
+        {
+          "position": 7,
           "team": "Brentford FC",
           "played": 13,
           "won": 5,
@@ -9411,7 +9422,7 @@
           "ga": 12
         },
         {
-          "position": 7,
+          "position": 8,
           "team": "Leeds United FC",
           "played": 13,
           "won": 5,
@@ -9422,7 +9433,7 @@
           "ga": 11
         },
         {
-          "position": 8,
+          "position": 9,
           "team": "Tottenham Hotspur FC",
           "played": 13,
           "won": 5,
@@ -9431,17 +9442,6 @@
           "points": 19,
           "gf": 15,
           "ga": 12
-        },
-        {
-          "position": 9,
-          "team": "Chelsea FC",
-          "played": 13,
-          "won": 6,
-          "draw": 1,
-          "lost": 6,
-          "points": 19,
-          "gf": 24,
-          "ga": 24
         },
         {
           "position": 10,
@@ -9867,7 +9867,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2026-12-05T06:05:53.069110+00:00",
+          "retrieved_at": "2026-12-05T13:02:24.773682+00:00",
           "payload": {
             "matches": [
               {
@@ -19128,7 +19128,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2026-12-05T06:05:53.432855+00:00",
+          "retrieved_at": "2026-12-05T13:02:25.085136+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -19276,6 +19276,25 @@
                   {
                     "position": 7,
                     "team": {
+                      "id": 5335,
+                      "name": "Real Racing Club de Santander",
+                      "shortName": "Santander",
+                      "tla": "SAN",
+                      "crest": "https://crests.football-data.org/5335.png"
+                    },
+                    "playedGames": 15,
+                    "form": null,
+                    "won": 6,
+                    "draw": 3,
+                    "lost": 6,
+                    "points": 21,
+                    "goalsFor": 23,
+                    "goalsAgainst": 33,
+                    "goalDifference": -10
+                  },
+                  {
+                    "position": 8,
+                    "team": {
                       "id": 263,
                       "name": "Deportivo Alavés",
                       "shortName": "Alavés",
@@ -19291,25 +19310,6 @@
                     "goalsFor": 22,
                     "goalsAgainst": 21,
                     "goalDifference": 1
-                  },
-                  {
-                    "position": 8,
-                    "team": {
-                      "id": 5335,
-                      "name": "Real Racing Club de Santander",
-                      "shortName": "Santander",
-                      "tla": "SAN",
-                      "crest": "https://crests.football-data.org/5335.png"
-                    },
-                    "playedGames": 14,
-                    "form": null,
-                    "won": 6,
-                    "draw": 2,
-                    "lost": 6,
-                    "points": 20,
-                    "goalsFor": 23,
-                    "goalsAgainst": 33,
-                    "goalDifference": -10
                   },
                   {
                     "position": 9,
@@ -19371,6 +19371,25 @@
                   {
                     "position": 12,
                     "team": {
+                      "id": 560,
+                      "name": "RC Deportivo La Coruña",
+                      "shortName": "Deportivo",
+                      "tla": "DEP",
+                      "crest": "https://crests.football-data.org/560.png"
+                    },
+                    "playedGames": 15,
+                    "form": null,
+                    "won": 3,
+                    "draw": 7,
+                    "lost": 5,
+                    "points": 16,
+                    "goalsFor": 17,
+                    "goalsAgainst": 22,
+                    "goalDifference": -5
+                  },
+                  {
+                    "position": 13,
+                    "team": {
                       "id": 79,
                       "name": "CA Osasuna",
                       "shortName": "Osasuna",
@@ -19386,25 +19405,6 @@
                     "goalsFor": 14,
                     "goalsAgainst": 24,
                     "goalDifference": -10
-                  },
-                  {
-                    "position": 13,
-                    "team": {
-                      "id": 560,
-                      "name": "RC Deportivo La Coruña",
-                      "shortName": "Deportivo",
-                      "tla": "DEP",
-                      "crest": "https://crests.football-data.org/560.png"
-                    },
-                    "playedGames": 14,
-                    "form": null,
-                    "won": 3,
-                    "draw": 6,
-                    "lost": 5,
-                    "points": 15,
-                    "goalsFor": 17,
-                    "goalsAgainst": 22,
-                    "goalDifference": -5
                   },
                   {
                     "position": 14,
@@ -19938,6 +19938,17 @@
         },
         {
           "position": 7,
+          "team": "Real Racing Club de Santander",
+          "played": 15,
+          "won": 6,
+          "draw": 3,
+          "lost": 6,
+          "points": 21,
+          "gf": 23,
+          "ga": 33
+        },
+        {
+          "position": 8,
           "team": "Deportivo Alavés",
           "played": 15,
           "won": 5,
@@ -19946,17 +19957,6 @@
           "points": 20,
           "gf": 22,
           "ga": 21
-        },
-        {
-          "position": 8,
-          "team": "Real Racing Club de Santander",
-          "played": 14,
-          "won": 6,
-          "draw": 2,
-          "lost": 6,
-          "points": 20,
-          "gf": 23,
-          "ga": 33
         },
         {
           "position": 9,
@@ -19993,6 +19993,17 @@
         },
         {
           "position": 12,
+          "team": "RC Deportivo La Coruña",
+          "played": 15,
+          "won": 3,
+          "draw": 7,
+          "lost": 5,
+          "points": 16,
+          "gf": 17,
+          "ga": 22
+        },
+        {
+          "position": 13,
           "team": "CA Osasuna",
           "played": 14,
           "won": 4,
@@ -20001,17 +20012,6 @@
           "points": 16,
           "gf": 14,
           "ga": 24
-        },
-        {
-          "position": 13,
-          "team": "RC Deportivo La Coruña",
-          "played": 14,
-          "won": 3,
-          "draw": 6,
-          "lost": 5,
-          "points": 15,
-          "gf": 17,
-          "ga": 22
         },
         {
           "position": 14,
@@ -20394,7 +20394,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2026-12-05T06:05:56.100355+00:00",
+          "retrieved_at": "2026-12-05T13:02:27.619191+00:00",
           "payload": {
             "matches": [
               {
@@ -29048,7 +29048,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2026-12-05T06:05:57.487070+00:00",
+          "retrieved_at": "2026-12-05T13:02:28.995883+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -30310,7 +30310,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2026-12-05T06:06:59.160945+00:00",
+          "retrieved_at": "2026-12-05T13:03:30.717370+00:00",
           "payload": {
             "matches": [
               {
@@ -36930,7 +36930,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2026-12-05T06:06:59.510598+00:00",
+          "retrieved_at": "2026-12-05T13:03:31.065267+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -38083,7 +38083,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2026-12-05T06:07:01.013792+00:00",
+          "retrieved_at": "2026-12-05T13:03:32.415416+00:00",
           "payload": {
             "matches": [
               {
@@ -45285,7 +45285,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2026-12-05T06:07:01.380471+00:00",
+          "retrieved_at": "2026-12-05T13:03:32.817970+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -46437,7 +46437,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2026-12-05T06:07:04.791198+00:00",
+          "retrieved_at": "2026-12-05T13:03:36.268619+00:00",
           "payload": {
             "matches": [
               {
@@ -52385,7 +52385,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2026-12-05T06:08:05.622590+00:00",
+          "retrieved_at": "2026-12-05T13:04:36.962819+00:00",
           "payload": {
             "filters": {
               "season": "2026"
