@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-04T10:04:48.990663+00:00",
-  "date_jst": "2026-12-04",
-  "source_at": "2026-12-04T06:05:53.491401+00:00",
+  "updated_at": "2026-12-05T10:10:30.486413+00:00",
+  "date_jst": "2026-12-05",
+  "source_at": "2026-12-05T06:08:06.026620+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -44,7 +44,7 @@
           "position": 4,
           "points": 23,
           "out": true,
-          "out_note": "Hamstring injury - Expected back 5 Dec",
+          "out_note": "Hamstring injury - Unknown return date",
           "lines": [
             {
               "line": 4,
@@ -477,12 +477,12 @@
             },
             {
               "position": 7,
-              "team": "ラシン・サンタンデール",
-              "team_en": "Real Racing Club de Santander",
-              "played": 14,
+              "team": "アラベス",
+              "team_en": "Deportivo Alavés",
+              "played": 15,
               "points": 20,
-              "gf": 23,
-              "ga": 33,
+              "gf": 22,
+              "ga": 21,
               "jp": []
             }
           ],
@@ -501,9 +501,9 @@
     {
       "code": "SA",
       "round": 13,
-      "round_complete": true,
+      "round_complete": false,
       "name_jp": "セリエA",
-      "played": 13,
+      "played": 14,
       "clubs": 20,
       "ready": true,
       "jp": [
@@ -611,11 +611,11 @@
             },
             {
               "position": 7,
-              "team": "ユベントス",
-              "team_en": "Juventus FC",
-              "played": 13,
-              "points": 21,
-              "gf": 19,
+              "team": "ボローニャ",
+              "team_en": "Bologna FC 1909",
+              "played": 14,
+              "points": 22,
+              "gf": 18,
               "ga": 15,
               "jp": []
             }
@@ -633,27 +633,27 @@
     {
       "code": "BL1",
       "round": 11,
-      "round_complete": true,
+      "round_complete": false,
       "name_jp": "ブンデスリーガ",
-      "played": 11,
+      "played": 12,
       "clubs": 18,
       "ready": true,
       "jp": [
         {
           "name": "伊藤洋輝",
           "club_jp": "バイエルン",
-          "position": 2,
-          "points": 23,
+          "position": 1,
+          "points": 26,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 4,
-              "position": 2,
+              "position": 1,
               "side": "inside",
-              "diff": 1,
+              "diff": 4,
               "label": "CL圏内",
-              "text": "CL圏内。落ちるまで勝点1"
+              "text": "CL圏内。落ちるまで勝点4"
             }
           ]
         },
@@ -939,9 +939,9 @@
     {
       "code": "FL1",
       "round": 12,
-      "round_complete": true,
+      "round_complete": false,
       "name_jp": "リーグ・アン",
-      "played": 12,
+      "played": 13,
       "clubs": 18,
       "ready": true,
       "jp": [
