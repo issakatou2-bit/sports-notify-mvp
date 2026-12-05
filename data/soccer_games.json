@@ -1544,10 +1544,424 @@
       "reasons": []
     }
   ],
-  "schedule_date": "2026-12-05",
   "ai_status": {
     "targets": 3,
     "succeeded": 3,
     "cost_usd": 0.01624
-  }
+  },
+  "source_errors": [],
+  "fixture_coverage": [
+    {
+      "competition": "PL",
+      "status": "success",
+      "events": 10,
+      "label": "取得成功"
+    },
+    {
+      "competition": "PD",
+      "status": "success",
+      "events": 12,
+      "label": "取得成功"
+    },
+    {
+      "competition": "BL1",
+      "status": "success",
+      "events": 10,
+      "label": "取得成功"
+    },
+    {
+      "competition": "SA",
+      "status": "success",
+      "events": 11,
+      "label": "取得成功"
+    },
+    {
+      "competition": "FL1",
+      "status": "success",
+      "events": 10,
+      "label": "取得成功"
+    },
+    {
+      "competition": "CL",
+      "status": "success",
+      "events": 18,
+      "label": "取得成功"
+    },
+    {
+      "competition": "EL",
+      "status": "success",
+      "events": 18,
+      "label": "取得成功"
+    },
+    {
+      "competition": "UECL",
+      "status": "success",
+      "events": 18,
+      "label": "取得成功"
+    },
+    {
+      "competition": "FAC",
+      "status": "success",
+      "events": 20,
+      "label": "取得成功"
+    },
+    {
+      "competition": "EFL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CDR",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "DFB",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CI",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CDF",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    }
+  ],
+  "club_registration_check": {
+    "days": 7,
+    "checked_at": "2026-12-04T19:02:07.347309+09:00",
+    "missing": [
+      {
+        "club": "AFC Fylde",
+        "game_ids": [
+          "espn-401933792"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Barnet",
+        "game_ids": [
+          "espn-401933815"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Barnsley",
+        "game_ids": [
+          "espn-401933800"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Barrow",
+        "game_ids": [
+          "espn-401933791"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Blackpool",
+        "game_ids": [
+          "espn-401933795"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Bradford City",
+        "game_ids": [
+          "espn-401933793"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Bristol Rovers",
+        "game_ids": [
+          "espn-401933802"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Burton Albion",
+        "game_ids": [
+          "espn-401933796"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Carlisle United",
+        "game_ids": [
+          "espn-401933799"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Cheltenham Town",
+        "game_ids": [
+          "espn-401933817"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Chesterfield",
+        "game_ids": [
+          "espn-401933817"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Colchester United",
+        "game_ids": [
+          "espn-401933790"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Crewe Alexandra",
+        "game_ids": [
+          "espn-401933794"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Dover Athletic",
+        "game_ids": [
+          "espn-401933789"
+        ],
+        "candidates": [
+          {
+            "id": "Athletic Club",
+            "display": "アスレティック・ビルバオ"
+          }
+        ]
+      },
+      {
+        "club": "Exeter City",
+        "game_ids": [
+          "espn-401933816"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Grimsby Town",
+        "game_ids": [
+          "espn-401933797"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Guiseley",
+        "game_ids": [
+          "espn-401933801"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Kidderminster Harriers",
+        "game_ids": [
+          "espn-401933791"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Leicester City",
+        "game_ids": [
+          "espn-401933789"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Leyton Orient",
+        "game_ids": [
+          "espn-401933788"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Luton Town",
+        "game_ids": [
+          "espn-401933792"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Mansfield Town",
+        "game_ids": [
+          "espn-401933790"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Milton Keynes Dons",
+        "game_ids": [
+          "espn-401933818"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Newport County",
+        "game_ids": [
+          "espn-401933798"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Notts County",
+        "game_ids": [
+          "espn-401933801"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Oldham Athletic",
+        "game_ids": [
+          "espn-401933797"
+        ],
+        "candidates": [
+          {
+            "id": "Athletic Club",
+            "display": "アスレティック・ビルバオ"
+          }
+        ]
+      },
+      {
+        "club": "Plymouth Argyle",
+        "game_ids": [
+          "espn-401933794"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Plymouth Parkway",
+        "game_ids": [
+          "espn-401933815"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Port Vale",
+        "game_ids": [
+          "espn-401933788"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Reading",
+        "game_ids": [
+          "espn-401933819"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Rochdale",
+        "game_ids": [
+          "espn-401933798"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Rotherham United",
+        "game_ids": [
+          "espn-401933802"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Salisbury FC",
+        "game_ids": [
+          "espn-401933795"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Shrewsbury Town",
+        "game_ids": [
+          "espn-401933796"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Stevenage",
+        "game_ids": [
+          "espn-401933816"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Stockport County",
+        "game_ids": [
+          "espn-401933819"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Wigan Athletic",
+        "game_ids": [
+          "espn-401933800"
+        ],
+        "candidates": [
+          {
+            "id": "Athletic Club",
+            "display": "アスレティック・ビルバオ"
+          }
+        ]
+      },
+      {
+        "club": "Wimborne Town",
+        "game_ids": [
+          "espn-401933793"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Wycombe Wanderers",
+        "game_ids": [
+          "espn-401933818"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "York City",
+        "game_ids": [
+          "espn-401933799"
+        ],
+        "candidates": []
+      }
+    ],
+    "source_errors": []
+  },
+  "source": "ESPN・football-data.org",
+  "preview_selection": {
+    "day": "2026-12-04",
+    "threshold": 30,
+    "max_games": 4,
+    "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
+    "selected_ids": [
+      "559609"
+    ],
+    "count": 1,
+    "reason": "",
+    "rejected": [
+      {
+        "id": "espn-401933793",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401933818",
+        "reason": "クラブの表示名/読みが未登録"
+      }
+    ],
+    "source_errors": [],
+    "rescued": []
+  },
+  "schedule_date": "2026-12-05",
+  "preview_angles_version": 1
 }
