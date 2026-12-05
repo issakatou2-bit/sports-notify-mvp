@@ -10219,6 +10219,55 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-05": {
+      "video_id": "F5o1fO5ejLw",
+      "url": "https://youtu.be/F5o1fO5ejLw",
+      "title": "【欧州サッカー】チェルシーが勝点6差の3位リバプールと対戦 #Shorts",
+      "published_at": "2026-12-05T10:09:05.982612+00:00",
+      "publish_at": "2026-12-05T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "7a86e5a91627f83bea411ba425fe6b281c267f9d7ce29e107d2b5daa45246975",
+        "narration_sha256": "8c3d577d27718544faa2ae4f5398944f027c705eb7051a2342c8b53e7fa9beaf"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-05",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-06",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 54.2,
+      "short_information_count": 6,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-05",
+        "kind": "daily_soccer",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 47,
+        "weekday": 5
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-05T10:04:01.471363+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_deadline_crosses_live",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "weekly": {

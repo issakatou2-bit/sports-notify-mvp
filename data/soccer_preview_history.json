@@ -3827,5 +3827,320 @@
         }
       }
     ]
+  },
+  "2026-12-05": {
+    "day": "2026-12-05",
+    "video_id": "F5o1fO5ejLw",
+    "title": "【欧州サッカー】チェルシーが勝点6差の3位リバプールと対戦 #Shorts",
+    "published_at": "2026-12-05T10:09:05.982612+00:00",
+    "binding": {
+      "material_sha256": "7a86e5a91627f83bea411ba425fe6b281c267f9d7ce29e107d2b5daa45246975",
+      "narration_sha256": "8c3d577d27718544faa2ae4f5398944f027c705eb7051a2342c8b53e7fa9beaf"
+    },
+    "games": [
+      {
+        "game_id": "560676",
+        "espn_event_id": "401879213",
+        "league": "プレミアリーグ",
+        "competition_code": "PL",
+        "home": "チェルシー",
+        "away": "リバプール",
+        "start_utc": "2026-12-05T21:30:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "プレミアリーグではチェルシーは勝点19、リバプールは3位で勝点25で、両チームの勝点差は6です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-12-05T10:03:01.335262+00:00",
+            "values": {
+              "competition": "PL",
+              "gap": 6,
+              "rows": {
+                "home": {
+                  "team_id": "363",
+                  "rank": 9,
+                  "points": 19,
+                  "played": 13,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "364",
+                  "rank": 3,
+                  "points": 25,
+                  "played": 13,
+                  "tied": false
+                }
+              },
+              "league": "プレミアリーグ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "チェルシーはプレミアリーグの直近5試合で2勝0分3敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PL/matches",
+            "retrieved_at": "2026-12-05T10:02:14.558943+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "W",
+                "L",
+                "L",
+                "L",
+                "W"
+              ],
+              "match_ids": [
+                560665,
+                560658,
+                560642,
+                560636,
+                560626
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年5月9日のリバプール対チェルシーで1対1でした。",
+            "source": "https://api.football-data.org/v4/matches/560676/head2head",
+            "retrieved_at": "2026-12-05T10:02:21.186092+00:00",
+            "values": {
+              "match_id": 538140,
+              "score": {
+                "home": 1,
+                "away": 1
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間21時30分、チェルシー対リバプール。プレミアリーグではチェルシーは勝点19、リバプールは3位で勝点25で、両チームの勝点差は6よ。チェルシーはプレミアリーグの直近5試合で2勝0分3敗よ。前回の対戦は2026年5月9日のリバプール対チェルシーで1対1だったわ。",
+        "standings": {
+          "home": {
+            "team_id": "363",
+            "rank": 9,
+            "points": 19,
+            "played": 13,
+            "tied": true,
+            "as_of": "2026-12-05T09:53:51.258648+00:00",
+            "competition": "PL",
+            "season": null
+          },
+          "away": {
+            "team_id": "364",
+            "rank": 3,
+            "points": 25,
+            "played": 13,
+            "tied": false,
+            "as_of": "2026-12-05T09:53:51.258648+00:00",
+            "competition": "PL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "558501",
+        "espn_event_id": "401875023",
+        "league": "セリエA",
+        "competition_code": "SA",
+        "home": "フロジノーネ",
+        "away": "インテル",
+        "start_utc": "2026-12-06T02:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "セリエAではフロジノーネは6位で勝点23、インテルは3位で勝点32で、両チームの勝点差は9です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings",
+            "retrieved_at": "2026-12-05T10:03:01.425407+00:00",
+            "values": {
+              "competition": "SA",
+              "gap": 9,
+              "rows": {
+                "home": {
+                  "team_id": "4057",
+                  "rank": 6,
+                  "points": 23,
+                  "played": 13,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "110",
+                  "rank": 3,
+                  "points": 32,
+                  "played": 13,
+                  "tied": false
+                }
+              },
+              "league": "セリエA"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "インテルはセリエAの直近5試合で3勝1分1敗です。",
+            "source": "https://api.football-data.org/v4/competitions/SA/matches",
+            "retrieved_at": "2026-12-05T10:02:34.540814+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "W",
+                "D",
+                "W",
+                "L",
+                "W"
+              ],
+              "match_ids": [
+                558518,
+                558520,
+                558530,
+                558548,
+                558550
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2024年5月10日のフロジノーネ対インテルで0対5でした。",
+            "source": "https://api.football-data.org/v4/matches/558501/head2head",
+            "retrieved_at": "2026-12-05T10:02:41.136337+00:00",
+            "values": {
+              "match_id": 444606,
+              "score": {
+                "home": 0,
+                "away": 5
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月6日2時、フロジノーネ対インテル。セリエAではフロジノーネは6位で勝点23、インテルは3位で勝点32で、両チームの勝点差は9よ。インテルはセリエAの直近5試合で3勝1分1敗よ。前回の対戦は2024年5月10日のフロジノーネ対インテルで0対5だったわ。",
+        "standings": {
+          "home": {
+            "team_id": "4057",
+            "rank": 6,
+            "points": 23,
+            "played": 13,
+            "tied": false,
+            "as_of": "2026-12-05T09:53:51.258648+00:00",
+            "competition": "SA",
+            "season": null
+          },
+          "away": {
+            "team_id": "110",
+            "rank": 3,
+            "points": 32,
+            "played": 13,
+            "tied": false,
+            "as_of": "2026-12-05T09:53:51.258648+00:00",
+            "competition": "SA",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "564773",
+        "espn_event_id": "401882783",
+        "league": "ラ・リーガ",
+        "competition_code": "PD",
+        "home": "バルセロナ",
+        "away": "セルタ",
+        "start_utc": "2026-12-06T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "ラ・リーガではバルセロナは1位で勝点42、セルタは勝点13で、両チームの勝点差は29です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+            "retrieved_at": "2026-12-05T10:03:01.277980+00:00",
+            "values": {
+              "competition": "PD",
+              "gap": 29,
+              "rows": {
+                "home": {
+                  "team_id": "83",
+                  "rank": 1,
+                  "points": 42,
+                  "played": 15,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "85",
+                  "rank": 15,
+                  "points": 13,
+                  "played": 14,
+                  "tied": true
+                }
+              },
+              "league": "ラ・リーガ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "セルタはラ・リーガの直近5試合で0勝2分3敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PD/matches",
+            "retrieved_at": "2026-12-05T10:02:54.534740+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "L",
+                "L",
+                "D",
+                "L",
+                "D"
+              ],
+              "match_ids": [
+                564758,
+                564754,
+                564742,
+                564735,
+                564725
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年4月22日のバルセロナ対セルタで1対0でした。",
+            "source": "https://api.football-data.org/v4/matches/564773/head2head",
+            "retrieved_at": "2026-12-05T10:03:01.185992+00:00",
+            "values": {
+              "match_id": 544532,
+              "score": {
+                "home": 1,
+                "away": 0
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月6日5時、バルセロナ対セルタ。",
+        "standings": {
+          "home": {
+            "team_id": "83",
+            "rank": 1,
+            "points": 42,
+            "played": 15,
+            "tied": false,
+            "as_of": "2026-12-05T09:53:51.258648+00:00",
+            "competition": "PD",
+            "season": null
+          },
+          "away": {
+            "team_id": "85",
+            "rank": 15,
+            "points": 13,
+            "played": 14,
+            "tied": true,
+            "as_of": "2026-12-05T09:53:51.258648+00:00",
+            "competition": "PD",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }
