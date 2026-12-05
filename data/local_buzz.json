@@ -1,20 +1,44 @@
 {
-  "updated_at": "2026-12-04T20:20:16.446209+00:00",
+  "updated_at": "2026-12-05T06:01:43.115980+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 12
+      "items": 13
     }
   ],
-  "titles_count": 12,
+  "titles_count": 13,
   "teams": [
     {
       "team_id": "117",
       "name": "アストロズ",
       "name_en": "Houston Astros",
+      "mentions": 2,
+      "tone": "話題",
+      "gist": "オースマス体制の2027年コーチ陣発表、18回の一振りも回顧"
+    },
+    {
+      "team_id": "141",
+      "name": "ブルージェイズ",
+      "name_en": "Toronto Blue Jays",
       "mentions": 1,
       "tone": "話題",
-      "gist": "18回の一振りがアストロズ史に残る"
+      "gist": "ゲイストンの野球殿堂入り適格を主張"
+    },
+    {
+      "team_id": "137",
+      "name": "ジャイアンツ",
+      "name_en": "San Francisco Giants",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "元セーブ王エステベスらがジャイアンツのキャンプ招待13人に"
+    },
+    {
+      "team_id": "142",
+      "name": "ツインズ",
+      "name_en": "Minnesota Twins",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ツインズ傘下が2027年から新ロゴ・新名称を発表"
     }
   ],
   "players": []
