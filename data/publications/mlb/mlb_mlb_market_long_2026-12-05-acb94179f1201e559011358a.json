@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_long:2026-12-05",
+  "domain": "mlb",
+  "kind": "mlb_market_long",
+  "key_parts": {
+    "legacy_key": "2026-12-05"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_long/2026-12-05",
+      "service": "youtube",
+      "video_id": "-ExSX76ZQMU",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-05T11:30:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-05",
+      "run_at": "2026-12-05T06:18:01.294146+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "47486984297",
+      "attempt": "1",
+      "recorded_at": "2026-12-05T06:18:01.325855+00:00",
+      "fingerprint": "0dd3208787a5c030d6552e22be2640a8a3f25deade59824861b4fbaf52f5312e",
+      "event_id": "cc56451ac6340d98bf6781fd84879e445042a3b9f55c3a661375dce9794007f9"
+    }
+  ]
+}

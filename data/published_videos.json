@@ -25413,5 +25413,24 @@
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
     }
+  },
+  "mlb_market_long": {
+    "2026-12-05": {
+      "video_id": "-ExSX76ZQMU",
+      "url": "https://youtu.be/-ExSX76ZQMU",
+      "title": "【MLB移籍】今永昇太・伊藤大海｜移籍市場の1週間（11月29日〜12月5日）",
+      "published_at": "2026-12-05T06:18:01.294146+00:00",
+      "publish_at": "2026-12-05T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-05",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "privacy": "public"
+    }
   }
 }
