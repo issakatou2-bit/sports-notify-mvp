@@ -235,3 +235,12 @@ def test_asking_for_headline_is_not_an_agreement():
     signed = list(mlb.reports(feed('Padres To Sign Seiya Suzuki', lead), 'MLBTR', names, japanese, NOW))
     assert all(not row['agreement'] for row in asking)
     assert any(row['agreement'] for row in signed)
+
+
+def test_manager_change_video_only_for_big_or_japanese_clubs():
+    # 12/6 本人「監督交代を全部動画にするわけじゃないよね？」。中小クラブはメモだけ。
+    load = watch.load_data
+    assert soccer.notable_club(dict(team_en='Manchester United', league='eng.1'), load)
+    assert soccer.notable_club(dict(team_en='Brighton', league='eng.1'), load)  # 三笘薫
+    assert not soccer.notable_club(dict(team_en='Wolverhampton Wanderers', league='eng.1'), load)
+    assert not soccer.notable_club(dict(team_en='', league='eng.1'), load)

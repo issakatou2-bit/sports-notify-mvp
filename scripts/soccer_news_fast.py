@@ -22,6 +22,27 @@ RUMOR = re.compile(r'\b(?:rumou?rs?|could|may|eyeing|interested|consider(?:s|ing
 MANAGER_EVENT = re.compile(r'\b(?:confirm(?:s|ed)?|announce(?:s|d)?)\b', re.I)
 
 
+# 12/6 本人「監督交代を全部動画にするわけじゃないよね？重大度で上に来るやつを」。
+# 日本人選手のいない監督交代は、各リーグの看板クラブだけを動画にする（ほかは課題のメモだけ）。
+BIG_CLUBS = {
+    'PL': ('Arsenal', 'Chelsea', 'Liverpool', 'Manchester City', 'Manchester United', 'Tottenham Hotspur', 'Newcastle United'),
+    'PD': ('Real Madrid', 'Barcelona', 'Atletico Madrid'),
+    'SA': ('Juventus', 'Internazionale', 'AC Milan', 'Napoli', 'AS Roma'),
+    'BL1': ('Bayern Munich', 'Borussia Dortmund', 'Bayer Leverkusen'),
+    'FL1': ('Paris Saint-Germain', 'Marseille', 'Lyon'),
+}
+
+
+def notable_club(report, load):
+    """看板クラブか、日本人選手のいるクラブか。"""
+    team = club_key(report.get('team_en') or '')
+    if not team:
+        return False
+    if any(club_key(c) == team for c in BIG_CLUBS.get(LEAGUES.get(report.get('league'), ''), ())):
+        return True
+    return any(club_key(r.get('team_en') or '') == team for r in load('soccer_voice_names.json')['players'])
+
+
 def instant(value):
     result = datetime.fromisoformat(value.replace('Z', '+00:00'))
     if not result.tzinfo:

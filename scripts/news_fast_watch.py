@@ -139,6 +139,10 @@ def soccer_candidates(now, get=soccer.fetch):
                     material = soccer.material(report, saved)
                 except ValueError as exc:
                     material, reason = None, str(exc)
+                if material and material.get('publishable') and not report.get('players')                         and not soccer.notable_club(report, load_data):
+                    # 日本人選手のいない中小クラブの監督交代は、動画にせずメモだけ（12/6 本人）。
+                    material['publishable'] = False
+                    reason = '看板クラブでも日本人選手のいるクラブでもないので動画にしない'
                 row = candidate(report['key'], 'report', material['title'] if material else report['headline'],
                                 [report['url']], reason, material=material, detail=dict(article=report, context=saved))
             except (ValueError, KeyError, TypeError) as exc:
