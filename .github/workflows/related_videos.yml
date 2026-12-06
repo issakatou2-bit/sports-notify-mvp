@@ -3,6 +3,10 @@ name: 長編の要所と関連動画一覧
 on:
   schedule:
     - cron: '15 1 * * *' # 毎日10:15 JST
+    # 12/6 は10:15の定期実行が来ず、手で起こした。GitHub の定期実行は抜けることがあるので、
+    # 同じ日に2回足す（作った回は scheduled_longs.py highlights が台帳を見て選ばない）。
+    - cron: '45 3 * * *' # 毎日12:45 JST
+    - cron: '15 6 * * *' # 毎日15:15 JST
   workflow_dispatch:
 
 permissions:
