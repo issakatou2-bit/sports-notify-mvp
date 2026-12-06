@@ -39,7 +39,7 @@ jobs:
         run: |
           python scripts/news_fast_watch.py soccer --out build/soccer_news_watch \
             --state data/soccer_news_watch_news_state.json --preview-receipts data/soccer_news_watch_news_previews.json \
-            --github-output "$GITHUB_OUTPUT"
+            --manager-log data/soccer_manager_changes.json --github-output "$GITHUB_OUTPUT"
       - name: Notify new reports
         id: issue
         if: steps.watch.outputs.notify == 'true'
@@ -54,7 +54,7 @@ jobs:
           echo "url=$URL" >> "$GITHUB_OUTPUT"
       - name: Save the seen state
         run: |
-          bash scripts/commit_data.sh "soccer_news_watch: ${{ github.run_id }}" data/soccer_news_watch_news_state.json data/soccer_news_watch_news_previews.json
+          bash scripts/commit_data.sh "soccer_news_watch: ${{ github.run_id }}" data/soccer_news_watch_news_state.json data/soccer_news_watch_news_previews.json data/soccer_manager_changes.json
       - name: Save drafts
         if: always()
         uses: actions/upload-artifact@v4
