@@ -230,6 +230,7 @@ def main(argv=None):
     p.add_argument('--now')
     p.add_argument('--github-output', type=Path)
     p.add_argument('--record-preview', nargs=2, metavar=('TOPIC', 'ARTIFACT'))
+    p.add_argument('--manager-log', type=Path)
     p.add_argument('--latency', action='store_true')
     args = p.parse_args(argv)
     if args.record_preview:
@@ -270,6 +271,9 @@ def main(argv=None):
         workflow_output(args.github_output, notices, queue)
     if json.dumps(state, sort_keys=True) != old:
         save(args.state, state)
+    if args.sport == 'soccer' and args.manager_log:
+        import soccer_manager_weekly as managers
+        managers.record_changes(args.manager_log, managers.confirmed_changes(candidates))
     for fail in failures:
         print(fail)
     return 0 if available else 1
