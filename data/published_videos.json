@@ -25651,5 +25651,27 @@
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
     }
+  },
+  "long_highlight": {
+    "mlb_market_long:2026-12-05:week-per-year": {
+      "video_id": "Lss1z8A8DRw",
+      "url": "https://youtu.be/Lss1z8A8DRw",
+      "title": "鈴木誠也・今永昇太の契約を1年あたりで比べると 2200万ドル・1700万ドル #Shorts",
+      "published_at": "2026-12-06T04:35:06.478952+00:00",
+      "publish_at": "2026-12-06T05:19:57Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-06",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 27.57,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    }
   }
 }
