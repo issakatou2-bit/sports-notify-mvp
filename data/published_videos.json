@@ -10268,6 +10268,55 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-06": {
+      "video_id": "LOYJaxho8Cg",
+      "url": "https://youtu.be/LOYJaxho8Cg",
+      "title": "【欧州サッカー】トッテナムが勝点11差の1位アーセナルと対戦 #Shorts",
+      "published_at": "2026-12-06T10:07:53.158946+00:00",
+      "publish_at": "2026-12-06T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "6b35191d70b695a096e789a0a67e3e5e907e772afda4e69a6a147900bb359828",
+        "narration_sha256": "000575f33eea9e987f31ac1dfce86c3c83902ff94302ab9013cea75c5164517f"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-06",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-07",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月7日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/7 19:30の欧州サッカー"
+      },
+      "duration_seconds": 46.67,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-06",
+        "kind": "daily_soccer",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 47,
+        "weekday": 6
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-06T19:03:49.398966+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "weekly": {

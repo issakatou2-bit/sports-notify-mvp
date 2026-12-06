@@ -4142,5 +4142,219 @@
         }
       }
     ]
+  },
+  "2026-12-06": {
+    "day": "2026-12-06",
+    "video_id": "LOYJaxho8Cg",
+    "title": "【欧州サッカー】トッテナムが勝点11差の1位アーセナルと対戦 #Shorts",
+    "published_at": "2026-12-06T10:07:53.158946+00:00",
+    "binding": {
+      "material_sha256": "6b35191d70b695a096e789a0a67e3e5e907e772afda4e69a6a147900bb359828",
+      "narration_sha256": "000575f33eea9e987f31ac1dfce86c3c83902ff94302ab9013cea75c5164517f"
+    },
+    "games": [
+      {
+        "game_id": "560672",
+        "espn_event_id": "401879209",
+        "league": "プレミアリーグ",
+        "competition_code": "PL",
+        "home": "トッテナム",
+        "away": "アーセナル",
+        "start_utc": "2026-12-07T01:30:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "プレミアリーグではトッテナムは勝点19、アーセナルは1位で勝点30で、両チームの勝点差は11です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-12-06T10:02:50.534351+00:00",
+            "values": {
+              "competition": "PL",
+              "gap": 11,
+              "rows": {
+                "home": {
+                  "team_id": "367",
+                  "rank": 10,
+                  "points": 19,
+                  "played": 13,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "359",
+                  "rank": 1,
+                  "points": 30,
+                  "played": 13,
+                  "tied": false
+                }
+              },
+              "league": "プレミアリーグ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "アーセナルはプレミアリーグの直近5試合で2勝3分0敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PL/matches",
+            "retrieved_at": "2026-12-06T10:02:23.280439+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "D",
+                "D",
+                "D",
+                "W",
+                "W"
+              ],
+              "match_ids": [
+                560667,
+                560654,
+                560651,
+                560640,
+                560631
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年2月22日のトッテナム対アーセナルで1対4でした。",
+            "source": "https://api.football-data.org/v4/matches/560672/head2head",
+            "retrieved_at": "2026-12-06T10:02:29.916160+00:00",
+            "values": {
+              "match_id": 538053,
+              "score": {
+                "home": 1,
+                "away": 4
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月7日1時30分、トッテナム対アーセナル。プレミアリーグではトッテナムは勝点19、アーセナルは1位で勝点30で、両チームの勝点差は11よ。アーセナルはプレミアリーグの直近5試合で2勝3分0敗よ。前回の対戦は2026年2月22日のトッテナム対アーセナルで1対4だったわ。",
+        "standings": {
+          "home": {
+            "team_id": "367",
+            "rank": 10,
+            "points": 19,
+            "played": 13,
+            "tied": true,
+            "as_of": "2026-12-06T09:53:49.170583+00:00",
+            "competition": "PL",
+            "season": null
+          },
+          "away": {
+            "team_id": "359",
+            "rank": 1,
+            "points": 30,
+            "played": 13,
+            "tied": false,
+            "as_of": "2026-12-06T09:53:49.170583+00:00",
+            "competition": "PL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "564771",
+        "espn_event_id": "401882784",
+        "league": "ラ・リーガ",
+        "competition_code": "PD",
+        "home": "アトレティコ・マドリード",
+        "away": "レアル・ベティス",
+        "start_utc": "2026-12-07T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "ラ・リーガではアトレティコ・マドリードは3位で勝点34、ベティスは4位で勝点27で、両チームの勝点差は7です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+            "retrieved_at": "2026-12-06T10:02:50.463582+00:00",
+            "values": {
+              "competition": "PD",
+              "gap": 7,
+              "rows": {
+                "home": {
+                  "team_id": "1068",
+                  "rank": 3,
+                  "points": 34,
+                  "played": 15,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "244",
+                  "rank": 4,
+                  "points": 27,
+                  "played": 14,
+                  "tied": false
+                }
+              },
+              "league": "ラ・リーガ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "アトレティコ・マドリードはラ・リーガの直近5試合で3勝0分2敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PD/matches",
+            "retrieved_at": "2026-12-06T10:02:43.399422+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "L",
+                "W",
+                "W",
+                "L",
+                "W"
+              ],
+              "match_ids": [
+                564857,
+                564759,
+                564753,
+                564746,
+                564730
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年2月8日のアトレティコ・マドリード対ベティスで0対1でした。",
+            "source": "https://api.football-data.org/v4/matches/564771/head2head",
+            "retrieved_at": "2026-12-06T10:02:50.006368+00:00",
+            "values": {
+              "match_id": 544433,
+              "score": {
+                "home": 0,
+                "away": 1
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月7日5時、アトレティコ・マドリード対ベティス。ラ・リーガではアトレティコ・マドリードは3位で勝点34、ベティスは4位で勝点27で、両チームの勝点差は7よ。アトレティコ・マドリードはラ・リーガの直近5試合で3勝0分2敗よ。前回の対戦は2026年2月8日のアトレティコ・マドリード対ベティスで0対1だったわ。",
+        "standings": {
+          "home": {
+            "team_id": "1068",
+            "rank": 3,
+            "points": 34,
+            "played": 15,
+            "tied": false,
+            "as_of": "2026-12-06T09:53:49.170583+00:00",
+            "competition": "PD",
+            "season": null
+          },
+          "away": {
+            "team_id": "244",
+            "rank": 4,
+            "points": 27,
+            "played": 14,
+            "tied": false,
+            "as_of": "2026-12-06T09:53:49.170583+00:00",
+            "competition": "PD",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }
