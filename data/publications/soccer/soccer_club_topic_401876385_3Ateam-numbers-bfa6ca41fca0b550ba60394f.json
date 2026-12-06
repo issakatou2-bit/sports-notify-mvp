@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:club_topic:401876385%3Ateam-numbers",
+  "domain": "soccer",
+  "kind": "club_topic",
+  "key_parts": {
+    "legacy_key": "401876385:team-numbers"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_club_topic/401876385:team-numbers",
+      "service": "youtube",
+      "video_id": "6wF9MGIEAWs",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-06T05:05:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-06",
+      "run_at": "2026-12-06T03:25:45.239210+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "47602857353",
+      "attempt": "1",
+      "recorded_at": "2026-12-06T03:25:45.270981+00:00",
+      "fingerprint": "be5e4b5916600ed4618c521affaaec5ff0c291faf2cd8fdd0085f3a50cf592b2",
+      "event_id": "f57be366f7ace3b208774f72aaf7c0cd7c3244d158d9b6904bf74bbec00c1a3c"
+    }
+  ]
+}
