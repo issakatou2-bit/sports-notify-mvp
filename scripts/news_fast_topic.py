@@ -9,7 +9,7 @@ import topic_dialogue
 
 
 def narration(sport, topic, material):
-    if not re.fullmatch(r'news-(?:mlb-[a-z0-9-]+|espn-[0-9]+)', topic):
+    if not re.fullmatch(r'news-(?:mlb-[a-z0-9-]+|espn-[0-9]+|espn-week-[0-9]{8})', topic):
         raise ValueError('ニュースの題材IDが不正です')
     mlb = sport == 'mlb'
     if mlb != topic.startswith('news-mlb-'):
@@ -32,7 +32,8 @@ def narration(sport, topic, material):
         closing = topic_dialogue.material_ending(material, kind='soccer')
         hook = None
         from soccer_slots_v4 import clubs_for
-        options = dict(clubs=clubs_for([news['context']['team']]))
+        # 週まとめ（news-espn-week-*）は1つのクラブの話ではないので、色を決めるクラブを持たない。
+        options = dict(clubs=clubs_for([team for team in [news['context']['team']] if team]))
     panels = []
     for i, item in enumerate(material['items']):
         sources = [common.source_ok(url) for url in item['sources']]

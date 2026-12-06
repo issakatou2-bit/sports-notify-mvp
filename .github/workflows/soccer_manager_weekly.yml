@@ -1,0 +1,64 @@
+name: 欧州5リーグ 今週の監督交代
+
+# 看板クラブと日本人選手のいるクラブの交代は、見張り（soccer_news_watch）が1本ずつ出す。
+# それ以外も含めた1週間分を、月曜の昼に1本にまとめる（12/6 本人了承：中小クラブは週まとめ）。
+# 週末の解任まで入るよう、火曜から月曜までの7日を数える。2件未満の週は作らない。
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'まとめる週の最終日（JST、例 2026-12-14）。空なら今日'
+        type: string
+        required: false
+        default: ''
+      publish:
+        description: '公開する（false なら見本のmp4だけ）'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: soccer-manager-weekly
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: '1'
+
+jobs:
+  material:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      topic: ${{ steps.week.outputs.topic }}
+      material: ${{ steps.week.outputs.material }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+      - name: Build the weekly material
+        id: week
+        env:
+          DAY: ${{ inputs.day }}
+        run: |
+          python scripts/soccer_manager_weekly.py ${DAY:+--day "$DAY"} --github-output "$GITHUB_OUTPUT"
+
+  topic:
+    needs: material
+    if: needs.material.outputs.topic != ''
+    uses: ./.github/workflows/soccer_national_topics.yml
+    with:
+      topic: ${{ needs.material.outputs.topic }}
+      automatic_material: ${{ needs.material.outputs.material }}
+      publish: ${{ github.event_name == 'schedule' || inputs.publish }}
+    secrets: inherit
