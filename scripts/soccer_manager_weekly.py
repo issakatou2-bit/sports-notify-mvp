@@ -1,5 +1,6 @@
 """欧州5リーグの監督交代を、週1回のまとめショートの材料にする。"""
 from datetime import date, datetime, timedelta, timezone
+import argparse
 import json
 from pathlib import Path
 
@@ -10,6 +11,8 @@ DATA = ROOT / 'data'
 JST = timezone(timedelta(hours=9))
 WEEK_DAYS = 7
 SEASON_START_MONTH = 8
+# 記録を始めた日。これより前の交代は数えていないので、8月からの「今季の累計」とは言わない。
+LOG_START = date(2026, 12, 6)
 MANAGER_KINDS = ('監督退任', '監督就任')
 LEAGUE_NAMES = {'PL': 'プレミアリーグ', 'PD': 'ラ・リーガ', 'SA': 'セリエA',
                 'BL1': 'ブンデスリーガ', 'FL1': 'リーグ・アン'}
@@ -95,6 +98,24 @@ def _ranked(counts):
                   key=lambda league: (-counts[league], order(league)))
 
 
+def _leaders(counts):
+    """件数の多い順。先頭が並んだら並んだリーグを全部返す。"""
+    ranked = _ranked(counts)
+    if not ranked:
+        return [], 0
+    top = counts[ranked[0]]
+    return [league for league in ranked if counts[league] == top], top
+
+
+def _leader_text(counts):
+    """リーグ別の多い順を、並びも正しく言う一文（めたんの口調）。"""
+    leaders, top = _leaders(counts)
+    names = '・'.join(_label(league) for league in leaders)
+    if len(leaders) == 1:
+        return f'{names}が{top}件で最も多いわ。'
+    return f'{names}が{top}件ずつで並んでいるわ。'
+
+
 def weekly_material(changes, day):
     rows = _rows(changes)
     today = _day(day)
@@ -106,11 +127,14 @@ def weekly_material(changes, day):
     count = len(week)
     season_start = date(today.year if today.month >= SEASON_START_MONTH else today.year - 1,
                         SEASON_START_MONTH, 1)
+    whole_season = season_start >= LOG_START
+    if not whole_season:
+        # 記録の最初の日より前は数えていない。今週の分より少なくはならないよう、早い方から数える。
+        season_start = min([LOG_START] + [_day(row['published']) for row in rows])
     season = [row for row in rows if season_start <= _day(row['published']) <= today]
     season_counts = _counts(season)
     total = len(season)
     ranked = _ranked(season_counts)
-    top_league = ranked[0] if ranked else ''
     week_counts = _counts(week)
     week_ranked = _ranked(week_counts)
     week_top = week_ranked[0] if week_ranked else ''
@@ -127,15 +151,22 @@ def weekly_material(changes, day):
         sources=_sources([row.get('url') for row in week], week_top),
     )]
 
-    league_rows = [[_label(league), f'{season_counts[league]}件'] for league in ranked]
+    gone = sum(1 for row in week if row.get('kind') == '監督退任')
+    came = count - gone
+    b_rows = [['退任', f'{gone}件'], ['就任', f'{came}件']]
+    b_text = f'内訳は退任が{gone}件、就任が{came}件よ。'
+    since = f'{season_start.month}月{season_start.day}日'
+    if total > count:
+        b_rows.append(['今季の累計' if whole_season else f'累計（{since}から）', f'{total}件'])
+        b_text += (f'今季は8月1日から累計{total}件になるわ。' if whole_season else
+                   f'{since}から数えると累計{total}件になるわ。')
     items.append(dict(
-        ask='今季の合計も気になるのだ？',
-        text=f'今季は8月1日から累計{total}件。リーグ別では{_label(top_league)}が'
-             f'{season_counts.get(top_league, 0)}件で最も多いわ。',
-        head='今季の累計',
-        rows=league_rows,
+        ask='辞めた監督と新しく来た監督、どっちが多いのだ？',
+        text=b_text,
+        head='退任と就任',
+        rows=b_rows,
         source_names='ESPN',
-        sources=_sources([row.get('url') for row in season], top_league),
+        sources=_sources([row.get('url') for row in week], week_top),
     ))
 
     notable = None
@@ -155,8 +186,8 @@ def weekly_material(changes, day):
                              row.get('league'))
         head = '注目の交代'
     else:
-        text = f'今週は{_label(week_top)}の交代が{week_counts.get(week_top, 0)}件で最も多かったわ。'
-        c_rows = [['最も多いリーグ', _label(week_top)], ['件数', f'{week_counts.get(week_top, 0)}件']]
+        text = '今週はリーグ別では' + _leader_text(week_counts)
+        c_rows = [[_label(league), f'{week_counts[league]}件'] for league in week_ranked]
         c_sources = _sources([row.get('url') for row in week], week_top)
         head = 'リーグ別の多い順'
     items.append(dict(
@@ -170,14 +201,17 @@ def weekly_material(changes, day):
 
     return dict(
         checked_on=today.isoformat(),
-        title=f'欧州5リーグ 今週の監督交代は{count}件 今季は累計{total}件',
+        title=f'欧州5リーグ 今週の監督交代は{count}件' + (f' 今季は累計{total}件' if whole_season else ''),
         readings={},
         opening=opening,
         ending=['来週もベンチの動きを追うのだ！', 'そうね。交代の続報が出たら、またまとめるわ。'],
         sub='今週の監督交代',
+        news=dict(context=dict(team=''), weekly=True),
+        publishable=True,
         hook=dict(score=_label(week_top), result=f'今週{count}件',
                   subject='今週の監督交代', big=str(count), unit='件',
-                  note=f'8月1日からの累計は{total}件'),
+                  note=(f'8月1日からの累計は{total}件' if whole_season
+                        else f'{season_start.month}月{season_start.day}日からの累計は{total}件')),
         items=items,
     )
 
@@ -224,3 +258,32 @@ def record_changes(path, rows):
     temp.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     temp.replace(path)
     return merged, added
+
+
+def topic_key(day):
+    return f'news-espn-week-{_day(day):%Y%m%d}'
+
+
+def main(argv=None):
+    """週の材料があれば、話題ショートの流れへ渡す topic と material を書く。"""
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--log', type=Path, default=DATA / 'soccer_manager_changes.json')
+    ap.add_argument('--day', help='まとめる週の最終日（JST、既定は今日）')
+    ap.add_argument('--github-output', type=Path)
+    args = ap.parse_args(argv)
+    day = date.fromisoformat(args.day) if args.day else datetime.now(JST).date()
+    changes = json.loads(args.log.read_text(encoding='utf-8')) if args.log.exists() else []
+    data = weekly_material(changes, day)
+    if data is None:
+        print(f'[info] {day} までの7日の監督交代が2件未満なので作りません')
+        return 0
+    print(f'[info] {data["title"]}')
+    if args.github_output:
+        with args.github_output.open('a', encoding='utf-8') as f:
+            print('topic=' + topic_key(day), file=f)
+            print('material=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')), file=f)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

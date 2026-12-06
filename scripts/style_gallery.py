@@ -596,7 +596,7 @@ KINDS = {
     },
     "soccer_national_topics": {
         "workflows": ["soccer_national_topics", "soccer_club_topics", "soccer_stake", "mlb_market_topics",
-                      "related_videos", "market_watch", "soccer_news_watch"],
+                      "related_videos", "market_watch", "soccer_news_watch", "soccer_manager_weekly"],
         "render": render_soccer_national_topics,
         "why": "",
     },
