@@ -45,7 +45,8 @@ jobs:
             sleep 900
           done
       - name: Hand over to the next shift
-        if: always()
+        # 手で取り消した時は止まる（つながない）。
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
