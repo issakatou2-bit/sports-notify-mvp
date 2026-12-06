@@ -1210,16 +1210,39 @@
         "overtaken_jp": "フュルクルク"
       }
     ],
-    "ita.1:goals": [
+    "esp.1:goals": [
       {
-        "kind": "gap_closed",
-        "gap": 1
+        "kind": "gap_opened",
+        "gap": 4
       }
     ],
     "fra.1:goals": [
       {
         "kind": "leader_changed",
         "overtaken_jp": "アミン・グイリ"
+      }
+    ],
+    "ita.1:assists": [
+      {
+        "kind": "tied_lead"
+      }
+    ],
+    "fra.1:assists": [
+      {
+        "kind": "gap_opened",
+        "gap": 2
+      }
+    ],
+    "ita.1:goals": [
+      {
+        "kind": "gap_closed",
+        "gap": 1
+      }
+    ],
+    "eng.1:assists": [
+      {
+        "kind": "leader_changed",
+        "overtaken_jp": "デクラン・ライス"
       }
     ]
   },
