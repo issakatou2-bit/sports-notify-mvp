@@ -4,6 +4,7 @@ name: 速報の見張りを15分ごとに起こす
 # 12/3〜12/6 は約3日半でそれぞれ7回しか動かず、約8時間おきだった（実行記録）。
 # 間引かれるのは「起動」なので、1度起きたら約5時間45分居座り、その中で15分ごとに
 # 2つの見張りを workflow_dispatch で起こす。1日に数回起きられれば、ほぼ全時間を見張れる。
+# 終わる時に次の回を自分で起こすので、定時は「途切れた時の拾い直し」になる。
 # 公開リポジトリなので実行時間はかからない。見張り側の concurrency が重なりを順番待ちにする。
 on:
   schedule:
@@ -43,3 +44,11 @@ jobs:
             done
             sleep 900
           done
+      - name: Hand over to the next shift
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # 定時の起動を待たずに次の回へつなぐ。concurrency で同時に動くのは1つだけ、待ちも1つだけ。
+          gh workflow run news_ticker.yml --ref main
