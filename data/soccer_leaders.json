@@ -1204,10 +1204,39 @@
     }
   },
   "movements": {
+    "ger.1:goals": [
+      {
+        "kind": "leader_changed",
+        "overtaken_jp": "フュルクルク"
+      }
+    ],
+    "esp.1:goals": [
+      {
+        "kind": "gap_opened",
+        "gap": 4
+      }
+    ],
     "fra.1:goals": [
       {
         "kind": "leader_changed",
         "overtaken_jp": "ラシーヌ・シナヨコ"
+      }
+    ],
+    "ita.1:assists": [
+      {
+        "kind": "tied_lead"
+      }
+    ],
+    "fra.1:assists": [
+      {
+        "kind": "gap_opened",
+        "gap": 2
+      }
+    ],
+    "ita.1:goals": [
+      {
+        "kind": "gap_closed",
+        "gap": 1
       }
     ],
     "eng.1:assists": [
