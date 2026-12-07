@@ -56,7 +56,12 @@
           "text": "ジェノア（昨季セリエA16位）とトリノ（昨季セリエA13位）の対戦",
           "weight": 0
         }
-      ]
+      ],
+      "final_score": {
+        "home": 2,
+        "away": 2,
+        "winner": "draw"
+      }
     },
     {
       "game_id": "564768",
@@ -113,7 +118,12 @@
           "text": "オサスナ（昨季ラ・リーガ16位）とエルチェ（昨季ラ・リーガ13位）の対戦",
           "weight": 0
         }
-      ]
+      ],
+      "final_score": {
+        "home": 2,
+        "away": 0,
+        "winner": "home"
+      }
     },
     {
       "game_id": "559603",
@@ -170,7 +180,12 @@
           "text": "リヨン（昨季リーグ・アン4位）",
           "weight": 2
         }
-      ]
+      ],
+      "final_score": {
+        "home": 1,
+        "away": 2,
+        "winner": "away"
+      }
     },
     {
       "game_id": "558504",
@@ -227,7 +242,12 @@
           "text": "ラツィオ（昨季セリエA9位）とアタランタ（昨季セリエA7位）の対戦",
           "weight": 1
         }
-      ]
+      ],
+      "final_score": {
+        "home": 2,
+        "away": 2,
+        "winner": "draw"
+      }
     },
     {
       "game_id": "560675",
@@ -284,7 +304,12 @@
           "text": "ニューカッスル（昨季プレミアリーグ12位）とサンダーランド（昨季プレミアリーグ7位）の対戦",
           "weight": 0
         }
-      ]
+      ],
+      "final_score": {
+        "home": 0,
+        "away": 1,
+        "winner": "away"
+      }
     },
     {
       "game_id": "560681",
@@ -341,7 +366,12 @@
           "text": "エバートン（昨季プレミアリーグ13位）とフラム（昨季プレミアリーグ11位）の対戦",
           "weight": 0
         }
-      ]
+      ],
+      "final_score": {
+        "home": 2,
+        "away": 2,
+        "winner": "draw"
+      }
     },
     {
       "game_id": "565876",
@@ -414,7 +444,12 @@
           "weight": 2
         }
       ],
-      "log_notes": []
+      "log_notes": [],
+      "final_score": {
+        "home": 0,
+        "away": 1,
+        "winner": "away"
+      }
     },
     {
       "game_id": "564775",
