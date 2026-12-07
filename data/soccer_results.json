@@ -1,231 +1,152 @@
 {
   "schema_version": 1,
-  "date_jst": "2026-12-05",
-  "generated_at": "2026-12-06T03:17:33.678611+00:00",
+  "date_jst": "2026-12-06",
+  "generated_at": "2026-12-07T03:33:26.282754+00:00",
   "source": "ESPN・football-data.org",
   "games": [
     {
-      "id": "401879213",
+      "id": "401879209",
       "league": "PL",
       "league_jp": "プレミアリーグ",
-      "start_utc": "2026-12-05T12:30Z",
-      "finished_utc": "2026-12-05T14:26:48+00:00",
-      "date_jst": "2026-12-05",
+      "start_utc": "2026-12-06T16:30Z",
+      "finished_utc": "2026-12-06T18:21:07+00:00",
+      "date_jst": "2026-12-06",
       "score": {
-        "home": 3,
-        "away": 0
+        "home": 1,
+        "away": 1
       },
       "players": [],
       "goals": [
         {
-          "minute": "17",
-          "scorer": "Moisés Caicedo",
-          "athlete_id": "289877",
+          "minute": "37",
+          "scorer": "Mohammed Kudus",
+          "athlete_id": "266599",
           "side": "home",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
-          "minute": "82",
-          "scorer": "Emmanuel Emegha",
-          "athlete_id": "304871",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "87",
-          "scorer": "Estêvão",
-          "athlete_id": "376481",
-          "side": "home",
+          "minute": "74",
+          "scorer": "Gabriel Magalhães",
+          "athlete_id": "236322",
+          "side": "away",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         }
       ],
       "unresolved": [
-        "遠藤航"
+        "高井幸大"
       ],
       "home": {
-        "id": "363",
-        "name_en": "Chelsea",
-        "name_jp": "チェルシー",
-        "abbr": "CHE"
+        "id": "367",
+        "name_en": "Tottenham Hotspur",
+        "name_jp": "トッテナム",
+        "abbr": "TOT"
       },
       "away": {
-        "id": "364",
-        "name_en": "Liverpool",
-        "name_jp": "リバプール",
-        "abbr": "LIV"
+        "id": "359",
+        "name_en": "Arsenal",
+        "name_jp": "アーセナル",
+        "abbr": "ARS"
       },
       "match_stats": {
         "source": "ESPN summary.boxscore.teams.statistics",
         "home": {
-          "possession": 53.9,
-          "shots": 23,
-          "on_target": 10
+          "possession": 38.9,
+          "shots": 13,
+          "on_target": 4
         },
         "away": {
-          "possession": 46.1,
-          "shots": 9,
-          "on_target": 2
+          "possession": 61.1,
+          "shots": 10,
+          "on_target": 4
         }
       },
       "goals_complete": true,
       "score_crosscheck": "matched"
     },
     {
-      "id": "401875023",
-      "league": "SA",
-      "league_jp": "セリエA",
-      "start_utc": "2026-12-05T17:00Z",
-      "finished_utc": "2026-12-05T18:56:31+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 4,
-        "away": 4
-      },
-      "players": [],
-      "goals": [
-        {
-          "minute": "2",
-          "scorer": "Farès Ghedjemis",
-          "athlete_id": "356536",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "9",
-          "scorer": "Marcus Thuram",
-          "athlete_id": "217331",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "23",
-          "scorer": "Anthony Oyono",
-          "athlete_id": "315213",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "30",
-          "scorer": "Tomas Bobcek",
-          "athlete_id": "306390",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "45+2",
-          "scorer": "Alessio Zerbin",
-          "athlete_id": "252447",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "73",
-          "scorer": "Pio Esposito",
-          "athlete_id": "362674",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "90",
-          "scorer": "Luis Henrique",
-          "athlete_id": "286369",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "90+1",
-          "scorer": "Pio Esposito",
-          "athlete_id": "362674",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [],
-      "home": {
-        "id": "4057",
-        "name_en": "Frosinone",
-        "name_jp": "フロジノーネ",
-        "abbr": "FRO"
-      },
-      "away": {
-        "id": "110",
-        "name_en": "Internazionale",
-        "name_jp": "インテル",
-        "abbr": "INT"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 30.4,
-          "shots": 19,
-          "on_target": 9
-        },
-        "away": {
-          "possession": 69.6,
-          "shots": 30,
-          "on_target": 11
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401882783",
+      "id": "401882784",
       "league": "PD",
       "league_jp": "ラ・リーガ",
-      "start_utc": "2026-12-05T20:00Z",
-      "finished_utc": "2026-12-05T22:00:31+00:00",
-      "date_jst": "2026-12-05",
+      "start_utc": "2026-12-06T20:00Z",
+      "finished_utc": "2026-12-06T22:03:01+00:00",
+      "date_jst": "2026-12-06",
       "score": {
-        "home": 4,
-        "away": 1
+        "home": 5,
+        "away": 6
       },
       "players": [],
       "goals": [
         {
-          "minute": "42",
-          "scorer": "Gavi",
-          "athlete_id": "323702",
+          "minute": "6",
+          "scorer": "Marc Pubill",
+          "athlete_id": "332613",
           "side": "home",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
-          "minute": "57",
-          "scorer": "Anthony Gordon",
-          "athlete_id": "268782",
+          "minute": "31",
+          "scorer": "Giuliano Simeone",
+          "athlete_id": "323838",
           "side": "home",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
-          "minute": "68",
-          "scorer": "Raphinha",
-          "athlete_id": "231050",
+          "minute": "39",
+          "scorer": "Isco",
+          "athlete_id": "143564",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "46",
+          "scorer": "Abde Ezzalzouli",
+          "athlete_id": "300912",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "51",
+          "scorer": "Cucho Hernández",
+          "athlete_id": "336809",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "55",
+          "scorer": "Nelson Deossa",
+          "athlete_id": "322908",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "64",
+          "scorer": "Álex Baena",
+          "athlete_id": "297373",
+          "side": "home",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "67",
+          "scorer": "Jonathan David",
+          "athlete_id": "273499",
           "side": "home",
           "own_goal": false,
           "japanese_goal": false,
@@ -233,17 +154,26 @@
         },
         {
           "minute": "81",
-          "scorer": "Raphinha",
-          "athlete_id": "231050",
+          "scorer": "Alejandro Grimaldo",
+          "athlete_id": "166396",
           "side": "home",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
-          "minute": "89",
-          "scorer": "Williot Swedberg",
-          "athlete_id": "322652",
+          "minute": "86",
+          "scorer": "Troy Parrott",
+          "athlete_id": "279790",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "90+9",
+          "scorer": "Abde Ezzalzouli",
+          "athlete_id": "300912",
           "side": "away",
           "own_goal": false,
           "japanese_goal": false,
@@ -252,216 +182,53 @@
       ],
       "unresolved": [],
       "home": {
-        "id": "83",
-        "name_en": "Barcelona",
-        "name_jp": "Barcelona",
-        "abbr": "BAR"
+        "id": "1068",
+        "name_en": "Atlético Madrid",
+        "name_jp": "アトレティコ・マドリード",
+        "abbr": "ATM"
       },
       "away": {
-        "id": "85",
-        "name_en": "Celta Vigo",
-        "name_jp": "セルタ",
-        "abbr": "CEL"
+        "id": "244",
+        "name_en": "Real Betis",
+        "name_jp": "レアル・ベティス",
+        "abbr": "BET"
       },
       "match_stats": {
         "source": "ESPN summary.boxscore.teams.statistics",
         "home": {
-          "possession": 63.9,
-          "shots": 21,
-          "on_target": 6
-        },
-        "away": {
-          "possession": 36.1,
-          "shots": 8,
-          "on_target": 5
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "not_found"
-    },
-    {
-      "id": "401879215",
-      "league": "PL",
-      "league_jp": "プレミアリーグ",
-      "start_utc": "2026-12-05T15:00Z",
-      "finished_utc": "2026-12-05T16:55:37+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 3,
-        "away": 3
-      },
-      "players": [
-        {
-          "name": "鈴木彩艶",
-          "name_en": "Zion Suzuki",
-          "club": "アストンヴィラ",
-          "side": "home",
-          "event_id": "401879215",
-          "athlete_id": "265958",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "GK",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "saves": 1,
-          "conceded": 3,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        },
-        {
-          "name": "鎌田大地",
-          "name_en": "Daichi Kamada",
-          "club": "クリスタル・パレス",
-          "side": "away",
-          "event_id": "401879215",
-          "athlete_id": "219362",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "13",
-          "scorer": "Jean-Philippe Mateta",
-          "athlete_id": "241187",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "35",
-          "scorer": "Yéremy Pino",
-          "athlete_id": "297370",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "42",
-          "scorer": "Jean-Philippe Mateta",
-          "athlete_id": "241187",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "79",
-          "scorer": "Alysson",
-          "athlete_id": "382839",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "84",
-          "scorer": "Brian Madjo",
-          "athlete_id": "401451",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "90+5",
-          "scorer": "Ibrahim Mbaye",
-          "athlete_id": "388522",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [
-        "冨安健洋"
-      ],
-      "home": {
-        "id": "362",
-        "name_en": "Aston Villa",
-        "name_jp": "アストンヴィラ",
-        "abbr": "AVL"
-      },
-      "away": {
-        "id": "384",
-        "name_en": "Crystal Palace",
-        "name_jp": "クリスタル・パレス",
-        "abbr": "CRY"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 67.7,
-          "shots": 22,
+          "possession": 60.6,
+          "shots": 15,
           "on_target": 7
         },
         "away": {
-          "possession": 32.3,
-          "shots": 5,
-          "on_target": 4
+          "possession": 39.4,
+          "shots": 13,
+          "on_target": 9
         }
       },
       "goals_complete": true,
       "score_crosscheck": "matched"
     },
     {
-      "id": "401879211",
-      "league": "PL",
-      "league_jp": "プレミアリーグ",
-      "start_utc": "2026-12-05T15:00Z",
-      "finished_utc": "2026-12-05T16:53:01+00:00",
-      "date_jst": "2026-12-05",
+      "id": "401882782",
+      "league": "PD",
+      "league_jp": "ラ・リーガ",
+      "start_utc": "2026-12-06T17:30Z",
+      "finished_utc": "2026-12-06T19:24:52+00:00",
+      "date_jst": "2026-12-06",
       "score": {
-        "home": 2,
-        "away": 1
+        "home": 0,
+        "away": 3
       },
       "players": [
         {
-          "name": "田中碧",
-          "name_en": "Ao Tanaka",
-          "club": "リーズ",
-          "side": "home",
-          "event_id": "401879211",
-          "athlete_id": "253173",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": true,
-          "minutes": 76,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        },
-        {
-          "name": "前田大然",
-          "name_en": "Daizen Maeda",
-          "club": "イプスウィッチ",
+          "name": "佐藤龍之介",
+          "name_en": "Ryunosuke Sato",
+          "club": "バレンシア",
           "side": "away",
-          "event_id": "401879211",
-          "athlete_id": "286347",
-          "status": "substitute",
+          "event_id": "401882782",
+          "athlete_id": "360096",
+          "status": "none",
           "goals": 0,
           "assists": 0,
           "yellow_cards": 0,
@@ -469,239 +236,36 @@
           "plays": [],
           "position": null,
           "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 1,
+          "shots": 0,
           "on_target": 0,
           "subbed_out": false,
-          "minutes": 26,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
           "appearance_evidence": "ESPN starter/subbedIn"
         }
       ],
       "goals": [
         {
-          "minute": "4",
-          "scorer": "Dominic Calvert-Lewin",
-          "athlete_id": "197717",
-          "side": "home",
+          "minute": "65",
+          "scorer": "Pepelu",
+          "athlete_id": "231603",
+          "side": "away",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
           "minute": "68",
-          "scorer": "Florentino",
-          "athlete_id": "256607",
+          "scorer": "Arnaut Danjuma",
+          "athlete_id": "231618",
           "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "90+1",
-          "scorer": "Dominic Calvert-Lewin",
-          "athlete_id": "197717",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [],
-      "home": {
-        "id": "357",
-        "name_en": "Leeds United",
-        "name_jp": "リーズ",
-        "abbr": "LEE"
-      },
-      "away": {
-        "id": "373",
-        "name_en": "Ipswich Town",
-        "name_jp": "イプスウィッチ",
-        "abbr": "IPS"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 57.8,
-          "shots": 10,
-          "on_target": 3
-        },
-        "away": {
-          "possession": 42.2,
-          "shots": 6,
-          "on_target": 1
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401879210",
-      "league": "PL",
-      "league_jp": "プレミアリーグ",
-      "start_utc": "2026-12-05T16:35Z",
-      "finished_utc": "2026-12-05T18:31:58+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 3,
-        "away": 1
-      },
-      "players": [
-        {
-          "name": "坂元達裕",
-          "name_en": "Tatsuhiro Sakamoto",
-          "club": "コベントリー",
-          "side": "away",
-          "event_id": "401879210",
-          "athlete_id": "302002",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 1,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "8",
-          "scorer": "Matheus Cunha",
-          "athlete_id": "259902",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "10",
-          "scorer": "Matheus Cunha",
-          "athlete_id": "259902",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "30",
-          "scorer": "Bruno Fernandes",
-          "athlete_id": "124091",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "53",
-          "scorer": "Jack Rudoni",
-          "athlete_id": "286967",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [],
-      "home": {
-        "id": "360",
-        "name_en": "Manchester United",
-        "name_jp": "マンチェスター・ユナイテッド",
-        "abbr": "MAN"
-      },
-      "away": {
-        "id": "388",
-        "name_en": "Coventry City",
-        "name_jp": "コベントリー",
-        "abbr": "COV"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 56.5,
-          "shots": 24,
-          "on_target": 10
-        },
-        "away": {
-          "possession": 43.5,
-          "shots": 10,
-          "on_target": 6
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401882777",
-      "league": "PD",
-      "league_jp": "ラ・リーガ",
-      "start_utc": "2026-12-05T17:30Z",
-      "finished_utc": "2026-12-05T19:21:58+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 3,
-        "away": 1
-      },
-      "players": [
-        {
-          "name": "久保建英",
-          "name_en": "Takefusa Kubo",
-          "club": "レアル・ソシエダ",
-          "side": "away",
-          "event_id": "401882777",
-          "athlete_id": "256587",
-          "status": "none",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": null,
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "57",
-          "scorer": "Carlos Romero",
-          "athlete_id": "271904",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "67",
-          "scorer": "Georges Mikautadze",
-          "athlete_id": "300002",
-          "side": "home",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
           "minute": "78",
-          "scorer": "Luka Sucic",
-          "athlete_id": "306263",
+          "scorer": "Arnaut Danjuma",
+          "athlete_id": "231618",
           "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "89",
-          "scorer": "Ayoze Pérez",
-          "athlete_id": "192133",
-          "side": "home",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
@@ -709,816 +273,27 @@
       ],
       "unresolved": [],
       "home": {
-        "id": "102",
-        "name_en": "Villarreal",
-        "name_jp": "ビジャレアル",
-        "abbr": "VIL"
+        "id": "2922",
+        "name_en": "Getafe",
+        "name_jp": "ヘタフェ",
+        "abbr": "GET"
       },
       "away": {
-        "id": "89",
-        "name_en": "Real Sociedad",
-        "name_jp": "レアル・ソシエダ",
-        "abbr": "RSO"
+        "id": "94",
+        "name_en": "Valencia",
+        "name_jp": "バレンシア",
+        "abbr": "VAL"
       },
       "match_stats": {
         "source": "ESPN summary.boxscore.teams.statistics",
         "home": {
-          "possession": 51.1,
+          "possession": 59.5,
           "shots": 19,
-          "on_target": 7
-        },
-        "away": {
-          "possession": 48.9,
-          "shots": 12,
-          "on_target": 2
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "not_found"
-    },
-    {
-      "id": "401884716",
-      "league": "BL1",
-      "league_jp": "ブンデスリーガ",
-      "start_utc": "2026-12-05T14:30Z",
-      "finished_utc": "2026-12-05T16:24:32+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 3,
-        "away": 1
-      },
-      "players": [
-        {
-          "name": "町野修斗",
-          "name_en": "Shuto Machino",
-          "club": "ボルシアMG",
-          "side": "away",
-          "event_id": "401884716",
-          "athlete_id": "271352",
-          "status": "starter",
-          "goals": 0,
-          "assists": 1,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [
-            {
-              "minute": "4",
-              "goal": false,
-              "assist": true
-            }
-          ],
-          "position": "FW",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 3,
-          "on_target": 1,
-          "subbed_out": true,
-          "minutes": 80,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        },
-        {
-          "name": "宇野禅斗",
-          "name_en": "Zento Uno",
-          "club": "ボルシアMG",
-          "side": "away",
-          "event_id": "401884716",
-          "athlete_id": "341707",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "4",
-          "scorer": "Wael Mohya",
-          "athlete_id": "408539",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": [
-            "町野修斗"
-          ]
-        },
-        {
-          "minute": "80",
-          "scorer": "Patrik Schick",
-          "athlete_id": "212330",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "89",
-          "scorer": "Patrik Schick",
-          "athlete_id": "212330",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "90+6",
-          "scorer": "Patrik Schick",
-          "athlete_id": "212330",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [
-        "橋岡大樹",
-        "板倉滉"
-      ],
-      "home": {
-        "id": "131",
-        "name_en": "Bayer Leverkusen",
-        "name_jp": "レバークーゼン",
-        "abbr": "B04"
-      },
-      "away": {
-        "id": "268",
-        "name_en": "Borussia Mönchengladbach",
-        "name_jp": "ボルシアMG",
-        "abbr": "BMG"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 71.5,
-          "shots": 27,
-          "on_target": 10
-        },
-        "away": {
-          "possession": 28.5,
-          "shots": 11,
-          "on_target": 5
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401884717",
-      "league": "BL1",
-      "league_jp": "ブンデスリーガ",
-      "start_utc": "2026-12-05T14:30Z",
-      "finished_utc": "2026-12-05T16:25:00+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 1,
-        "away": 3
-      },
-      "players": [
-        {
-          "name": "佐野海舟",
-          "name_en": "Kaishu Sano",
-          "club": "マインツ",
-          "side": "away",
-          "event_id": "401884717",
-          "athlete_id": "357030",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": null,
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 1,
-          "on_target": 0,
-          "subbed_out": true,
-          "minutes": 90,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "2",
-          "scorer": "Phillip Tietz",
-          "athlete_id": "234376",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "10",
-          "scorer": "Rocco Reitz",
-          "athlete_id": "307364",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "82",
-          "scorer": "Lee Jae-Sung",
-          "athlete_id": "134103",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "85",
-          "scorer": "Max Finkgrafe",
-          "athlete_id": "368003",
-          "side": "away",
-          "own_goal": true,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [
-        "川﨑颯太"
-      ],
-      "home": {
-        "id": "11420",
-        "name_en": "RB Leipzig",
-        "name_jp": "ライプツィヒ",
-        "abbr": "RBL"
-      },
-      "away": {
-        "id": "2950",
-        "name_en": "Mainz",
-        "name_jp": "マインツ",
-        "abbr": "M05"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 62.3,
-          "shots": 18,
-          "on_target": 6
-        },
-        "away": {
-          "possession": 37.7,
-          "shots": 17,
-          "on_target": 7
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401884715",
-      "league": "BL1",
-      "league_jp": "ブンデスリーガ",
-      "start_utc": "2026-12-05T14:30Z",
-      "finished_utc": "2026-12-05T16:26:07+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 1,
-        "away": 1
-      },
-      "players": [
-        {
-          "name": "鈴木唯人",
-          "name_en": "Yuito Suzuki",
-          "club": "フライブルク",
-          "side": "home",
-          "event_id": "401884715",
-          "athlete_id": "303031",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 1,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        },
-        {
-          "name": "後藤啓介",
-          "name_en": "Keisuke Goto",
-          "club": "フライブルク",
-          "side": "home",
-          "event_id": "401884715",
-          "athlete_id": "346208",
-          "status": "substitute",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": null,
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "minutes": 7,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        },
-        {
-          "name": "山本理仁",
-          "name_en": "Rihito Yamamoto",
-          "club": "フライブルク",
-          "side": "home",
-          "event_id": "401884715",
-          "athlete_id": "347980",
-          "status": "substitute",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "plays": [],
-          "position": null,
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "minutes": 18,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        },
-        {
-          "name": "町田浩樹",
-          "name_en": "Koki Machida",
-          "club": "ホッフェンハイム",
-          "side": "away",
-          "event_id": "401884715",
-          "athlete_id": "238025",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "DF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 1,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "26",
-          "scorer": "Vincenzo Grifo",
-          "athlete_id": "179571",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "37",
-          "scorer": "Adam Daghim",
-          "athlete_id": "338854",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [],
-      "home": {
-        "id": "126",
-        "name_en": "SC Freiburg",
-        "name_jp": "フライブルク",
-        "abbr": "SCF"
-      },
-      "away": {
-        "id": "7911",
-        "name_en": "TSG Hoffenheim",
-        "name_jp": "ホッフェンハイム",
-        "abbr": "TSG"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 53.2,
-          "shots": 14,
-          "on_target": 7
-        },
-        "away": {
-          "possession": 46.8,
-          "shots": 12,
-          "on_target": 2
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401884714",
-      "league": "BL1",
-      "league_jp": "ブンデスリーガ",
-      "start_utc": "2026-12-05T17:30Z",
-      "finished_utc": "2026-12-05T19:24:41+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 2,
-        "away": 1
-      },
-      "players": [
-        {
-          "name": "小杉啓太",
-          "name_en": "Keita Kosugi",
-          "club": "フランクフルト",
-          "side": "home",
-          "event_id": "401884714",
-          "athlete_id": "371596",
-          "status": "none",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": null,
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "20",
-          "scorer": "Mick Schmetgens",
-          "athlete_id": "399865",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "29",
-          "scorer": "Marco Friedl",
-          "athlete_id": "232477",
-          "side": "home",
-          "own_goal": true,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "64",
-          "scorer": "Farès Chaïbi",
-          "athlete_id": "337306",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [
-        "堂安律"
-      ],
-      "home": {
-        "id": "125",
-        "name_en": "Eintracht Frankfurt",
-        "name_jp": "フランクフルト",
-        "abbr": "SGE"
-      },
-      "away": {
-        "id": "137",
-        "name_en": "Werder Bremen",
-        "name_jp": "ブレーメン",
-        "abbr": "SVW"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 64.5,
-          "shots": 27,
           "on_target": 4
         },
         "away": {
-          "possession": 35.5,
-          "shots": 12,
-          "on_target": 4
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401876384",
-      "league": "FL1",
-      "league_jp": "リーグ・アン",
-      "start_utc": "2026-12-05T16:15Z",
-      "finished_utc": "2026-12-05T18:11:22+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 1,
-        "away": 1
-      },
-      "players": [
-        {
-          "name": "上田綺世",
-          "name_en": "Ayase Ueda",
-          "club": "リール",
-          "side": "home",
-          "event_id": "401876384",
-          "athlete_id": "274277",
-          "status": "starter",
-          "goals": 1,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [
-            {
-              "minute": "67",
-              "goal": true,
-              "assist": false
-            }
-          ],
-          "position": "FW",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 6,
-          "on_target": 1,
-          "subbed_out": true,
-          "minutes": 85,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "11",
-          "scorer": "Cameron Archer",
-          "athlete_id": "293347",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "67",
-          "scorer": "上田綺世",
-          "athlete_id": "274277",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": true,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [],
-      "home": {
-        "id": "166",
-        "name_en": "Lille",
-        "name_jp": "リール",
-        "abbr": "LILL"
-      },
-      "away": {
-        "id": "172",
-        "name_en": "AJ Auxerre",
-        "name_jp": "オセール",
-        "abbr": "AUX"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 70.2,
-          "shots": 32,
-          "on_target": 5
-        },
-        "away": {
-          "possession": 29.8,
-          "shots": 8,
-          "on_target": 3
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401876382",
-      "league": "FL1",
-      "league_jp": "リーグ・アン",
-      "start_utc": "2026-12-05T19:45Z",
-      "finished_utc": "2026-12-05T21:39:02+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 2,
-        "away": 1
-      },
-      "players": [
-        {
-          "name": "南野拓実",
-          "name_en": "Takumi Minamino",
-          "club": "モナコ",
-          "side": "home",
-          "event_id": "401876382",
-          "athlete_id": "159348",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": true,
-          "minutes": 73,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "6",
-          "scorer": "Amine El Ouazzani",
-          "athlete_id": "301262",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "25",
-          "scorer": "Matthis Abline",
-          "athlete_id": "318389",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "89",
-          "scorer": "Matthis Abline",
-          "athlete_id": "318389",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        }
-      ],
-      "unresolved": [],
-      "home": {
-        "id": "174",
-        "name_en": "AS Monaco",
-        "name_jp": "モナコ",
-        "abbr": "MON"
-      },
-      "away": {
-        "id": "7868",
-        "name_en": "Angers",
-        "name_jp": "アンジェ",
-        "abbr": "ANG"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 64.9,
-          "shots": 11,
-          "on_target": 4
-        },
-        "away": {
-          "possession": 35.1,
-          "shots": 9,
-          "on_target": 3
-        }
-      },
-      "goals_complete": true,
-      "score_crosscheck": "matched"
-    },
-    {
-      "id": "401876385",
-      "league": "FL1",
-      "league_jp": "リーグ・アン",
-      "start_utc": "2026-12-05T19:45Z",
-      "finished_utc": "2026-12-05T21:42:03+00:00",
-      "date_jst": "2026-12-05",
-      "score": {
-        "home": 0,
-        "away": 1
-      },
-      "players": [
-        {
-          "name": "瀬古歩夢",
-          "name_en": "Ayumu Seko",
-          "club": "ル・アーブル",
-          "side": "away",
-          "event_id": "401876385",
-          "athlete_id": "258270",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        },
-        {
-          "name": "中村草太",
-          "name_en": "Sota Nakamura",
-          "club": "ル・アーブル",
-          "side": "away",
-          "event_id": "401876385",
-          "athlete_id": "399434",
-          "status": "starter",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 2,
-          "on_target": 1,
-          "subbed_out": true,
-          "minutes": 79,
-          "minutes_source": "ESPN keyEvents substitution",
-          "minutes_approx": true,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        },
-        {
-          "name": "水多海斗",
-          "name_en": "Kaito Mizuta",
-          "club": "ル・アーブル",
-          "side": "away",
-          "event_id": "401876385",
-          "athlete_id": "325043",
-          "status": "starter",
-          "goals": 0,
-          "assists": 1,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [
-            {
-              "minute": "10",
-              "goal": false,
-              "assist": true
-            }
-          ],
-          "position": "MF",
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
-      "goals": [
-        {
-          "minute": "10",
-          "scorer": "Vincent Sasso",
-          "athlete_id": "138563",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": [
-            "水多海斗"
-          ]
-        }
-      ],
-      "unresolved": [],
-      "home": {
-        "id": "175",
-        "name_en": "Lens",
-        "name_jp": "ランス",
-        "abbr": "RCL"
-      },
-      "away": {
-        "id": "3236",
-        "name_en": "Le Havre AC",
-        "name_jp": "ル・アーブル",
-        "abbr": "HAC"
-      },
-      "match_stats": {
-        "source": "ESPN summary.boxscore.teams.statistics",
-        "home": {
-          "possession": 63.3,
-          "shots": 25,
-          "on_target": 5
-        },
-        "away": {
-          "possession": 36.7,
-          "shots": 9,
+          "possession": 40.5,
+          "shots": 5,
           "on_target": 3
         }
       },
@@ -1528,417 +303,12 @@
   ],
   "players": [
     {
-      "name": "上田綺世",
-      "name_en": "Ayase Ueda",
-      "club": "リール",
-      "side": "home",
-      "event_id": "401876384",
-      "athlete_id": "274277",
-      "status": "starter",
-      "goals": 1,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [
-        {
-          "minute": "67",
-          "goal": true,
-          "assist": false
-        }
-      ],
-      "position": "FW",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 6,
-      "on_target": 1,
-      "subbed_out": true,
-      "minutes": 85,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "水多海斗",
-      "name_en": "Kaito Mizuta",
-      "club": "ル・アーブル",
+      "name": "佐藤龍之介",
+      "name_en": "Ryunosuke Sato",
+      "club": "バレンシア",
       "side": "away",
-      "event_id": "401876385",
-      "athlete_id": "325043",
-      "status": "starter",
-      "goals": 0,
-      "assists": 1,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [
-        {
-          "minute": "10",
-          "goal": false,
-          "assist": true
-        }
-      ],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "町野修斗",
-      "name_en": "Shuto Machino",
-      "club": "ボルシアMG",
-      "side": "away",
-      "event_id": "401884716",
-      "athlete_id": "271352",
-      "status": "starter",
-      "goals": 0,
-      "assists": 1,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [
-        {
-          "minute": "4",
-          "goal": false,
-          "assist": true
-        }
-      ],
-      "position": "FW",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 3,
-      "on_target": 1,
-      "subbed_out": true,
-      "minutes": 80,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "中村草太",
-      "name_en": "Sota Nakamura",
-      "club": "ル・アーブル",
-      "side": "away",
-      "event_id": "401876385",
-      "athlete_id": "399434",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 2,
-      "on_target": 1,
-      "subbed_out": true,
-      "minutes": 79,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "佐野海舟",
-      "name_en": "Kaishu Sano",
-      "club": "マインツ",
-      "side": "away",
-      "event_id": "401884717",
-      "athlete_id": "357030",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": null,
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 1,
-      "on_target": 0,
-      "subbed_out": true,
-      "minutes": 90,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "南野拓実",
-      "name_en": "Takumi Minamino",
-      "club": "モナコ",
-      "side": "home",
-      "event_id": "401876382",
-      "athlete_id": "159348",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": true,
-      "minutes": 73,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "坂元達裕",
-      "name_en": "Tatsuhiro Sakamoto",
-      "club": "コベントリー",
-      "side": "away",
-      "event_id": "401879210",
-      "athlete_id": "302002",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 1,
-      "on_target": 0,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "宇野禅斗",
-      "name_en": "Zento Uno",
-      "club": "ボルシアMG",
-      "side": "away",
-      "event_id": "401884716",
-      "athlete_id": "341707",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "瀬古歩夢",
-      "name_en": "Ayumu Seko",
-      "club": "ル・アーブル",
-      "side": "away",
-      "event_id": "401876385",
-      "athlete_id": "258270",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "田中碧",
-      "name_en": "Ao Tanaka",
-      "club": "リーズ",
-      "side": "home",
-      "event_id": "401879211",
-      "athlete_id": "253173",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": true,
-      "minutes": 76,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "町田浩樹",
-      "name_en": "Koki Machida",
-      "club": "ホッフェンハイム",
-      "side": "away",
-      "event_id": "401884715",
-      "athlete_id": "238025",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "DF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 1,
-      "on_target": 0,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "鈴木唯人",
-      "name_en": "Yuito Suzuki",
-      "club": "フライブルク",
-      "side": "home",
-      "event_id": "401884715",
-      "athlete_id": "303031",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 1,
-      "on_target": 0,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "鈴木彩艶",
-      "name_en": "Zion Suzuki",
-      "club": "アストンヴィラ",
-      "side": "home",
-      "event_id": "401879215",
-      "athlete_id": "265958",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "GK",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "saves": 1,
-      "conceded": 3,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "鎌田大地",
-      "name_en": "Daichi Kamada",
-      "club": "クリスタル・パレス",
-      "side": "away",
-      "event_id": "401879215",
-      "athlete_id": "219362",
-      "status": "starter",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": "MF",
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "前田大然",
-      "name_en": "Daizen Maeda",
-      "club": "イプスウィッチ",
-      "side": "away",
-      "event_id": "401879211",
-      "athlete_id": "286347",
-      "status": "substitute",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": null,
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 1,
-      "on_target": 0,
-      "subbed_out": false,
-      "minutes": 26,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "山本理仁",
-      "name_en": "Rihito Yamamoto",
-      "club": "フライブルク",
-      "side": "home",
-      "event_id": "401884715",
-      "athlete_id": "347980",
-      "status": "substitute",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 1,
-      "red_cards": 0,
-      "plays": [],
-      "position": null,
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": false,
-      "minutes": 18,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "後藤啓介",
-      "name_en": "Keisuke Goto",
-      "club": "フライブルク",
-      "side": "home",
-      "event_id": "401884715",
-      "athlete_id": "346208",
-      "status": "substitute",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": null,
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": false,
-      "minutes": 7,
-      "minutes_source": "ESPN keyEvents substitution",
-      "minutes_approx": true,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "久保建英",
-      "name_en": "Takefusa Kubo",
-      "club": "レアル・ソシエダ",
-      "side": "away",
-      "event_id": "401882777",
-      "athlete_id": "256587",
-      "status": "none",
-      "goals": 0,
-      "assists": 0,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "plays": [],
-      "position": null,
-      "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
-      "subbed_out": false,
-      "appearance_evidence": "ESPN starter/subbedIn"
-    },
-    {
-      "name": "小杉啓太",
-      "name_en": "Keita Kosugi",
-      "club": "フランクフルト",
-      "side": "home",
-      "event_id": "401884714",
-      "athlete_id": "371596",
+      "event_id": "401882782",
+      "athlete_id": "360096",
       "status": "none",
       "goals": 0,
       "assists": 0,
@@ -1953,55 +323,59 @@
       "appearance_evidence": "ESPN starter/subbedIn"
     }
   ],
-  "can_make": true,
+  "can_make": false,
   "rejected": [
     {
-      "event_id": "401879216",
+      "event_id": "401879212",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401878747",
+      "event_id": "401878748",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401879214",
+      "event_id": "401882781",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401882780",
+      "event_id": "401882785",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401882779",
+      "event_id": "401884711",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401884712",
+      "event_id": "401884710",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401884713",
+      "event_id": "401875017",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401874975",
+      "event_id": "401875029",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401874788",
+      "event_id": "401875006",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401876381",
+      "event_id": "401874995",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401876379",
+      "event_id": "401876377",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401933818",
-      "reason": "終了実時刻なし"
+      "event_id": "401876380",
+      "reason": "日本人選手を当日の登録名簿で照合できず"
+    },
+    {
+      "event_id": "401876383",
+      "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
       "event_id": "401933817",
@@ -2048,44 +422,24 @@
       "reason": "終了実時刻なし"
     },
     {
-      "event_id": "401933789",
+      "event_id": "401933795",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401933791",
+      "event_id": "401933792",
+      "reason": "日本人選手を当日の登録名簿で照合できず"
+    },
+    {
+      "event_id": "401933794",
+      "reason": "日本人選手を当日の登録名簿で照合できず"
+    },
+    {
+      "event_id": "401933815",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     }
   ],
   "preview_expectation_results": {},
   "preview_next_fixtures": [
-    {
-      "home": "CA Osasuna",
-      "away": "Elche CF",
-      "start_utc": "2026-12-06T13:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Athletic Club",
-      "away": "Real Madrid CF",
-      "start_utc": "2026-12-06T15:15:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Getafe CF",
-      "away": "Valencia CF",
-      "start_utc": "2026-12-06T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Club Atlético de Madrid",
-      "away": "Real Betis Balompié",
-      "start_utc": "2026-12-06T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
     {
       "home": "Sevilla FC",
       "away": "Málaga CF",
@@ -2234,25 +588,11 @@
       "competition": "PD"
     },
     {
-      "home": "Newcastle United FC",
-      "away": "Sunderland AFC",
-      "start_utc": "2026-12-06T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Everton FC",
-      "away": "Fulham FC",
-      "start_utc": "2026-12-06T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Tottenham Hotspur FC",
-      "away": "Arsenal FC",
-      "start_utc": "2026-12-06T16:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
+      "home": "Athletic Club",
+      "away": "Real Betis Balompié",
+      "start_utc": "2026-12-21T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
     },
     {
       "home": "Ipswich Town FC",
@@ -2388,224 +728,49 @@
       "competition": "PL"
     },
     {
-      "home": "Genoa CFC",
-      "away": "Torino FC",
-      "start_utc": "2026-12-06T11:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "SS Lazio",
-      "away": "Atalanta BC",
-      "start_utc": "2026-12-06T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Juventus FC",
-      "away": "Udinese Calcio",
-      "start_utc": "2026-12-06T17:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "AC Milan",
-      "away": "Parma Calcio 1913",
-      "start_utc": "2026-12-06T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Venezia FC",
-      "away": "US Sassuolo Calcio",
-      "start_utc": "2026-12-07T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "ACF Fiorentina",
-      "away": "Cagliari Calcio",
-      "start_utc": "2026-12-07T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Udinese Calcio",
-      "away": "Frosinone Calcio",
-      "start_utc": "2026-12-11T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Cagliari Calcio",
-      "away": "Venezia FC",
-      "start_utc": "2026-12-12T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "US Lecce",
-      "away": "US Sassuolo Calcio",
-      "start_utc": "2026-12-12T17:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Como 1907",
-      "away": "Bologna FC 1909",
-      "start_utc": "2026-12-12T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "SS Lazio",
-      "away": "AS Roma",
-      "start_utc": "2026-12-13T11:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "FC Internazionale Milano",
-      "away": "Torino FC",
-      "start_utc": "2026-12-13T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Parma Calcio 1913",
-      "away": "ACF Fiorentina",
-      "start_utc": "2026-12-13T17:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "SSC Napoli",
-      "away": "AC Milan",
-      "start_utc": "2026-12-13T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Atalanta BC",
-      "away": "Genoa CFC",
-      "start_utc": "2026-12-14T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Juventus FC",
-      "away": "AC Monza",
-      "start_utc": "2026-12-14T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Frosinone Calcio",
-      "away": "SS Lazio",
-      "start_utc": "2026-12-18T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "US Lecce",
-      "away": "FC Internazionale Milano",
-      "start_utc": "2026-12-18T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "US Sassuolo Calcio",
-      "away": "Parma Calcio 1913",
-      "start_utc": "2026-12-19T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "AC Milan",
-      "away": "Como 1907",
-      "start_utc": "2026-12-19T17:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "AS Roma",
-      "away": "Juventus FC",
-      "start_utc": "2026-12-19T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "ACF Fiorentina",
-      "away": "Bologna FC 1909",
-      "start_utc": "2026-12-20T11:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Torino FC",
-      "away": "Cagliari Calcio",
-      "start_utc": "2026-12-20T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Venezia FC",
-      "away": "AC Monza",
-      "start_utc": "2026-12-20T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Genoa CFC",
-      "away": "Udinese Calcio",
-      "start_utc": "2026-12-20T17:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
-    },
-    {
-      "home": "Atalanta BC",
-      "away": "SSC Napoli",
-      "start_utc": "2026-12-20T19:45:00Z",
-      "source": "https://api.football-data.org/v4/competitions/SA/matches",
-      "competition": "SA"
+      "home": "Chelsea FC",
+      "away": "Aston Villa FC",
+      "start_utc": "2026-12-21T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
     }
   ],
   "preview_followup": {
-    "day": "2026-12-05",
-    "video_id": "F5o1fO5ejLw",
+    "day": "2026-12-06",
+    "video_id": "LOYJaxho8Cg",
     "games": [
       {
-        "event_id": "401879213",
+        "event_id": "401879209",
         "forecast": {
-          "game_id": "560676",
-          "espn_event_id": "401879213",
+          "game_id": "560672",
+          "espn_event_id": "401879209",
           "league": "プレミアリーグ",
           "competition_code": "PL",
-          "home": "チェルシー",
-          "away": "リバプール",
-          "start_utc": "2026-12-05T21:30:00+09:00",
+          "home": "トッテナム",
+          "away": "アーセナル",
+          "start_utc": "2026-12-07T01:30:00+09:00",
           "reasons": [
             {
               "kind": "points",
               "score": 100,
-              "text": "プレミアリーグではチェルシーは勝点19、リバプールは3位で勝点25で、両チームの勝点差は6です。",
+              "text": "プレミアリーグではトッテナムは勝点19、アーセナルは1位で勝点30で、両チームの勝点差は11です。",
               "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
-              "retrieved_at": "2026-12-05T10:03:01.335262+00:00",
+              "retrieved_at": "2026-12-06T10:02:50.534351+00:00",
               "values": {
                 "competition": "PL",
-                "gap": 6,
+                "gap": 11,
                 "rows": {
                   "home": {
-                    "team_id": "363",
-                    "rank": 9,
+                    "team_id": "367",
+                    "rank": 10,
                     "points": 19,
                     "played": 13,
                     "tied": true
                   },
                   "away": {
-                    "team_id": "364",
-                    "rank": 3,
-                    "points": 25,
+                    "team_id": "359",
+                    "rank": 1,
+                    "points": 30,
                     "played": 13,
                     "tied": false
                   }
@@ -2616,62 +781,62 @@
             {
               "kind": "form",
               "score": 85,
-              "text": "チェルシーはプレミアリーグの直近5試合で2勝0分3敗です。",
+              "text": "アーセナルはプレミアリーグの直近5試合で2勝3分0敗です。",
               "source": "https://api.football-data.org/v4/competitions/PL/matches",
-              "retrieved_at": "2026-12-05T10:02:14.558943+00:00",
+              "retrieved_at": "2026-12-06T10:02:23.280439+00:00",
               "values": {
-                "side": "home",
+                "side": "away",
                 "form": [
+                  "D",
+                  "D",
+                  "D",
                   "W",
-                  "L",
-                  "L",
-                  "L",
                   "W"
                 ],
                 "match_ids": [
-                  560665,
-                  560658,
-                  560642,
-                  560636,
-                  560626
+                  560667,
+                  560654,
+                  560651,
+                  560640,
+                  560631
                 ]
               }
             },
             {
               "kind": "h2h",
               "score": 80,
-              "text": "前回の対戦は2026年5月9日のリバプール対チェルシーで1対1でした。",
-              "source": "https://api.football-data.org/v4/matches/560676/head2head",
-              "retrieved_at": "2026-12-05T10:02:21.186092+00:00",
+              "text": "前回の対戦は2026年2月22日のトッテナム対アーセナルで1対4でした。",
+              "source": "https://api.football-data.org/v4/matches/560672/head2head",
+              "retrieved_at": "2026-12-06T10:02:29.916160+00:00",
               "values": {
-                "match_id": 538140,
+                "match_id": 538053,
                 "score": {
                   "home": 1,
-                  "away": 1
+                  "away": 4
                 }
               }
             }
           ],
           "expectation": null,
-          "spoken": "日本時間21時30分、チェルシー対リバプール。プレミアリーグではチェルシーは勝点19、リバプールは3位で勝点25で、両チームの勝点差は6よ。チェルシーはプレミアリーグの直近5試合で2勝0分3敗よ。前回の対戦は2026年5月9日のリバプール対チェルシーで1対1だったわ。",
+          "spoken": "日本時間12月7日1時30分、トッテナム対アーセナル。プレミアリーグではトッテナムは勝点19、アーセナルは1位で勝点30で、両チームの勝点差は11よ。アーセナルはプレミアリーグの直近5試合で2勝3分0敗よ。前回の対戦は2026年2月22日のトッテナム対アーセナルで1対4だったわ。",
           "standings": {
             "home": {
-              "team_id": "363",
-              "rank": 9,
+              "team_id": "367",
+              "rank": 10,
               "points": 19,
               "played": 13,
               "tied": true,
-              "as_of": "2026-12-05T09:53:51.258648+00:00",
+              "as_of": "2026-12-06T09:53:49.170583+00:00",
               "competition": "PL",
               "season": null
             },
             "away": {
-              "team_id": "364",
-              "rank": 3,
-              "points": 25,
+              "team_id": "359",
+              "rank": 1,
+              "points": 30,
               "played": 13,
               "tied": false,
-              "as_of": "2026-12-05T09:53:51.258648+00:00",
+              "as_of": "2026-12-06T09:53:49.170583+00:00",
               "competition": "PL",
               "season": null
             }
@@ -2680,160 +845,47 @@
         "answer": null,
         "rank_changes": [],
         "next_game": {
-          "home": "Liverpool FC",
-          "away": "Leeds United FC",
-          "start_utc": "2026-12-12T15:00:00Z",
+          "home": "Arsenal FC",
+          "away": "AFC Bournemouth",
+          "start_utc": "2026-12-13T14:00:00Z",
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
           "competition": "PL"
         }
       },
       {
-        "event_id": "401875023",
+        "event_id": "401882784",
         "forecast": {
-          "game_id": "558501",
-          "espn_event_id": "401875023",
-          "league": "セリエA",
-          "competition_code": "SA",
-          "home": "フロジノーネ",
-          "away": "インテル",
-          "start_utc": "2026-12-06T02:00:00+09:00",
-          "reasons": [
-            {
-              "kind": "points",
-              "score": 100,
-              "text": "セリエAではフロジノーネは6位で勝点23、インテルは3位で勝点32で、両チームの勝点差は9です。",
-              "source": "https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings",
-              "retrieved_at": "2026-12-05T10:03:01.425407+00:00",
-              "values": {
-                "competition": "SA",
-                "gap": 9,
-                "rows": {
-                  "home": {
-                    "team_id": "4057",
-                    "rank": 6,
-                    "points": 23,
-                    "played": 13,
-                    "tied": false
-                  },
-                  "away": {
-                    "team_id": "110",
-                    "rank": 3,
-                    "points": 32,
-                    "played": 13,
-                    "tied": false
-                  }
-                },
-                "league": "セリエA"
-              }
-            },
-            {
-              "kind": "form",
-              "score": 85,
-              "text": "インテルはセリエAの直近5試合で3勝1分1敗です。",
-              "source": "https://api.football-data.org/v4/competitions/SA/matches",
-              "retrieved_at": "2026-12-05T10:02:34.540814+00:00",
-              "values": {
-                "side": "away",
-                "form": [
-                  "W",
-                  "D",
-                  "W",
-                  "L",
-                  "W"
-                ],
-                "match_ids": [
-                  558518,
-                  558520,
-                  558530,
-                  558548,
-                  558550
-                ]
-              }
-            },
-            {
-              "kind": "h2h",
-              "score": 80,
-              "text": "前回の対戦は2024年5月10日のフロジノーネ対インテルで0対5でした。",
-              "source": "https://api.football-data.org/v4/matches/558501/head2head",
-              "retrieved_at": "2026-12-05T10:02:41.136337+00:00",
-              "values": {
-                "match_id": 444606,
-                "score": {
-                  "home": 0,
-                  "away": 5
-                }
-              }
-            }
-          ],
-          "expectation": null,
-          "spoken": "日本時間12月6日2時、フロジノーネ対インテル。セリエAではフロジノーネは6位で勝点23、インテルは3位で勝点32で、両チームの勝点差は9よ。インテルはセリエAの直近5試合で3勝1分1敗よ。前回の対戦は2024年5月10日のフロジノーネ対インテルで0対5だったわ。",
-          "standings": {
-            "home": {
-              "team_id": "4057",
-              "rank": 6,
-              "points": 23,
-              "played": 13,
-              "tied": false,
-              "as_of": "2026-12-05T09:53:51.258648+00:00",
-              "competition": "SA",
-              "season": null
-            },
-            "away": {
-              "team_id": "110",
-              "rank": 3,
-              "points": 32,
-              "played": 13,
-              "tied": false,
-              "as_of": "2026-12-05T09:53:51.258648+00:00",
-              "competition": "SA",
-              "season": null
-            }
-          }
-        },
-        "answer": null,
-        "rank_changes": [],
-        "next_game": {
-          "home": "Udinese Calcio",
-          "away": "Frosinone Calcio",
-          "start_utc": "2026-12-11T19:45:00Z",
-          "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "competition": "SA"
-        }
-      },
-      {
-        "event_id": "401882783",
-        "forecast": {
-          "game_id": "564773",
-          "espn_event_id": "401882783",
+          "game_id": "564771",
+          "espn_event_id": "401882784",
           "league": "ラ・リーガ",
           "competition_code": "PD",
-          "home": "バルセロナ",
-          "away": "セルタ",
-          "start_utc": "2026-12-06T05:00:00+09:00",
+          "home": "アトレティコ・マドリード",
+          "away": "レアル・ベティス",
+          "start_utc": "2026-12-07T05:00:00+09:00",
           "reasons": [
             {
               "kind": "points",
               "score": 100,
-              "text": "ラ・リーガではバルセロナは1位で勝点42、セルタは勝点13で、両チームの勝点差は29です。",
+              "text": "ラ・リーガではアトレティコ・マドリードは3位で勝点34、ベティスは4位で勝点27で、両チームの勝点差は7です。",
               "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
-              "retrieved_at": "2026-12-05T10:03:01.277980+00:00",
+              "retrieved_at": "2026-12-06T10:02:50.463582+00:00",
               "values": {
                 "competition": "PD",
-                "gap": 29,
+                "gap": 7,
                 "rows": {
                   "home": {
-                    "team_id": "83",
-                    "rank": 1,
-                    "points": 42,
+                    "team_id": "1068",
+                    "rank": 3,
+                    "points": 34,
                     "played": 15,
                     "tied": false
                   },
                   "away": {
-                    "team_id": "85",
-                    "rank": 15,
-                    "points": 13,
+                    "team_id": "244",
+                    "rank": 4,
+                    "points": 27,
                     "played": 14,
-                    "tied": true
+                    "tied": false
                   }
                 },
                 "league": "ラ・リーガ"
@@ -2842,62 +894,62 @@
             {
               "kind": "form",
               "score": 85,
-              "text": "セルタはラ・リーガの直近5試合で0勝2分3敗です。",
+              "text": "アトレティコ・マドリードはラ・リーガの直近5試合で3勝0分2敗です。",
               "source": "https://api.football-data.org/v4/competitions/PD/matches",
-              "retrieved_at": "2026-12-05T10:02:54.534740+00:00",
+              "retrieved_at": "2026-12-06T10:02:43.399422+00:00",
               "values": {
-                "side": "away",
+                "side": "home",
                 "form": [
                   "L",
+                  "W",
+                  "W",
                   "L",
-                  "D",
-                  "L",
-                  "D"
+                  "W"
                 ],
                 "match_ids": [
-                  564758,
-                  564754,
-                  564742,
-                  564735,
-                  564725
+                  564857,
+                  564759,
+                  564753,
+                  564746,
+                  564730
                 ]
               }
             },
             {
               "kind": "h2h",
               "score": 80,
-              "text": "前回の対戦は2026年4月22日のバルセロナ対セルタで1対0でした。",
-              "source": "https://api.football-data.org/v4/matches/564773/head2head",
-              "retrieved_at": "2026-12-05T10:03:01.185992+00:00",
+              "text": "前回の対戦は2026年2月8日のアトレティコ・マドリード対ベティスで0対1でした。",
+              "source": "https://api.football-data.org/v4/matches/564771/head2head",
+              "retrieved_at": "2026-12-06T10:02:50.006368+00:00",
               "values": {
-                "match_id": 544532,
+                "match_id": 544433,
                 "score": {
-                  "home": 1,
-                  "away": 0
+                  "home": 0,
+                  "away": 1
                 }
               }
             }
           ],
           "expectation": null,
-          "spoken": "日本時間12月6日5時、バルセロナ対セルタ。",
+          "spoken": "日本時間12月7日5時、アトレティコ・マドリード対ベティス。ラ・リーガではアトレティコ・マドリードは3位で勝点34、ベティスは4位で勝点27で、両チームの勝点差は7よ。アトレティコ・マドリードはラ・リーガの直近5試合で3勝0分2敗よ。前回の対戦は2026年2月8日のアトレティコ・マドリード対ベティスで0対1だったわ。",
           "standings": {
             "home": {
-              "team_id": "83",
-              "rank": 1,
-              "points": 42,
+              "team_id": "1068",
+              "rank": 3,
+              "points": 34,
               "played": 15,
               "tied": false,
-              "as_of": "2026-12-05T09:53:51.258648+00:00",
+              "as_of": "2026-12-06T09:53:49.170583+00:00",
               "competition": "PD",
               "season": null
             },
             "away": {
-              "team_id": "85",
-              "rank": 15,
-              "points": 13,
+              "team_id": "244",
+              "rank": 4,
+              "points": 27,
               "played": 14,
-              "tied": true,
-              "as_of": "2026-12-05T09:53:51.258648+00:00",
+              "tied": false,
+              "as_of": "2026-12-06T09:53:49.170583+00:00",
               "competition": "PD",
               "season": null
             }
@@ -2906,9 +958,9 @@
         "answer": null,
         "rank_changes": [],
         "next_game": {
-          "home": "Málaga CF",
-          "away": "FC Barcelona",
-          "start_utc": "2026-12-12T17:30:00Z",
+          "home": "Real Betis Balompié",
+          "away": "Real Racing Club de Santander",
+          "start_utc": "2026-12-12T20:00:00Z",
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
           "competition": "PD"
         }
