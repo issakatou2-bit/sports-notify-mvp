@@ -169,10 +169,208 @@
       "reasons": []
     }
   ],
-  "schedule_date": "2026-12-07",
   "ai_status": {
     "targets": 1,
     "succeeded": 1,
     "cost_usd": 0.00792
-  }
+  },
+  "source_errors": [],
+  "fixture_coverage": [
+    {
+      "competition": "PL",
+      "status": "success",
+      "events": 12,
+      "label": "取得成功"
+    },
+    {
+      "competition": "PD",
+      "status": "success",
+      "events": 15,
+      "label": "取得成功"
+    },
+    {
+      "competition": "BL1",
+      "status": "success",
+      "events": 11,
+      "label": "取得成功"
+    },
+    {
+      "competition": "SA",
+      "status": "success",
+      "events": 14,
+      "label": "取得成功"
+    },
+    {
+      "competition": "FL1",
+      "status": "success",
+      "events": 12,
+      "label": "取得成功"
+    },
+    {
+      "competition": "CL",
+      "status": "success",
+      "events": 18,
+      "label": "取得成功"
+    },
+    {
+      "competition": "EL",
+      "status": "success",
+      "events": 18,
+      "label": "取得成功"
+    },
+    {
+      "competition": "UECL",
+      "status": "success",
+      "events": 18,
+      "label": "取得成功"
+    },
+    {
+      "competition": "FAC",
+      "status": "success",
+      "events": 5,
+      "label": "取得成功"
+    },
+    {
+      "competition": "EFL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CDR",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "DFB",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CI",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CDF",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    }
+  ],
+  "club_registration_check": {
+    "days": 7,
+    "checked_at": "2026-12-06T19:02:09.665941+09:00",
+    "missing": [
+      {
+        "club": "AFC Fylde",
+        "game_ids": [
+          "espn-401933792"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Barnet",
+        "game_ids": [
+          "espn-401933815"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Blackpool",
+        "game_ids": [
+          "espn-401933795"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Crewe Alexandra",
+        "game_ids": [
+          "espn-401933794"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Guiseley",
+        "game_ids": [
+          "espn-401933801"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Luton Town",
+        "game_ids": [
+          "espn-401933792"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Notts County",
+        "game_ids": [
+          "espn-401933801"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Plymouth Argyle",
+        "game_ids": [
+          "espn-401933794"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Plymouth Parkway",
+        "game_ids": [
+          "espn-401933815"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Salisbury FC",
+        "game_ids": [
+          "espn-401933795"
+        ],
+        "candidates": []
+      }
+    ],
+    "source_errors": []
+  },
+  "source": "ESPN・football-data.org",
+  "preview_selection": {
+    "day": "2026-12-06",
+    "threshold": 30,
+    "max_games": 4,
+    "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
+    "selected_ids": [
+      "560672",
+      "564771"
+    ],
+    "count": 2,
+    "reason": "",
+    "rejected": [
+      {
+        "id": "espn-401933795",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401933792",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401933794",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401933815",
+        "reason": "クラブの表示名/読みが未登録"
+      }
+    ],
+    "source_errors": [],
+    "rescued": []
+  },
+  "schedule_date": "2026-12-07",
+  "preview_angles_version": 1
 }
