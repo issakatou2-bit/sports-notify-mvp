@@ -1,44 +1,20 @@
 {
-  "updated_at": "2026-12-06T06:01:48.291874+00:00",
+  "updated_at": "2026-12-07T06:01:44.773983+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 18
+      "items": 13
     }
   ],
-  "titles_count": 18,
+  "titles_count": 13,
   "teams": [
     {
-      "team_id": "117",
-      "name": "アストロズ",
-      "name_en": "Houston Astros",
-      "mentions": 2,
-      "tone": "話題",
-      "gist": "アウスマス体制の2027年コーチ陣を発表"
-    },
-    {
-      "team_id": "141",
-      "name": "ブルージェイズ",
-      "name_en": "Toronto Blue Jays",
+      "team_id": "147",
+      "name": "ヤンキース",
+      "name_en": "New York Yankees",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ガストン氏が殿堂入りにふさわしいとの論"
-    },
-    {
-      "team_id": "137",
-      "name": "ジャイアンツ",
-      "name_en": "San Francisco Giants",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "元セーブ王エステベスら13人がNRI招待"
-    },
-    {
-      "team_id": "142",
-      "name": "ツインズ",
-      "name_en": "Minnesota Twins",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "傘下球団が2027年に向け新ブランド発表"
+      "gist": "ヤンキースが「Fab Five」を見いだした経緯"
     }
   ],
   "players": []
