@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07T10:03:46.143349+00:00",
-  "date_jst": "2026-12-07",
-  "source_at": "2026-12-07T06:07:35.116588+00:00",
+  "updated_at": "2026-12-08T10:12:15.286002+00:00",
+  "date_jst": "2026-12-08",
+  "source_at": "2026-12-08T06:08:35.198556+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -356,9 +356,9 @@
               "line": 5,
               "position": 6,
               "side": "outside",
-              "diff": 0,
+              "diff": 3,
               "label": "EL圏内",
-              "text": "EL圏内と勝点で並んでいる"
+              "text": "EL圏内まで勝点3"
             }
           ]
         },
@@ -369,16 +369,7 @@
           "points": 16,
           "out": false,
           "out_note": "",
-          "lines": [
-            {
-              "line": 5,
-              "position": 15,
-              "side": "outside",
-              "diff": 6,
-              "label": "EL圏内",
-              "text": "EL圏内まで勝点6"
-            }
-          ]
+          "lines": []
         }
       ],
       "lines": [
@@ -412,10 +403,10 @@
               "position": 5,
               "team": "セビージャ",
               "team_en": "Sevilla FC",
-              "played": 14,
-              "points": 22,
-              "gf": 22,
-              "ga": 22,
+              "played": 15,
+              "points": 25,
+              "gf": 28,
+              "ga": 23,
               "jp": []
             },
             {
@@ -431,7 +422,7 @@
               ]
             }
           ],
-          "diff": 8,
+          "diff": 5,
           "moved": {
             "line": 4,
             "in": [],
@@ -459,10 +450,10 @@
               "position": 5,
               "team": "セビージャ",
               "team_en": "Sevilla FC",
-              "played": 14,
-              "points": 22,
-              "gf": 22,
-              "ga": 22,
+              "played": 15,
+              "points": 25,
+              "gf": 28,
+              "ga": 23,
               "jp": []
             }
           ],
@@ -490,7 +481,7 @@
               "jp": []
             }
           ],
-          "diff": 0,
+          "diff": 3,
           "moved": {
             "line": 5,
             "in": [],
@@ -504,8 +495,8 @@
     },
     {
       "code": "SA",
-      "round": 13,
-      "round_complete": false,
+      "round": 14,
+      "round_complete": true,
       "name_jp": "セリエA",
       "played": 14,
       "clubs": 20,
