@@ -1,20 +1,28 @@
 {
-  "updated_at": "2026-12-08T01:16:36.524162+00:00",
+  "updated_at": "2026-12-08T06:02:00.512225+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 18
+      "items": 20
     }
   ],
-  "titles_count": 18,
+  "titles_count": 20,
   "teams": [
+    {
+      "team_id": "115",
+      "name": "ロッキーズ",
+      "name_en": "Colorado Rockies",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ロッキーズのQBドラフト史を探る"
+    },
     {
       "team_id": "147",
       "name": "ヤンキース",
       "name_en": "New York Yankees",
       "mentions": 1,
       "tone": "話題",
-      "gist": "コア・フォー初共演は誰も気づかず"
+      "gist": "ヤンキースのコア4初共演は誰も気づかず"
     },
     {
       "team_id": "158",
@@ -22,15 +30,15 @@
       "name_en": "Milwaukee Brewers",
       "mentions": 1,
       "tone": "好調",
-      "gist": "世界王者ブリュワーズが年間最優秀組織に"
+      "gist": "王者ブリュワーズが年間最優秀球団に再選"
     },
     {
       "team_id": "139",
       "name": "レイズ",
       "name_en": "Tampa Bay Rays",
       "mentions": 1,
-      "tone": "話題",
-      "gist": "レイズが慈善週間で遊び小屋を建築"
+      "tone": "好調",
+      "gist": "レイズ、住宅支援で遊び小屋を建設"
     }
   ],
   "players": []
