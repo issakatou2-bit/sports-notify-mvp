@@ -142,5 +142,534 @@
       "reason": "日本人選手を当日の登録名簿で照合できず"
     }
   ],
+  "preview_expectation_results": {},
+  "preview_next_fixtures": [
+    {
+      "home": "Sevilla FC",
+      "away": "Málaga CF",
+      "start_utc": "2026-12-07T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Athletic Club",
+      "start_utc": "2026-12-09T19:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "start_utc": "2026-12-11T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Levante UD",
+      "away": "Deportivo Alavés",
+      "start_utc": "2026-12-12T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Villarreal CF",
+      "away": "Rayo Vallecano de Madrid",
+      "start_utc": "2026-12-12T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "start_utc": "2026-12-12T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "start_utc": "2026-12-12T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Club Atlético de Madrid",
+      "away": "Valencia CF",
+      "start_utc": "2026-12-13T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "RC Deportivo La Coruña",
+      "away": "Athletic Club",
+      "start_utc": "2026-12-13T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Sociedad de Fútbol",
+      "away": "Getafe CF",
+      "start_utc": "2026-12-13T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Real Madrid CF",
+      "away": "CA Osasuna",
+      "start_utc": "2026-12-13T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "start_utc": "2026-12-14T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Sevilla FC",
+      "away": "Real Racing Club de Santander",
+      "start_utc": "2026-12-19T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Valencia CF",
+      "away": "RCD Espanyol de Barcelona",
+      "start_utc": "2026-12-19T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "CA Osasuna",
+      "away": "Villarreal CF",
+      "start_utc": "2026-12-19T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "FC Barcelona",
+      "away": "Real Sociedad de Fútbol",
+      "start_utc": "2026-12-19T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Málaga CF",
+      "start_utc": "2026-12-20T13:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "RC Celta de Vigo",
+      "away": "Club Atlético de Madrid",
+      "start_utc": "2026-12-20T15:15:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Getafe CF",
+      "away": "Levante UD",
+      "start_utc": "2026-12-20T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Deportivo Alavés",
+      "away": "Elche CF",
+      "start_utc": "2026-12-20T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "RC Deportivo La Coruña",
+      "away": "Real Madrid CF",
+      "start_utc": "2026-12-20T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Athletic Club",
+      "away": "Real Betis Balompié",
+      "start_utc": "2026-12-21T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PD/matches",
+      "competition": "PD"
+    },
+    {
+      "home": "Ipswich Town FC",
+      "away": "Newcastle United FC",
+      "start_utc": "2026-12-12T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Liverpool FC",
+      "away": "Leeds United FC",
+      "start_utc": "2026-12-12T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "start_utc": "2026-12-12T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Manchester City FC",
+      "away": "Chelsea FC",
+      "start_utc": "2026-12-12T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "start_utc": "2026-12-13T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Brighton & Hove Albion FC",
+      "away": "Everton FC",
+      "start_utc": "2026-12-13T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "start_utc": "2026-12-13T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Coventry City FC",
+      "away": "Aston Villa FC",
+      "start_utc": "2026-12-13T16:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Crystal Palace FC",
+      "away": "Manchester United FC",
+      "start_utc": "2026-12-13T19:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Hull City AFC",
+      "away": "Tottenham Hotspur FC",
+      "start_utc": "2026-12-14T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Brentford FC",
+      "away": "Newcastle United FC",
+      "start_utc": "2026-12-19T12:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Leeds United FC",
+      "away": "Fulham FC",
+      "start_utc": "2026-12-19T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Manchester City FC",
+      "away": "Hull City AFC",
+      "start_utc": "2026-12-19T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "AFC Bournemouth",
+      "away": "Coventry City FC",
+      "start_utc": "2026-12-19T15:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Liverpool FC",
+      "away": "Tottenham Hotspur FC",
+      "start_utc": "2026-12-19T17:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Brighton & Hove Albion FC",
+      "away": "Ipswich Town FC",
+      "start_utc": "2026-12-20T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Nottingham Forest FC",
+      "away": "Everton FC",
+      "start_utc": "2026-12-20T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Sunderland AFC",
+      "away": "Crystal Palace FC",
+      "start_utc": "2026-12-20T14:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Arsenal FC",
+      "away": "Manchester United FC",
+      "start_utc": "2026-12-20T16:30:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    },
+    {
+      "home": "Chelsea FC",
+      "away": "Aston Villa FC",
+      "start_utc": "2026-12-21T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches",
+      "competition": "PL"
+    }
+  ],
+  "preview_followup": {
+    "day": "2026-12-06",
+    "video_id": "LOYJaxho8Cg",
+    "games": [
+      {
+        "event_id": "401879209",
+        "forecast": {
+          "game_id": "560672",
+          "espn_event_id": "401879209",
+          "league": "プレミアリーグ",
+          "competition_code": "PL",
+          "home": "トッテナム",
+          "away": "アーセナル",
+          "start_utc": "2026-12-07T01:30:00+09:00",
+          "reasons": [
+            {
+              "kind": "points",
+              "score": 100,
+              "text": "プレミアリーグではトッテナムは勝点19、アーセナルは1位で勝点30で、両チームの勝点差は11です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+              "retrieved_at": "2026-12-06T10:02:50.534351+00:00",
+              "values": {
+                "competition": "PL",
+                "gap": 11,
+                "rows": {
+                  "home": {
+                    "team_id": "367",
+                    "rank": 10,
+                    "points": 19,
+                    "played": 13,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "359",
+                    "rank": 1,
+                    "points": 30,
+                    "played": 13,
+                    "tied": false
+                  }
+                },
+                "league": "プレミアリーグ"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "アーセナルはプレミアリーグの直近5試合で2勝3分0敗です。",
+              "source": "https://api.football-data.org/v4/competitions/PL/matches",
+              "retrieved_at": "2026-12-06T10:02:23.280439+00:00",
+              "values": {
+                "side": "away",
+                "form": [
+                  "D",
+                  "D",
+                  "D",
+                  "W",
+                  "W"
+                ],
+                "match_ids": [
+                  560667,
+                  560654,
+                  560651,
+                  560640,
+                  560631
+                ]
+              }
+            },
+            {
+              "kind": "h2h",
+              "score": 80,
+              "text": "前回の対戦は2026年2月22日のトッテナム対アーセナルで1対4でした。",
+              "source": "https://api.football-data.org/v4/matches/560672/head2head",
+              "retrieved_at": "2026-12-06T10:02:29.916160+00:00",
+              "values": {
+                "match_id": 538053,
+                "score": {
+                  "home": 1,
+                  "away": 4
+                }
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月7日1時30分、トッテナム対アーセナル。プレミアリーグではトッテナムは勝点19、アーセナルは1位で勝点30で、両チームの勝点差は11よ。アーセナルはプレミアリーグの直近5試合で2勝3分0敗よ。前回の対戦は2026年2月22日のトッテナム対アーセナルで1対4だったわ。",
+          "standings": {
+            "home": {
+              "team_id": "367",
+              "rank": 10,
+              "points": 19,
+              "played": 13,
+              "tied": true,
+              "as_of": "2026-12-06T09:53:49.170583+00:00",
+              "competition": "PL",
+              "season": null
+            },
+            "away": {
+              "team_id": "359",
+              "rank": 1,
+              "points": 30,
+              "played": 13,
+              "tied": false,
+              "as_of": "2026-12-06T09:53:49.170583+00:00",
+              "competition": "PL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": {
+          "home": "Arsenal FC",
+          "away": "AFC Bournemouth",
+          "start_utc": "2026-12-13T14:00:00Z",
+          "source": "https://api.football-data.org/v4/competitions/PL/matches",
+          "competition": "PL"
+        }
+      },
+      {
+        "event_id": "401882784",
+        "forecast": {
+          "game_id": "564771",
+          "espn_event_id": "401882784",
+          "league": "ラ・リーガ",
+          "competition_code": "PD",
+          "home": "アトレティコ・マドリード",
+          "away": "レアル・ベティス",
+          "start_utc": "2026-12-07T05:00:00+09:00",
+          "reasons": [
+            {
+              "kind": "points",
+              "score": 100,
+              "text": "ラ・リーガではアトレティコ・マドリードは3位で勝点34、ベティスは4位で勝点27で、両チームの勝点差は7です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+              "retrieved_at": "2026-12-06T10:02:50.463582+00:00",
+              "values": {
+                "competition": "PD",
+                "gap": 7,
+                "rows": {
+                  "home": {
+                    "team_id": "1068",
+                    "rank": 3,
+                    "points": 34,
+                    "played": 15,
+                    "tied": false
+                  },
+                  "away": {
+                    "team_id": "244",
+                    "rank": 4,
+                    "points": 27,
+                    "played": 14,
+                    "tied": false
+                  }
+                },
+                "league": "ラ・リーガ"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "アトレティコ・マドリードはラ・リーガの直近5試合で3勝0分2敗です。",
+              "source": "https://api.football-data.org/v4/competitions/PD/matches",
+              "retrieved_at": "2026-12-06T10:02:43.399422+00:00",
+              "values": {
+                "side": "home",
+                "form": [
+                  "L",
+                  "W",
+                  "W",
+                  "L",
+                  "W"
+                ],
+                "match_ids": [
+                  564857,
+                  564759,
+                  564753,
+                  564746,
+                  564730
+                ]
+              }
+            },
+            {
+              "kind": "h2h",
+              "score": 80,
+              "text": "前回の対戦は2026年2月8日のアトレティコ・マドリード対ベティスで0対1でした。",
+              "source": "https://api.football-data.org/v4/matches/564771/head2head",
+              "retrieved_at": "2026-12-06T10:02:50.006368+00:00",
+              "values": {
+                "match_id": 544433,
+                "score": {
+                  "home": 0,
+                  "away": 1
+                }
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月7日5時、アトレティコ・マドリード対ベティス。ラ・リーガではアトレティコ・マドリードは3位で勝点34、ベティスは4位で勝点27で、両チームの勝点差は7よ。アトレティコ・マドリードはラ・リーガの直近5試合で3勝0分2敗よ。前回の対戦は2026年2月8日のアトレティコ・マドリード対ベティスで0対1だったわ。",
+          "standings": {
+            "home": {
+              "team_id": "1068",
+              "rank": 3,
+              "points": 34,
+              "played": 15,
+              "tied": false,
+              "as_of": "2026-12-06T09:53:49.170583+00:00",
+              "competition": "PD",
+              "season": null
+            },
+            "away": {
+              "team_id": "244",
+              "rank": 4,
+              "points": 27,
+              "played": 14,
+              "tied": false,
+              "as_of": "2026-12-06T09:53:49.170583+00:00",
+              "competition": "PD",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": {
+          "home": "Real Betis Balompié",
+          "away": "Real Racing Club de Santander",
+          "start_utc": "2026-12-12T20:00:00Z",
+          "source": "https://api.football-data.org/v4/competitions/PD/matches",
+          "competition": "PD"
+        }
+      }
+    ]
+  },
   "short_content_version": "1108"
 }
