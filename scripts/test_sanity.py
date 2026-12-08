@@ -132,6 +132,10 @@ with tempfile.TemporaryDirectory() as tmp:
          "ここ7日では、スズキ・セイヤは24打数5安打　1本塁打　1打点。", 0),
         ("今季の投球回で停止しない", "今季は180回を投げて210奪三振です。", 0),
         ("今季の四球と三振で停止しない", "今季100四球　150三振です。", 0),
+        # 12/8 殿堂入りの回（ボウチー2252勝2266敗）が「勝0〜600」で止まった。
+        # 監督の通算は選手と桁が違う。「監督」がある原稿だけ広げる。
+        ("監督の通算勝敗で停止しない", "ボウチーは監督で2252勝2266敗です。", 0),
+        ("監督でない2252勝は停止", "この投手は通算2252勝です。", 1),
 
     ):
         narration.write_text(json.dumps({"segments": [{"text": text}]}, ensure_ascii=False), encoding="utf-8")
@@ -142,3 +146,4 @@ with tempfile.TemporaryDirectory() as tmp:
         check(label, proc.returncode, code)
         check(label + "（出力JSON）", bool(json.loads(result.read_text(encoding="utf-8"))["impossible"]), bool(code))
 sys.exit(done())
+
