@@ -288,6 +288,114 @@
         "控訴の結果まで目が離せないのだ！",
         "そうね。判断が出たら、またまとめるわ。"
       ]
+    },
+    "betis-atleti-6-5": {
+      "checked_on": "2026-12-08",
+      "title": "ベティスがアトレティコに6-5 11点の打ち合いは追加タイムに決着",
+      "league": "ラ・リーガ",
+      "team": "Real Betis",
+      "sub": "数字で読む",
+      "readings": {
+        "ベティス": "ベティス",
+        "アトレティコ": "アトレティコ",
+        "アブデ": "アブデ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/レアル・ベティス",
+        "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-real-betis-15"
+      ],
+      "hook": {
+        "score": "ベティス",
+        "result": "6-5で勝利",
+        "subject": "アトレティコ戦",
+        "big": "11",
+        "unit": "点",
+        "note": "2チームの合計"
+      },
+      "opening": "アトレティコとベティスが、すごい打ち合いをしたのだ！",
+      "items": [
+        {
+          "ask": "",
+          "text": "ラ・リーガ第15節、ベティスがアトレティコの本拠地で6対5で勝ったわ。2チーム合わせて11点よ。",
+          "head": "アトレティコ 5-6 ベティス",
+          "rows": [
+            [
+              "アトレティコ",
+              "5"
+            ],
+            [
+              "ベティス",
+              "6"
+            ],
+            [
+              "合計",
+              "11点"
+            ]
+          ],
+          "big": {
+            "label": "合計",
+            "value": "11",
+            "unit": "点"
+          },
+          "source_names": "ESPN・ラ・リーガ公式",
+          "sources": [
+            "https://www.espn.com/soccer/match/_/gameId/401882784",
+            "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-real-betis-15"
+          ]
+        },
+        {
+          "ask": "どんな流れだったのだ？",
+          "text": "アトレティコが2対0にしたのに、ベティスが4対2と逆転。そこからアトレティコが5対4にひっくり返したの。",
+          "head": "2点差を2度ひっくり返す",
+          "rows": [
+            [
+              "31分",
+              "2対0 アトレティコ"
+            ],
+            [
+              "55分",
+              "2対4 ベティス"
+            ],
+            [
+              "81分",
+              "5対4 アトレティコ"
+            ]
+          ],
+          "source_names": "ESPN・ラ・リーガ公式",
+          "sources": [
+            "https://www.espn.com/soccer/match/_/gameId/401882784",
+            "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-real-betis-15"
+          ]
+        },
+        {
+          "ask": "最後はどうなったのだ？",
+          "text": "ベティスは86分に追いついて、後半の追加タイムにアブデがこの日2点目を決めたわ。",
+          "head": "最後の2点",
+          "rows": [
+            [
+              "86分",
+              "5対5"
+            ],
+            [
+              "後半追加タイム",
+              "5対6"
+            ],
+            [
+              "決勝点",
+              "アブデ（この日2点目）"
+            ]
+          ],
+          "source_names": "ESPN・ラ・リーガ公式",
+          "sources": [
+            "https://www.espn.com/soccer/match/_/gameId/401882784",
+            "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-real-betis-15"
+          ]
+        }
+      ],
+      "ending": [
+        "最後まで目が離せない試合だったのだ！",
+        "そうね。ベティスは敵地で大きな勝点3よ。"
+      ]
     }
   }
 }
