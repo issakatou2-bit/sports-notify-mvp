@@ -125,6 +125,14 @@ CAREER_BOUNDS = {
     "打率": (0, 1.0),
 }
 
+# 監督の通算。選手の通算（勝511）とは桁が違う。
+# 12/8 の殿堂入りの回（ボウチー2252勝2266敗・ベイカー2183勝1862敗）が「勝0〜600」で止まった。
+# 原稿に「監督」がある時だけ広げる。最多はコニー・マックの3731勝・3948敗。
+MANAGER_BOUNDS = {
+    "勝": (0, 3800),
+    "敗": (0, 4000),
+}
+
 # 一シーズンで起こりうる幅。
 #
 # **ここに無い単位は、原稿では見られない。**
@@ -289,6 +297,7 @@ def check_narration(paths):
         except (OSError, json.JSONDecodeError):
             continue
         segments = d.get("segments") or []
+        manager = any("監督" in (seg.get("text") or "") for seg in segments)
         if metan_tone.metan_enabled(segments):
             for i, ending in metan_tone.check(segments):
                 bad.append(f"{pathlib.Path(p).name} の{i}番目: めたんの語尾「{ending}」")
@@ -298,6 +307,8 @@ def check_narration(paths):
                 continue
             for unit, val in parse_line(text).items():
                 lo, hi = loose.get(unit, (None, None))
+                if manager and unit in MANAGER_BOUNDS:
+                    lo, hi = min(lo, MANAGER_BOUNDS[unit][0]), max(hi, MANAGER_BOUNDS[unit][1])
                 if lo is None or (math.isfinite(val) and lo <= val <= hi):
                     continue
                 bad.append("%s の%d番目: 「%s」の%s%g はありえない(%g〜%g)"
