@@ -45,8 +45,11 @@ class MarketTopics(unittest.TestCase):
                 snippet = topics.metadata(doc)['snippet']
                 self.assertIn(f'#MLB #メジャーリーグ #移籍 #{player}', snippet['description'])
                 self.assertNotIn('#サッカー', snippet['description'])
+                spoken = '\n'.join(s['text'] for s in doc['segments'])
                 for name, reading in material['readings'].items():
-                    self.assertEqual(topics.speech_readings(doc)[name], ('player',reading))
+                    # 冒頭の確認だけに使う読み（「ボウチーとベイカー」）は台詞に出ないことがある。
+                    if name in spoken:
+                        self.assertEqual(topics.speech_readings(doc)[name], ('player',reading))
         self.assertEqual(baseball_average_reading('.306'), '3割6厘')
 
     def test_reject_missing_number_duplicate_source_and_changed_script(self):
