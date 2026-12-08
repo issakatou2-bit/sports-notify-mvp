@@ -2998,6 +2998,53 @@
       ],
       "reason": "杯戦のAPI表記を登録。日本語出典の通常の短い呼称を使用。所属は名簿で別途照合。",
       "source": "https://ja.wikipedia.org/wiki/VfLヴォルフスブルク"
+    },
+    {
+      "id": "Real Jaén",
+      "league": "CDR",
+      "current": "レアル・ハエン",
+      "display": "レアル・ハエン",
+      "short": "レアル・ハエン",
+      "reading": "レアルハエン",
+      "legacy": "レアル・ハエン",
+      "aliases": [
+        "Real Jaén",
+        "Real Jaen",
+        "Real Jaen CF",
+        "Real Jaén CF"
+      ],
+      "reason": "杯戦のAPI表記を登録。日本語出典の通常の短い呼称を使用。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/レアル・ハエン"
+    },
+    {
+      "id": "Notts County",
+      "league": "FAC",
+      "current": "ノッツ・カウンティ",
+      "display": "ノッツ・カウンティ",
+      "short": "ノッツ・カウンティ",
+      "reading": "ノッツカウンティ",
+      "legacy": "ノッツ・カウンティ",
+      "aliases": [
+        "Notts County",
+        "Notts County FC"
+      ],
+      "reason": "杯戦のAPI表記を登録。日本語出典の通常の短い呼称を使用。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/ノッツ・カウンティFC"
+    },
+    {
+      "id": "Guiseley",
+      "league": "FAC",
+      "current": "ギーズリー",
+      "display": "ギーズリー",
+      "short": "ギーズリー",
+      "reading": "ギーズリー",
+      "legacy": "ギーズリー",
+      "aliases": [
+        "Guiseley",
+        "Guiseley AFC"
+      ],
+      "reason": "杯戦のAPI表記を登録。日本語出典の通常の短い呼称を使用。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/ギーズリーAFC"
     }
   ]
 }
