@@ -1,7 +1,6 @@
 """ネットに出ずに、言語間リンクからの登録案と採用条件を固定材料で検査。"""
 import io
 import json
-import shutil
 import sys
 import tempfile
 import unittest
@@ -41,8 +40,19 @@ class RegisterMissingClubs(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.path = Path(temp.name) / 'club_display_names.json'
-        shutil.copyfile(ROOT / 'data/club_display_names.json', self.path)
+        data = json.loads((ROOT / 'data/club_display_names.json').read_text(encoding='utf-8'))
+        # 試験で登録させるクラブは、本番の一覧に入った後も「未登録」から始める。
+        data['extra_clubs'] = [row for row in data.get('extra_clubs', [])
+                               if row.get('id') not in {'Real Jaén', 'Notts County', 'Guiseley'}]
+        self.path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         self.original = self.path.read_bytes()
+        lookup = reg.clubs.lookup
+        fresh = patch.object(reg.clubs, 'lookup', side_effect=lambda name, *a, **k: None if reg.clubs.normalize(name) in {
+            reg.clubs.normalize(n) for n in ('Real Jaén', 'Real Jaen', 'Real Jaén CF', 'Real Jaen CF',
+                                             'Notts County', 'Notts County FC', 'Guiseley', 'Guiseley AFC')
+        } else lookup(name, *a, **k))
+        fresh.start()
+        self.addCleanup(fresh.stop)
         patcher = patch.object(reg, 'DATA', self.path)
         patcher.start()
         self.addCleanup(patcher.stop)
