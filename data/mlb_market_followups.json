@@ -1519,6 +1519,117 @@
           ]
         }
       ]
+    },
+    "hof-bochy-baker": {
+      "checked_on": "2026-12-08",
+      "title": "ボウチーとベイカーが満票で殿堂入り ボウチーは負け越しの2252勝2266敗",
+      "readings": {
+        "ボウチー": "ボウチー",
+        "ベイカー": "ベイカー",
+        "ブルース・ボウチー": "ブルースボウチー",
+        "ダスティ・ベイカー": "ダスティベイカー",
+        "ボウチーとベイカー": "ボウチートベイカー"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/ブルース・ボウチー",
+        "https://ja.wikipedia.org/wiki/ダスティ・ベイカー"
+      ],
+      "hook": {
+        "score": "ボウチーとベイカー",
+        "result": "満票で殿堂入り",
+        "subject": "殿堂入りの投票",
+        "big": "16",
+        "unit": "票",
+        "note": "委員16人の満票"
+      },
+      "opening": "名監督がそろって殿堂入りしたのだ！",
+      "ending": [
+        "負け越しでも殿堂入りなんて、驚きなのだ！",
+        "ええ。殿堂入りの式は来年の7月25日よ。"
+      ],
+      "sub": "数字で読む",
+      "items": [
+        {
+          "ask": "名監督がそろって殿堂入りしたのだ！",
+          "text": "ブルース・ボウチーとダスティ・ベイカーが、監督として殿堂入りしたわ。委員16人の投票で、2人とも16票の満票よ。",
+          "head": "殿堂入りの投票",
+          "rows": [
+            [
+              "ボウチー",
+              "16票"
+            ],
+            [
+              "ベイカー",
+              "16票"
+            ],
+            [
+              "必要な票",
+              "12票"
+            ]
+          ],
+          "big": {
+            "label": "得票",
+            "value": "16",
+            "unit": "票"
+          },
+          "source_names": "ESPN・MLB公式・MLBトレードルーマーズ",
+          "sources": [
+            "https://www.espn.com/mlb/story/_/id/50710001/bruce-bochy-dusty-baker-elected-baseball-hall-fame",
+            "https://www.mlb.com/news/hall-of-fame-contemporary-baseball-era-committee-ballot-results-2026",
+            "https://www.mlbtraderumors.com/2026/12/dusty-baker-bruce-bochy-elected-to-baseball-hall-of-fame.html"
+          ]
+        },
+        {
+          "ask": "ボウチーは、どれくらい勝ったのだ？",
+          "text": "ボウチーは監督で2252勝、歴代6位よ。でも負けは2266で、負けの方が14多いの。ワールドシリーズは4回勝ったわ。",
+          "head": "ボウチー 28シーズン",
+          "rows": [
+            [
+              "通算",
+              "2252勝2266敗"
+            ],
+            [
+              "勝ち星",
+              "歴代6位"
+            ],
+            [
+              "ワールドシリーズ",
+              "4回"
+            ]
+          ],
+          "source_names": "ESPN・MLB公式・MLBトレードルーマーズ",
+          "sources": [
+            "https://www.espn.com/mlb/story/_/id/50710001/bruce-bochy-dusty-baker-elected-baseball-hall-fame",
+            "https://www.mlb.com/news/hall-of-fame-contemporary-baseball-era-committee-ballot-results-2026",
+            "https://www.mlbtraderumors.com/2026/12/dusty-baker-bruce-bochy-elected-to-baseball-hall-of-fame.html"
+          ]
+        },
+        {
+          "ask": "ベイカーのほうはどうなのだ？",
+          "text": "ベイカーは2183勝1862敗で、勝ち星は歴代8位よ。ワールドシリーズは2022年にアストロズで勝ったわ。",
+          "head": "ベイカー 26シーズン",
+          "rows": [
+            [
+              "通算",
+              "2183勝1862敗"
+            ],
+            [
+              "勝ち星",
+              "歴代8位"
+            ],
+            [
+              "ワールドシリーズ",
+              "2022年 アストロズ"
+            ]
+          ],
+          "source_names": "ESPN・MLB公式・MLBトレードルーマーズ",
+          "sources": [
+            "https://www.espn.com/mlb/story/_/id/50710001/bruce-bochy-dusty-baker-elected-baseball-hall-fame",
+            "https://www.mlb.com/news/hall-of-fame-contemporary-baseball-era-committee-ballot-results-2026",
+            "https://www.mlbtraderumors.com/2026/12/dusty-baker-bruce-bochy-elected-to-baseball-hall-of-fame.html"
+          ]
+        }
+      ]
     }
   }
 }
