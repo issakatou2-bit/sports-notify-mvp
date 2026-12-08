@@ -173,6 +173,12 @@ jobs:
           fi
           python scripts/soccer_selection.py --github-output "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Register missing cup clubs
+        # 未登録のクラブが出ると週の長編が止まる（11/3・11/9・12/7）。7日前の警告を待たずに、
+        # 英語版ウィキペディアの日本語版リンクから表示名を足す。採れない時は名前と理由を出して先へ進む。
+        continue-on-error: true
+        run: python scripts/register_missing_clubs.py --from-selection data/soccer_games.json --league CUP | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Install video tools
         if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0')
         timeout-minutes: 16
@@ -354,7 +360,7 @@ jobs:
         run: |
           bash scripts/commit_data.sh \
             "soccer daily: ${{ github.run_id }}" \
-            data/published_videos.json data/published_tiktok.json data/soccer_games.json data/token_usage.json data/soccer_availability.json data/soccer_preview_history.json
+            data/published_videos.json data/published_tiktok.json data/soccer_games.json data/token_usage.json data/soccer_availability.json data/soccer_preview_history.json data/club_display_names.json
 
       - name: Save video as artifact
         if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (always()))
