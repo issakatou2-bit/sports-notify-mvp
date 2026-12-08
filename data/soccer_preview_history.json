@@ -4356,5 +4356,417 @@
         }
       }
     ]
+  },
+  "2026-12-08": {
+    "day": "2026-12-08",
+    "video_id": "31lIwh6nvEg",
+    "title": "【欧州サッカー】バルセロナがチャンピオンズリーグで勝点2差のマンCと対戦 #Shorts",
+    "published_at": "2026-12-08T10:10:25.070632+00:00",
+    "binding": {
+      "material_sha256": "dc5100eb85c012523931e380015e6a2e71ee14e1c1f38269342968cb84b8f585",
+      "narration_sha256": "1c0976aea520059e962f522844c83f73f31a3b8ef530d6820f2e73d796e5952e"
+    },
+    "games": [
+      {
+        "game_id": "575415",
+        "espn_event_id": "401915285",
+        "league": "チャンピオンズリーグ",
+        "competition_code": "CL",
+        "home": "バルセロナ",
+        "away": "マンチェスター・シティ",
+        "start_utc": "2026-12-09T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "european_points",
+            "score": 120,
+            "text": "チャンピオンズリーグではバルセロナは勝点12、マンチェスターCは勝点10で、両チームの勝点差は2です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+            "values": {
+              "competition": "CL",
+              "gap": 2,
+              "rows": {
+                "home": {
+                  "team_id": "83",
+                  "rank": 4,
+                  "points": 12,
+                  "played": 5,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "382",
+                  "rank": 8,
+                  "points": 10,
+                  "played": 5,
+                  "tied": true
+                }
+              },
+              "league": "チャンピオンズリーグ"
+            }
+          },
+          {
+            "kind": "european_zone",
+            "score": 110,
+            "text": "バルセロナは今、チャンピオンズリーグで16強へ直接進む1位から8位の範囲にいます。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+            "values": {
+              "competition": "CL",
+              "side": "home",
+              "rank": null,
+              "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "バルセロナはチャンピオンズリーグの直近5試合で4勝0分1敗です。",
+            "source": "https://api.football-data.org/v4/competitions/CL/matches",
+            "retrieved_at": "2026-12-08T10:02:21.795471+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "W",
+                "W",
+                "L",
+                "W",
+                "W"
+              ],
+              "match_ids": [
+                575404,
+                575380,
+                575367,
+                575344,
+                575329
+              ]
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月9日5時、バルセロナ対マンチェスターC。チャンピオンズリーグではバルセロナは勝点12、マンチェスターCは勝点10で、両チームの勝点差は2よ。バルセロナは今、チャンピオンズリーグで16強へ直接進む1位から8位の範囲にいるわ。",
+        "standings": {
+          "home": {
+            "team_id": "83",
+            "rank": 4,
+            "points": 12,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-08T09:53:51.241879+00:00",
+            "competition": "CL",
+            "season": null
+          },
+          "away": {
+            "team_id": "382",
+            "rank": 8,
+            "points": 10,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-08T09:53:51.241879+00:00",
+            "competition": "CL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "575420",
+        "espn_event_id": "401915371",
+        "league": "チャンピオンズリーグ",
+        "competition_code": "CL",
+        "home": "マンチェスター・ユナイテッド",
+        "away": "ライプツィヒ",
+        "start_utc": "2026-12-09T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "european_points",
+            "score": 120,
+            "text": "チャンピオンズリーグではマンチェスターUは勝点7、ライプツィヒは勝点6で、両チームの勝点差は1です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+            "values": {
+              "competition": "CL",
+              "gap": 1,
+              "rows": {
+                "home": {
+                  "team_id": "360",
+                  "rank": 19,
+                  "points": 7,
+                  "played": 5,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "11420",
+                  "rank": 23,
+                  "points": 6,
+                  "played": 5,
+                  "tied": true
+                }
+              },
+              "league": "チャンピオンズリーグ"
+            }
+          },
+          {
+            "kind": "european_zone",
+            "score": 110,
+            "text": "マンチェスターUは今、チャンピオンズリーグでプレーオフに進む9位から24位の範囲にいます。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+            "values": {
+              "competition": "CL",
+              "side": "home",
+              "rank": null,
+              "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "マンチェスターUはチャンピオンズリーグの直近5試合で2勝1分2敗です。",
+            "source": "https://api.football-data.org/v4/competitions/CL/matches",
+            "retrieved_at": "2026-12-08T10:02:21.795471+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "D",
+                "W",
+                "L",
+                "L",
+                "W"
+              ],
+              "match_ids": [
+                575411,
+                575383,
+                575368,
+                575345,
+                575338
+              ]
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月9日5時、マンチェスターU対ライプツィヒ。",
+        "standings": {
+          "home": {
+            "team_id": "360",
+            "rank": 19,
+            "points": 7,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-08T09:53:51.241879+00:00",
+            "competition": "CL",
+            "season": null
+          },
+          "away": {
+            "team_id": "11420",
+            "rank": 23,
+            "points": 6,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-08T09:53:51.241879+00:00",
+            "competition": "CL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "575416",
+        "espn_event_id": "401915286",
+        "league": "チャンピオンズリーグ",
+        "competition_code": "CL",
+        "home": "アストンヴィラ",
+        "away": "パリ・サンジェルマン",
+        "start_utc": "2026-12-09T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "european_points",
+            "score": 120,
+            "text": "チャンピオンズリーグではアストンヴィラは勝点9、パリ・サンジェルマンは2位で勝点13で、両チームの勝点差は4です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+            "values": {
+              "competition": "CL",
+              "gap": 4,
+              "rows": {
+                "home": {
+                  "team_id": "362",
+                  "rank": 11,
+                  "points": 9,
+                  "played": 5,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "160",
+                  "rank": 2,
+                  "points": 13,
+                  "played": 5,
+                  "tied": false
+                }
+              },
+              "league": "チャンピオンズリーグ"
+            }
+          },
+          {
+            "kind": "european_zone",
+            "score": 110,
+            "text": "アストンヴィラは今、チャンピオンズリーグでプレーオフに進む9位から24位の範囲にいます。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+            "values": {
+              "competition": "CL",
+              "side": "home",
+              "rank": null,
+              "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "アストンヴィラはチャンピオンズリーグの直近5試合で3勝0分2敗です。",
+            "source": "https://api.football-data.org/v4/competitions/CL/matches",
+            "retrieved_at": "2026-12-08T10:02:21.795471+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "L",
+                "L",
+                "W",
+                "W",
+                "W"
+              ],
+              "match_ids": [
+                575395,
+                575380,
+                575374,
+                575355,
+                575323
+              ]
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月9日5時、アストンヴィラ対パリ・サンジェルマン。",
+        "standings": {
+          "home": {
+            "team_id": "362",
+            "rank": 11,
+            "points": 9,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-08T09:53:51.241879+00:00",
+            "competition": "CL",
+            "season": null
+          },
+          "away": {
+            "team_id": "160",
+            "rank": 2,
+            "points": 13,
+            "played": 5,
+            "tied": false,
+            "as_of": "2026-12-08T09:53:51.241879+00:00",
+            "competition": "CL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "575417",
+        "espn_event_id": "401915284",
+        "league": "チャンピオンズリーグ",
+        "competition_code": "CL",
+        "home": "バイエルン",
+        "away": "スラビア・プラハ",
+        "start_utc": "2026-12-09T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "european_points",
+            "score": 120,
+            "text": "チャンピオンズリーグではバイエルンは勝点8、スラビア・プラハは35位で勝点1で、両チームの勝点差は7です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+            "values": {
+              "competition": "CL",
+              "gap": 7,
+              "rows": {
+                "home": {
+                  "team_id": "132",
+                  "rank": 15,
+                  "points": 8,
+                  "played": 5,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "494",
+                  "rank": 35,
+                  "points": 1,
+                  "played": 5,
+                  "tied": false
+                }
+              },
+              "league": "チャンピオンズリーグ"
+            }
+          },
+          {
+            "kind": "european_zone",
+            "score": 110,
+            "text": "スラビア・プラハは今35位で、チャンピオンズリーグでプレーオフ圏の24位より下にいます。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+            "values": {
+              "competition": "CL",
+              "side": "away",
+              "rank": 35,
+              "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "スラビア・プラハはチャンピオンズリーグの直近5試合で0勝1分4敗です。",
+            "source": "https://api.football-data.org/v4/competitions/CL/matches",
+            "retrieved_at": "2026-12-08T10:02:21.795471+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "L",
+                "L",
+                "D",
+                "L",
+                "L"
+              ],
+              "match_ids": [
+                575405,
+                575389,
+                575360,
+                575342,
+                575340
+              ]
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月9日5時、バイエルン対スラビア・プラハ。",
+        "standings": {
+          "home": {
+            "team_id": "132",
+            "rank": 15,
+            "points": 8,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-08T09:53:51.241879+00:00",
+            "competition": "CL",
+            "season": null
+          },
+          "away": {
+            "team_id": "494",
+            "rank": 35,
+            "points": 1,
+            "played": 5,
+            "tied": false,
+            "as_of": "2026-12-08T09:53:51.241879+00:00",
+            "competition": "CL",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }

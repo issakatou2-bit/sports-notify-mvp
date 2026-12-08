@@ -10317,6 +10317,55 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-08": {
+      "video_id": "31lIwh6nvEg",
+      "url": "https://youtu.be/31lIwh6nvEg",
+      "title": "【欧州サッカー】バルセロナがチャンピオンズリーグで勝点2差のマンCと対戦 #Shorts",
+      "published_at": "2026-12-08T10:10:25.070632+00:00",
+      "publish_at": "2026-12-08T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "dc5100eb85c012523931e380015e6a2e71ee14e1c1f38269342968cb84b8f585",
+        "narration_sha256": "1c0976aea520059e962f522844c83f73f31a3b8ef530d6820f2e73d796e5952e"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-08",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-09",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月9日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/9 19:30の欧州サッカー"
+      },
+      "duration_seconds": 52.2,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-08",
+        "kind": "daily_soccer",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 48,
+        "weekday": 1
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-08T19:03:43.822299+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "weekly": {
