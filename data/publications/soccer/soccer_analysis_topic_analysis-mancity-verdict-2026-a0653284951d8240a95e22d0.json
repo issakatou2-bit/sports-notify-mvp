@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:analysis_topic:analysis-mancity-verdict-2026",
+  "domain": "soccer",
+  "kind": "analysis_topic",
+  "key_parts": {
+    "legacy_key": "analysis-mancity-verdict-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_analysis_topic/analysis-mancity-verdict-2026",
+      "service": "youtube",
+      "video_id": "LWx26DxbXu8",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-08T02:16:17Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-08",
+      "run_at": "2026-12-08T01:55:29.499036+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "47965857134",
+      "attempt": "1",
+      "recorded_at": "2026-12-08T01:55:29.529242+00:00",
+      "fingerprint": "cce32fd40e66083d678bb39cf146b396d7c1d7f37c4da6b9313e70acd81db274",
+      "event_id": "6a0c2265fc06cf6f332502fe8add77e3a76d73e9c4edb1f5f4c45e0bb516dcb8"
+    }
+  ]
+}
