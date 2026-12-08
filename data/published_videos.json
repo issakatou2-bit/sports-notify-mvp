@@ -24844,6 +24844,37 @@
       "short_information_count": 7,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-09:401915284": {
+      "video_id": "0B8mnyeMoko",
+      "url": "https://youtu.be/0B8mnyeMoko",
+      "title": "【欧州サッカー】伊藤洋輝がゴール｜バイエルン 3-5 スラビア・プラハ 日本人選手の結果 #Shorts",
+      "published_at": "2026-12-08T22:33:38.375649+00:00",
+      "host_assignment": {
+        "day": "2026-12-09",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 48,
+        "weekday": 2
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-08T22:28:57.110480+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_before_0840",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "duration_seconds": 35.03,
+      "short_information_count": 12,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_national": {
