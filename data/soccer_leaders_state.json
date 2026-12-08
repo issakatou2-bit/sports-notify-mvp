@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T10:03:43.008093+00:00",
+  "updated_at": "2026-12-08T10:12:02.284230+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -121,7 +121,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
@@ -242,7 +242,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "ger.1:goals": {
       "leader": "Patrik Schick",
@@ -363,7 +363,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
@@ -451,6 +451,17 @@
         },
         {
           "rank": 8,
+          "name": "Mateo Pellegrino",
+          "name_jp": null,
+          "team": "Fiorentina",
+          "team_jp": "フィオレンティーナ",
+          "value": 6,
+          "matches": 14,
+          "jp": false,
+          "rank_size": 5
+        },
+        {
+          "rank": 8,
           "name": "Milutin Osmajic",
           "name_jp": null,
           "team": "Genoa",
@@ -458,7 +469,7 @@
           "value": 6,
           "matches": 13,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 8,
@@ -469,22 +480,11 @@
           "value": 6,
           "matches": 13,
           "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 8,
-          "name": "Adrien Rabiot",
-          "name_jp": "アドリアン・ラビオ",
-          "team": "AC Milan",
-          "team_jp": "ACミラン",
-          "value": 6,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "fra.1:goals": {
       "leader": "Esteban Lepaul",
@@ -605,7 +605,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "eng.1:assists": {
       "leader": "Declan Rice",
@@ -726,7 +726,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
@@ -847,7 +847,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "ger.1:assists": {
       "leader": "Harry Kane",
@@ -968,7 +968,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "ita.1:assists": {
       "leader": "Mattia Zaccagni",
@@ -1089,7 +1089,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1210,7 +1210,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-07"
+      "snapshot_date": "2026-12-08"
     }
   }
 }
