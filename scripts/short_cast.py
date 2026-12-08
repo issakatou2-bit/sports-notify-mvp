@@ -1,6 +1,7 @@
 """縦のショートで情報、字幕、左右の胸上を分けて描く。"""
 from contextvars import ContextVar
 from functools import lru_cache
+import re
 
 from PIL import Image, ImageChops, ImageDraw
 
@@ -90,11 +91,25 @@ def caption(im, speaker, elapsed, alpha=1):
     return bool(line and alpha > 0)
 
 
+_KANA = re.compile(r'[ァ-ヺー]+')
+
+
+def _joined_dot(text, i):
+    """「ラ・リーガ」「デ・ヨング」のように、前が2字以下のカタカナの「・」は名前の中なので折らない。"""
+    before = _KANA.search(text[:i][::-1])
+    after = _KANA.match(text, i + 1)
+    if not (before and before.start() == 0 and after):
+        return False
+    return len(before.group()) <= 2
+
+
 def _source_tokens(text):
     """出典の折り返し単位。媒体名の区切り「・」でも折り、英字の媒体名（Sportiva）を途中で切らない。"""
-    out, cur = [], ''
-    for c in str(text):
+    out, cur, text = [], '', str(text)
+    for i, c in enumerate(text):
         cur += c
+        if c == '・' and _joined_dot(text, i):
+            continue
         if c in '　、：・' or (c == ' ' and cur.strip()):
             out.append(cur)
             cur = ''
