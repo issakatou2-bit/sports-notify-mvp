@@ -1,0 +1,55 @@
+name: 速報の見張りを15分ごとに起こす
+
+# GitHub は定時の起動を間引く。欧州・MLB の見張りは「20分・15分ごと」の予定なのに、
+# 12/3〜12/6 は約3日半でそれぞれ7回しか動かず、約8時間おきだった（実行記録）。
+# 間引かれるのは「起動」なので、1度起きたら約5時間45分居座り、その中で15分ごとに
+# 2つの見張りを workflow_dispatch で起こす。1日に数回起きられれば、ほぼ全時間を見張れる。
+# 終わる時に次の回を自分で起こすので、定時は「途切れた時の拾い直し」になる。
+# 公開リポジトリなので実行時間はかからない。見張り側の concurrency が重なりを順番待ちにする。
+on:
+  schedule:
+    - cron: '7 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: news-ticker
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Wake the news watches every 15 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          start=$(date +%s)
+          while [ $(( $(date +%s) - start )) -lt $(( 340 * 60 )) ]; do
+            for wf in soccer_news_watch.yml market_watch.yml; do
+              # 前の回がまだ待ち・実行中なら重ねて積まない。
+              busy=$(gh run list --workflow "$wf" --limit 5 --json status \
+                     -q '[.[] | select(.status != "completed")] | length' || echo 0)
+              if [ "$busy" = "0" ]; then
+                gh workflow run "$wf" --ref main && echo "$(TZ=Asia/Tokyo date +%H:%M) 起動: $wf" \
+                  || echo "$(TZ=Asia/Tokyo date +%H:%M) 起動できませんでした: $wf"
+              else
+                echo "$(TZ=Asia/Tokyo date +%H:%M) まだ動いているので見送り: $wf"
+              fi
+            done
+            sleep 900
+          done
+      - name: Hand over to the next shift
+        # 手で取り消した時は止まる（つながない）。
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # 定時の起動を待たずに次の回へつなぐ。concurrency で同時に動くのは1つだけ、待ちも1つだけ。
+          gh workflow run news_ticker.yml --ref main
