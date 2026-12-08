@@ -143,6 +143,151 @@
         "そうね。でも残留圏までは勝点2よ。1つ勝てば、いまの17位を上回るわ。"
       ],
       "checked_on": "2026-11-27"
+    },
+    "mancity-verdict-2026": {
+      "checked_on": "2026-12-08",
+      "title": "マンチェスター・シティ 115件のうち114件で違反認定 判断の全文は958ページ",
+      "league": "プレミアリーグ",
+      "team": "Manchester City",
+      "sub": "数字で読む",
+      "readings": {
+        "マンチェスター・シティ": "マンチェスターシティ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/マンチェスター・シティFC",
+        "https://www.espn.com/soccer/team/_/id/382/manchester-city"
+      ],
+      "hook": {
+        "score": "マンチェスター・シティ",
+        "result": "違反認定",
+        "subject": "認められた違反",
+        "big": "114",
+        "unit": "件",
+        "note": "115件の訴えのうち"
+      },
+      "opening": "シティの判断の全文が出たのだ！",
+      "items": [
+        {
+          "ask": "",
+          "text": "マンチェスター・シティは、115件の訴えのうち114件で違反を認められたわ。9月に独立委員会が出した判断よ。",
+          "head": "認められた違反",
+          "rows": [
+            [
+              "訴え",
+              "115件"
+            ],
+            [
+              "認められた",
+              "114件"
+            ],
+            [
+              "認められなかった",
+              "1件"
+            ]
+          ],
+          "big": {
+            "label": "認められた違反",
+            "value": "114",
+            "unit": "件"
+          },
+          "source_names": "beIN SPORTS・アルジャジーラ",
+          "sources": [
+            "https://www.beinsports.com/en-au/football/premier-league/articles-video/city-found-guilty-on-all-but-one-of-115-charges-2026-09-25",
+            "https://www.aljazeera.com/sports/2026/9/25/man-city-found-guilty-on-almost-all-115-premier-league-charges-report",
+            "https://www.aljazeera.com/sports/2026/12/7/full-verdict-on-man-city-financial-rule-breaches-all-you-need-to-know"
+          ]
+        },
+        {
+          "ask": "いつの話なのだ？",
+          "text": "対象は2009-10年から2017-18年までの9シーズンよ。この間にシティはプレミアリーグで3回優勝しているわ。",
+          "head": "対象の9シーズン",
+          "rows": [
+            [
+              "対象",
+              "2009-10〜2017-18"
+            ],
+            [
+              "シーズン",
+              "9"
+            ],
+            [
+              "その間の優勝",
+              "3回"
+            ]
+          ],
+          "big": {
+            "label": "その間の優勝",
+            "value": "3",
+            "unit": "回"
+          },
+          "source_names": "アルジャジーラ・Goal・ウィキペディア",
+          "sources": [
+            "https://www.aljazeera.com/sports/2026/12/7/full-verdict-on-man-city-financial-rule-breaches-all-you-need-to-know",
+            "https://www.goal.com/en/news/premier-league-publishes-man-city-958-page-financial-ruling/blt621ca027b3cb44d0",
+            "https://en.wikipedia.org/wiki/List_of_English_football_champions",
+            "https://ja.wikipedia.org/wiki/プレミアリーグ"
+          ]
+        },
+        {
+          "ask": "全文には何が書いてあるのだ？",
+          "text": "12月6日に公開された全文は958ページ。収入の水増しや損失隠しは8億ポンドを超えると認めているわ。",
+          "head": "判断の全文",
+          "rows": [
+            [
+              "公開",
+              "12月6日"
+            ],
+            [
+              "全文",
+              "958ページ"
+            ],
+            [
+              "水増し・損失隠し",
+              "8億ポンド超"
+            ]
+          ],
+          "big": {
+            "label": "全文",
+            "value": "958",
+            "unit": "ページ"
+          },
+          "source_names": "ESPN・アルジャジーラ・Goal",
+          "sources": [
+            "https://www.espn.com/soccer/story/_/id/50702988/man-city-charges-premier-league-report",
+            "https://www.aljazeera.com/sports/2026/12/7/full-verdict-on-man-city-financial-rule-breaches-all-you-need-to-know",
+            "https://www.goal.com/en/news/premier-league-publishes-man-city-958-page-financial-ruling/blt621ca027b3cb44d0"
+          ]
+        },
+        {
+          "ask": "これからどうなるのだ？",
+          "text": "シティは違反を否定して、10月1日に控訴したわ。3人の控訴委員会が審理して、判断は年明けの見込み。処分はまだ決まっていないのよ。",
+          "head": "これから",
+          "rows": [
+            [
+              "控訴",
+              "10月1日"
+            ],
+            [
+              "控訴の判断",
+              "年明けの見込み"
+            ],
+            [
+              "処分",
+              "未定"
+            ]
+          ],
+          "source_names": "アルジャジーラ・Goal・NBC",
+          "sources": [
+            "https://www.aljazeera.com/sports/2026/12/7/full-verdict-on-man-city-financial-rule-breaches-all-you-need-to-know",
+            "https://www.goal.com/en/news/premier-league-publishes-man-city-958-page-financial-ruling/blt621ca027b3cb44d0",
+            "https://www.nbcsports.com/soccer/news/full-958-page-decision-on-manchester-city-guilty-verdict-released-key-findings-details-on-next-steps"
+          ]
+        }
+      ],
+      "ending": [
+        "控訴の結果まで目が離せないのだ！",
+        "そうね。判断が出たら、またまとめるわ。"
+      ]
     }
   }
 }
