@@ -1,74 +1,44 @@
 {
   "schema_version": 1,
-  "date_jst": "2026-12-07",
-  "generated_at": "2026-12-08T07:45:06.452025+00:00",
+  "date_jst": "2026-12-08",
+  "generated_at": "2026-12-09T06:48:17.125444+00:00",
   "source": "ESPN・football-data.org",
   "games": [
     {
-      "id": "401875107",
-      "league": "SA",
-      "league_jp": "セリエA",
-      "start_utc": "2026-12-07T19:45Z",
-      "finished_utc": "2026-12-07T21:44:07+00:00",
-      "date_jst": "2026-12-07",
+      "id": "401915285",
+      "league": "CL",
+      "league_jp": "チャンピオンズリーグ",
+      "start_utc": "2026-12-08T20:00Z",
+      "finished_utc": "2026-12-08T21:50:50+00:00",
+      "date_jst": "2026-12-08",
       "score": {
-        "home": 3,
+        "home": 2,
         "away": 1
       },
-      "players": [
-        {
-          "name": "菅原由勢",
-          "name_en": "Yukinari Sugawara",
-          "club": "カリアリ",
-          "side": "away",
-          "event_id": "401875107",
-          "athlete_id": "265965",
-          "status": "none",
-          "goals": 0,
-          "assists": 0,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "plays": [],
-          "position": null,
-          "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 0,
-          "on_target": 0,
-          "subbed_out": false,
-          "appearance_evidence": "ESPN starter/subbedIn"
-        }
-      ],
+      "players": [],
       "goals": [
         {
-          "minute": "14",
-          "scorer": "Michel Adopo",
-          "athlete_id": "272745",
+          "minute": "34",
+          "scorer": "Fermín López",
+          "athlete_id": "354334",
+          "side": "home",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "73",
+          "scorer": "Erling Haaland",
+          "athlete_id": "253989",
           "side": "away",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
-          "minute": "39",
-          "scorer": "Mateo Pellegrino",
-          "athlete_id": "312757",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "44",
-          "scorer": "Mateo Pellegrino",
-          "athlete_id": "312757",
-          "side": "home",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "90+2",
-          "scorer": "Christ Inao Oulaï",
-          "athlete_id": "386989",
+          "minute": "78",
+          "scorer": "Raphinha",
+          "athlete_id": "231050",
           "side": "home",
           "own_goal": false,
           "japanese_goal": false,
@@ -77,597 +47,889 @@
       ],
       "unresolved": [],
       "home": {
-        "id": "109",
-        "name_en": "Fiorentina",
-        "name_jp": "フィオレンティーナ",
-        "abbr": "FIO"
+        "id": "83",
+        "name_en": "Barcelona",
+        "name_jp": "Barcelona",
+        "abbr": "BAR"
       },
       "away": {
-        "id": "2925",
-        "name_en": "Cagliari",
-        "name_jp": "カリアリ",
-        "abbr": "CAG"
+        "id": "382",
+        "name_en": "Manchester City",
+        "name_jp": "マンチェスター・シティ",
+        "abbr": "MNC"
       },
       "match_stats": {
         "source": "ESPN summary.boxscore.teams.statistics",
         "home": {
-          "possession": 56.4,
-          "shots": 27,
-          "on_target": 11
+          "possession": 57.5,
+          "shots": 16,
+          "on_target": 6
         },
         "away": {
-          "possession": 43.6,
-          "shots": 5,
-          "on_target": 3
+          "possession": 42.5,
+          "shots": 8,
+          "on_target": 6
         }
       },
       "goals_complete": true,
-      "score_crosscheck": "matched"
+      "score_crosscheck": "unavailable"
+    },
+    {
+      "id": "401915371",
+      "league": "CL",
+      "league_jp": "チャンピオンズリーグ",
+      "start_utc": "2026-12-08T20:00Z",
+      "finished_utc": "2026-12-08T21:51:09+00:00",
+      "date_jst": "2026-12-08",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "players": [],
+      "goals": [
+        {
+          "minute": "33",
+          "scorer": "Mason Mount",
+          "athlete_id": "231167",
+          "side": "home",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "63",
+          "scorer": "Ridle Baku",
+          "athlete_id": "258963",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        }
+      ],
+      "unresolved": [],
+      "home": {
+        "id": "360",
+        "name_en": "Manchester United",
+        "name_jp": "マンチェスター・ユナイテッド",
+        "abbr": "MAN"
+      },
+      "away": {
+        "id": "11420",
+        "name_en": "RB Leipzig",
+        "name_jp": "ライプツィヒ",
+        "abbr": "RBL"
+      },
+      "match_stats": {
+        "source": "ESPN summary.boxscore.teams.statistics",
+        "home": {
+          "possession": 51.4,
+          "shots": 8,
+          "on_target": 5
+        },
+        "away": {
+          "possession": 48.6,
+          "shots": 28,
+          "on_target": 7
+        }
+      },
+      "goals_complete": true,
+      "score_crosscheck": "unavailable"
+    },
+    {
+      "id": "401915286",
+      "league": "CL",
+      "league_jp": "チャンピオンズリーグ",
+      "start_utc": "2026-12-08T20:00Z",
+      "finished_utc": "2026-12-08T21:51:42+00:00",
+      "date_jst": "2026-12-08",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "players": [
+        {
+          "name": "鈴木彩艶",
+          "name_en": "Zion Suzuki",
+          "club": "アストンヴィラ",
+          "side": "home",
+          "event_id": "401915286",
+          "athlete_id": "265958",
+          "status": "starter",
+          "goals": 0,
+          "assists": 0,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "plays": [],
+          "position": "GK",
+          "stats_source": "ESPN summary.rosters.roster.stats",
+          "saves": 0,
+          "conceded": 1,
+          "subbed_out": false,
+          "appearance_evidence": "ESPN starter/subbedIn"
+        }
+      ],
+      "goals": [
+        {
+          "minute": "35",
+          "scorer": "Leon Goretzka",
+          "athlete_id": "174550",
+          "side": "home",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "88",
+          "scorer": "Willian Pacho",
+          "athlete_id": "287005",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        }
+      ],
+      "unresolved": [],
+      "home": {
+        "id": "362",
+        "name_en": "Aston Villa",
+        "name_jp": "アストンヴィラ",
+        "abbr": "AVL"
+      },
+      "away": {
+        "id": "160",
+        "name_en": "Paris Saint-Germain",
+        "name_jp": "パリ・サンジェルマン",
+        "abbr": "PSG"
+      },
+      "match_stats": {
+        "source": "ESPN summary.boxscore.teams.statistics",
+        "home": {
+          "possession": 36.8,
+          "shots": 20,
+          "on_target": 7
+        },
+        "away": {
+          "possession": 63.2,
+          "shots": 13,
+          "on_target": 1
+        }
+      },
+      "goals_complete": true,
+      "score_crosscheck": "unavailable"
+    },
+    {
+      "id": "401915284",
+      "league": "CL",
+      "league_jp": "チャンピオンズリーグ",
+      "start_utc": "2026-12-08T20:00Z",
+      "finished_utc": "2026-12-08T21:51:40+00:00",
+      "date_jst": "2026-12-08",
+      "score": {
+        "home": 3,
+        "away": 5
+      },
+      "players": [
+        {
+          "name": "伊藤洋輝",
+          "name_en": "Hiroki Ito",
+          "club": "バイエルン",
+          "side": "home",
+          "event_id": "401915284",
+          "athlete_id": "97111",
+          "status": "starter",
+          "goals": 1,
+          "assists": 0,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "plays": [
+            {
+              "minute": "5",
+              "goal": true,
+              "assist": false
+            }
+          ],
+          "position": "DF",
+          "stats_source": "ESPN summary.rosters.roster.stats",
+          "shots": 1,
+          "on_target": 1,
+          "subbed_out": true,
+          "minutes": 45,
+          "minutes_source": "ESPN keyEvents substitution",
+          "minutes_approx": true,
+          "appearance_evidence": "ESPN starter/subbedIn"
+        }
+      ],
+      "goals": [
+        {
+          "minute": "5",
+          "scorer": "伊藤洋輝",
+          "athlete_id": "97111",
+          "side": "home",
+          "own_goal": false,
+          "japanese_goal": true,
+          "japanese_assists": []
+        },
+        {
+          "minute": "19",
+          "scorer": "David Jurásek",
+          "athlete_id": "335996",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "40",
+          "scorer": "Oskar Kubiak",
+          "athlete_id": "3099524",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "45+1",
+          "scorer": "David Jurásek",
+          "athlete_id": "335996",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "49",
+          "scorer": "Lennart Karl",
+          "athlete_id": "402841",
+          "side": "home",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "64",
+          "scorer": "Oskar Kubiak",
+          "athlete_id": "3099524",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "76",
+          "scorer": "Michael Olise",
+          "athlete_id": "286831",
+          "side": "home",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "78",
+          "scorer": "Mubarak Suleiman",
+          "athlete_id": "418535",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        }
+      ],
+      "unresolved": [],
+      "home": {
+        "id": "132",
+        "name_en": "Bayern Munich",
+        "name_jp": "バイエルン",
+        "abbr": "MUN"
+      },
+      "away": {
+        "id": "494",
+        "name_en": "Slavia Prague",
+        "name_jp": "Slavia Prague",
+        "abbr": "SLP"
+      },
+      "match_stats": {
+        "source": "ESPN summary.boxscore.teams.statistics",
+        "home": {
+          "possession": 71.4,
+          "shots": 23,
+          "on_target": 9
+        },
+        "away": {
+          "possession": 28.6,
+          "shots": 7,
+          "on_target": 5
+        }
+      },
+      "goals_complete": true,
+      "score_crosscheck": "unavailable"
     }
   ],
   "players": [
     {
-      "name": "菅原由勢",
-      "name_en": "Yukinari Sugawara",
-      "club": "カリアリ",
-      "side": "away",
-      "event_id": "401875107",
-      "athlete_id": "265965",
-      "status": "none",
+      "name": "伊藤洋輝",
+      "name_en": "Hiroki Ito",
+      "club": "バイエルン",
+      "side": "home",
+      "event_id": "401915284",
+      "athlete_id": "97111",
+      "status": "starter",
+      "goals": 1,
+      "assists": 0,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "plays": [
+        {
+          "minute": "5",
+          "goal": true,
+          "assist": false
+        }
+      ],
+      "position": "DF",
+      "stats_source": "ESPN summary.rosters.roster.stats",
+      "shots": 1,
+      "on_target": 1,
+      "subbed_out": true,
+      "minutes": 45,
+      "minutes_source": "ESPN keyEvents substitution",
+      "minutes_approx": true,
+      "appearance_evidence": "ESPN starter/subbedIn"
+    },
+    {
+      "name": "鈴木彩艶",
+      "name_en": "Zion Suzuki",
+      "club": "アストンヴィラ",
+      "side": "home",
+      "event_id": "401915286",
+      "athlete_id": "265958",
+      "status": "starter",
       "goals": 0,
       "assists": 0,
       "yellow_cards": 0,
       "red_cards": 0,
       "plays": [],
-      "position": null,
+      "position": "GK",
       "stats_source": "ESPN summary.rosters.roster.stats",
-      "shots": 0,
-      "on_target": 0,
+      "saves": 0,
+      "conceded": 1,
       "subbed_out": false,
       "appearance_evidence": "ESPN starter/subbedIn"
     }
   ],
-  "can_make": false,
+  "can_make": true,
   "rejected": [
     {
-      "event_id": "401882778",
+      "event_id": "401915290",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401875011",
+      "event_id": "401915372",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     },
     {
-      "event_id": "401933801",
+      "event_id": "401915289",
+      "reason": "日本人選手を当日の登録名簿で照合できず"
+    },
+    {
+      "event_id": "401915288",
+      "reason": "日本人選手を当日の登録名簿で照合できず"
+    },
+    {
+      "event_id": "401915287",
       "reason": "日本人選手を当日の登録名簿で照合できず"
     }
   ],
   "preview_expectation_results": {},
   "preview_next_fixtures": [
     {
-      "home": "Sevilla FC",
-      "away": "Málaga CF",
-      "start_utc": "2026-12-07T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Rayo Vallecano de Madrid",
-      "away": "Athletic Club",
-      "start_utc": "2026-12-09T19:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "start_utc": "2026-12-11T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Levante UD",
-      "away": "Deportivo Alavés",
-      "start_utc": "2026-12-12T13:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Villarreal CF",
-      "away": "Rayo Vallecano de Madrid",
-      "start_utc": "2026-12-12T15:15:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "start_utc": "2026-12-12T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
       "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "start_utc": "2026-12-12T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
+      "away": "Como 1907",
+      "start_utc": "2026-12-09T17:45:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     },
     {
-      "home": "Club Atlético de Madrid",
-      "away": "Valencia CF",
-      "start_utc": "2026-12-13T13:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
+      "home": "ŠK Slovan Bratislava",
+      "away": "FK Shakhtar Donetsk",
+      "start_utc": "2026-12-09T17:45:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     },
     {
-      "home": "RC Deportivo La Coruña",
-      "away": "Athletic Club",
-      "start_utc": "2026-12-13T15:15:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Real Sociedad de Fútbol",
-      "away": "Getafe CF",
-      "start_utc": "2026-12-13T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Real Madrid CF",
-      "away": "CA Osasuna",
-      "start_utc": "2026-12-13T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "start_utc": "2026-12-14T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Sevilla FC",
-      "away": "Real Racing Club de Santander",
-      "start_utc": "2026-12-19T13:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Valencia CF",
-      "away": "RCD Espanyol de Barcelona",
-      "start_utc": "2026-12-19T15:15:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "CA Osasuna",
-      "away": "Villarreal CF",
-      "start_utc": "2026-12-19T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "FC Barcelona",
-      "away": "Real Sociedad de Fútbol",
-      "start_utc": "2026-12-19T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Rayo Vallecano de Madrid",
-      "away": "Málaga CF",
-      "start_utc": "2026-12-20T13:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "RC Celta de Vigo",
-      "away": "Club Atlético de Madrid",
-      "start_utc": "2026-12-20T15:15:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Getafe CF",
-      "away": "Levante UD",
-      "start_utc": "2026-12-20T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "Deportivo Alavés",
-      "away": "Elche CF",
-      "start_utc": "2026-12-20T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
-    },
-    {
-      "home": "RC Deportivo La Coruña",
+      "home": "Arsenal FC",
       "away": "Real Madrid CF",
-      "start_utc": "2026-12-20T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
+      "start_utc": "2026-12-09T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     },
     {
-      "home": "Athletic Club",
-      "away": "Real Betis Balompié",
-      "start_utc": "2026-12-21T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PD/matches",
-      "competition": "PD"
+      "home": "Borussia Dortmund",
+      "away": "FC Internazionale Milano",
+      "start_utc": "2026-12-09T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     },
     {
-      "home": "Ipswich Town FC",
-      "away": "Newcastle United FC",
-      "start_utc": "2026-12-12T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Liverpool FC",
-      "away": "Leeds United FC",
-      "start_utc": "2026-12-12T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "start_utc": "2026-12-12T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Manchester City FC",
-      "away": "Chelsea FC",
-      "start_utc": "2026-12-12T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Sunderland AFC",
-      "away": "Nottingham Forest FC",
-      "start_utc": "2026-12-13T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Brighton & Hove Albion FC",
-      "away": "Everton FC",
-      "start_utc": "2026-12-13T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Arsenal FC",
-      "away": "AFC Bournemouth",
-      "start_utc": "2026-12-13T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Coventry City FC",
-      "away": "Aston Villa FC",
-      "start_utc": "2026-12-13T16:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Crystal Palace FC",
-      "away": "Manchester United FC",
-      "start_utc": "2026-12-13T19:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Hull City AFC",
-      "away": "Tottenham Hotspur FC",
-      "start_utc": "2026-12-14T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Brentford FC",
-      "away": "Newcastle United FC",
-      "start_utc": "2026-12-19T12:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Leeds United FC",
-      "away": "Fulham FC",
-      "start_utc": "2026-12-19T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Manchester City FC",
-      "away": "Hull City AFC",
-      "start_utc": "2026-12-19T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "AFC Bournemouth",
-      "away": "Coventry City FC",
-      "start_utc": "2026-12-19T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
+      "home": "PSV",
+      "away": "Club Atlético de Madrid",
+      "start_utc": "2026-12-09T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     },
     {
       "home": "Liverpool FC",
-      "away": "Tottenham Hotspur FC",
-      "start_utc": "2026-12-19T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
+      "away": "FC Porto",
+      "start_utc": "2026-12-09T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     },
     {
-      "home": "Brighton & Hove Albion FC",
-      "away": "Ipswich Town FC",
-      "start_utc": "2026-12-20T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
+      "home": "Racing Club de Lens",
+      "away": "FK Bodø/Glimt",
+      "start_utc": "2026-12-09T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     },
     {
-      "home": "Nottingham Forest FC",
-      "away": "Everton FC",
-      "start_utc": "2026-12-20T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
+      "home": "LASK Linz",
+      "away": "Fenerbahçe SK",
+      "start_utc": "2026-12-09T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     },
     {
-      "home": "Sunderland AFC",
-      "away": "Crystal Palace FC",
-      "start_utc": "2026-12-20T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Arsenal FC",
-      "away": "Manchester United FC",
-      "start_utc": "2026-12-20T16:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Chelsea FC",
-      "away": "Aston Villa FC",
-      "start_utc": "2026-12-21T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
+      "home": "VfB Stuttgart",
+      "away": "Lille OSC",
+      "start_utc": "2026-12-09T20:00:00Z",
+      "source": "https://api.football-data.org/v4/competitions/CL/matches",
+      "competition": "CL"
     }
   ],
   "preview_followup": {
-    "day": "2026-12-06",
-    "video_id": "LOYJaxho8Cg",
+    "day": "2026-12-08",
+    "video_id": "31lIwh6nvEg",
     "games": [
       {
-        "event_id": "401879209",
+        "event_id": "401915285",
         "forecast": {
-          "game_id": "560672",
-          "espn_event_id": "401879209",
-          "league": "プレミアリーグ",
-          "competition_code": "PL",
-          "home": "トッテナム",
-          "away": "アーセナル",
-          "start_utc": "2026-12-07T01:30:00+09:00",
+          "game_id": "575415",
+          "espn_event_id": "401915285",
+          "league": "チャンピオンズリーグ",
+          "competition_code": "CL",
+          "home": "バルセロナ",
+          "away": "マンチェスター・シティ",
+          "start_utc": "2026-12-09T05:00:00+09:00",
           "reasons": [
             {
-              "kind": "points",
-              "score": 100,
-              "text": "プレミアリーグではトッテナムは勝点19、アーセナルは1位で勝点30で、両チームの勝点差は11です。",
-              "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
-              "retrieved_at": "2026-12-06T10:02:50.534351+00:00",
+              "kind": "european_points",
+              "score": 120,
+              "text": "チャンピオンズリーグではバルセロナは勝点12、マンチェスターCは勝点10で、両チームの勝点差は2です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+              "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
               "values": {
-                "competition": "PL",
-                "gap": 11,
+                "competition": "CL",
+                "gap": 2,
                 "rows": {
                   "home": {
-                    "team_id": "367",
-                    "rank": 10,
-                    "points": 19,
-                    "played": 13,
+                    "team_id": "83",
+                    "rank": 4,
+                    "points": 12,
+                    "played": 5,
                     "tied": true
                   },
                   "away": {
-                    "team_id": "359",
-                    "rank": 1,
-                    "points": 30,
-                    "played": 13,
-                    "tied": false
+                    "team_id": "382",
+                    "rank": 8,
+                    "points": 10,
+                    "played": 5,
+                    "tied": true
                   }
                 },
-                "league": "プレミアリーグ"
+                "league": "チャンピオンズリーグ"
+              }
+            },
+            {
+              "kind": "european_zone",
+              "score": 110,
+              "text": "バルセロナは今、チャンピオンズリーグで16強へ直接進む1位から8位の範囲にいます。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+              "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+              "values": {
+                "competition": "CL",
+                "side": "home",
+                "rank": null,
+                "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
               }
             },
             {
               "kind": "form",
               "score": 85,
-              "text": "アーセナルはプレミアリーグの直近5試合で2勝3分0敗です。",
-              "source": "https://api.football-data.org/v4/competitions/PL/matches",
-              "retrieved_at": "2026-12-06T10:02:23.280439+00:00",
+              "text": "バルセロナはチャンピオンズリーグの直近5試合で4勝0分1敗です。",
+              "source": "https://api.football-data.org/v4/competitions/CL/matches",
+              "retrieved_at": "2026-12-08T10:02:21.795471+00:00",
               "values": {
-                "side": "away",
+                "side": "home",
                 "form": [
-                  "D",
-                  "D",
-                  "D",
+                  "W",
+                  "W",
+                  "L",
                   "W",
                   "W"
                 ],
                 "match_ids": [
-                  560667,
-                  560654,
-                  560651,
-                  560640,
-                  560631
+                  575404,
+                  575380,
+                  575367,
+                  575344,
+                  575329
                 ]
-              }
-            },
-            {
-              "kind": "h2h",
-              "score": 80,
-              "text": "前回の対戦は2026年2月22日のトッテナム対アーセナルで1対4でした。",
-              "source": "https://api.football-data.org/v4/matches/560672/head2head",
-              "retrieved_at": "2026-12-06T10:02:29.916160+00:00",
-              "values": {
-                "match_id": 538053,
-                "score": {
-                  "home": 1,
-                  "away": 4
-                }
               }
             }
           ],
           "expectation": null,
-          "spoken": "日本時間12月7日1時30分、トッテナム対アーセナル。プレミアリーグではトッテナムは勝点19、アーセナルは1位で勝点30で、両チームの勝点差は11よ。アーセナルはプレミアリーグの直近5試合で2勝3分0敗よ。前回の対戦は2026年2月22日のトッテナム対アーセナルで1対4だったわ。",
+          "spoken": "日本時間12月9日5時、バルセロナ対マンチェスターC。チャンピオンズリーグではバルセロナは勝点12、マンチェスターCは勝点10で、両チームの勝点差は2よ。バルセロナは今、チャンピオンズリーグで16強へ直接進む1位から8位の範囲にいるわ。",
           "standings": {
             "home": {
-              "team_id": "367",
-              "rank": 10,
-              "points": 19,
-              "played": 13,
+              "team_id": "83",
+              "rank": 4,
+              "points": 12,
+              "played": 5,
               "tied": true,
-              "as_of": "2026-12-06T09:53:49.170583+00:00",
-              "competition": "PL",
+              "as_of": "2026-12-08T09:53:51.241879+00:00",
+              "competition": "CL",
               "season": null
             },
             "away": {
-              "team_id": "359",
-              "rank": 1,
-              "points": 30,
-              "played": 13,
-              "tied": false,
-              "as_of": "2026-12-06T09:53:49.170583+00:00",
-              "competition": "PL",
+              "team_id": "382",
+              "rank": 8,
+              "points": 10,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-08T09:53:51.241879+00:00",
+              "competition": "CL",
               "season": null
             }
           }
         },
         "answer": null,
         "rank_changes": [],
-        "next_game": {
-          "home": "Arsenal FC",
-          "away": "AFC Bournemouth",
-          "start_utc": "2026-12-13T14:00:00Z",
-          "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "competition": "PL"
-        }
+        "next_game": null
       },
       {
-        "event_id": "401882784",
+        "event_id": "401915371",
         "forecast": {
-          "game_id": "564771",
-          "espn_event_id": "401882784",
-          "league": "ラ・リーガ",
-          "competition_code": "PD",
-          "home": "アトレティコ・マドリード",
-          "away": "レアル・ベティス",
-          "start_utc": "2026-12-07T05:00:00+09:00",
+          "game_id": "575420",
+          "espn_event_id": "401915371",
+          "league": "チャンピオンズリーグ",
+          "competition_code": "CL",
+          "home": "マンチェスター・ユナイテッド",
+          "away": "ライプツィヒ",
+          "start_utc": "2026-12-09T05:00:00+09:00",
           "reasons": [
             {
-              "kind": "points",
-              "score": 100,
-              "text": "ラ・リーガではアトレティコ・マドリードは3位で勝点34、ベティスは4位で勝点27で、両チームの勝点差は7です。",
-              "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
-              "retrieved_at": "2026-12-06T10:02:50.463582+00:00",
+              "kind": "european_points",
+              "score": 120,
+              "text": "チャンピオンズリーグではマンチェスターUは勝点7、ライプツィヒは勝点6で、両チームの勝点差は1です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+              "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
               "values": {
-                "competition": "PD",
-                "gap": 7,
+                "competition": "CL",
+                "gap": 1,
                 "rows": {
                   "home": {
-                    "team_id": "1068",
-                    "rank": 3,
-                    "points": 34,
-                    "played": 15,
-                    "tied": false
+                    "team_id": "360",
+                    "rank": 19,
+                    "points": 7,
+                    "played": 5,
+                    "tied": true
                   },
                   "away": {
-                    "team_id": "244",
-                    "rank": 4,
-                    "points": 27,
-                    "played": 14,
-                    "tied": false
+                    "team_id": "11420",
+                    "rank": 23,
+                    "points": 6,
+                    "played": 5,
+                    "tied": true
                   }
                 },
-                "league": "ラ・リーガ"
+                "league": "チャンピオンズリーグ"
+              }
+            },
+            {
+              "kind": "european_zone",
+              "score": 110,
+              "text": "マンチェスターUは今、チャンピオンズリーグでプレーオフに進む9位から24位の範囲にいます。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+              "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+              "values": {
+                "competition": "CL",
+                "side": "home",
+                "rank": null,
+                "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
               }
             },
             {
               "kind": "form",
               "score": 85,
-              "text": "アトレティコ・マドリードはラ・リーガの直近5試合で3勝0分2敗です。",
-              "source": "https://api.football-data.org/v4/competitions/PD/matches",
-              "retrieved_at": "2026-12-06T10:02:43.399422+00:00",
+              "text": "マンチェスターUはチャンピオンズリーグの直近5試合で2勝1分2敗です。",
+              "source": "https://api.football-data.org/v4/competitions/CL/matches",
+              "retrieved_at": "2026-12-08T10:02:21.795471+00:00",
+              "values": {
+                "side": "home",
+                "form": [
+                  "D",
+                  "W",
+                  "L",
+                  "L",
+                  "W"
+                ],
+                "match_ids": [
+                  575411,
+                  575383,
+                  575368,
+                  575345,
+                  575338
+                ]
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月9日5時、マンチェスターU対ライプツィヒ。",
+          "standings": {
+            "home": {
+              "team_id": "360",
+              "rank": 19,
+              "points": 7,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-08T09:53:51.241879+00:00",
+              "competition": "CL",
+              "season": null
+            },
+            "away": {
+              "team_id": "11420",
+              "rank": 23,
+              "points": 6,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-08T09:53:51.241879+00:00",
+              "competition": "CL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": null
+      },
+      {
+        "event_id": "401915286",
+        "forecast": {
+          "game_id": "575416",
+          "espn_event_id": "401915286",
+          "league": "チャンピオンズリーグ",
+          "competition_code": "CL",
+          "home": "アストンヴィラ",
+          "away": "パリ・サンジェルマン",
+          "start_utc": "2026-12-09T05:00:00+09:00",
+          "reasons": [
+            {
+              "kind": "european_points",
+              "score": 120,
+              "text": "チャンピオンズリーグではアストンヴィラは勝点9、パリ・サンジェルマンは2位で勝点13で、両チームの勝点差は4です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+              "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+              "values": {
+                "competition": "CL",
+                "gap": 4,
+                "rows": {
+                  "home": {
+                    "team_id": "362",
+                    "rank": 11,
+                    "points": 9,
+                    "played": 5,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "160",
+                    "rank": 2,
+                    "points": 13,
+                    "played": 5,
+                    "tied": false
+                  }
+                },
+                "league": "チャンピオンズリーグ"
+              }
+            },
+            {
+              "kind": "european_zone",
+              "score": 110,
+              "text": "アストンヴィラは今、チャンピオンズリーグでプレーオフに進む9位から24位の範囲にいます。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+              "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+              "values": {
+                "competition": "CL",
+                "side": "home",
+                "rank": null,
+                "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "アストンヴィラはチャンピオンズリーグの直近5試合で3勝0分2敗です。",
+              "source": "https://api.football-data.org/v4/competitions/CL/matches",
+              "retrieved_at": "2026-12-08T10:02:21.795471+00:00",
               "values": {
                 "side": "home",
                 "form": [
                   "L",
-                  "W",
-                  "W",
                   "L",
+                  "W",
+                  "W",
                   "W"
                 ],
                 "match_ids": [
-                  564857,
-                  564759,
-                  564753,
-                  564746,
-                  564730
+                  575395,
+                  575380,
+                  575374,
+                  575355,
+                  575323
                 ]
-              }
-            },
-            {
-              "kind": "h2h",
-              "score": 80,
-              "text": "前回の対戦は2026年2月8日のアトレティコ・マドリード対ベティスで0対1でした。",
-              "source": "https://api.football-data.org/v4/matches/564771/head2head",
-              "retrieved_at": "2026-12-06T10:02:50.006368+00:00",
-              "values": {
-                "match_id": 544433,
-                "score": {
-                  "home": 0,
-                  "away": 1
-                }
               }
             }
           ],
           "expectation": null,
-          "spoken": "日本時間12月7日5時、アトレティコ・マドリード対ベティス。ラ・リーガではアトレティコ・マドリードは3位で勝点34、ベティスは4位で勝点27で、両チームの勝点差は7よ。アトレティコ・マドリードはラ・リーガの直近5試合で3勝0分2敗よ。前回の対戦は2026年2月8日のアトレティコ・マドリード対ベティスで0対1だったわ。",
+          "spoken": "日本時間12月9日5時、アストンヴィラ対パリ・サンジェルマン。",
           "standings": {
             "home": {
-              "team_id": "1068",
-              "rank": 3,
-              "points": 34,
-              "played": 15,
-              "tied": false,
-              "as_of": "2026-12-06T09:53:49.170583+00:00",
-              "competition": "PD",
+              "team_id": "362",
+              "rank": 11,
+              "points": 9,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-08T09:53:51.241879+00:00",
+              "competition": "CL",
               "season": null
             },
             "away": {
-              "team_id": "244",
-              "rank": 4,
-              "points": 27,
-              "played": 14,
+              "team_id": "160",
+              "rank": 2,
+              "points": 13,
+              "played": 5,
               "tied": false,
-              "as_of": "2026-12-06T09:53:49.170583+00:00",
-              "competition": "PD",
+              "as_of": "2026-12-08T09:53:51.241879+00:00",
+              "competition": "CL",
               "season": null
             }
           }
         },
         "answer": null,
         "rank_changes": [],
-        "next_game": {
-          "home": "Real Betis Balompié",
-          "away": "Real Racing Club de Santander",
-          "start_utc": "2026-12-12T20:00:00Z",
-          "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "competition": "PD"
-        }
+        "next_game": null
+      },
+      {
+        "event_id": "401915284",
+        "forecast": {
+          "game_id": "575417",
+          "espn_event_id": "401915284",
+          "league": "チャンピオンズリーグ",
+          "competition_code": "CL",
+          "home": "バイエルン",
+          "away": "スラビア・プラハ",
+          "start_utc": "2026-12-09T05:00:00+09:00",
+          "reasons": [
+            {
+              "kind": "european_points",
+              "score": 120,
+              "text": "チャンピオンズリーグではバイエルンは勝点8、スラビア・プラハは35位で勝点1で、両チームの勝点差は7です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+              "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+              "values": {
+                "competition": "CL",
+                "gap": 7,
+                "rows": {
+                  "home": {
+                    "team_id": "132",
+                    "rank": 15,
+                    "points": 8,
+                    "played": 5,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "494",
+                    "rank": 35,
+                    "points": 1,
+                    "played": 5,
+                    "tied": false
+                  }
+                },
+                "league": "チャンピオンズリーグ"
+              }
+            },
+            {
+              "kind": "european_zone",
+              "score": 110,
+              "text": "スラビア・プラハは今35位で、チャンピオンズリーグでプレーオフ圏の24位より下にいます。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+              "retrieved_at": "2026-12-08T10:02:48.850523+00:00",
+              "values": {
+                "competition": "CL",
+                "side": "away",
+                "rank": 35,
+                "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+              }
+            },
+            {
+              "kind": "form",
+              "score": 85,
+              "text": "スラビア・プラハはチャンピオンズリーグの直近5試合で0勝1分4敗です。",
+              "source": "https://api.football-data.org/v4/competitions/CL/matches",
+              "retrieved_at": "2026-12-08T10:02:21.795471+00:00",
+              "values": {
+                "side": "away",
+                "form": [
+                  "L",
+                  "L",
+                  "D",
+                  "L",
+                  "L"
+                ],
+                "match_ids": [
+                  575405,
+                  575389,
+                  575360,
+                  575342,
+                  575340
+                ]
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月9日5時、バイエルン対スラビア・プラハ。",
+          "standings": {
+            "home": {
+              "team_id": "132",
+              "rank": 15,
+              "points": 8,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-08T09:53:51.241879+00:00",
+              "competition": "CL",
+              "season": null
+            },
+            "away": {
+              "team_id": "494",
+              "rank": 35,
+              "points": 1,
+              "played": 5,
+              "tied": false,
+              "as_of": "2026-12-08T09:53:51.241879+00:00",
+              "competition": "CL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": null
       }
     ]
   },

@@ -24455,6 +24455,57 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-08": {
+      "video_id": "wJa6RVqvUtc",
+      "url": "https://youtu.be/wJa6RVqvUtc",
+      "title": "伊藤洋輝がゴール｜バイエルン対スラビア・プラハ 3-5 #Shorts",
+      "published_at": "2026-12-09T06:52:03.150683+00:00",
+      "publish_at": "2026-12-09T07:06:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-09",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-10",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "event_ids": [
+        "401915285",
+        "401915371",
+        "401915286",
+        "401915284"
+      ],
+      "duration_seconds": 28.03,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-09",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 48,
+        "weekday": 2
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-09T06:49:37.232953+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_worker_stale",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {
