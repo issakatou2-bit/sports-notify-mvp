@@ -1,114 +1,96 @@
 {
-  "generated_at": "2026-12-08T06:01:09.958154+00:00",
-  "date_jst": "2026-12-08",
-  "name": "ヌートバー",
-  "player_id": "663457",
-  "team": "ダイヤモンドバックス",
+  "generated_at": "2026-12-09T06:01:06.701652+00:00",
+  "date_jst": "2026-12-09",
+  "name": "Cooper Pratt",
+  "player_id": "806198",
+  "team": "ブリュワーズ",
   "group": "hitting",
-  "why": "順番",
-  "headline": "",
-  "score": null,
+  "why": "2026-10-29のMLBで最も活躍",
+  "headline": "3打数2安打　2打点",
+  "score": 76,
   "bio": {
-    "name_en": "Lars Nootbaar",
-    "age": 29,
-    "birth_city": "El Segundo",
-    "birth_state": "CA",
+    "name_en": "Cooper Pratt",
+    "age": 22,
+    "birth_city": "Hialeah",
+    "birth_state": "FL",
     "birth_country": "USA",
-    "birth_date": "1997-09-08",
-    "debut": "2021-06-22",
-    "draft_year": 2018,
-    "bats": "Left",
+    "birth_date": "2004-08-18",
+    "debut": "2026-06-16",
+    "draft_year": 2023,
+    "bats": "Right",
     "throws": "Right",
-    "number": "21",
-    "position": "Outfielder",
+    "number": "12",
+    "position": "Shortstop",
     "nickname": null,
-    "height": "6' 1\"",
-    "weight": 205
+    "height": "6' 4\"",
+    "weight": 210
   },
   "teams": [
     {
-      "team": "カージナルス",
-      "from": 2021,
-      "to": 2026
-    },
-    {
-      "team": "ダイヤモンドバックス",
+      "team": "ブリュワーズ",
       "from": 2026,
       "to": 2026
     }
   ],
   "career": {
-    "games": 617,
-    "avg": ".241",
-    "hr": 66,
-    "rbi": 227,
-    "ops": ".743",
-    "sb": 30,
-    "hits": 475,
-    "wins": 6,
-    "losses": 4,
-    "era": "4.93",
-    "so": 97,
-    "ip": "76.2",
-    "whip": "1.42"
+    "games": 74,
+    "avg": ".281",
+    "hr": 3,
+    "rbi": 34,
+    "ops": ".718",
+    "sb": 19,
+    "hits": 64
   },
   "this_season": {
-    "games": 90,
-    "avg": ".239",
-    "hr": 8,
-    "rbi": 33,
-    "ops": ".721",
-    "sb": 2,
-    "hits": 68,
-    "wins": 6,
-    "losses": 4,
-    "era": "4.93",
-    "so": 97,
-    "ip": "76.2",
-    "whip": "1.42"
+    "games": 74,
+    "avg": ".281",
+    "hr": 3,
+    "rbi": 34,
+    "ops": ".718",
+    "sb": 19,
+    "hits": 64
   },
-  "last_season": {
-    "games": 135,
-    "avg": ".234",
-    "hr": 13,
-    "rbi": 48,
-    "ops": ".686",
-    "sb": 4,
-    "hits": 119,
-    "wins": 1,
-    "losses": 1,
-    "era": "6.98",
-    "so": 30,
-    "ip": "38.2",
-    "whip": "1.55"
-  },
+  "last_season": {},
   "recent": [
     {
       "date": "2026-09-27",
-      "line": "4打数1安打 1打点",
-      "opponent": "San Diego Padres"
+      "line": "4打数1安打",
+      "opponent": "St. Louis Cardinals"
     },
     {
       "date": "2026-09-26",
-      "line": "3打数0安打",
-      "opponent": "San Diego Padres"
+      "line": "3打数1安打",
+      "opponent": "St. Louis Cardinals"
     },
     {
       "date": "2026-09-25",
-      "line": "3打数1安打 1本塁打 1打点",
-      "opponent": "San Diego Padres"
+      "line": "1打数0安打",
+      "opponent": "St. Louis Cardinals"
     },
     {
       "date": "2026-09-24",
-      "line": "6打数3安打",
-      "opponent": "Colorado Rockies"
+      "line": "3打数2安打 1打点",
+      "opponent": "Philadelphia Phillies"
     },
     {
-      "date": "2026-09-23",
-      "line": "3打数0安打",
-      "opponent": "Colorado Rockies"
+      "date": "2026-09-22",
+      "line": "4打数0安打",
+      "opponent": "Philadelphia Phillies"
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "season": "2026",
+      "name": "World Series Championship"
+    },
+    {
+      "season": "2024",
+      "name": "Rawlings MiLB Gold Glove"
+    },
+    {
+      "season": "2024",
+      "name": "CAR Post-Season All-Star"
+    }
+  ],
   "quotes": []
 }
