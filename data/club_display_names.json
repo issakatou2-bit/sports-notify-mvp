@@ -3045,6 +3045,46 @@
       ],
       "reason": "杯戦のAPI表記を登録。日本語出典の通常の短い呼称を使用。所属は名簿で別途照合。",
       "source": "https://ja.wikipedia.org/wiki/ギーズリーAFC"
+    },
+    {
+      "id": "Antequera CF",
+      "league": "CUP",
+      "current": "アンテケラ",
+      "display": "アンテケラ",
+      "short": "アンテケラ",
+      "reading": "アンテケラ",
+      "legacy": "アンテケラ",
+      "aliases": [],
+      "reason": "杯戦のAPI表記を自動登録（英語版ウィキペディアの日本語版リンク）。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/アンテケラCF"
+    },
+    {
+      "id": "Bradford City",
+      "league": "CUP",
+      "current": "ブラッドフォード・シティ",
+      "display": "ブラッドフォード・シティ",
+      "short": "ブラッドフォード・シティ",
+      "reading": "ブラッドフォードシティ",
+      "legacy": "ブラッドフォード・シティ",
+      "aliases": [
+        "Bradford City A.F.C."
+      ],
+      "reason": "杯戦のAPI表記を自動登録（英語版ウィキペディアの日本語版リンク）。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/ブラッドフォード・シティAFC"
+    },
+    {
+      "id": "Palermo",
+      "league": "CUP",
+      "current": "パレルモ",
+      "display": "パレルモ",
+      "short": "パレルモ",
+      "reading": "パレルモ",
+      "legacy": "パレルモ",
+      "aliases": [
+        "Palermo FC"
+      ],
+      "reason": "杯戦のAPI表記を自動登録（英語版ウィキペディアの日本語版リンク）。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/パレルモFC"
     }
   ]
 }

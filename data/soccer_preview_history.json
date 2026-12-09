@@ -4768,5 +4768,417 @@
         }
       }
     ]
+  },
+  "2026-12-09": {
+    "day": "2026-12-09",
+    "video_id": "OfHIJUjDufM",
+    "title": "【欧州サッカー】佐野航大のPSVがチャンピオンズリーグで勝点3差のアトレティコ・マドリードと対戦 #Shorts",
+    "published_at": "2026-12-09T10:11:43.818495+00:00",
+    "binding": {
+      "material_sha256": "c13576cf5a33c166ca33d41f72d66c5443f80efed3aaf721759dc0b2ea701188",
+      "narration_sha256": "3fa8734d6331feda33df3b31e0d5332f17a36758eab0e37d525935499311c5b8"
+    },
+    "games": [
+      {
+        "game_id": "575290",
+        "espn_event_id": "401915366",
+        "league": "チャンピオンズリーグ",
+        "competition_code": "CL",
+        "home": "PSV",
+        "away": "アトレティコ・マドリード",
+        "start_utc": "2026-12-10T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "european_points",
+            "score": 120,
+            "text": "チャンピオンズリーグではPSVは勝点4、アトレティコ・マドリードは勝点7で、両チームの勝点差は3です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-09T10:02:37.834958+00:00",
+            "values": {
+              "competition": "CL",
+              "gap": 3,
+              "rows": {
+                "home": {
+                  "team_id": "148",
+                  "rank": 31,
+                  "points": 4,
+                  "played": 5,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "1068",
+                  "rank": 20,
+                  "points": 7,
+                  "played": 5,
+                  "tied": true
+                }
+              },
+              "league": "チャンピオンズリーグ"
+            }
+          },
+          {
+            "kind": "european_zone",
+            "score": 110,
+            "text": "PSVは今、チャンピオンズリーグでプレーオフ圏の24位より下にいます。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-09T10:02:37.834958+00:00",
+            "values": {
+              "competition": "CL",
+              "side": "home",
+              "rank": null,
+              "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "PSVはチャンピオンズリーグの直近5試合で1勝1分3敗です。",
+            "source": "https://api.football-data.org/v4/competitions/CL/matches",
+            "retrieved_at": "2026-12-09T10:02:11.331830+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "L",
+                "L",
+                "W",
+                "L",
+                "D"
+              ],
+              "match_ids": [
+                575397,
+                575390,
+                575365,
+                575348,
+                575336
+              ]
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月10日5時、PSV対アトレティコ・マドリード。チャンピオンズリーグではPSVは勝点4、アトレティコ・マドリードは勝点7で、両チームの勝点差は3よ。PSVは今、チャンピオンズリーグでプレーオフ圏の24位より下にいるわ。",
+        "standings": {
+          "home": {
+            "team_id": "148",
+            "rank": 31,
+            "points": 4,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-09T09:53:45.623930+00:00",
+            "competition": "CL",
+            "season": null
+          },
+          "away": {
+            "team_id": "1068",
+            "rank": 20,
+            "points": 7,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-09T09:53:45.623930+00:00",
+            "competition": "CL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "575286",
+        "espn_event_id": "401915368",
+        "league": "チャンピオンズリーグ",
+        "competition_code": "CL",
+        "home": "ドルトムント",
+        "away": "インテル",
+        "start_utc": "2026-12-10T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "european_points",
+            "score": 120,
+            "text": "チャンピオンズリーグではドルトムントは勝点10、インテルは勝点9で、両チームの勝点差は1です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-09T10:02:37.834958+00:00",
+            "values": {
+              "competition": "CL",
+              "gap": 1,
+              "rows": {
+                "home": {
+                  "team_id": "124",
+                  "rank": 11,
+                  "points": 10,
+                  "played": 5,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "110",
+                  "rank": 13,
+                  "points": 9,
+                  "played": 5,
+                  "tied": true
+                }
+              },
+              "league": "チャンピオンズリーグ"
+            }
+          },
+          {
+            "kind": "european_zone",
+            "score": 110,
+            "text": "インテルは今、チャンピオンズリーグでプレーオフに進む9位から24位の範囲にいます。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-09T10:02:37.834958+00:00",
+            "values": {
+              "competition": "CL",
+              "side": "away",
+              "rank": null,
+              "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "インテルはチャンピオンズリーグの直近5試合で3勝0分2敗です。",
+            "source": "https://api.football-data.org/v4/competitions/CL/matches",
+            "retrieved_at": "2026-12-09T10:02:11.331830+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "W",
+                "W",
+                "W",
+                "L",
+                "L"
+              ],
+              "match_ids": [
+                575406,
+                575379,
+                575371,
+                575343,
+                575325
+              ]
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月10日5時、ドルトムント対インテル。チャンピオンズリーグではドルトムントは勝点10、インテルは勝点9で、両チームの勝点差は1よ。",
+        "standings": {
+          "home": {
+            "team_id": "124",
+            "rank": 11,
+            "points": 10,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-09T09:53:45.623930+00:00",
+            "competition": "CL",
+            "season": null
+          },
+          "away": {
+            "team_id": "110",
+            "rank": 13,
+            "points": 9,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-09T09:53:45.623930+00:00",
+            "competition": "CL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "575280",
+        "espn_event_id": "401915367",
+        "league": "チャンピオンズリーグ",
+        "competition_code": "CL",
+        "home": "アーセナル",
+        "away": "レアル・マドリード",
+        "start_utc": "2026-12-10T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "european_points",
+            "score": 120,
+            "text": "チャンピオンズリーグではアーセナルは勝点11、レアル・マドリードは勝点15で、両チームの勝点差は4です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-09T10:02:37.834958+00:00",
+            "values": {
+              "competition": "CL",
+              "gap": 4,
+              "rows": {
+                "home": {
+                  "team_id": "359",
+                  "rank": 7,
+                  "points": 11,
+                  "played": 5,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "86",
+                  "rank": 2,
+                  "points": 15,
+                  "played": 5,
+                  "tied": true
+                }
+              },
+              "league": "チャンピオンズリーグ"
+            }
+          },
+          {
+            "kind": "european_zone",
+            "score": 110,
+            "text": "アーセナルは今、チャンピオンズリーグで16強へ直接進む1位から8位の範囲にいます。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-09T10:02:37.834958+00:00",
+            "values": {
+              "competition": "CL",
+              "side": "home",
+              "rank": null,
+              "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "アーセナルはチャンピオンズリーグの直近5試合で3勝2分0敗です。",
+            "source": "https://api.football-data.org/v4/competitions/CL/matches",
+            "retrieved_at": "2026-12-09T10:02:11.331830+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "D",
+                "W",
+                "D",
+                "W",
+                "W"
+              ],
+              "match_ids": [
+                575399,
+                575389,
+                575372,
+                575346,
+                575333
+              ]
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月10日5時、アーセナル対レアル・マドリード。",
+        "standings": {
+          "home": {
+            "team_id": "359",
+            "rank": 7,
+            "points": 11,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-09T09:53:45.623930+00:00",
+            "competition": "CL",
+            "season": null
+          },
+          "away": {
+            "team_id": "86",
+            "rank": 2,
+            "points": 15,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-09T09:53:45.623930+00:00",
+            "competition": "CL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "575422",
+        "espn_event_id": "401915283",
+        "league": "チャンピオンズリーグ",
+        "competition_code": "CL",
+        "home": "レアル・ベティス",
+        "away": "コモ",
+        "start_utc": "2026-12-10T02:45:00+09:00",
+        "reasons": [
+          {
+            "kind": "european_points",
+            "score": 120,
+            "text": "チャンピオンズリーグではベティスは勝点12、コモは勝点12で、両チームの勝点差は0です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-09T10:02:37.834958+00:00",
+            "values": {
+              "competition": "CL",
+              "gap": 0,
+              "rows": {
+                "home": {
+                  "team_id": "244",
+                  "rank": 6,
+                  "points": 12,
+                  "played": 5,
+                  "tied": true
+                },
+                "away": {
+                  "team_id": "2572",
+                  "rank": 4,
+                  "points": 12,
+                  "played": 5,
+                  "tied": true
+                }
+              },
+              "league": "チャンピオンズリーグ"
+            }
+          },
+          {
+            "kind": "european_zone",
+            "score": 110,
+            "text": "コモは今、チャンピオンズリーグで16強へ直接進む1位から8位の範囲にいます。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+            "retrieved_at": "2026-12-09T10:02:37.834958+00:00",
+            "values": {
+              "competition": "CL",
+              "side": "away",
+              "rank": null,
+              "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "コモはチャンピオンズリーグの直近5試合で4勝0分1敗です。",
+            "source": "https://api.football-data.org/v4/competitions/CL/matches",
+            "retrieved_at": "2026-12-09T10:02:11.331830+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "W",
+                "W",
+                "W",
+                "L",
+                "W"
+              ],
+              "match_ids": [
+                575403,
+                575393,
+                575368,
+                575351,
+                575339
+              ]
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月10日2時45分、ベティス対コモ。チャンピオンズリーグではベティスは勝点12、コモは勝点12で、両チームの勝点差は0よ。",
+        "standings": {
+          "home": {
+            "team_id": "244",
+            "rank": 6,
+            "points": 12,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-09T09:53:45.623930+00:00",
+            "competition": "CL",
+            "season": null
+          },
+          "away": {
+            "team_id": "2572",
+            "rank": 4,
+            "points": 12,
+            "played": 5,
+            "tied": true,
+            "as_of": "2026-12-09T09:53:45.623930+00:00",
+            "competition": "CL",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }
