@@ -24975,6 +24975,35 @@
       "short_information_count": 12,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-10:401915365": {
+      "video_id": "MVucrPTuPjc",
+      "url": "https://youtu.be/MVucrPTuPjc",
+      "title": "【欧州サッカー】上田綺世がゴール｜シュツットガルト 0-1 リール 日本人選手の結果 #Shorts",
+      "published_at": "2026-12-09T22:46:03.281499+00:00",
+      "host_assignment": {
+        "day": "2026-12-10",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 48,
+        "weekday": 3
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-10T07:44:06.266435+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "duration_seconds": 24.5,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_national": {
