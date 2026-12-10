@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-09T10:13:11.264630+00:00",
-  "date_jst": "2026-12-09",
-  "source_at": "2026-12-09T06:08:45.093877+00:00",
+  "updated_at": "2026-12-10T10:12:39.852285+00:00",
+  "date_jst": "2026-12-10",
+  "source_at": "2026-12-10T06:07:50.531910+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -337,7 +337,7 @@
     },
     {
       "code": "PD",
-      "round": 14,
+      "round": 15,
       "round_complete": false,
       "name_jp": "ラ・リーガ",
       "played": 16,
@@ -347,14 +347,14 @@
         {
           "name": "久保建英",
           "club_jp": "レアル・ソシエダ",
-          "position": 6,
+          "position": 7,
           "points": 22,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 5,
-              "position": 6,
+              "position": 7,
               "side": "outside",
               "diff": 3,
               "label": "EL圏内",
@@ -411,15 +411,13 @@
             },
             {
               "position": 6,
-              "team": "レアル・ソシエダ",
-              "team_en": "Real Sociedad de Fútbol",
-              "played": 16,
-              "points": 22,
-              "gf": 26,
-              "ga": 34,
-              "jp": [
-                "久保建英"
-              ]
+              "team": "アスレティック・ビルバオ",
+              "team_en": "Athletic Club",
+              "played": 15,
+              "points": 23,
+              "gf": 25,
+              "ga": 16,
+              "jp": []
             }
           ],
           "diff": 5,
@@ -428,9 +426,7 @@
             "in": [],
             "out": []
           },
-          "jp": [
-            "久保建英"
-          ]
+          "jp": []
         },
         {
           "at": 5,
@@ -460,6 +456,16 @@
           "outside": [
             {
               "position": 6,
+              "team": "アスレティック・ビルバオ",
+              "team_en": "Athletic Club",
+              "played": 15,
+              "points": 23,
+              "gf": 25,
+              "ga": 16,
+              "jp": []
+            },
+            {
+              "position": 7,
               "team": "レアル・ソシエダ",
               "team_en": "Real Sociedad de Fútbol",
               "played": 16,
@@ -469,19 +475,9 @@
               "jp": [
                 "久保建英"
               ]
-            },
-            {
-              "position": 7,
-              "team": "ビジャレアル",
-              "team_en": "Villarreal CF",
-              "played": 15,
-              "points": 21,
-              "gf": 24,
-              "ga": 20,
-              "jp": []
             }
           ],
-          "diff": 3,
+          "diff": 2,
           "moved": {
             "line": 5,
             "in": [],
@@ -1179,8 +1175,8 @@
     },
     {
       "code": "CL",
-      "round": 5,
-      "round_complete": false,
+      "round": 6,
+      "round_complete": true,
       "name_jp": "チャンピオンズリーグ",
       "played": 6,
       "clubs": 36,
@@ -1193,12 +1189,12 @@
           "inside": [
             {
               "position": 7,
-              "team": "アーセナル",
-              "team_en": "Arsenal FC",
-              "played": 5,
-              "points": 11,
-              "gf": 9,
-              "ga": 4,
+              "team": "リバプール",
+              "team_en": "Liverpool FC",
+              "played": 6,
+              "points": 12,
+              "gf": 18,
+              "ga": 12,
               "jp": []
             },
             {
@@ -1215,6 +1211,16 @@
           "outside": [
             {
               "position": 9,
+              "team": "アーセナル",
+              "team_en": "Arsenal FC",
+              "played": 6,
+              "points": 11,
+              "gf": 11,
+              "ga": 8,
+              "jp": []
+            },
+            {
+              "position": 10,
               "team": "アストンヴィラ",
               "team_en": "Aston Villa FC",
               "played": 6,
@@ -1222,19 +1228,9 @@
               "gf": 13,
               "ga": 8,
               "jp": []
-            },
-            {
-              "position": 10,
-              "team": "マンチェスター・シティ",
-              "team_en": "Manchester City FC",
-              "played": 6,
-              "points": 10,
-              "gf": 15,
-              "ga": 11,
-              "jp": []
             }
           ],
-          "diff": 1,
+          "diff": 0,
           "moved": {
             "line": 8,
             "in": [],
@@ -1248,6 +1244,38 @@
           "inside": [
             {
               "position": 23,
+              "team": "シュツットガルト",
+              "team_en": "VfB Stuttgart",
+              "played": 6,
+              "points": 7,
+              "gf": 7,
+              "ga": 7,
+              "jp": []
+            },
+            {
+              "position": 24,
+              "team": "バイキング",
+              "team_en": "Viking FK",
+              "played": 6,
+              "points": 7,
+              "gf": 12,
+              "ga": 14,
+              "jp": []
+            }
+          ],
+          "outside": [
+            {
+              "position": 25,
+              "team": "ナポリ",
+              "team_en": "SSC Napoli",
+              "played": 6,
+              "points": 7,
+              "gf": 10,
+              "ga": 14,
+              "jp": []
+            },
+            {
+              "position": 26,
               "team": "ライプツィヒ",
               "team_en": "RB Leipzig",
               "played": 6,
@@ -1255,41 +1283,9 @@
               "gf": 9,
               "ga": 13,
               "jp": []
-            },
-            {
-              "position": 24,
-              "team": "ボドー／グリムト",
-              "team_en": "FK Bodø/Glimt",
-              "played": 5,
-              "points": 7,
-              "gf": 5,
-              "ga": 9,
-              "jp": []
             }
           ],
-          "outside": [
-            {
-              "position": 25,
-              "team": "ローマ",
-              "team_en": "AS Roma",
-              "played": 6,
-              "points": 6,
-              "gf": 12,
-              "ga": 10,
-              "jp": []
-            },
-            {
-              "position": 26,
-              "team": "LASK Linz",
-              "team_en": "LASK Linz",
-              "played": 5,
-              "points": 6,
-              "gf": 10,
-              "ga": 10,
-              "jp": []
-            }
-          ],
-          "diff": 1,
+          "diff": 0,
           "moved": {
             "line": 24,
             "in": [],
@@ -1301,7 +1297,7 @@
     }
   ],
   "picked": [
-    "PL"
+    "PD"
   ],
   "moved_count": 0,
   "have_before": true,
