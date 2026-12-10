@@ -25105,6 +25105,37 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-11:401915490": {
+      "video_id": "SfLewEvDOIM",
+      "url": "https://youtu.be/SfLewEvDOIM",
+      "title": "【欧州サッカー】久保建英が2ゴール｜レアル・ソシエダ 3-2 トレンセ 日本人選手の結果 #Shorts",
+      "published_at": "2026-12-10T22:48:24.899276+00:00",
+      "host_assignment": {
+        "day": "2026-12-11",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 48,
+        "weekday": 4
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-10T22:45:03.101493+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_before_0840",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "duration_seconds": 29.07,
+      "short_information_count": 9,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_national": {
