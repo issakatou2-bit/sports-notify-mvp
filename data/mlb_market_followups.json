@@ -1630,6 +1630,116 @@
           ]
         }
       ]
+    },
+    "suzuki-deferred": {
+      "checked_on": "2026-12-10",
+      "title": "鈴木誠也の契約 2100万ドルは後払いで2050年まで 大谷翔平は6億8000万ドル",
+      "readings": {
+        "鈴木誠也": "スズキセイヤ",
+        "大谷翔平": "オオタニショウヘイ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/鈴木誠也",
+        "https://ja.wikipedia.org/wiki/大谷翔平"
+      ],
+      "hook": {
+        "score": "鈴木誠也",
+        "result": "2050年まで後払い",
+        "subject": "後払いの総額",
+        "big": "2100",
+        "unit": "万ドル",
+        "note": "5年1億1000万ドルのうち"
+      },
+      "opening": "鈴木誠也の契約、払い終わりがずっと先と聞いて驚いたのだ！",
+      "ending": [
+        "契約が終わってからも、長く払いが続くのだ。",
+        "ええ。2人とも、利子の付かない後払いよ。"
+      ],
+      "sub": "数字で読む",
+      "items": [
+        {
+          "ask": "鈴木誠也の契約、払い終わりがずっと先と聞いて驚いたのだ！",
+          "text": "パドレスとの5年1億1000万ドルのうち、2100万ドルが後払いよ。2028年から4年間、毎年525万ドルを利子なしで後に回すの。",
+          "head": "鈴木誠也の後払い",
+          "rows": [
+            [
+              "2027年",
+              "1000万ドル"
+            ],
+            [
+              "2028〜31年",
+              "毎年2500万ドル"
+            ],
+            [
+              "うち後払い",
+              "毎年525万ドル"
+            ],
+            [
+              "後払いの計",
+              "2100万ドル"
+            ]
+          ],
+          "big": {
+            "label": "後払いの総額",
+            "value": "2100",
+            "unit": "万ドル"
+          },
+          "source_names": "ESPN（AP）・MLBトレードルーマーズ",
+          "sources": [
+            "https://www.espn.com/mlb/story/_/id/50687535/padres-pay-deferred-payments-seiya-suzuki-2050",
+            "https://www.mlbtraderumors.com/2026/12/padres-to-sign-seiya-suzuki.html"
+          ]
+        },
+        {
+          "ask": "それは、いつ受け取るのだ？",
+          "text": "受け取りは2038年に始まって、最後は2050年12月よ。そのとき鈴木は56歳ね。",
+          "head": "後払いの受け取り",
+          "rows": [
+            [
+              "始まり",
+              "2038年12月"
+            ],
+            [
+              "多い年",
+              "210万ドル（2041〜47年）"
+            ],
+            [
+              "終わり",
+              "2050年12月（56歳）"
+            ]
+          ],
+          "source_names": "ESPN（AP）・theScore",
+          "sources": [
+            "https://www.espn.com/mlb/story/_/id/50687535/padres-pay-deferred-payments-seiya-suzuki-2050",
+            "https://www.thescore.com/mlb/news/3675779/suzuki-will-be-paid-deferred-money-by-padres-until-2050"
+          ]
+        },
+        {
+          "ask": "大谷の後払いは、もっと大きかった気がするのだ！",
+          "text": "大谷翔平はドジャースと10年7億ドルで、6億8000万ドルが後払いよ。総額の97%で、鈴木の約19%よりずっと多いの。受け取りは2034年から10年間ね。",
+          "head": "後払いの額と割合",
+          "rows": [
+            [
+              "大谷翔平",
+              "6億8000万ドル（97%）"
+            ],
+            [
+              "鈴木誠也",
+              "2100万ドル（約19%）"
+            ],
+            [
+              "大谷の受け取り",
+              "2034〜43年"
+            ]
+          ],
+          "source_names": "NBCスポーツ（AP）・ヤフースポーツ・CBC",
+          "sources": [
+            "https://www.nbcsports.com/mlb/news/ohtanis-dodgers-contract-has-680-million-deferred-lowering-tax-value-to-46-million-annually",
+            "https://sports.yahoo.com/report-ohtani-defer-680m-700m-001651077.html",
+            "https://www.cbc.ca/1.7056035"
+          ]
+        }
+      ]
     }
   }
 }
