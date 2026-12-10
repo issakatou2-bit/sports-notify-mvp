@@ -24604,6 +24604,58 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-09": {
+      "video_id": "QuoTler1ePA",
+      "url": "https://youtu.be/QuoTler1ePA",
+      "title": "上田がゴール｜シュツットガルト対リール 0-1 #Shorts",
+      "published_at": "2026-12-10T10:30:47.687853+00:00",
+      "publish_at": "2026-12-10T10:45:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-10",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-11",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月11日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/11 19:30の欧州サッカー"
+      },
+      "event_ids": [
+        "401915366",
+        "401915368",
+        "401915367",
+        "401915283",
+        "401915365"
+      ],
+      "duration_seconds": 20.87,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-10",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 48,
+        "weekday": 3
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-10T19:28:40.225708+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {
