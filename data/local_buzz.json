@@ -1,60 +1,80 @@
 {
-  "updated_at": "2026-12-09T06:01:55.876309+00:00",
+  "updated_at": "2026-12-10T06:02:00.256720+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 22
+      "items": 23
+    },
+    {
+      "name": "ESPN",
+      "items": 8
     }
   ],
-  "titles_count": 22,
+  "titles_count": 31,
   "teams": [
+    {
+      "team_id": "147",
+      "name": "ヤンキース",
+      "name_en": "New York Yankees",
+      "mentions": 2,
+      "tone": "話題",
+      "gist": "ロッキーズがMessingerを指名、元レッドソックス投手が"
+    },
+    {
+      "team_id": "112",
+      "name": "カブス",
+      "name_en": "Chicago Cubs",
+      "mentions": 2,
+      "tone": "話題",
+      "gist": "Jack QuinlanがFrick賞受賞"
+    },
+    {
+      "team_id": "113",
+      "name": "レッズ",
+      "name_en": "Cincinnati Reds",
+      "mentions": 2,
+      "tone": "話題",
+      "gist": "SeaverをメッツからReds獲得の回顧、名物退場集"
+    },
+    {
+      "team_id": "121",
+      "name": "メッツ",
+      "name_en": "New York Mets",
+      "mentions": 2,
+      "tone": "話題",
+      "gist": "Seaver移籍の回顧、Santanaのシーズン救出の日"
+    },
+    {
+      "team_id": "114",
+      "name": "ガーディアンズ",
+      "name_en": "Cleveland Guardians",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "Knorrをトレード獲得、Rule5で3人指名"
+    },
+    {
+      "team_id": "133",
+      "name": "アスレチックス",
+      "name_en": "Athletics",
+      "mentions": 1,
+      "tone": "不振",
+      "gist": "Bally'sが球場資金問題でアスレチックスを提訴"
+    },
+    {
+      "team_id": "111",
+      "name": "レッドソックス",
+      "name_en": "Boston Red Sox",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ヤンキース相手にノーヒット寸前の投手が81歳で死去"
+    },
     {
       "team_id": "115",
       "name": "ロッキーズ",
       "name_en": "Colorado Rockies",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ロッキーズの歴代QBドラフト指名の歴史"
-    },
-    {
-      "team_id": "147",
-      "name": "ヤンキース",
-      "name_en": "New York Yankees",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "コア4の初共演は誰にも気づかれなかった"
-    },
-    {
-      "team_id": "158",
-      "name": "ブリュワーズ",
-      "name_en": "Milwaukee Brewers",
-      "mentions": 1,
-      "tone": "好調",
-      "gist": "王者ブリュワーズがBA年間最優秀組織賞"
-    },
-    {
-      "team_id": "113",
-      "name": "レッズ",
-      "name_en": "Cincinnati Reds",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "レッズの珍退場劇、居眠りや荷物投げ"
-    },
-    {
-      "team_id": "121",
-      "name": "メッツ",
-      "name_en": "New York Mets",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "サンタナがメッツのシーズンを救おうとした日"
-    },
-    {
-      "team_id": "139",
-      "name": "レイズ",
-      "name_en": "Tampa Bay Rays",
-      "mentions": 1,
-      "tone": "好調",
-      "gist": "レイズが住宅支援の遊具小屋づくりを開始"
+      "gist": "ヤンキースのMessingerほか計4人を指名"
     }
   ],
   "players": []
