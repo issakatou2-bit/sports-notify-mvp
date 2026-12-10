@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:cup_long:2026-12-10",
+  "domain": "soccer",
+  "kind": "cup_long",
+  "key_parts": {
+    "legacy_key": "2026-12-10"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_cup_long/2026-12-10",
+      "service": "youtube",
+      "video_id": "66ADy2PYbbc",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-10T11:30:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-10",
+      "run_at": "2026-12-10T06:13:37.396088+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "48484347075",
+      "attempt": "1",
+      "recorded_at": "2026-12-10T06:13:37.423535+00:00",
+      "fingerprint": "f6e0cbcb876ca1cd0173c64ce16fb48cbacf5646eee61f63013d72345af56e66",
+      "event_id": "f14e88b99b1f8ee136d9a9b2d711796ce721bdc039a3c23203c81918bbf0c8e2"
+    }
+  ]
+}

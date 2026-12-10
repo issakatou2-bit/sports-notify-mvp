@@ -390,5 +390,246 @@
         "reason": ""
       }
     }
+  },
+  "soccer_cup_long": {
+    "2026-12-10": {
+      "video_id": "66ADy2PYbbc",
+      "material": {
+        "kind": "soccer_cup_long",
+        "key": "2026-12-10",
+        "start": "2026-12-08",
+        "rows": [
+          {
+            "id": "401915284",
+            "league": "CL",
+            "league_jp": "チャンピオンズリーグ",
+            "start_utc": "2026-12-08T20:00Z",
+            "finished_utc": "2026-12-08T21:51:40+00:00",
+            "date_jst": "2026-12-08",
+            "score": {
+              "home": 3,
+              "away": 5
+            },
+            "players": [
+              {
+                "name": "伊藤洋輝",
+                "name_en": "Hiroki Ito",
+                "club": "バイエルン",
+                "side": "home",
+                "event_id": "401915284",
+                "athlete_id": "97111",
+                "status": "starter",
+                "goals": 1,
+                "assists": 0,
+                "yellow_cards": 0,
+                "red_cards": 0,
+                "plays": [
+                  {
+                    "minute": "5",
+                    "goal": true,
+                    "assist": false
+                  }
+                ],
+                "position": "DF",
+                "stats_source": "ESPN summary.rosters.roster.stats",
+                "shots": 1,
+                "on_target": 1,
+                "subbed_out": true,
+                "minutes": 45,
+                "minutes_source": "ESPN keyEvents substitution",
+                "minutes_approx": true,
+                "appearance_evidence": "ESPN starter/subbedIn"
+              }
+            ],
+            "goals": [
+              {
+                "minute": "5",
+                "scorer": "伊藤洋輝",
+                "athlete_id": "97111",
+                "side": "home",
+                "own_goal": false,
+                "japanese_goal": true,
+                "japanese_assists": []
+              },
+              {
+                "minute": "19",
+                "scorer": "David Jurásek",
+                "athlete_id": "335996",
+                "side": "away",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              },
+              {
+                "minute": "40",
+                "scorer": "Oskar Kubiak",
+                "athlete_id": "3099524",
+                "side": "away",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              },
+              {
+                "minute": "45+1",
+                "scorer": "David Jurásek",
+                "athlete_id": "335996",
+                "side": "away",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              },
+              {
+                "minute": "49",
+                "scorer": "Lennart Karl",
+                "athlete_id": "402841",
+                "side": "home",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              },
+              {
+                "minute": "64",
+                "scorer": "Oskar Kubiak",
+                "athlete_id": "3099524",
+                "side": "away",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              },
+              {
+                "minute": "76",
+                "scorer": "Michael Olise",
+                "athlete_id": "286831",
+                "side": "home",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              },
+              {
+                "minute": "78",
+                "scorer": "Mubarak Suleiman",
+                "athlete_id": "418535",
+                "side": "away",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              }
+            ],
+            "unresolved": [],
+            "home": {
+              "id": "132",
+              "name_en": "Bayern Munich",
+              "name_jp": "バイエルン",
+              "abbr": "MUN"
+            },
+            "away": {
+              "id": "494",
+              "name_en": "Slavia Prague",
+              "name_jp": "Slavia Prague",
+              "abbr": "SLP"
+            },
+            "match_stats": {
+              "source": "ESPN summary.boxscore.teams.statistics",
+              "home": {
+                "possession": 71.4,
+                "shots": 23,
+                "on_target": 9
+              },
+              "away": {
+                "possession": 28.6,
+                "shots": 7,
+                "on_target": 5
+              }
+            },
+            "goals_complete": true,
+            "score_crosscheck": "unavailable"
+          },
+          {
+            "id": "401915286",
+            "league": "CL",
+            "league_jp": "チャンピオンズリーグ",
+            "start_utc": "2026-12-08T20:00Z",
+            "finished_utc": "2026-12-08T21:51:42+00:00",
+            "date_jst": "2026-12-08",
+            "score": {
+              "home": 1,
+              "away": 1
+            },
+            "players": [
+              {
+                "name": "鈴木彩艶",
+                "name_en": "Zion Suzuki",
+                "club": "アストンヴィラ",
+                "side": "home",
+                "event_id": "401915286",
+                "athlete_id": "265958",
+                "status": "starter",
+                "goals": 0,
+                "assists": 0,
+                "yellow_cards": 0,
+                "red_cards": 0,
+                "plays": [],
+                "position": "GK",
+                "stats_source": "ESPN summary.rosters.roster.stats",
+                "saves": 0,
+                "conceded": 1,
+                "subbed_out": false,
+                "appearance_evidence": "ESPN starter/subbedIn"
+              }
+            ],
+            "goals": [
+              {
+                "minute": "35",
+                "scorer": "Leon Goretzka",
+                "athlete_id": "174550",
+                "side": "home",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              },
+              {
+                "minute": "88",
+                "scorer": "Willian Pacho",
+                "athlete_id": "287005",
+                "side": "away",
+                "own_goal": false,
+                "japanese_goal": false,
+                "japanese_assists": []
+              }
+            ],
+            "unresolved": [],
+            "home": {
+              "id": "362",
+              "name_en": "Aston Villa",
+              "name_jp": "アストンヴィラ",
+              "abbr": "AVL"
+            },
+            "away": {
+              "id": "160",
+              "name_en": "Paris Saint-Germain",
+              "name_jp": "パリ・サンジェルマン",
+              "abbr": "PSG"
+            },
+            "match_stats": {
+              "source": "ESPN summary.boxscore.teams.statistics",
+              "home": {
+                "possession": 36.8,
+                "shots": 20,
+                "on_target": 7
+              },
+              "away": {
+                "possession": 63.2,
+                "shots": 13,
+                "on_target": 1
+              }
+            },
+            "goals_complete": true,
+            "score_crosscheck": "unavailable"
+          }
+        ],
+        "can_make": true,
+        "reason": ""
+      }
+    }
   }
 }
