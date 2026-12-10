@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T10:13:15.357546+00:00",
+  "updated_at": "2026-12-10T10:12:44.065581+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -121,7 +121,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
@@ -242,7 +242,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "ger.1:goals": {
       "leader": "Patrik Schick",
@@ -363,7 +363,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
@@ -484,7 +484,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "fra.1:goals": {
       "leader": "Esteban Lepaul",
@@ -605,7 +605,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "eng.1:assists": {
       "leader": "Declan Rice",
@@ -726,7 +726,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
@@ -766,7 +766,18 @@
           "value": 6,
           "matches": 16,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
+        },
+        {
+          "rank": 3,
+          "name": "Álex Berenguer",
+          "name_jp": "アレックス・ベレンゲル",
+          "team": "Athletic Club",
+          "team_jp": "アスレティック・ビルバオ",
+          "value": 6,
+          "matches": 15,
+          "jp": false,
+          "rank_size": 5
         },
         {
           "rank": 3,
@@ -777,7 +788,7 @@
           "value": 6,
           "matches": 15,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 3,
@@ -788,7 +799,7 @@
           "value": 6,
           "matches": 13,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 3,
@@ -799,10 +810,10 @@
           "value": 6,
           "matches": 12,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
-          "rank": 7,
+          "rank": 8,
           "name": "Javier Guerra",
           "name_jp": null,
           "team": "Valencia",
@@ -810,10 +821,10 @@
           "value": 5,
           "matches": 15,
           "jp": false,
-          "rank_size": 5
+          "rank_size": 4
         },
         {
-          "rank": 7,
+          "rank": 8,
           "name": "Mikel Oyarzabal",
           "name_jp": null,
           "team": "Real Sociedad",
@@ -821,21 +832,10 @@
           "value": 5,
           "matches": 15,
           "jp": false,
-          "rank_size": 5
+          "rank_size": 4
         },
         {
-          "rank": 7,
-          "name": "Álex Berenguer",
-          "name_jp": "アレックス・ベレンゲル",
-          "team": "Athletic Club",
-          "team_jp": "アスレティック・ビルバオ",
-          "value": 5,
-          "matches": 15,
-          "jp": false,
-          "rank_size": 5
-        },
-        {
-          "rank": 7,
+          "rank": 8,
           "name": "Anthony Gordon",
           "name_jp": null,
           "team": "Barcelona",
@@ -843,11 +843,11 @@
           "value": 5,
           "matches": 15,
           "jp": false,
-          "rank_size": 5
+          "rank_size": 4
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "ger.1:assists": {
       "leader": "Harry Kane",
@@ -968,7 +968,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "ita.1:assists": {
       "leader": "Mattia Zaccagni",
@@ -1089,7 +1089,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1210,7 +1210,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-09"
+      "snapshot_date": "2026-12-10"
     }
   }
 }
