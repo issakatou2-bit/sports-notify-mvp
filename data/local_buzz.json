@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-10T06:02:00.256720+00:00",
+  "updated_at": "2026-12-11T06:02:13.665943+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 23
+      "items": 21
     },
     {
       "name": "ESPN",
-      "items": 8
+      "items": 10
     }
   ],
   "titles_count": 31,
@@ -18,7 +18,7 @@
       "name_en": "New York Yankees",
       "mentions": 2,
       "tone": "話題",
-      "gist": "ロッキーズがMessingerを指名、元レッドソックス投手が"
+      "gist": "ロッキーズがMessingerを獲得、debut投手死去"
     },
     {
       "team_id": "112",
@@ -26,15 +26,7 @@
       "name_en": "Chicago Cubs",
       "mentions": 2,
       "tone": "話題",
-      "gist": "Jack QuinlanがFrick賞受賞"
-    },
-    {
-      "team_id": "113",
-      "name": "レッズ",
-      "name_en": "Cincinnati Reds",
-      "mentions": 2,
-      "tone": "話題",
-      "gist": "SeaverをメッツからReds獲得の回顧、名物退場集"
+      "gist": "Quinlanがフリック賞受賞"
     },
     {
       "team_id": "121",
@@ -42,7 +34,7 @@
       "name_en": "New York Mets",
       "mentions": 2,
       "tone": "話題",
-      "gist": "Seaver移籍の回顧、Santanaのシーズン救出の日"
+      "gist": "Seaver移籍回顧、WilsonがFishel賞"
     },
     {
       "team_id": "114",
@@ -50,7 +42,7 @@
       "name_en": "Cleveland Guardians",
       "mentions": 1,
       "tone": "話題",
-      "gist": "Knorrをトレード獲得、Rule5で3人指名"
+      "gist": "Knorrをトレードで獲得、3人指名"
     },
     {
       "team_id": "133",
@@ -58,7 +50,15 @@
       "name_en": "Athletics",
       "mentions": 1,
       "tone": "不振",
-      "gist": "Bally'sが球場資金問題でアスレチックスを提訴"
+      "gist": "Bally'sがアスレチックスを提訴"
+    },
+    {
+      "team_id": "109",
+      "name": "ダイヤモンドバックス",
+      "name_en": "Arizona Diamondbacks",
+      "mentions": 1,
+      "tone": "不振",
+      "gist": "ロックアウトの経済的打撃を警告"
     },
     {
       "team_id": "111",
@@ -66,7 +66,7 @@
       "name_en": "Boston Red Sox",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ヤンキース相手にノーヒット寸前の投手が81歳で死去"
+      "gist": "デビューで快投の投手が81歳で死去"
     },
     {
       "team_id": "115",
@@ -74,7 +74,7 @@
       "name_en": "Colorado Rockies",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ヤンキースのMessingerほか計4人を指名"
+      "gist": "ヤンキースからMessingerを指名"
     }
   ],
   "players": []
