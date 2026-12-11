@@ -230,10 +230,212 @@
       ]
     }
   ],
-  "schedule_date": "2026-12-11",
   "ai_status": {
     "targets": 2,
     "succeeded": 2,
     "cost_usd": 0.01139
-  }
+  },
+  "source_errors": [],
+  "fixture_coverage": [
+    {
+      "competition": "PL",
+      "status": "success",
+      "events": 10,
+      "label": "取得成功"
+    },
+    {
+      "competition": "PD",
+      "status": "success",
+      "events": 10,
+      "label": "取得成功"
+    },
+    {
+      "competition": "BL1",
+      "status": "success",
+      "events": 9,
+      "label": "取得成功"
+    },
+    {
+      "competition": "SA",
+      "status": "success",
+      "events": 10,
+      "label": "取得成功"
+    },
+    {
+      "competition": "FL1",
+      "status": "success",
+      "events": 9,
+      "label": "取得成功"
+    },
+    {
+      "competition": "CL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "EL",
+      "status": "success",
+      "events": 18,
+      "label": "取得成功"
+    },
+    {
+      "competition": "UECL",
+      "status": "success",
+      "events": 36,
+      "label": "取得成功"
+    },
+    {
+      "competition": "FAC",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "EFL",
+      "status": "success",
+      "events": 4,
+      "label": "取得成功"
+    },
+    {
+      "competition": "CDR",
+      "status": "success",
+      "events": 16,
+      "label": "取得成功"
+    },
+    {
+      "competition": "DFB",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CI",
+      "status": "success",
+      "events": 2,
+      "label": "取得成功"
+    },
+    {
+      "competition": "CDF",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    }
+  ],
+  "club_registration_check": {
+    "days": 7,
+    "checked_at": "2026-12-10T19:02:29.521637+09:00",
+    "missing": [
+      {
+        "club": "Albacete",
+        "game_ids": [
+          "espn-401938088"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Arosa",
+        "game_ids": [
+          "espn-401938081"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "CE Europa",
+        "game_ids": [
+          "espn-401938086"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Castellón",
+        "game_ids": [
+          "espn-401938088"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "FC Cartagena",
+        "game_ids": [
+          "espn-401938072"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Girona",
+        "game_ids": [
+          "espn-401938085"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Mirandés",
+        "game_ids": [
+          "espn-401938084"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Rayo Majadahonda",
+        "game_ids": [
+          "espn-401938067"
+        ],
+        "candidates": [
+          {
+            "id": "Rayo Vallecano de Madrid",
+            "display": "ラージョ・バジェカーノ"
+          }
+        ]
+      },
+      {
+        "club": "Real Zaragoza",
+        "game_ids": [
+          "espn-401938080"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Reus FC Reddis",
+        "game_ids": [
+          "espn-401938082"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Sant Andreu",
+        "game_ids": [
+          "espn-401938069"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Zamora CF",
+        "game_ids": [
+          "espn-401938071"
+        ],
+        "candidates": []
+      }
+    ],
+    "source_errors": []
+  },
+  "source": "ESPN・FPL",
+  "preview_selection": {
+    "day": "2026-12-10",
+    "threshold": 30,
+    "max_games": 4,
+    "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
+    "selected_ids": [
+      "espn-401915496",
+      "espn-401915511",
+      "espn-401915490",
+      "espn-401915733"
+    ],
+    "count": 4,
+    "reason": "",
+    "rejected": [],
+    "source_errors": [],
+    "rescued": []
+  },
+  "schedule_date": "2026-12-11",
+  "preview_angles_version": 1
 }
