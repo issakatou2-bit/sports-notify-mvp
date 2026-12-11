@@ -21,6 +21,12 @@ class MetanToneTest(unittest.TestCase):
         self.assertEqual(metan_tone.fix('そうだよ。'), 'そうよ。')
         self.assertEqual(metan_tone.fix('行くんだよ。'), '行くのよ。')
 
+    def test_ichidan_mashita_is_fixed_by_shape(self):
+        # 12/11 朝の結果の回が「点差を縮めました」で止まった。え段＋ました は形で直す。
+        for before, after in (('点差を縮めました。', '点差を縮めたわ。'), ('リードを広げました。', 'リードを広げたわ。'),
+                              ('記録を超えました。', '記録を超えたわ。')):
+            self.assertEqual(metan_tone.fix(before), after)
+
     def test_mada_yo_is_not_an_ending_error(self):
         # 「まだよ」の「だよ」は語尾の「だよ」ではない（直した後の文が誤検出されて原稿が止まった）。
         self.assertEqual(metan_tone.problems('球団の正式発表はまだよ。まだね。'), [])

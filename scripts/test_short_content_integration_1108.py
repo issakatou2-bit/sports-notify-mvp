@@ -43,7 +43,7 @@ class Integration(unittest.TestCase):
         self.common_ending(document)
         self.assertEqual(document['segments'][0]['text'], '水多海斗、1アシスト。')
         self.assertTrue(document['opening_check']['passed'])
-        self.assertIn('点差を縮めました', ''.join(s['text'] for s in document['segments']))
+        self.assertIn('点差を縮めたわ', ''.join(s['text'] for s in document['segments']))
         self.assertEqual(data, original)
         from test_soccer_race_length import material
         plan = slots.race_program(dict(material(28),short_content_version='1108'))
