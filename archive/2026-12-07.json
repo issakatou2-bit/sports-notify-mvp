@@ -171,7 +171,12 @@
       "score": 0,
       "game_type": "R",
       "is_notable": true,
-      "reasons": []
+      "reasons": [],
+      "final_score": {
+        "home": 6,
+        "away": 1,
+        "winner": "home"
+      }
     }
   ],
   "schedule_date": "2026-12-07",

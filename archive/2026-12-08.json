@@ -50,7 +50,12 @@
       "score": 0,
       "game_type": "R",
       "is_notable": false,
-      "reasons": []
+      "reasons": [],
+      "final_score": {
+        "home": 4,
+        "away": 2,
+        "winner": "home"
+      }
     },
     {
       "game_id": "575414",
@@ -101,7 +106,12 @@
       "score": 0,
       "game_type": "R",
       "is_notable": false,
-      "reasons": []
+      "reasons": [],
+      "final_score": {
+        "home": 3,
+        "away": 2,
+        "winner": "home"
+      }
     },
     {
       "game_id": "575415",
@@ -174,7 +184,12 @@
           "weight": 3
         }
       ],
-      "log_notes": []
+      "log_notes": [],
+      "final_score": {
+        "home": 2,
+        "away": 1,
+        "winner": "home"
+      }
     },
     {
       "game_id": "575416",
@@ -239,7 +254,12 @@
       ],
       "log_notes": [],
       "ai_summary": "チャンピオンズリーグ5試合を消化した時点で、パリ・サンジェルマンは【首位との勝ち点差2で2位】に位置し、敵地・訪れるアストンヴィラはリーグ11位と勝ち点差6の状況にある。迎える・本拠地アストンヴィラにとっては、ヨーロッパの強豪との対戦を通じて自チームの実力を試す機会になり、敵地・訪れるパリ・サンジェルマンにとっても首位奪取への足がかりとなる重要な一戦だ。また、迎える・本拠地アストンヴィラに所属する�descripción彩艶がどのようなパフォーマンスを見せるかに注目したい。",
-      "notification_hook": "首位と2点差の強豪PSGが、敵地・訪れるアストンヴィラへ。鈴木彩艶の活躍に注目。"
+      "notification_hook": "首位と2点差の強豪PSGが、敵地・訪れるアストンヴィラへ。鈴木彩艶の活躍に注目。",
+      "final_score": {
+        "home": 1,
+        "away": 1,
+        "winner": "draw"
+      }
     },
     {
       "game_id": "575417",
@@ -307,7 +327,12 @@
           "weight": 0
         }
       ],
-      "log_notes": []
+      "log_notes": [],
+      "final_score": {
+        "home": 3,
+        "away": 5,
+        "winner": "away"
+      }
     },
     {
       "game_id": "575420",
@@ -364,7 +389,12 @@
           "text": "マンチェスター・ユナイテッド の試合",
           "weight": 1
         }
-      ]
+      ],
+      "final_score": {
+        "home": 1,
+        "away": 1,
+        "winner": "draw"
+      }
     },
     {
       "game_id": "575418",
@@ -421,7 +451,12 @@
           "text": "ナポリ（昨季CLリーグフェーズ30位）とクラブ・ブルージュ（昨季CLリーグフェーズ19位）の対戦",
           "weight": 0
         }
-      ]
+      ],
+      "final_score": {
+        "home": 2,
+        "away": 1,
+        "winner": "home"
+      }
     },
     {
       "game_id": "575419",
@@ -472,7 +507,12 @@
       "score": 0,
       "game_type": "R",
       "is_notable": false,
-      "reasons": []
+      "reasons": [],
+      "final_score": {
+        "home": 0,
+        "away": 0,
+        "winner": "draw"
+      }
     },
     {
       "game_id": "575421",
@@ -523,7 +563,12 @@
       "score": 0,
       "game_type": "R",
       "is_notable": false,
-      "reasons": []
+      "reasons": [],
+      "final_score": {
+        "home": 3,
+        "away": 3,
+        "winner": "draw"
+      }
     }
   ],
   "schedule_date": "2026-12-08",
