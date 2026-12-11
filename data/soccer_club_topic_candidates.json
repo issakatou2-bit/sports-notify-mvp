@@ -1,53 +1,47 @@
 {
-  "date_jst": "2026-12-09",
+  "date_jst": "2026-12-10",
   "matches": [
     {
-      "id": "401915365",
-      "league": "CL",
-      "league_jp": "チャンピオンズリーグ",
-      "date_jst": "2026-12-09",
+      "id": "401915732",
+      "league": "UECL",
+      "league_jp": "カンファレンスリーグ",
+      "date_jst": "2026-12-10",
       "home": {
-        "id": "134",
-        "name_en": "VfB Stuttgart",
-        "name_jp": "シュツットガルト",
-        "abbr": "VFB"
+        "id": "331",
+        "name_en": "Brighton & Hove Albion",
+        "name_jp": "ブライトン",
+        "abbr": "BHA"
       },
       "away": {
-        "id": "166",
-        "name_en": "Lille",
-        "name_jp": "リール",
-        "abbr": "LILL"
+        "id": "174",
+        "name_en": "AS Monaco",
+        "name_jp": "モナコ",
+        "abbr": "MON"
       },
       "score": {
-        "home": 0,
-        "away": 1
+        "home": 2,
+        "away": 2
       },
       "players": [
         {
-          "name": "上田綺世",
-          "name_en": "Ayase Ueda",
-          "club": "リール",
+          "name": "南野拓実",
+          "name_en": "Takumi Minamino",
+          "club": "モナコ",
           "side": "away",
-          "event_id": "401915365",
-          "athlete_id": "274277",
-          "status": "starter",
-          "goals": 1,
+          "event_id": "401915732",
+          "athlete_id": "159348",
+          "status": "substitute",
+          "goals": 0,
           "assists": 0,
           "yellow_cards": 0,
           "red_cards": 0,
-          "plays": [
-            {
-              "minute": "3",
-              "goal": true,
-              "assist": false
-            }
-          ],
-          "position": "FW",
+          "plays": [],
+          "position": null,
           "stats_source": "ESPN summary.rosters.roster.stats",
-          "shots": 4,
-          "on_target": 2,
-          "subbed_out": true,
-          "minutes": 85,
+          "shots": 0,
+          "on_target": 0,
+          "subbed_out": false,
+          "minutes": 38,
           "minutes_source": "ESPN keyEvents substitution",
           "minutes_approx": true,
           "appearance_evidence": "ESPN starter/subbedIn"
@@ -55,297 +49,339 @@
       ],
       "goals": [
         {
+          "side": "home",
+          "minute": "6",
+          "scorer": "359400",
+          "name": "Ibrahim Osman",
+          "assist": "278061",
+          "assist_name": "Georginio Rutter"
+        },
+        {
+          "side": "home",
+          "minute": "54",
+          "scorer": "304242",
+          "name": "Yasin Ayari",
+          "assist": "132659",
+          "assist_name": "Pascal Gross"
+        },
+        {
           "side": "away",
-          "minute": "3",
-          "scorer": "274277",
-          "name": "Ayase Ueda",
-          "assist": "400352",
-          "assist_name": "Soriba Diaoune"
+          "minute": "73",
+          "scorer": "345645",
+          "name": "Edan Diop",
+          "assist": "310640",
+          "assist_name": "Vanderson"
+        },
+        {
+          "side": "away",
+          "minute": "75",
+          "scorer": "345645",
+          "name": "Edan Diop",
+          "assist": "222628",
+          "assist_name": "Denis Zakaria"
         }
       ],
       "stats": {
         "home": {
-          "wonCorners": "9",
-          "saves": "4",
-          "possessionPct": "56.1",
-          "totalShots": "12",
-          "shotsOnTarget": "0"
+          "wonCorners": "5",
+          "saves": "1",
+          "possessionPct": "60.8",
+          "totalShots": "18",
+          "shotsOnTarget": "7"
         },
         "away": {
-          "wonCorners": "3",
-          "saves": "0",
-          "possessionPct": "43.9",
-          "totalShots": "13",
-          "shotsOnTarget": "5"
+          "wonCorners": "2",
+          "saves": "5",
+          "possessionPct": "39.2",
+          "totalShots": "6",
+          "shotsOnTarget": "2"
         }
       },
       "notes": {
-        "362585": {
-          "saves": 4,
+        "291609": {
+          "saves": 1,
           "shots": 0,
           "target": 0,
           "keeper": true
         },
-        "332574": {
+        "289942": {
           "saves": null,
           "shots": 0,
           "target": 0,
           "keeper": false
         },
-        "323847": {
+        "364962": {
           "saves": null,
           "shots": 1,
           "target": 0,
           "keeper": false
         },
-        "289322": {
-          "saves": null,
-          "shots": 2,
-          "target": 0,
-          "keeper": false
-        },
-        "266839": {
+        "216017": {
           "saves": null,
           "shots": 0,
           "target": 0,
           "keeper": false
         },
-        "273300": {
+        "238318": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "328011": {
           "saves": null,
           "shots": 1,
           "target": 0,
           "keeper": false
         },
-        "290232": {
+        "132659": {
           "saves": null,
           "shots": 2,
           "target": 0,
           "keeper": false
         },
-        "259878": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "336595": {
-          "saves": null,
-          "shots": 1,
-          "target": 0,
-          "keeper": false
-        },
-        "268951": {
+        "387489": {
           "saves": null,
           "shots": 2,
           "target": 0,
           "keeper": false
         },
-        "269136": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "201123": {
-          "saves": 0,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "218714": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "355487": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false,
-          "entry": "70"
-        },
-        "372026": {
-          "saves": null,
-          "shots": 1,
-          "target": 0,
-          "keeper": false,
-          "entry": "59"
-        },
-        "308461": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "241742": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "345905": {
-          "saves": null,
-          "shots": 2,
-          "target": 0,
-          "keeper": false,
-          "entry": "45"
-        },
-        "304019": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false,
-          "entry": "70"
-        },
-        "238129": {
-          "saves": 0,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "290811": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false,
-          "entry": "45"
-        },
-        "257267": {
-          "saves": 0,
-          "shots": 0,
-          "target": 0,
-          "keeper": true
-        },
-        "393321": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "340900": {
-          "saves": null,
-          "shots": 1,
-          "target": 1,
-          "keeper": false
-        },
-        "179187": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "250853": {
-          "saves": null,
-          "shots": 2,
-          "target": 0,
-          "keeper": false
-        },
-        "318577": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "123683": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "318779": {
+        "278061": {
           "saves": null,
           "shots": 2,
           "target": 1,
           "keeper": false
         },
-        "400352": {
+        "359400": {
           "saves": null,
           "shots": 2,
-          "target": 1,
-          "keeper": false
-        },
-        "345988": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "274277": {
-          "saves": null,
-          "shots": 4,
           "target": 2,
           "keeper": false
         },
-        "88965": {
+        "304242": {
+          "saves": null,
+          "shots": 4,
+          "target": 3,
+          "keeper": false
+        },
+        "308402": {
           "saves": null,
           "shots": 0,
           "target": 0,
-          "keeper": false,
-          "entry": "89"
+          "keeper": false
         },
-        "408358": {
+        "248761": {
           "saves": 0,
           "shots": 0,
           "target": 0,
           "keeper": false
         },
-        "304011": {
+        "192278": {
           "saves": null,
-          "shots": 1,
+          "shots": 2,
           "target": 0,
           "keeper": false,
-          "entry": "79"
+          "entry": "75"
         },
-        "217381": {
+        "274285": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "246771": {
           "saves": null,
           "shots": 0,
           "target": 0,
           "keeper": false,
-          "entry": "85"
+          "entry": "63"
         },
-        "301648": {
+        "318522": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "413274": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "306033": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false,
+          "entry": "63"
+        },
+        "301327": {
+          "saves": null,
+          "shots": 1,
+          "target": 1,
+          "keeper": false,
+          "entry": "80"
+        },
+        "387655": {
+          "saves": null,
+          "shots": 1,
+          "target": 0,
+          "keeper": false,
+          "entry": "75"
+        },
+        "261087": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "111114": {
           "saves": 0,
           "shots": 0,
           "target": 0,
           "keeper": false
         },
-        "297157": {
-          "saves": null,
+        "134169": {
+          "saves": 5,
           "shots": 0,
           "target": 0,
-          "keeper": false
+          "keeper": true
         },
-        "408359": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "387346": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "283626": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "355971": {
-          "saves": null,
-          "shots": 0,
-          "target": 0,
-          "keeper": false
-        },
-        "231778": {
+        "155532": {
           "saves": null,
           "shots": 1,
           "target": 0,
+          "keeper": false
+        },
+        "350525": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "240660": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "222628": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "38721": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "316559": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "310640": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "282643": {
+          "saves": null,
+          "shots": 1,
+          "target": 0,
+          "keeper": false
+        },
+        "318389": {
+          "saves": null,
+          "shots": 1,
+          "target": 0,
+          "keeper": false
+        },
+        "3124795": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "362288": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
           "keeper": false,
-          "entry": "85"
+          "entry": "64"
+        },
+        "3124794": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "397994": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "5334104": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "5334546": {
+          "saves": 0,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "308552": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "277718": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "5334547": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
+        },
+        "159348": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false,
+          "entry": "52"
+        },
+        "208518": {
+          "saves": null,
+          "shots": 0,
+          "target": 0,
+          "keeper": false,
+          "entry": "64"
+        },
+        "345645": {
+          "saves": null,
+          "shots": 3,
+          "target": 2,
+          "keeper": false,
+          "entry": "64"
+        },
+        "258875": {
+          "saves": 0,
+          "shots": 0,
+          "target": 0,
+          "keeper": false
         }
       },
       "previous": null
@@ -1010,6 +1046,28 @@
       "score": {
         "home": 0,
         "away": 1
+      }
+    },
+    {
+      "id": "401915732",
+      "league": "UECL",
+      "league_jp": "カンファレンスリーグ",
+      "date_jst": "2026-12-10",
+      "home": {
+        "id": "331",
+        "name_en": "Brighton & Hove Albion",
+        "name_jp": "ブライトン",
+        "abbr": "BHA"
+      },
+      "away": {
+        "id": "174",
+        "name_en": "AS Monaco",
+        "name_jp": "モナコ",
+        "abbr": "MON"
+      },
+      "score": {
+        "home": 2,
+        "away": 2
       }
     }
   ]
