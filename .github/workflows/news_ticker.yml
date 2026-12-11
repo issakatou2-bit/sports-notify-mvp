@@ -32,9 +32,11 @@ jobs:
           start=$(date +%s)
           while [ $(( $(date +%s) - start )) -lt $(( 340 * 60 )) ]; do
             for wf in soccer_news_watch.yml market_watch.yml; do
-              # 前の回がまだ待ち・実行中なら重ねて積まない。
-              busy=$(gh run list --workflow "$wf" --limit 5 --json status \
-                     -q '[.[] | select(.status != "completed")] | length' || echo 0)
+              # 前の回がまだ待ち・実行中なら重ねて積まない。ただし30分より前に作られて終わっていない回は
+              # 止まった待ちとして数えない（12/10 22:42 の回が13時間「待ち」のまま残り、起こしが止まった）。
+              since=$(date -u -d '30 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+              busy=$(gh run list --workflow "$wf" --limit 5 --json status,createdAt \
+                     -q "[.[] | select(.status != \"completed\" and .createdAt > \"$since\")] | length" || echo 0)
               if [ "$busy" = "0" ]; then
                 gh workflow run "$wf" --ref main && echo "$(TZ=Asia/Tokyo date +%H:%M) 起動: $wf" \
                   || echo "$(TZ=Asia/Tokyo date +%H:%M) 起動できませんでした: $wf"
