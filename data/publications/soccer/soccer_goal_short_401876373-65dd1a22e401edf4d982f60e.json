@@ -25,6 +25,44 @@
       "recorded_at": "2026-12-12T21:47:14.537534+00:00",
       "fingerprint": "2aa4a11ab83cadef364296bc34ff7ed053d3839ca097a7a923b6f576ad47c5a8",
       "event_id": "b25dbdcd3127ca2a0e05779ed3f38c1ca25bec4f992067c22bb668177ae4f5a1"
+    },
+    {
+      "source": "published_videos/soccer_goal_short/2026-12-13:401876373",
+      "service": "youtube",
+      "video_id": "B3OPjcxZMWc",
+      "state": "uploaded",
+      "scheduled_at": null,
+      "event_day": null,
+      "material_day": null,
+      "edition_day": null,
+      "run_at": "2026-12-12T21:47:43.351625+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "49029924067",
+      "attempt": "1",
+      "recorded_at": "2026-12-12T21:47:43.376942+00:00",
+      "fingerprint": "0013c28815aa5ae41fead0af5527c1cb18126857a2bca3274a5920ae67773897",
+      "event_id": "57377e9bbe4f8383dcfd2676c7327700d9407e87eb6d108e4a0abb8c488cdb36"
+    },
+    {
+      "source": "soccer_flash_receipts/401876373",
+      "service": "youtube",
+      "video_id": "B3OPjcxZMWc",
+      "state": "uploaded",
+      "scheduled_at": null,
+      "event_day": null,
+      "material_day": null,
+      "edition_day": null,
+      "run_at": "2026-12-12T21:47:14.530206+00:00",
+      "details": {
+        "status": "uploaded"
+      },
+      "run_id": "49029924067",
+      "attempt": "1",
+      "recorded_at": "2026-12-12T21:47:43.379761+00:00",
+      "fingerprint": "46bbf65362e32bcce0a5014ef7b7f1c62360897649ab9383633c9b0e6acbc568",
+      "event_id": "278184e8cb9917726a2e5b8fde9c6ad0304958a710926b3d277706603ce32522"
     }
   ]
 }

@@ -25185,6 +25185,37 @@
       "short_information_count": 9,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-13:401876373": {
+      "video_id": "B3OPjcxZMWc",
+      "url": "https://youtu.be/B3OPjcxZMWc",
+      "title": "【欧州サッカー】水多海斗が1アシスト｜ルアーブル 2-0 ルマン 日本人選手の結果 #Shorts",
+      "published_at": "2026-12-12T21:47:43.351625+00:00",
+      "host_assignment": {
+        "day": "2026-12-13",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 48,
+        "weekday": 6
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-12T21:43:54.099465+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_before_0840",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "duration_seconds": 29.07,
+      "short_information_count": 10,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_national": {
