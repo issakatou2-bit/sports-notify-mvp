@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T06:07:09.584767+00:00",
+  "generated_at": "2026-12-12T13:04:34.485938+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -14,7 +14,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2026-12-12T06:04:54.459052+00:00",
+          "retrieved_at": "2026-12-12T13:02:16.508490+00:00",
           "payload": {
             "matches": [
               {
@@ -9262,7 +9262,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2026-12-12T06:04:54.909630+00:00",
+          "retrieved_at": "2026-12-12T13:02:16.998505+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -10527,7 +10527,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2026-12-12T06:04:56.506311+00:00",
+          "retrieved_at": "2026-12-12T13:02:19.223818+00:00",
           "payload": {
             "matches": [
               {
@@ -10557,7 +10557,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 263,
                   "name": "Deportivo Alavés",
@@ -10623,7 +10623,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 559,
                   "name": "Sevilla FC",
@@ -10689,7 +10689,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 5335,
                   "name": "Real Racing Club de Santander",
@@ -10755,7 +10755,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 80,
                   "name": "RCD Espanyol de Barcelona",
@@ -10821,7 +10821,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 560,
                   "name": "RC Deportivo La Coruña",
@@ -10887,7 +10887,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 78,
                   "name": "Club Atlético de Madrid",
@@ -10953,7 +10953,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 87,
                   "name": "Rayo Vallecano de Madrid",
@@ -11019,7 +11019,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 90,
                   "name": "Real Betis Balompié",
@@ -11085,7 +11085,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 77,
                   "name": "Athletic Club",
@@ -11151,7 +11151,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 95,
                   "name": "Valencia CF",
@@ -11217,7 +11217,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 80,
                   "name": "RCD Espanyol de Barcelona",
@@ -11283,7 +11283,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 78,
                   "name": "Club Atlético de Madrid",
@@ -11342,7 +11342,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 82,
                   "name": "Getafe CF",
@@ -11401,7 +11401,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 285,
                   "name": "Elche CF",
@@ -11460,7 +11460,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 79,
                   "name": "CA Osasuna",
@@ -11519,7 +11519,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 84,
                   "name": "Málaga CF",
@@ -11578,7 +11578,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 95,
                   "name": "Valencia CF",
@@ -11644,7 +11644,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 86,
                   "name": "Real Madrid CF",
@@ -11710,7 +11710,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 558,
                   "name": "RC Celta de Vigo",
@@ -11769,7 +11769,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -11828,7 +11828,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 5335,
                   "name": "Real Racing Club de Santander",
@@ -11887,7 +11887,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 263,
                   "name": "Deportivo Alavés",
@@ -11946,7 +11946,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 88,
                   "name": "Levante UD",
@@ -12005,7 +12005,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 92,
                   "name": "Real Sociedad de Fútbol",
@@ -12064,7 +12064,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 559,
                   "name": "Sevilla FC",
@@ -12123,7 +12123,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 86,
                   "name": "Real Madrid CF",
@@ -12182,7 +12182,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 560,
                   "name": "RC Deportivo La Coruña",
@@ -12241,7 +12241,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 558,
                   "name": "RC Celta de Vigo",
@@ -12300,7 +12300,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 79,
                   "name": "CA Osasuna",
@@ -12359,7 +12359,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -12418,7 +12418,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 92,
                   "name": "Real Sociedad de Fútbol",
@@ -12484,7 +12484,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 90,
                   "name": "Real Betis Balompié",
@@ -12550,7 +12550,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 77,
                   "name": "Athletic Club",
@@ -12616,7 +12616,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 87,
                   "name": "Rayo Vallecano de Madrid",
@@ -12682,7 +12682,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 94,
                   "name": "Villarreal CF",
@@ -12748,7 +12748,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 95,
                   "name": "Valencia CF",
@@ -12814,7 +12814,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 263,
                   "name": "Deportivo Alavés",
@@ -12880,7 +12880,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 84,
                   "name": "Málaga CF",
@@ -12946,7 +12946,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 80,
                   "name": "RCD Espanyol de Barcelona",
@@ -13012,7 +13012,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 82,
                   "name": "Getafe CF",
@@ -13078,7 +13078,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 285,
                   "name": "Elche CF",
@@ -13144,7 +13144,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 559,
                   "name": "Sevilla FC",
@@ -13210,7 +13210,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 5335,
                   "name": "Real Racing Club de Santander",
@@ -13276,7 +13276,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 79,
                   "name": "CA Osasuna",
@@ -13342,7 +13342,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 77,
                   "name": "Athletic Club",
@@ -13408,7 +13408,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 86,
                   "name": "Real Madrid CF",
@@ -13474,7 +13474,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 558,
                   "name": "RC Celta de Vigo",
@@ -13540,7 +13540,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 88,
                   "name": "Levante UD",
@@ -13606,7 +13606,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 82,
                   "name": "Getafe CF",
@@ -13672,7 +13672,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 92,
                   "name": "Real Sociedad de Fútbol",
@@ -13738,7 +13738,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 94,
                   "name": "Villarreal CF",
@@ -13804,7 +13804,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 87,
                   "name": "Rayo Vallecano de Madrid",
@@ -13870,7 +13870,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 263,
                   "name": "Deportivo Alavés",
@@ -13936,7 +13936,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 285,
                   "name": "Elche CF",
@@ -14002,7 +14002,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 560,
                   "name": "RC Deportivo La Coruña",
@@ -14068,7 +14068,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 78,
                   "name": "Club Atlético de Madrid",
@@ -14134,7 +14134,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -14200,7 +14200,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 90,
                   "name": "Real Betis Balompié",
@@ -14266,7 +14266,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 84,
                   "name": "Málaga CF",
@@ -14332,7 +14332,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 80,
                   "name": "RCD Espanyol de Barcelona",
@@ -14398,7 +14398,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 79,
                   "name": "CA Osasuna",
@@ -14464,7 +14464,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 77,
                   "name": "Athletic Club",
@@ -14530,7 +14530,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 558,
                   "name": "RC Celta de Vigo",
@@ -14596,7 +14596,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 559,
                   "name": "Sevilla FC",
@@ -14662,7 +14662,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 82,
                   "name": "Getafe CF",
@@ -14728,7 +14728,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 78,
                   "name": "Club Atlético de Madrid",
@@ -14794,7 +14794,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 560,
                   "name": "RC Deportivo La Coruña",
@@ -14860,7 +14860,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 94,
                   "name": "Villarreal CF",
@@ -14926,7 +14926,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 95,
                   "name": "Valencia CF",
@@ -14992,7 +14992,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 84,
                   "name": "Málaga CF",
@@ -15058,7 +15058,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 263,
                   "name": "Deportivo Alavés",
@@ -15124,7 +15124,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -15190,7 +15190,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 86,
                   "name": "Real Madrid CF",
@@ -15256,7 +15256,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 285,
                   "name": "Elche CF",
@@ -15322,7 +15322,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 92,
                   "name": "Real Sociedad de Fútbol",
@@ -15388,7 +15388,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 90,
                   "name": "Real Betis Balompié",
@@ -15454,7 +15454,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 5335,
                   "name": "Real Racing Club de Santander",
@@ -15520,7 +15520,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 88,
                   "name": "Levante UD",
@@ -15586,7 +15586,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 560,
                   "name": "RC Deportivo La Coruña",
@@ -15652,7 +15652,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 80,
                   "name": "RCD Espanyol de Barcelona",
@@ -15718,7 +15718,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 94,
                   "name": "Villarreal CF",
@@ -15784,7 +15784,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 90,
                   "name": "Real Betis Balompié",
@@ -15850,7 +15850,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 95,
                   "name": "Valencia CF",
@@ -15916,7 +15916,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 79,
                   "name": "CA Osasuna",
@@ -15982,7 +15982,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 558,
                   "name": "RC Celta de Vigo",
@@ -16048,7 +16048,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 84,
                   "name": "Málaga CF",
@@ -16114,7 +16114,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 86,
                   "name": "Real Madrid CF",
@@ -16180,7 +16180,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 82,
                   "name": "Getafe CF",
@@ -16246,7 +16246,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 88,
                   "name": "Levante UD",
@@ -16312,7 +16312,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 263,
                   "name": "Deportivo Alavés",
@@ -16378,7 +16378,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 87,
                   "name": "Rayo Vallecano de Madrid",
@@ -16444,7 +16444,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 5335,
                   "name": "Real Racing Club de Santander",
@@ -16510,7 +16510,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 95,
                   "name": "Valencia CF",
@@ -16576,7 +16576,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 78,
                   "name": "Club Atlético de Madrid",
@@ -16642,7 +16642,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 77,
                   "name": "Athletic Club",
@@ -16708,7 +16708,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 558,
                   "name": "RC Celta de Vigo",
@@ -16774,7 +16774,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 92,
                   "name": "Real Sociedad de Fútbol",
@@ -16840,7 +16840,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -16906,7 +16906,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 559,
                   "name": "Sevilla FC",
@@ -16972,7 +16972,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 94,
                   "name": "Villarreal CF",
@@ -17038,7 +17038,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 88,
                   "name": "Levante UD",
@@ -17104,7 +17104,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 87,
                   "name": "Rayo Vallecano de Madrid",
@@ -17170,7 +17170,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 90,
                   "name": "Real Betis Balompié",
@@ -17236,7 +17236,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -17302,7 +17302,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 82,
                   "name": "Getafe CF",
@@ -17368,7 +17368,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 5335,
                   "name": "Real Racing Club de Santander",
@@ -17434,7 +17434,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 285,
                   "name": "Elche CF",
@@ -17500,7 +17500,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 77,
                   "name": "Athletic Club",
@@ -17566,7 +17566,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 560,
                   "name": "RC Deportivo La Coruña",
@@ -17632,7 +17632,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 559,
                   "name": "Sevilla FC",
@@ -17698,7 +17698,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 84,
                   "name": "Málaga CF",
@@ -17764,7 +17764,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 80,
                   "name": "RCD Espanyol de Barcelona",
@@ -17830,7 +17830,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 79,
                   "name": "CA Osasuna",
@@ -17896,7 +17896,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 95,
                   "name": "Valencia CF",
@@ -17962,7 +17962,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 285,
                   "name": "Elche CF",
@@ -18028,7 +18028,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 92,
                   "name": "Real Sociedad de Fútbol",
@@ -18094,7 +18094,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 558,
                   "name": "RC Celta de Vigo",
@@ -18160,7 +18160,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 94,
                   "name": "Villarreal CF",
@@ -18226,7 +18226,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 78,
                   "name": "Club Atlético de Madrid",
@@ -18292,7 +18292,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 77,
                   "name": "Athletic Club",
@@ -18358,7 +18358,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 263,
                   "name": "Deportivo Alavés",
@@ -18424,7 +18424,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 87,
                   "name": "Rayo Vallecano de Madrid",
@@ -18490,7 +18490,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 559,
                   "name": "Sevilla FC",
@@ -18556,7 +18556,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 86,
                   "name": "Real Madrid CF",
@@ -18622,7 +18622,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -18688,7 +18688,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 5335,
                   "name": "Real Racing Club de Santander",
@@ -18754,7 +18754,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 79,
                   "name": "CA Osasuna",
@@ -18820,7 +18820,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 82,
                   "name": "Getafe CF",
@@ -18886,7 +18886,7 @@
                 "matchday": 13,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 88,
                   "name": "Levante UD",
@@ -18952,7 +18952,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 88,
                   "name": "Levante UD",
@@ -19018,7 +19018,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 90,
                   "name": "Real Betis Balompié",
@@ -19084,7 +19084,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 84,
                   "name": "Málaga CF",
@@ -19150,7 +19150,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 285,
                   "name": "Elche CF",
@@ -19216,7 +19216,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 86,
                   "name": "Real Madrid CF",
@@ -19282,7 +19282,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 95,
                   "name": "Valencia CF",
@@ -19348,7 +19348,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 560,
                   "name": "RC Deportivo La Coruña",
@@ -19414,7 +19414,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 558,
                   "name": "RC Celta de Vigo",
@@ -19480,7 +19480,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 92,
                   "name": "Real Sociedad de Fútbol",
@@ -19546,7 +19546,7 @@
                 "matchday": 14,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 80,
                   "name": "RCD Espanyol de Barcelona",
@@ -19612,7 +19612,7 @@
                 "matchday": 23,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 92,
                   "name": "Real Sociedad de Fútbol",
@@ -19678,7 +19678,7 @@
                 "matchday": 23,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -19744,7 +19744,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 263,
                   "name": "Deportivo Alavés",
@@ -19810,7 +19810,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 5335,
                   "name": "Real Racing Club de Santander",
@@ -19876,7 +19876,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 87,
                   "name": "Rayo Vallecano de Madrid",
@@ -19942,7 +19942,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 94,
                   "name": "Villarreal CF",
@@ -20008,7 +20008,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 81,
                   "name": "FC Barcelona",
@@ -20074,7 +20074,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 79,
                   "name": "CA Osasuna",
@@ -20140,7 +20140,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 77,
                   "name": "Athletic Club",
@@ -20206,7 +20206,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 82,
                   "name": "Getafe CF",
@@ -20272,7 +20272,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 78,
                   "name": "Club Atlético de Madrid",
@@ -20338,7 +20338,7 @@
                 "matchday": 15,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 559,
                   "name": "Sevilla FC",
@@ -20404,7 +20404,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:31Z",
+                "lastUpdated": "2026-12-12T00:20:32Z",
                 "homeTeam": {
                   "id": 87,
                   "name": "Rayo Vallecano de Madrid",
@@ -20442,13 +20442,79 @@
                     "nationality": "Spain"
                   }
                 ]
+              },
+              {
+                "area": {
+                  "id": 2224,
+                  "name": "Spain",
+                  "code": "ESP",
+                  "flag": "https://crests.football-data.org/760.svg"
+                },
+                "competition": {
+                  "id": 2014,
+                  "name": "Primera Division",
+                  "code": "PD",
+                  "type": "LEAGUE",
+                  "emblem": "https://crests.football-data.org/laliga.png"
+                },
+                "season": {
+                  "id": 2518,
+                  "startDate": "2026-08-16",
+                  "endDate": "2027-05-30",
+                  "currentMatchday": 23,
+                  "winner": null
+                },
+                "id": 564783,
+                "utcDate": "2026-12-11T20:00:00Z",
+                "status": "FINISHED",
+                "matchday": 16,
+                "stage": "REGULAR_SEASON",
+                "group": null,
+                "lastUpdated": "2026-12-12T00:20:32Z",
+                "homeTeam": {
+                  "id": 285,
+                  "name": "Elche CF",
+                  "shortName": "Elche",
+                  "tla": "ELC",
+                  "crest": "https://crests.football-data.org/285.png"
+                },
+                "awayTeam": {
+                  "id": 559,
+                  "name": "Sevilla FC",
+                  "shortName": "Sevilla FC",
+                  "tla": "SEV",
+                  "crest": "https://crests.football-data.org/559.png"
+                },
+                "score": {
+                  "winner": "DRAW",
+                  "duration": "REGULAR",
+                  "fullTime": {
+                    "home": 0,
+                    "away": 0
+                  },
+                  "halfTime": {
+                    "home": 0,
+                    "away": 0
+                  }
+                },
+                "odds": {
+                  "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+                },
+                "referees": [
+                  {
+                    "id": 214122,
+                    "name": "Jon González Esteban",
+                    "type": "REFEREE",
+                    "nationality": "Spain"
+                  }
+                ]
               }
             ]
           }
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2026-12-12T06:04:56.860313+00:00",
+          "retrieved_at": "2026-12-12T13:02:19.774318+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -20640,12 +20706,12 @@
                       "tla": "ALA",
                       "crest": "https://crests.football-data.org/263.png"
                     },
-                    "playedGames": 15,
+                    "playedGames": 16,
                     "form": null,
                     "won": 5,
-                    "draw": 5,
+                    "draw": 6,
                     "lost": 5,
-                    "points": 20,
+                    "points": 21,
                     "goalsFor": 22,
                     "goalsAgainst": 21,
                     "goalDifference": 1
@@ -20786,6 +20852,25 @@
                   {
                     "position": 17,
                     "team": {
+                      "id": 88,
+                      "name": "Levante UD",
+                      "shortName": "Levante",
+                      "tla": "LEV",
+                      "crest": "https://crests.football-data.org/88.png"
+                    },
+                    "playedGames": 16,
+                    "form": null,
+                    "won": 2,
+                    "draw": 7,
+                    "lost": 7,
+                    "points": 13,
+                    "goalsFor": 19,
+                    "goalsAgainst": 27,
+                    "goalDifference": -8
+                  },
+                  {
+                    "position": 18,
+                    "team": {
                       "id": 82,
                       "name": "Getafe CF",
                       "shortName": "Getafe",
@@ -20801,25 +20886,6 @@
                     "goalsFor": 8,
                     "goalsAgainst": 24,
                     "goalDifference": -16
-                  },
-                  {
-                    "position": 18,
-                    "team": {
-                      "id": 88,
-                      "name": "Levante UD",
-                      "shortName": "Levante",
-                      "tla": "LEV",
-                      "crest": "https://crests.football-data.org/88.png"
-                    },
-                    "playedGames": 15,
-                    "form": null,
-                    "won": 2,
-                    "draw": 6,
-                    "lost": 7,
-                    "points": 12,
-                    "goalsFor": 19,
-                    "goalsAgainst": 27,
-                    "goalDifference": -8
                   },
                   {
                     "position": 19,
@@ -21281,11 +21347,11 @@
         {
           "position": 9,
           "team": "Deportivo Alavés",
-          "played": 15,
+          "played": 16,
           "won": 5,
-          "draw": 5,
+          "draw": 6,
           "lost": 5,
-          "points": 20,
+          "points": 21,
           "gf": 22,
           "ga": 21
         },
@@ -21368,6 +21434,17 @@
         },
         {
           "position": 17,
+          "team": "Levante UD",
+          "played": 16,
+          "won": 2,
+          "draw": 7,
+          "lost": 7,
+          "points": 13,
+          "gf": 19,
+          "ga": 27
+        },
+        {
+          "position": 18,
           "team": "Getafe CF",
           "played": 15,
           "won": 3,
@@ -21376,17 +21453,6 @@
           "points": 13,
           "gf": 8,
           "ga": 24
-        },
-        {
-          "position": 18,
-          "team": "Levante UD",
-          "played": 15,
-          "won": 2,
-          "draw": 6,
-          "lost": 7,
-          "points": 12,
-          "gf": 19,
-          "ga": 27
         },
         {
           "position": 19,
@@ -21714,7 +21780,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2026-12-12T06:04:59.350758+00:00",
+          "retrieved_at": "2026-12-12T13:02:23.283850+00:00",
           "payload": {
             "matches": [
               {
@@ -30955,7 +31021,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2026-12-12T06:05:00.678678+00:00",
+          "retrieved_at": "2026-12-12T13:03:24.551539+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -32217,7 +32283,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2026-12-12T06:06:03.236514+00:00",
+          "retrieved_at": "2026-12-12T13:03:26.077973+00:00",
           "payload": {
             "matches": [
               {
@@ -32247,7 +32313,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 5,
                   "name": "FC Bayern München",
@@ -32313,7 +32379,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 721,
                   "name": "RB Leipzig",
@@ -32379,7 +32445,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 15,
                   "name": "1. FSV Mainz 05",
@@ -32445,7 +32511,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 28,
                   "name": "1. FC Union Berlin",
@@ -32511,7 +32577,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 719,
                   "name": "SV 07 Elversberg",
@@ -32577,7 +32643,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 1,
                   "name": "1. FC Köln",
@@ -32643,7 +32709,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 4,
                   "name": "Borussia Dortmund",
@@ -32709,7 +32775,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 17,
                   "name": "SC Freiburg",
@@ -32775,7 +32841,7 @@
                 "matchday": 1,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 16,
                   "name": "FC Augsburg",
@@ -32841,7 +32907,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 10,
                   "name": "VfB Stuttgart",
@@ -32907,7 +32973,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 12,
                   "name": "SV Werder Bremen",
@@ -32973,7 +33039,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 2,
                   "name": "TSG 1899 Hoffenheim",
@@ -33039,7 +33105,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 3,
                   "name": "Bayer 04 Leverkusen",
@@ -33111,7 +33177,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 18,
                   "name": "Borussia Mönchengladbach",
@@ -33177,7 +33243,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 29,
                   "name": "SC Paderborn 07",
@@ -33243,7 +33309,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 6,
                   "name": "FC Schalke 04",
@@ -33309,7 +33375,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 7,
                   "name": "Hamburger SV",
@@ -33375,7 +33441,7 @@
                 "matchday": 2,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 19,
                   "name": "Eintracht Frankfurt",
@@ -33441,7 +33507,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 28,
                   "name": "1. FC Union Berlin",
@@ -33507,7 +33573,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 2,
                   "name": "TSG 1899 Hoffenheim",
@@ -33573,7 +33639,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 4,
                   "name": "Borussia Dortmund",
@@ -33639,7 +33705,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 16,
                   "name": "FC Augsburg",
@@ -33705,7 +33771,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 15,
                   "name": "1. FSV Mainz 05",
@@ -33771,7 +33837,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 17,
                   "name": "SC Freiburg",
@@ -33837,7 +33903,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 1,
                   "name": "1. FC Köln",
@@ -33903,7 +33969,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 721,
                   "name": "RB Leipzig",
@@ -33969,7 +34035,7 @@
                 "matchday": 3,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 719,
                   "name": "SV 07 Elversberg",
@@ -34035,7 +34101,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 5,
                   "name": "FC Bayern München",
@@ -34101,7 +34167,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 7,
                   "name": "Hamburger SV",
@@ -34167,7 +34233,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 18,
                   "name": "Borussia Mönchengladbach",
@@ -34233,7 +34299,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 12,
                   "name": "SV Werder Bremen",
@@ -34299,7 +34365,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 19,
                   "name": "Eintracht Frankfurt",
@@ -34365,7 +34431,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 10,
                   "name": "VfB Stuttgart",
@@ -34431,7 +34497,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 3,
                   "name": "Bayer 04 Leverkusen",
@@ -34497,7 +34563,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 6,
                   "name": "FC Schalke 04",
@@ -34563,7 +34629,7 @@
                 "matchday": 4,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 29,
                   "name": "SC Paderborn 07",
@@ -34629,7 +34695,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 4,
                   "name": "Borussia Dortmund",
@@ -34695,7 +34761,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 15,
                   "name": "1. FSV Mainz 05",
@@ -34761,7 +34827,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 29,
                   "name": "SC Paderborn 07",
@@ -34827,7 +34893,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 28,
                   "name": "1. FC Union Berlin",
@@ -34893,7 +34959,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 2,
                   "name": "TSG 1899 Hoffenheim",
@@ -34959,7 +35025,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 16,
                   "name": "FC Augsburg",
@@ -35025,7 +35091,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 721,
                   "name": "RB Leipzig",
@@ -35091,7 +35157,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 1,
                   "name": "1. FC Köln",
@@ -35157,7 +35223,7 @@
                 "matchday": 5,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 17,
                   "name": "SC Freiburg",
@@ -35223,7 +35289,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 19,
                   "name": "Eintracht Frankfurt",
@@ -35289,7 +35355,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 28,
                   "name": "1. FC Union Berlin",
@@ -35355,7 +35421,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 7,
                   "name": "Hamburger SV",
@@ -35421,7 +35487,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 12,
                   "name": "SV Werder Bremen",
@@ -35487,7 +35553,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 719,
                   "name": "SV 07 Elversberg",
@@ -35553,7 +35619,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 6,
                   "name": "FC Schalke 04",
@@ -35619,7 +35685,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 5,
                   "name": "FC Bayern München",
@@ -35685,7 +35751,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 3,
                   "name": "Bayer 04 Leverkusen",
@@ -35751,7 +35817,7 @@
                 "matchday": 6,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 18,
                   "name": "Borussia Mönchengladbach",
@@ -35817,7 +35883,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 10,
                   "name": "VfB Stuttgart",
@@ -35883,7 +35949,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 15,
                   "name": "1. FSV Mainz 05",
@@ -35949,7 +36015,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 1,
                   "name": "1. FC Köln",
@@ -36015,7 +36081,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 721,
                   "name": "RB Leipzig",
@@ -36081,7 +36147,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 29,
                   "name": "SC Paderborn 07",
@@ -36147,7 +36213,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 16,
                   "name": "FC Augsburg",
@@ -36213,7 +36279,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 4,
                   "name": "Borussia Dortmund",
@@ -36279,7 +36345,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 2,
                   "name": "TSG 1899 Hoffenheim",
@@ -36345,7 +36411,7 @@
                 "matchday": 7,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 17,
                   "name": "SC Freiburg",
@@ -36411,7 +36477,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 719,
                   "name": "SV 07 Elversberg",
@@ -36477,7 +36543,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 18,
                   "name": "Borussia Mönchengladbach",
@@ -36543,7 +36609,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 6,
                   "name": "FC Schalke 04",
@@ -36609,7 +36675,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 16,
                   "name": "FC Augsburg",
@@ -36675,7 +36741,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 12,
                   "name": "SV Werder Bremen",
@@ -36741,7 +36807,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 3,
                   "name": "Bayer 04 Leverkusen",
@@ -36807,7 +36873,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 5,
                   "name": "FC Bayern München",
@@ -36873,7 +36939,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 28,
                   "name": "1. FC Union Berlin",
@@ -36939,7 +37005,7 @@
                 "matchday": 8,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 19,
                   "name": "Eintracht Frankfurt",
@@ -37005,7 +37071,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 7,
                   "name": "Hamburger SV",
@@ -37071,7 +37137,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 721,
                   "name": "RB Leipzig",
@@ -37137,7 +37203,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 4,
                   "name": "Borussia Dortmund",
@@ -37203,7 +37269,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 15,
                   "name": "1. FSV Mainz 05",
@@ -37269,7 +37335,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 29,
                   "name": "SC Paderborn 07",
@@ -37335,7 +37401,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 10,
                   "name": "VfB Stuttgart",
@@ -37401,7 +37467,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 1,
                   "name": "1. FC Köln",
@@ -37467,7 +37533,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 17,
                   "name": "SC Freiburg",
@@ -37533,7 +37599,7 @@
                 "matchday": 9,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 2,
                   "name": "TSG 1899 Hoffenheim",
@@ -37605,7 +37671,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 5,
                   "name": "FC Bayern München",
@@ -37671,7 +37737,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 3,
                   "name": "Bayer 04 Leverkusen",
@@ -37737,7 +37803,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 28,
                   "name": "1. FC Union Berlin",
@@ -37803,7 +37869,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 719,
                   "name": "SV 07 Elversberg",
@@ -37869,7 +37935,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 18,
                   "name": "Borussia Mönchengladbach",
@@ -37935,7 +38001,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 19,
                   "name": "Eintracht Frankfurt",
@@ -38001,7 +38067,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 6,
                   "name": "FC Schalke 04",
@@ -38067,7 +38133,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 16,
                   "name": "FC Augsburg",
@@ -38133,7 +38199,7 @@
                 "matchday": 10,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 12,
                   "name": "SV Werder Bremen",
@@ -38199,7 +38265,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 12,
                   "name": "SV Werder Bremen",
@@ -38265,7 +38331,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 1,
                   "name": "1. FC Köln",
@@ -38331,7 +38397,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 15,
                   "name": "1. FSV Mainz 05",
@@ -38397,7 +38463,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 29,
                   "name": "SC Paderborn 07",
@@ -38463,7 +38529,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 7,
                   "name": "Hamburger SV",
@@ -38529,7 +38595,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 10,
                   "name": "VfB Stuttgart",
@@ -38595,7 +38661,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 17,
                   "name": "SC Freiburg",
@@ -38661,7 +38727,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 2,
                   "name": "TSG 1899 Hoffenheim",
@@ -38727,7 +38793,7 @@
                 "matchday": 11,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 4,
                   "name": "Borussia Dortmund",
@@ -38793,7 +38859,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 5,
                   "name": "FC Bayern München",
@@ -38859,7 +38925,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 28,
                   "name": "1. FC Union Berlin",
@@ -38925,7 +38991,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 3,
                   "name": "Bayer 04 Leverkusen",
@@ -38991,7 +39057,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 721,
                   "name": "RB Leipzig",
@@ -39057,7 +39123,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 17,
                   "name": "SC Freiburg",
@@ -39123,7 +39189,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 16,
                   "name": "FC Augsburg",
@@ -39189,7 +39255,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 19,
                   "name": "Eintracht Frankfurt",
@@ -39255,7 +39321,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 6,
                   "name": "FC Schalke 04",
@@ -39321,7 +39387,7 @@
                 "matchday": 12,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-10T00:20:30Z",
+                "lastUpdated": "2026-12-11T00:20:34Z",
                 "homeTeam": {
                   "id": 719,
                   "name": "SV 07 Elversberg",
@@ -39365,7 +39431,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2026-12-12T06:06:03.786095+00:00",
+          "retrieved_at": "2026-12-12T13:03:26.608099+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -40518,7 +40584,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2026-12-12T06:06:05.058542+00:00",
+          "retrieved_at": "2026-12-12T13:03:28.606770+00:00",
           "payload": {
             "matches": [
               {
@@ -48248,7 +48314,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2026-12-12T06:06:05.392477+00:00",
+          "retrieved_at": "2026-12-12T13:03:30.152543+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -49393,14 +49459,14 @@
       "season": {
         "start": "2026-09-08",
         "end": "2027-01-27",
-        "matchday": 6,
+        "matchday": 7,
         "year": 2026
       },
       "stale": false,
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2026-12-12T06:06:08.446964+00:00",
+          "retrieved_at": "2026-12-12T13:04:33.613544+00:00",
           "payload": {
             "matches": [
               {
@@ -56536,7 +56602,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2026-12-12T06:07:09.251430+00:00",
+          "retrieved_at": "2026-12-12T13:04:34.030384+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -56558,7 +56624,7 @@
               "id": 2557,
               "startDate": "2026-09-08",
               "endDate": "2027-01-27",
-              "currentMatchday": 6,
+              "currentMatchday": 7,
               "winner": null
             },
             "standings": [
