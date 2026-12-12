@@ -10464,6 +10464,55 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-12": {
+      "video_id": "z_wKPphySKI",
+      "url": "https://youtu.be/z_wKPphySKI",
+      "title": "【欧州サッカー】リバプールが勝点2差の5位リーズと対戦 #Shorts",
+      "published_at": "2026-12-12T10:10:16.148414+00:00",
+      "publish_at": "2026-12-12T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "ff35f0922eecf0dca7b13f0b326077e7105d0131548c972e5c3b60244b0ece30",
+        "narration_sha256": "bd165d78ab7dc5cc7de16d632fb45fc7c82857c46f32614dea8971ab8ab5ee82"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-12",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-13",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月13日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/13 19:30の欧州サッカー"
+      },
+      "duration_seconds": 50.77,
+      "short_information_count": 6,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-12",
+        "kind": "daily_soccer",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 48,
+        "weekday": 5
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-12T19:03:45.360308+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "weekly": {

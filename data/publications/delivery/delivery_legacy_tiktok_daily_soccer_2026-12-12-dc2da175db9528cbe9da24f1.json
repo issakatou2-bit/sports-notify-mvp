@@ -1,0 +1,35 @@
+{
+  "publication_id": "delivery:legacy_tiktok:daily_soccer:2026-12-12",
+  "domain": "delivery",
+  "kind": "legacy_tiktok",
+  "key_parts": {
+    "kind": "daily_soccer",
+    "legacy_key": "2026-12-12"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_tiktok/daily_soccer/2026-12-12",
+      "service": "tiktok",
+      "video_id": null,
+      "state": "unknown",
+      "scheduled_at": null,
+      "event_day": null,
+      "material_day": null,
+      "edition_day": null,
+      "run_at": "2026-12-12T10:10:44+0000",
+      "details": {
+        "privacy": null,
+        "status": "SEND_TO_USER_INBOX",
+        "publish_id": "v_inbox_file~v2.7718357679483324437",
+        "public_post_ids": [],
+        "publicly_available": false
+      },
+      "run_id": "48960817194",
+      "attempt": "1",
+      "recorded_at": "2026-12-12T10:10:44.252678+00:00",
+      "fingerprint": "5e725a9bf2858bc446a0c67687f7590c06a3f5066e49d850b3f8e9d09c94c322",
+      "event_id": "644bf230ebc3c0b336edec5d90985d8e6ea7fb4f329a63e6df821d32c33b37bf"
+    }
+  ]
+}

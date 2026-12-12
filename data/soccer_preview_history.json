@@ -5543,5 +5543,421 @@
         }
       }
     ]
+  },
+  "2026-12-12": {
+    "day": "2026-12-12",
+    "video_id": "z_wKPphySKI",
+    "title": "【欧州サッカー】リバプールが勝点2差の5位リーズと対戦 #Shorts",
+    "published_at": "2026-12-12T10:10:16.148414+00:00",
+    "binding": {
+      "material_sha256": "ff35f0922eecf0dca7b13f0b326077e7105d0131548c972e5c3b60244b0ece30",
+      "narration_sha256": "bd165d78ab7dc5cc7de16d632fb45fc7c82857c46f32614dea8971ab8ab5ee82"
+    },
+    "games": [
+      {
+        "game_id": "560690",
+        "espn_event_id": "401878743",
+        "league": "プレミアリーグ",
+        "competition_code": "PL",
+        "home": "リバプール",
+        "away": "リーズ",
+        "start_utc": "2026-12-13T00:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "プレミアリーグではリバプールは3位で勝点25、リーズは5位で勝点23で、両チームの勝点差は2です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-12-12T10:02:47.137609+00:00",
+            "values": {
+              "competition": "PL",
+              "gap": 2,
+              "rows": {
+                "home": {
+                  "team_id": "364",
+                  "rank": 3,
+                  "points": 25,
+                  "played": 14,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "357",
+                  "rank": 5,
+                  "points": 23,
+                  "played": 14,
+                  "tied": false
+                }
+              },
+              "league": "プレミアリーグ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "リバプールはプレミアリーグの直近5試合で3勝1分1敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PL/matches",
+            "retrieved_at": "2026-12-12T10:01:54.004770+00:00",
+            "values": {
+              "side": "home",
+              "form": [
+                "L",
+                "W",
+                "D",
+                "W",
+                "W"
+              ],
+              "match_ids": [
+                560676,
+                560663,
+                560656,
+                560645,
+                560635
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年1月1日のリバプール対リーズで0対0でした。",
+            "source": "https://api.football-data.org/v4/matches/560690/head2head",
+            "retrieved_at": "2026-12-12T10:02:00.634166+00:00",
+            "values": {
+              "match_id": 537971,
+              "score": {
+                "home": 0,
+                "away": 0
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月13日0時、リバプール対リーズ。プレミアリーグではリバプールは3位で勝点25、リーズは5位で勝点23で、両チームの勝点差は2よ。リバプールはプレミアリーグの直近5試合で3勝1分1敗よ。",
+        "standings": {
+          "home": {
+            "team_id": "364",
+            "rank": 3,
+            "points": 25,
+            "played": 14,
+            "tied": false,
+            "as_of": "2026-12-12T09:53:51.895990+00:00",
+            "competition": "PL",
+            "season": null
+          },
+          "away": {
+            "team_id": "357",
+            "rank": 5,
+            "points": 23,
+            "played": 14,
+            "tied": false,
+            "as_of": "2026-12-12T09:53:51.895990+00:00",
+            "competition": "PL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "565887",
+        "espn_event_id": "401884709",
+        "league": "ブンデスリーガ",
+        "competition_code": "BL1",
+        "home": "ドルトムント",
+        "away": "アウクスブルク",
+        "start_utc": "2026-12-12T23:30:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "ブンデスリーガではドルトムントは1位で勝点27、アウクスブルクは8位で勝点18で、両チームの勝点差は9です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+            "retrieved_at": "2026-12-12T10:02:47.059063+00:00",
+            "values": {
+              "competition": "BL1",
+              "gap": 9,
+              "rows": {
+                "home": {
+                  "team_id": "124",
+                  "rank": 1,
+                  "points": 27,
+                  "played": 12,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "3841",
+                  "rank": 8,
+                  "points": 18,
+                  "played": 12,
+                  "tied": false
+                }
+              },
+              "league": "ブンデスリーガ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "アウクスブルクはブンデスリーガの直近5試合で3勝0分2敗です。",
+            "source": "https://api.football-data.org/v4/competitions/BL1/matches",
+            "retrieved_at": "2026-12-12T10:02:13.931884+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "W",
+                "W",
+                "W",
+                "L",
+                "L"
+              ],
+              "match_ids": [
+                565883,
+                565871,
+                565864,
+                565848,
+                565842
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年3月14日のドルトムント対アウクスブルクで2対0でした。",
+            "source": "https://api.football-data.org/v4/matches/565887/head2head",
+            "retrieved_at": "2026-12-12T10:02:20.539697+00:00",
+            "values": {
+              "match_id": 540635,
+              "score": {
+                "home": 2,
+                "away": 0
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間23時30分、ドルトムント対アウクスブルク。",
+        "standings": {
+          "home": {
+            "team_id": "124",
+            "rank": 1,
+            "points": 27,
+            "played": 12,
+            "tied": false,
+            "as_of": "2026-12-12T09:53:51.895990+00:00",
+            "competition": "BL1",
+            "season": null
+          },
+          "away": {
+            "team_id": "3841",
+            "rank": 8,
+            "points": 18,
+            "played": 12,
+            "tied": false,
+            "as_of": "2026-12-12T09:53:51.895990+00:00",
+            "competition": "BL1",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "559596",
+        "espn_event_id": "401876370",
+        "league": "リーグ・アン",
+        "competition_code": "FL1",
+        "home": "パリ・サンジェルマン",
+        "away": "パリFC",
+        "start_utc": "2026-12-13T01:15:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "リーグ・アンではパリ・サンジェルマンは1位で勝点32、パリFCは勝点24で、両チームの勝点差は8です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/fra.1/standings",
+            "retrieved_at": "2026-12-12T10:02:47.107995+00:00",
+            "values": {
+              "competition": "FL1",
+              "gap": 8,
+              "rows": {
+                "home": {
+                  "team_id": "160",
+                  "rank": 1,
+                  "points": 32,
+                  "played": 13,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "6851",
+                  "rank": 3,
+                  "points": 24,
+                  "played": 13,
+                  "tied": true
+                }
+              },
+              "league": "リーグ・アン"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "パリFCはリーグ・アンの直近5試合で3勝1分1敗です。",
+            "source": "https://api.football-data.org/v4/competitions/FL1/matches",
+            "retrieved_at": "2026-12-12T10:02:33.716544+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "D",
+                "L",
+                "W",
+                "W",
+                "W"
+              ],
+              "match_ids": [
+                559611,
+                559616,
+                559625,
+                559637,
+                559642
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年5月17日のパリFC対パリ・サンジェルマンで2対1でした。",
+            "source": "https://api.football-data.org/v4/matches/559596/head2head",
+            "retrieved_at": "2026-12-12T10:02:40.311553+00:00",
+            "values": {
+              "match_id": 542705,
+              "score": {
+                "home": 2,
+                "away": 1
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月13日1時15分、パリ・サンジェルマン対パリFC。",
+        "standings": {
+          "home": {
+            "team_id": "160",
+            "rank": 1,
+            "points": 32,
+            "played": 13,
+            "tied": false,
+            "as_of": "2026-12-12T09:53:51.895990+00:00",
+            "competition": "FL1",
+            "season": null
+          },
+          "away": {
+            "team_id": "6851",
+            "rank": 3,
+            "points": 24,
+            "played": 13,
+            "tied": true,
+            "as_of": "2026-12-12T09:53:51.895990+00:00",
+            "competition": "FL1",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "560689",
+        "espn_event_id": "401878742",
+        "league": "プレミアリーグ",
+        "competition_code": "PL",
+        "home": "マンチェスター・シティ",
+        "away": "チェルシー",
+        "start_utc": "2026-12-13T02:30:00+09:00",
+        "reasons": [
+          {
+            "kind": "points",
+            "score": 100,
+            "text": "プレミアリーグではマンチェスターCは2位で勝点27、チェルシーは勝点22で、両チームの勝点差は5です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-12-12T10:02:47.137609+00:00",
+            "values": {
+              "competition": "PL",
+              "gap": 5,
+              "rows": {
+                "home": {
+                  "team_id": "382",
+                  "rank": 2,
+                  "points": 27,
+                  "played": 14,
+                  "tied": false
+                },
+                "away": {
+                  "team_id": "363",
+                  "rank": 7,
+                  "points": 22,
+                  "played": 14,
+                  "tied": true
+                }
+              },
+              "league": "プレミアリーグ"
+            }
+          },
+          {
+            "kind": "form",
+            "score": 85,
+            "text": "チェルシーはプレミアリーグの直近5試合で2勝0分3敗です。",
+            "source": "https://api.football-data.org/v4/competitions/PL/matches",
+            "retrieved_at": "2026-12-12T10:01:54.004770+00:00",
+            "values": {
+              "side": "away",
+              "form": [
+                "W",
+                "W",
+                "L",
+                "L",
+                "L"
+              ],
+              "match_ids": [
+                560676,
+                560665,
+                560658,
+                560642,
+                560636
+              ]
+            }
+          },
+          {
+            "kind": "h2h",
+            "score": 80,
+            "text": "前回の対戦は2026年4月12日のチェルシー対マンチェスターCで0対3でした。",
+            "source": "https://api.football-data.org/v4/matches/560689/head2head",
+            "retrieved_at": "2026-12-12T10:02:46.942006+00:00",
+            "values": {
+              "match_id": 538100,
+              "score": {
+                "home": 0,
+                "away": 3
+              }
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月13日2時30分、マンチェスターC対チェルシー。",
+        "standings": {
+          "home": {
+            "team_id": "382",
+            "rank": 2,
+            "points": 27,
+            "played": 14,
+            "tied": false,
+            "as_of": "2026-12-12T09:53:51.895990+00:00",
+            "competition": "PL",
+            "season": null
+          },
+          "away": {
+            "team_id": "363",
+            "rank": 7,
+            "points": 22,
+            "played": 14,
+            "tied": true,
+            "as_of": "2026-12-12T09:53:51.895990+00:00",
+            "competition": "PL",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }
