@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T10:02:44.332880+00:00",
+  "updated_at": "2026-12-12T10:11:40.235693+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -121,7 +121,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
@@ -242,7 +242,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "ger.1:goals": {
       "leader": "Patrik Schick",
@@ -363,7 +363,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
@@ -434,7 +434,7 @@
           "team": "Frosinone",
           "team_jp": "フロジノーネ",
           "value": 8,
-          "matches": 11,
+          "matches": 12,
           "jp": false,
           "rank_size": 2
         },
@@ -484,7 +484,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "fra.1:goals": {
       "leader": "Esteban Lepaul",
@@ -544,7 +544,7 @@
           "team": "AJ Auxerre",
           "team_jp": "オセール",
           "value": 7,
-          "matches": 11,
+          "matches": 12,
           "jp": false,
           "rank_size": 1
         },
@@ -588,7 +588,7 @@
           "team": "Toulouse",
           "team_jp": "トゥールーズ",
           "value": 6,
-          "matches": 11,
+          "matches": 12,
           "jp": false,
           "rank_size": 6
         },
@@ -605,7 +605,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "eng.1:assists": {
       "leader": "Declan Rice",
@@ -726,7 +726,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
@@ -847,7 +847,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "ger.1:assists": {
       "leader": "Harry Kane",
@@ -907,7 +907,7 @@
           "team": "Hamburg SV",
           "team_jp": "ハンブルガーSV",
           "value": 5,
-          "matches": 11,
+          "matches": 12,
           "jp": false,
           "rank_size": 2
         },
@@ -968,7 +968,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "ita.1:assists": {
       "leader": "Mattia Zaccagni",
@@ -1012,6 +1012,17 @@
         },
         {
           "rank": 4,
+          "name": "Farès Ghedjemis",
+          "name_jp": null,
+          "team": "Frosinone",
+          "team_jp": "フロジノーネ",
+          "value": 5,
+          "matches": 13,
+          "jp": false,
+          "rank_size": 5
+        },
+        {
+          "rank": 4,
           "name": "Tijjani Noslin",
           "name_jp": null,
           "team": "Lazio",
@@ -1019,7 +1030,7 @@
           "value": 5,
           "matches": 13,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 4,
@@ -1030,7 +1041,7 @@
           "value": 5,
           "matches": 13,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 4,
@@ -1041,7 +1052,7 @@
           "value": 5,
           "matches": 12,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 4,
@@ -1052,21 +1063,21 @@
           "value": 5,
           "matches": 11,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
-          "rank": 8,
+          "rank": 9,
           "name": "Romano Schmid",
           "name_jp": null,
           "team": "Frosinone",
           "team_jp": "フロジノーネ",
           "value": 4,
-          "matches": 14,
+          "matches": 15,
           "jp": false,
           "rank_size": 7
         },
         {
-          "rank": 8,
+          "rank": 9,
           "name": "Yan Couto",
           "name_jp": null,
           "team": "Como",
@@ -1075,21 +1086,10 @@
           "matches": 13,
           "jp": false,
           "rank_size": 7
-        },
-        {
-          "rank": 8,
-          "name": "Giorgi Kvernadze",
-          "name_jp": null,
-          "team": "Frosinone",
-          "team_jp": "フロジノーネ",
-          "value": 4,
-          "matches": 13,
-          "jp": false,
-          "rank_size": 7
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1116,7 +1116,7 @@
           "team": "Toulouse",
           "team_jp": "トゥールーズ",
           "value": 6,
-          "matches": 13,
+          "matches": 14,
           "jp": false,
           "rank_size": 1
         },
@@ -1210,7 +1210,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-11"
+      "snapshot_date": "2026-12-12"
     }
   }
 }
