@@ -1,80 +1,60 @@
 {
-  "updated_at": "2026-12-11T06:02:13.665943+00:00",
+  "updated_at": "2026-12-12T06:01:41.557368+00:00",
   "sources": [
     {
       "name": "MLB公式",
       "items": 21
-    },
-    {
-      "name": "ESPN",
-      "items": 10
     }
   ],
-  "titles_count": 31,
+  "titles_count": 21,
   "teams": [
     {
-      "team_id": "147",
-      "name": "ヤンキース",
-      "name_en": "New York Yankees",
-      "mentions": 2,
-      "tone": "話題",
-      "gist": "ロッキーズがMessingerを獲得、debut投手死去"
-    },
-    {
-      "team_id": "112",
-      "name": "カブス",
-      "name_en": "Chicago Cubs",
-      "mentions": 2,
-      "tone": "話題",
-      "gist": "Quinlanがフリック賞受賞"
-    },
-    {
-      "team_id": "121",
-      "name": "メッツ",
-      "name_en": "New York Mets",
-      "mentions": 2,
-      "tone": "話題",
-      "gist": "Seaver移籍回顧、WilsonがFishel賞"
-    },
-    {
-      "team_id": "114",
-      "name": "ガーディアンズ",
-      "name_en": "Cleveland Guardians",
+      "team_id": "116",
+      "name": "タイガース",
+      "name_en": "Detroit Tigers",
       "mentions": 1,
       "tone": "話題",
-      "gist": "Knorrをトレードで獲得、3人指名"
+      "gist": "ミゲル・カブレラ獲得トレードの波及効果を検証"
     },
     {
-      "team_id": "133",
-      "name": "アスレチックス",
-      "name_en": "Athletics",
-      "mentions": 1,
-      "tone": "不振",
-      "gist": "Bally'sがアスレチックスを提訴"
-    },
-    {
-      "team_id": "109",
-      "name": "ダイヤモンドバックス",
-      "name_en": "Arizona Diamondbacks",
-      "mentions": 1,
-      "tone": "不振",
-      "gist": "ロックアウトの経済的打撃を警告"
-    },
-    {
-      "team_id": "111",
-      "name": "レッドソックス",
-      "name_en": "Boston Red Sox",
+      "team_id": "134",
+      "name": "パイレーツ",
+      "name_en": "Pittsburgh Pirates",
       "mentions": 1,
       "tone": "話題",
-      "gist": "デビューで快投の投手が81歳で死去"
+      "gist": "デーブ・パーカーがパイレーツ唯一のASG MVP"
     },
     {
-      "team_id": "115",
-      "name": "ロッキーズ",
-      "name_en": "Colorado Rockies",
+      "team_id": "117",
+      "name": "アストロズ",
+      "name_en": "Houston Astros",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ヤンキースからMessingerを指名"
+      "gist": "アストロズが2027年のコーチ陣を確定"
+    },
+    {
+      "team_id": "142",
+      "name": "ツインズ",
+      "name_en": "Minnesota Twins",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ツインズがコーチ陣を追加、マイナー層も強化"
+    },
+    {
+      "team_id": "113",
+      "name": "レッズ",
+      "name_en": "Cincinnati Reds",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "レオ・カルデナス氏が87歳で死去、レッズ殿堂入り"
+    },
+    {
+      "team_id": "139",
+      "name": "レイズ",
+      "name_en": "Tampa Bay Rays",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "レイズが163試合目でPO進出を決めた一戦を回顧"
     }
   ],
   "players": []
