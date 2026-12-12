@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:goal_short:401876373",
+  "domain": "soccer",
+  "kind": "goal_short",
+  "key_parts": {
+    "game_id": "401876373"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "soccer_flash_receipts/401876373",
+      "service": "youtube",
+      "video_id": null,
+      "state": "upload_pending",
+      "scheduled_at": null,
+      "event_day": null,
+      "material_day": null,
+      "edition_day": null,
+      "run_at": "2026-12-12T21:47:14.530206+00:00",
+      "details": {
+        "status": "pending"
+      },
+      "run_id": "49029924067",
+      "attempt": "1",
+      "recorded_at": "2026-12-12T21:47:14.537534+00:00",
+      "fingerprint": "2aa4a11ab83cadef364296bc34ff7ed053d3839ca097a7a923b6f576ad47c5a8",
+      "event_id": "b25dbdcd3127ca2a0e05779ed3f38c1ca25bec4f992067c22bb668177ae4f5a1"
+    }
+  ]
+}
