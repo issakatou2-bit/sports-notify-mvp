@@ -24,5 +24,388 @@
       "reason": "日本人選手を当日の登録名簿で照合できず"
     }
   ],
+  "preview_expectation_results": {},
+  "preview_next_fixtures": [],
+  "preview_followup": {
+    "day": "2026-12-10",
+    "video_id": "ZEEZ7OWgBZw",
+    "games": [
+      {
+        "event_id": "401915496",
+        "forecast": {
+          "game_id": "espn-401915496",
+          "espn_event_id": "401915496",
+          "league": "ヨーロッパリーグ",
+          "competition_code": "EL",
+          "home": "Jagiellonia Białystok",
+          "away": "Crystal Palace FC",
+          "start_utc": "2026-12-11T02:45:00+09:00",
+          "reasons": [
+            {
+              "kind": "european_points",
+              "score": 120,
+              "text": "ヨーロッパリーグではヤギエロニアは勝点4、クリスタルパレスは勝点8で、両チームの勝点差は4です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings",
+              "retrieved_at": "2026-12-10T10:02:30.158641+00:00",
+              "values": {
+                "competition": "EL",
+                "gap": 4,
+                "rows": {
+                  "home": {
+                    "team_id": "11505",
+                    "rank": 30,
+                    "points": 4,
+                    "played": 5,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "384",
+                    "rank": 12,
+                    "points": 8,
+                    "played": 5,
+                    "tied": true
+                  }
+                },
+                "league": "ヨーロッパリーグ"
+              }
+            },
+            {
+              "kind": "european_zone",
+              "score": 110,
+              "text": "クリスタルパレスは今、ヨーロッパリーグでプレーオフに進む9位から24位の範囲にいます。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings",
+              "retrieved_at": "2026-12-10T10:02:30.158641+00:00",
+              "values": {
+                "competition": "EL",
+                "side": "away",
+                "rank": null,
+                "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+              }
+            },
+            {
+              "kind": "season_player",
+              "score": 82,
+              "text": "鎌田大地は今季のプレミアリーグで1得点3アシストです。",
+              "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+              "retrieved_at": "2026-12-10T10:02:11.777353+00:00",
+              "values": {
+                "name": "鎌田大地",
+                "goals": 1,
+                "assists": 3
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月11日2時45分、ヤギエロニア対クリスタルパレス。ヨーロッパリーグではヤギエロニアは勝点4、クリスタルパレスは勝点8で、両チームの勝点差は4よ。クリスタルパレスは今、ヨーロッパリーグでプレーオフに進む9位から24位の範囲にいるわ。",
+          "standings": {
+            "home": {
+              "team_id": "11505",
+              "rank": 30,
+              "points": 4,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-10T09:53:49.185627+00:00",
+              "competition": "EL",
+              "season": null
+            },
+            "away": {
+              "team_id": "384",
+              "rank": 12,
+              "points": 8,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-10T09:53:49.185627+00:00",
+              "competition": "EL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": null
+      },
+      {
+        "event_id": "401915511",
+        "forecast": {
+          "game_id": "espn-401915511",
+          "espn_event_id": "401915511",
+          "league": "ヨーロッパリーグ",
+          "competition_code": "EL",
+          "home": "RSC Anderlecht",
+          "away": "TSG 1899 Hoffenheim",
+          "start_utc": "2026-12-11T02:45:00+09:00",
+          "reasons": [
+            {
+              "kind": "european_points",
+              "score": 120,
+              "text": "ヨーロッパリーグではアンデルレヒトは勝点9、ホッフェンハイムは勝点7で、両チームの勝点差は2です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings",
+              "retrieved_at": "2026-12-10T10:02:30.158641+00:00",
+              "values": {
+                "competition": "EL",
+                "gap": 2,
+                "rows": {
+                  "home": {
+                    "team_id": "441",
+                    "rank": 11,
+                    "points": 9,
+                    "played": 5,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "7911",
+                    "rank": 15,
+                    "points": 7,
+                    "played": 5,
+                    "tied": true
+                  }
+                },
+                "league": "ヨーロッパリーグ"
+              }
+            },
+            {
+              "kind": "european_zone",
+              "score": 110,
+              "text": "ホッフェンハイムは今、ヨーロッパリーグでプレーオフに進む9位から24位の範囲にいます。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings",
+              "retrieved_at": "2026-12-10T10:02:30.158641+00:00",
+              "values": {
+                "competition": "EL",
+                "side": "away",
+                "rank": null,
+                "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+              }
+            },
+            {
+              "kind": "domestic_away",
+              "score": 55,
+              "text": "ホッフェンハイムはブンデスリーガで勝点13です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+              "retrieved_at": "2026-12-10T10:02:29.896691+00:00",
+              "values": {
+                "competition": "BL1",
+                "side": "away",
+                "team_id": "7911",
+                "rank": 15,
+                "points": 13,
+                "played": 12,
+                "tied": true
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月11日2時45分、アンデルレヒト対ホッフェンハイム。",
+          "standings": {
+            "home": {
+              "team_id": "441",
+              "rank": 11,
+              "points": 9,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-10T09:53:49.185627+00:00",
+              "competition": "EL",
+              "season": null
+            },
+            "away": {
+              "team_id": "7911",
+              "rank": 15,
+              "points": 7,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-10T09:53:49.185627+00:00",
+              "competition": "EL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": null
+      },
+      {
+        "event_id": "401915490",
+        "forecast": {
+          "game_id": "espn-401915490",
+          "espn_event_id": "401915490",
+          "league": "ヨーロッパリーグ",
+          "competition_code": "EL",
+          "home": "Real Sociedad de Fútbol",
+          "away": "SC União Torreense",
+          "start_utc": "2026-12-11T05:00:00+09:00",
+          "reasons": [
+            {
+              "kind": "european_points",
+              "score": 120,
+              "text": "ヨーロッパリーグではレアル・ソシエダは勝点5、トレンセは勝点6で、両チームの勝点差は1です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings",
+              "retrieved_at": "2026-12-10T10:02:30.158641+00:00",
+              "values": {
+                "competition": "EL",
+                "gap": 1,
+                "rows": {
+                  "home": {
+                    "team_id": "89",
+                    "rank": 27,
+                    "points": 5,
+                    "played": 5,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "21615",
+                    "rank": 23,
+                    "points": 6,
+                    "played": 5,
+                    "tied": true
+                  }
+                },
+                "league": "ヨーロッパリーグ"
+              }
+            },
+            {
+              "kind": "european_zone",
+              "score": 110,
+              "text": "レアル・ソシエダは今、ヨーロッパリーグでプレーオフ圏の24位より下にいます。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings",
+              "retrieved_at": "2026-12-10T10:02:30.158641+00:00",
+              "values": {
+                "competition": "EL",
+                "side": "home",
+                "rank": null,
+                "rule_source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-17-Match-system-league-phase-Online"
+              }
+            },
+            {
+              "kind": "domestic_home",
+              "score": 55,
+              "text": "レアル・ソシエダはラ・リーガで現在7位、勝点22です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+              "retrieved_at": "2026-12-10T10:02:30.266925+00:00",
+              "values": {
+                "competition": "PD",
+                "side": "home",
+                "team_id": "89",
+                "rank": 7,
+                "points": 22,
+                "played": 16,
+                "tied": false
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月11日5時、レアル・ソシエダ対トレンセ。",
+          "standings": {
+            "home": {
+              "team_id": "89",
+              "rank": 27,
+              "points": 5,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-10T09:53:49.185627+00:00",
+              "competition": "EL",
+              "season": null
+            },
+            "away": {
+              "team_id": "21615",
+              "rank": 23,
+              "points": 6,
+              "played": 5,
+              "tied": true,
+              "as_of": "2026-12-10T09:53:49.185627+00:00",
+              "competition": "EL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": null
+      },
+      {
+        "event_id": "401915733",
+        "forecast": {
+          "game_id": "espn-401915733",
+          "espn_event_id": "401915733",
+          "league": "カンファレンスリーグ",
+          "competition_code": "UECL",
+          "home": "SC Freiburg",
+          "away": "Panathinaikos FC",
+          "start_utc": "2026-12-11T02:45:00+09:00",
+          "reasons": [
+            {
+              "kind": "european_points",
+              "score": 120,
+              "text": "カンファレンスリーグではフライブルクは勝点9、パナシナイコスは勝点9で、両チームの勝点差は0です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa.conf/standings",
+              "retrieved_at": "2026-12-10T10:02:30.866364+00:00",
+              "values": {
+                "competition": "UECL",
+                "gap": 0,
+                "rows": {
+                  "home": {
+                    "team_id": "126",
+                    "rank": 9,
+                    "points": 9,
+                    "played": 4,
+                    "tied": true
+                  },
+                  "away": {
+                    "team_id": "443",
+                    "rank": 5,
+                    "points": 9,
+                    "played": 4,
+                    "tied": true
+                  }
+                },
+                "league": "カンファレンスリーグ"
+              }
+            },
+            {
+              "kind": "domestic_home",
+              "score": 55,
+              "text": "フライブルクはブンデスリーガで現在4位、勝点24です。",
+              "source": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+              "retrieved_at": "2026-12-10T10:02:29.896691+00:00",
+              "values": {
+                "competition": "BL1",
+                "side": "home",
+                "team_id": "126",
+                "rank": 4,
+                "points": 24,
+                "played": 12,
+                "tied": false
+              }
+            }
+          ],
+          "expectation": null,
+          "spoken": "日本時間12月11日2時45分、フライブルク対パナシナイコス。",
+          "standings": {
+            "home": {
+              "team_id": "126",
+              "rank": 9,
+              "points": 9,
+              "played": 4,
+              "tied": true,
+              "as_of": "2026-12-10T09:53:49.185627+00:00",
+              "competition": "UECL",
+              "season": null
+            },
+            "away": {
+              "team_id": "443",
+              "rank": 5,
+              "points": 9,
+              "played": 4,
+              "tied": true,
+              "as_of": "2026-12-10T09:53:49.185627+00:00",
+              "competition": "UECL",
+              "season": null
+            }
+          }
+        },
+        "answer": null,
+        "rank_changes": [],
+        "next_game": null
+      }
+    ]
+  },
   "short_content_version": "1108"
 }
