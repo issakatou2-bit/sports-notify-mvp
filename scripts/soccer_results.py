@@ -19,6 +19,7 @@ ESPN='https://site.api.espn.com/apis/site/v2/sports/soccer'
 SOURCE='ESPN・football-data.org'
 STATUS={'starter':'先発','substitute':'途中出場','none':'出場なし'}
 LIMIT=60.0
+RESULTS_PATH=ROOT/'data/soccer_results.json'
 
 
 def utc(text):
@@ -135,6 +136,30 @@ def in_window(ended,target):
     return start<=ended.astimezone(JST)<end
 
 
+def scorer_corrections():
+    if RESULTS_PATH.exists():
+        return json.loads(RESULTS_PATH.read_text(encoding='utf8')).get('scorer_corrections', {})
+    return {}
+
+
+def correct_scorer(game, correction):
+    for fixed in correction.get('goals', []):
+        for goal in game['goals']:
+            if (goal['side'], goal['minute'], goal['scorer']) != (
+                    fixed['side'], fixed['minute'], fixed['previous_scorer']):
+                continue
+            goal.update(scorer=fixed['scorer'], athlete_id='', own_goal=fixed['own_goal'],
+                        japanese_goal=False, japanese_assists=[])
+    for fixed in correction.get('players', []):
+        for player in game['players']:
+            if player['name_en'] != fixed['name_en']:
+                continue
+            player['goals'] = fixed['goals']
+            withdrawn = {g['minute'] for g in correction['goals']
+                         if g['previous_scorer'] == player['name']}
+            player['plays'] = [p for p in player['plays'] if not (p['goal'] and p['minute'] in withdrawn)]
+
+
 def build(boards,summaries,target_date,football=None,roster=None,preview=None):
     target=date.fromisoformat(str(target_date));football=football or {};games=[];rejected=[];seen=set()
     registry=ROOT/'data/soccer_competitions.json'
@@ -144,6 +169,7 @@ def build(boards,summaries,target_date,football=None,roster=None,preview=None):
         league_names.update({c['code']:c['name'] for c in competitions})
         league_slugs.update({c['code']:c.get('espn',c['code']) for c in competitions})
     roster=ne.JP_PLAYERS_SOCCER if roster is None else roster
+    corrections=scorer_corrections()
     extras={}
     for key,board in boards.items():
         code=key.split('_')[0]
@@ -228,6 +254,8 @@ def build(boards,summaries,target_date,football=None,roster=None,preview=None):
                     game['goals'].append({'minute':minute,'scorer':jp['name'] if jp else athlete.get('displayName') or '得点者不明',
                         'athlete_id':pid,'side':side,'own_goal':own,'japanese_goal':bool(jp and not own),
                         'japanese_assists':assists})
+                if id in corrections:
+                    correct_scorer(game, corrections[id])
                 game['goals_complete']=all(sum(g['side']==s for g in game['goals'])==score[s] for s in score)
                 if game['goals_complete']:
                     for p in game['players']:
@@ -347,7 +375,7 @@ def main():
     ap.add_argument('--scoreboards',type=Path)
     ap.add_argument('--summaries',type=Path)
     ap.add_argument('--football',type=Path)
-    ap.add_argument('--out',type=Path,default=ROOT/'data/soccer_results.json')
+    ap.add_argument('--out',type=Path,default=RESULTS_PATH)
     ap.add_argument('--club-topic-pool', type=Path, help='朝の試合要約からクラブ戦話題の材料を保存')
     args=ap.parse_args()
     args.date=args.date or __import__('soccer_results_clock').target_day(scheduled=args.scheduled).isoformat()
@@ -389,6 +417,10 @@ def main():
         data['short_content_version'] = '1108'
         data['can_make'] = any(positive(player) for player in data['players'])
     validate_data(data)
+    if args.out.resolve() == RESULTS_PATH:
+        corrections = scorer_corrections()
+        if corrections:
+            data['scorer_corrections'] = corrections
     if args.club_topic_pool and target == __import__('soccer_results_clock').target_day(scheduled=True):
         # クラブ戦の話題の材料づくりが失敗しても、朝の結果の回は止めない。
         try:
