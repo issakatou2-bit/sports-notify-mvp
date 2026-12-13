@@ -170,12 +170,16 @@ def market_ending(data):
 REACTIONS = ('はあ？ヤバすぎなのだ！', 'ちょ、ちょっと待つのだ！', 'え、そこまでなのだ！？')
 
 
-def liven(segments, key, *, limit=45):
+def liven(segments, key, *, limit=45, words=None):
     """要の数字（meta の big）を答えた直後のずんだもんの台詞の頭に、反応を1つ足す。
-    尺の見積もり（1字 1/7.5秒＋1台詞 0.4秒、締め2秒）が上限の3秒手前を越えるなら足さない。"""
+    尺の見積もり（1字 1/7.5秒＋1台詞 0.4秒、締め2秒）が上限の3秒手前を越えるなら足さない。
+    words は材料が選ぶ反応（例：連続ゴールが止まった回に「ヤバすぎ」は合わない、12/14）。空なら足さない。"""
     if any(s.get('meta', {}).get('reaction_word') for s in segments):
         return segments
-    word = pick(key, *REACTIONS)
+    choices = REACTIONS if words is None else tuple(words)
+    if not choices:
+        return segments
+    word = pick(key, *choices)
     seconds = sum(len(s['text']) / 7.5 + .4 for s in segments if s.get('kind') != 'outro') + 2
     if seconds + len(word) / 7.5 > limit - 3:
         return segments

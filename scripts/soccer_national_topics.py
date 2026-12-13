@@ -534,7 +534,7 @@ def tone_gate(doc):
     return doc
 
 
-def dialogue_segments(topic, panels, hook, *, ending=None, limit=None):
+def dialogue_segments(topic, panels, hook, *, ending=None, limit=None, reactions=None):
     segments=[]
     for i,(question,answer,head,rows,*extra) in enumerate(panels):
         meta=dict(duo=True,topic=topic,panel=i,head=head,rows=rows,**(extra[0] if extra else {}))
@@ -546,7 +546,7 @@ def dialogue_segments(topic, panels, hook, *, ending=None, limit=None):
     if ending:
         segments = topic_dialogue.ending_segments(segments, ending)
     # ノリの一言は尺に余裕がある時だけ（話題は45秒、MLB は描画の上限60秒。見積もりに締め2秒と3秒の余裕）。
-    segments = topic_dialogue.liven(segments, topic, limit=limit or LIMIT)
+    segments = topic_dialogue.liven(segments, topic, limit=limit or LIMIT, words=reactions)
     if ending:
         topic_dialogue.require(segments)
     return segments
@@ -676,7 +676,7 @@ def analysis_narration(topic):
         segments=dialogue_segments(topic, panels, hook,
                                    ending=topic_dialogue.material_ending(data, kind='analysis',
                                                                          subject=hook['score']),
-                                   limit=MLB_DRAW_LIMIT),
+                                   limit=MLB_DRAW_LIMIT, reactions=data.get('reactions')),
         analysis_material=data, duration_budget=dict(limit=MLB_LIMIT, grace=0),
         sanity_materials=[dict(source='欧州サッカーの分析材料（確認済み）', sport='soccer', facts=data)])))
 
