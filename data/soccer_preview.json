@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:08:27.515269+00:00",
+  "generated_at": "2026-12-13T13:04:39.626448+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -14,7 +14,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2026-12-13T06:06:10.593524+00:00",
+          "retrieved_at": "2026-12-13T13:02:22.014815+00:00",
           "payload": {
             "matches": [
               {
@@ -9526,7 +9526,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2026-12-13T06:06:11.139263+00:00",
+          "retrieved_at": "2026-12-13T13:02:22.551300+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -10791,7 +10791,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2026-12-13T06:06:12.821384+00:00",
+          "retrieved_at": "2026-12-13T13:02:24.743596+00:00",
           "payload": {
             "matches": [
               {
@@ -21042,7 +21042,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2026-12-13T06:06:13.329299+00:00",
+          "retrieved_at": "2026-12-13T13:02:25.253483+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -21120,12 +21120,12 @@
                       "tla": "ATL",
                       "crest": "https://crests.football-data.org/78.png"
                     },
-                    "playedGames": 16,
+                    "playedGames": 17,
                     "form": null,
                     "won": 11,
-                    "draw": 1,
+                    "draw": 2,
                     "lost": 4,
-                    "points": 34,
+                    "points": 35,
                     "goalsFor": 35,
                     "goalsAgainst": 20,
                     "goalDifference": 15
@@ -21348,12 +21348,12 @@
                       "tla": "VAL",
                       "crest": "https://crests.football-data.org/95.png"
                     },
-                    "playedGames": 15,
+                    "playedGames": 16,
                     "form": null,
                     "won": 4,
-                    "draw": 4,
+                    "draw": 5,
                     "lost": 7,
-                    "points": 16,
+                    "points": 17,
                     "goalsFor": 13,
                     "goalsAgainst": 21,
                     "goalDifference": -8
@@ -21809,11 +21809,11 @@
         {
           "position": 3,
           "team": "Club Atlético de Madrid",
-          "played": 16,
+          "played": 17,
           "won": 11,
-          "draw": 1,
+          "draw": 2,
           "lost": 4,
-          "points": 34,
+          "points": 35,
           "gf": 35,
           "ga": 20
         },
@@ -21941,11 +21941,11 @@
         {
           "position": 15,
           "team": "Valencia CF",
-          "played": 15,
+          "played": 16,
           "won": 4,
-          "draw": 4,
+          "draw": 5,
           "lost": 7,
-          "points": 16,
+          "points": 17,
           "gf": 13,
           "ga": 21
         },
@@ -22308,7 +22308,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2026-12-13T06:06:17.070652+00:00",
+          "retrieved_at": "2026-12-13T13:02:28.936054+00:00",
           "payload": {
             "matches": [
               {
@@ -31813,7 +31813,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2026-12-13T06:07:18.059068+00:00",
+          "retrieved_at": "2026-12-13T13:03:29.916107+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -31853,14 +31853,14 @@
                       "tla": "LAZ",
                       "crest": "https://crests.football-data.org/110.png"
                     },
-                    "playedGames": 14,
+                    "playedGames": 15,
                     "form": null,
                     "won": 11,
-                    "draw": 3,
+                    "draw": 4,
                     "lost": 0,
-                    "points": 36,
-                    "goalsFor": 32,
-                    "goalsAgainst": 12,
+                    "points": 37,
+                    "goalsFor": 33,
+                    "goalsAgainst": 13,
                     "goalDifference": 20
                   },
                   {
@@ -31872,14 +31872,14 @@
                       "tla": "ROM",
                       "crest": "https://crests.football-data.org/100.png"
                     },
-                    "playedGames": 14,
+                    "playedGames": 15,
                     "form": null,
                     "won": 10,
-                    "draw": 3,
+                    "draw": 4,
                     "lost": 1,
-                    "points": 33,
-                    "goalsFor": 40,
-                    "goalsAgainst": 12,
+                    "points": 34,
+                    "goalsFor": 41,
+                    "goalsAgainst": 13,
                     "goalDifference": 28
                   },
                   {
@@ -32558,24 +32558,24 @@
         {
           "position": 1,
           "team": "SS Lazio",
-          "played": 14,
+          "played": 15,
           "won": 11,
-          "draw": 3,
+          "draw": 4,
           "lost": 0,
-          "points": 36,
-          "gf": 32,
-          "ga": 12
+          "points": 37,
+          "gf": 33,
+          "ga": 13
         },
         {
           "position": 2,
           "team": "AS Roma",
-          "played": 14,
+          "played": 15,
           "won": 10,
-          "draw": 3,
+          "draw": 4,
           "lost": 1,
-          "points": 33,
-          "gf": 40,
-          "ga": 12
+          "points": 34,
+          "gf": 41,
+          "ga": 13
         },
         {
           "position": 3,
@@ -33075,7 +33075,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2026-12-13T06:07:19.763859+00:00",
+          "retrieved_at": "2026-12-13T13:03:31.660894+00:00",
           "payload": {
             "matches": [
               {
@@ -40619,7 +40619,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2026-12-13T06:07:20.278289+00:00",
+          "retrieved_at": "2026-12-13T13:03:32.108018+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -41772,7 +41772,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2026-12-13T06:07:21.832542+00:00",
+          "retrieved_at": "2026-12-13T13:03:33.869549+00:00",
           "payload": {
             "matches": [
               {
@@ -49898,7 +49898,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2026-12-13T06:07:23.452633+00:00",
+          "retrieved_at": "2026-12-13T13:03:35.394671+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -51050,7 +51050,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2026-12-13T06:08:26.448049+00:00",
+          "retrieved_at": "2026-12-13T13:04:38.573084+00:00",
           "payload": {
             "matches": [
               {
@@ -58186,7 +58186,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2026-12-13T06:08:26.946228+00:00",
+          "retrieved_at": "2026-12-13T13:04:39.104260+00:00",
           "payload": {
             "filters": {
               "season": "2026"
