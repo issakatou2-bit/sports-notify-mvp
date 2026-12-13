@@ -1,36 +1,32 @@
 {
-  "updated_at": "2026-12-12T06:01:41.557368+00:00",
+  "updated_at": "2026-12-13T06:02:06.842366+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 21
+      "items": 20
+    },
+    {
+      "name": "ESPN",
+      "items": 3
     }
   ],
-  "titles_count": 21,
+  "titles_count": 23,
   "teams": [
+    {
+      "team_id": "143",
+      "name": "フィリーズ",
+      "name_en": "Philadelphia Phillies",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "フィリーズの投球が唯一無二の内容"
+    },
     {
       "team_id": "116",
       "name": "タイガース",
       "name_en": "Detroit Tigers",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ミゲル・カブレラ獲得トレードの波及効果を検証"
-    },
-    {
-      "team_id": "134",
-      "name": "パイレーツ",
-      "name_en": "Pittsburgh Pirates",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "デーブ・パーカーがパイレーツ唯一のASG MVP"
-    },
-    {
-      "team_id": "117",
-      "name": "アストロズ",
-      "name_en": "Houston Astros",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "アストロズが2027年のコーチ陣を確定"
+      "gist": "ミゲル獲得の大型トレードの影響"
     },
     {
       "team_id": "142",
@@ -38,7 +34,7 @@
       "name_en": "Minnesota Twins",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ツインズがコーチ陣を追加、マイナー層も強化"
+      "gist": "ツインズがコーチ陣とマイナー層を補強"
     },
     {
       "team_id": "113",
@@ -46,7 +42,7 @@
       "name_en": "Cincinnati Reds",
       "mentions": 1,
       "tone": "話題",
-      "gist": "レオ・カルデナス氏が87歳で死去、レッズ殿堂入り"
+      "gist": "レッズ殿堂入りのカルデナス氏が87歳で死去"
     },
     {
       "team_id": "139",
@@ -54,7 +50,7 @@
       "name_en": "Tampa Bay Rays",
       "mentions": 1,
       "tone": "話題",
-      "gist": "レイズが163試合目でPO進出を決めた一戦を回顧"
+      "gist": "レイズが163試合目でPO進出を懸けた一戦"
     }
   ],
   "players": []
