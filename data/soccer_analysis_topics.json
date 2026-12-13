@@ -396,6 +396,152 @@
         "最後まで目が離せない試合だったのだ！",
         "そうね。ベティスは敵地で大きな勝点3よ。"
       ]
+    },
+    "ueda-streak-2026": {
+      "checked_on": "2026-12-13",
+      "title": "上田綺世 公式戦4試合連続ゴール 12月13日のロリアン戦で5試合連続なるか",
+      "league": "リーグ・アン",
+      "team": "Lille",
+      "sub": "上田綺世を追う",
+      "readings": {
+        "上田綺世": "ウエダアヤセ",
+        "上田": "ウエダ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/上田綺世",
+        "https://www.espn.com/soccer/player/_/id/274277/ayase-ueda"
+      ],
+      "hook": {
+        "score": "上田綺世",
+        "result": "4試合連続ゴール",
+        "subject": "リールの公式戦で",
+        "big": "4",
+        "unit": "試合連続",
+        "note": "次は12月13日 ロリアン戦"
+      },
+      "opening": "上田綺世が、また点を取ったのだ！",
+      "items": [
+        {
+          "ask": "どれくらい続いているのだ？",
+          "text": "リールの公式戦で、4試合連続ゴールよ。リーグ戦で2つ、チャンピオンズリーグで2つ決めているわ。",
+          "head": "4試合連続ゴール",
+          "rows": [
+            [
+              "11月25日 CL",
+              "バイエルンに2対1で勝ち"
+            ],
+            [
+              "11月28日 リーグ戦",
+              "ルマンに1対2で負け"
+            ],
+            [
+              "12月5日 リーグ戦",
+              "オセールと1対1"
+            ],
+            [
+              "12月9日 CL",
+              "シュツットガルトに1対0で勝ち"
+            ]
+          ],
+          "big": {
+            "label": "連続ゴール",
+            "value": "4",
+            "unit": "試合連続"
+          },
+          "source_names": "ESPN・リール公式",
+          "sources": [
+            "https://www.espn.com/soccer/player/gamelog/_/id/274277/ayase-ueda",
+            "https://www.losc.fr/calendrier/equipe-pro/76",
+            "https://www.losc.fr/actualites/2026-12-09/stuttgart-losc-le-compte-rendu"
+          ]
+        },
+        {
+          "ask": "強い相手からも決めたのだ？",
+          "text": "バイエルン戦は0対1から同点にするゴールで、そのあと逆転勝ちよ。シュツットガルト戦は上田のゴールだけで1対0、決勝点になったわ。",
+          "head": "チャンピオンズリーグの2点",
+          "rows": [
+            [
+              "バイエルン戦",
+              "0対1から同点 → 2対1で逆転勝ち"
+            ],
+            [
+              "シュツットガルト戦",
+              "上田の1点で1対0の勝ち"
+            ]
+          ],
+          "big": {
+            "label": "シュツットガルト戦",
+            "value": "1",
+            "unit": "対0"
+          },
+          "source_names": "ESPN・リール公式",
+          "sources": [
+            "https://www.espn.com/soccer/match/_/gameId/401915377",
+            "https://www.espn.com/soccer/match/_/gameId/401915365",
+            "https://www.losc.fr/match/2026-2027/uefa-champions-league/lille-vs-bayern-munchen",
+            "https://www.losc.fr/actualites/2026-12-09/stuttgart-losc-le-compte-rendu"
+          ]
+        },
+        {
+          "ask": "今季は、ぜんぶで何点なのだ？",
+          "text": "リールでは、リーグ戦4点とチャンピオンズリーグ3点で、合わせて7点よ。",
+          "head": "今季のリールでの得点",
+          "rows": [
+            [
+              "リーグ・アン",
+              "4点"
+            ],
+            [
+              "チャンピオンズリーグ",
+              "3点"
+            ]
+          ],
+          "big": {
+            "label": "リールでの得点",
+            "value": "7",
+            "unit": "点"
+          },
+          "source_names": "ESPN・リール公式",
+          "sources": [
+            "https://www.espn.com/soccer/player/stats/_/id/274277/ayase-ueda",
+            "https://www.losc.fr/calendrier/equipe-pro/76"
+          ]
+        },
+        {
+          "ask": "次の試合は、いつなのだ？",
+          "text": "日本時間の12月13日の夜11時から、アウェーでロリアンと戦うわ。リールは6位、ロリアンは11位よ。",
+          "head": "次の試合",
+          "rows": [
+            [
+              "12月13日 23時",
+              "ロリアン戦（アウェー）"
+            ],
+            [
+              "リール",
+              "6位 勝点22"
+            ],
+            [
+              "ロリアン",
+              "11位 勝点19"
+            ]
+          ],
+          "big": {
+            "label": "リールの順位",
+            "value": "6",
+            "unit": "位"
+          },
+          "source_names": "ESPN・リール公式",
+          "sources": [
+            "https://www.espn.com/soccer/standings/_/league/fra.1",
+            "https://www.losc.fr/classement",
+            "https://www.losc.fr/calendrier/equipe-pro/76"
+          ]
+        }
+      ],
+      "ending": [
+        "連続ゴールがまだ続くか、楽しみなのだ！",
+        "そうね。ロリアン戦で決めれば、5試合連続になるわ。"
+      ]
     }
   }
 }
