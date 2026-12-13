@@ -537,6 +537,119 @@
         "連続ゴールがまだ続くか、楽しみなのだ！",
         "そうね。ロリアン戦で決めれば、5試合連続になるわ。"
       ]
+    },
+    "ueda-streak-end-2026": {
+      "checked_on": "2026-12-14",
+      "title": "上田綺世 連続ゴールは4試合で止まる リールはロリアンに0対2で敗れ7位",
+      "league": "リーグ・アン",
+      "team": "Lille",
+      "sub": "上田綺世を追う",
+      "readings": {
+        "上田綺世": "ウエダアヤセ",
+        "上田": "ウエダ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/上田綺世",
+        "https://www.espn.com/soccer/player/_/id/274277/ayase-ueda"
+      ],
+      "hook": {
+        "score": "上田綺世",
+        "result": "連続ゴールが止まる",
+        "subject": "公式戦の連続ゴール",
+        "big": "4",
+        "unit": "試合で止まる",
+        "note": "ロリアンに0対2で敗戦"
+      },
+      "opening": "上田綺世の連続ゴール、止まってしまったのだ！",
+      "items": [
+        {
+          "ask": "ロリアン戦はどうだったのだ？",
+          "text": "リールは0対2で負けたわ。上田は先発したけど点は取れず、後半の途中で交代したの。連続ゴールは4試合で止まったわ。",
+          "head": "ロリアン戦",
+          "rows": [
+            [
+              "結果",
+              "ロリアン 2対0 リール"
+            ],
+            [
+              "上田",
+              "先発・得点なし・後半に交代"
+            ],
+            [
+              "失点",
+              "終盤に2点"
+            ]
+          ],
+          "big": {
+            "label": "連続ゴール",
+            "value": "4",
+            "unit": "試合"
+          },
+          "source_names": "ESPN・リール公式",
+          "sources": [
+            "https://www.espn.com/soccer/match/_/gameId/401876372",
+            "https://www.losc.fr/match/2026-2027/ligue-1/lorient-vs-lille"
+          ]
+        },
+        {
+          "ask": "今季の得点は、そのままなのだ？",
+          "text": "リールでの得点は7点のままよ。リーグ戦4点とチャンピオンズリーグ3点ね。",
+          "head": "今季のリールでの得点",
+          "rows": [
+            [
+              "リーグ・アン",
+              "4点"
+            ],
+            [
+              "チャンピオンズリーグ",
+              "3点"
+            ]
+          ],
+          "big": {
+            "label": "リールでの得点",
+            "value": "7",
+            "unit": "点"
+          },
+          "source_names": "ESPN・リール公式",
+          "sources": [
+            "https://www.espn.com/soccer/player/stats/_/id/274277/ayase-ueda",
+            "https://www.losc.fr/calendrier/equipe-pro/76"
+          ]
+        },
+        {
+          "ask": "次の試合は、いつなのだ？",
+          "text": "リーグ戦は少しお休みよ。次は日本時間の1月4日の夜中1時15分から、ホームでストラスブール戦。リールは今、7位よ。",
+          "head": "次の試合",
+          "rows": [
+            [
+              "1月4日 1時15分",
+              "ストラスブール戦（ホーム）"
+            ],
+            [
+              "リール",
+              "7位 勝点22"
+            ]
+          ],
+          "big": {
+            "label": "リールの順位",
+            "value": "7",
+            "unit": "位"
+          },
+          "source_names": "ESPN・リール公式",
+          "sources": [
+            "https://www.espn.com/soccer/standings/_/league/fra.1",
+            "https://www.losc.fr/classement",
+            "https://www.losc.fr/calendrier/equipe-pro/76"
+          ]
+        }
+      ],
+      "ending": [
+        "また連続ゴールを見たいのだ！",
+        "そうね。年明けのストラスブール戦も追いかけるわ。"
+      ],
+      "reactions": [
+        "そっか、残念なのだ…"
+      ]
     }
   }
 }

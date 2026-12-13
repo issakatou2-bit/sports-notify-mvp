@@ -101,3 +101,7 @@ class Liven(unittest.TestCase):
         self.assertFalse(td.NUMBER.search(words[0]))
         self.assertEqual(td.liven(lively, 'k'), lively)
         self.assertFalse(any(s['meta'].get('reaction_word') for s in td.liven(segs(), 'k', limit=8)))
+        # 12/14 材料が選ぶ反応：悪い知らせに「ヤバすぎ」は合わない。空なら足さない。
+        sad = td.liven(segs(), 'k', words=['そっか、残念なのだ…'])
+        self.assertTrue(sad[2]['text'].startswith('そっか、残念なのだ…'))
+        self.assertFalse(any(s['meta'].get('reaction_word') for s in td.liven(segs(), 'k', words=[])))
