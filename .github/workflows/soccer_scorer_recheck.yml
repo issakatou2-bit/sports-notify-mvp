@@ -1,0 +1,61 @@
+name: Soccer scorer recheck
+
+on:
+  schedule:
+    - cron: '30 23 * * *' # 08:30 JST
+    - cron: '0 11 * * *'  # 20:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: soccer-scorer-recheck
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare published counts with ESPN
+        id: recheck
+        run: |
+          rc=0
+          python scripts/soccer_scorer_recheck.py --json > scorer-recheck.json || rc=$?
+          if [ "$rc" -gt 1 ]; then exit "$rc"; fi
+          jq -e '.mismatches | type == "array"' scorer-recheck.json > /dev/null
+          jq -r '.omissions[]' scorer-recheck.json
+          count=$(jq '.mismatches | length' scorer-recheck.json)
+          if [ "$rc" -eq 1 ] && [ "$count" -eq 0 ]; then exit 1; fi
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - name: Save comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: soccer-scorer-recheck
+          path: scorer-recheck.json
+      - name: File one issue per video
+        if: steps.recheck.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" \
+            --jq '.[] | select(has("pull_request") | not) | .title' > existing-issues.txt
+          jq -c '.mismatches | group_by(.video_id)[]' scorer-recheck.json > mismatched-videos.jsonl
+          while IFS= read -r rows; do
+            video_id=$(jq -r '.[0].video_id' <<< "$rows")
+            title="得点者の訂正の疑い $video_id"
+            if grep -Fxq -- "$title" existing-issues.txt; then continue; fi
+            python -c 'import json, sys; from soccer_scorer_recheck import format_mismatch; print((chr(10)*2).join(format_mismatch(row) for row in json.load(sys.stdin)))' <<< "$rows" > issue-body.txt
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file issue-body.txt
+          done < mismatched-videos.jsonl

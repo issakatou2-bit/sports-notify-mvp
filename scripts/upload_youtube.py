@@ -867,7 +867,8 @@ def record_video(kind: str, date_key: str, video_id: str,
                  title: str, path: str = VIDEOS_PATH,
                  publish_at: str | None = None, preview_binding: dict | None = None,
                  host_tracking: dict | None = None, privacy: str | None = None,
-                 experiment: dict | None = None, source_topics: list | None = None) -> None:
+                 experiment: dict | None = None, source_topics: list | None = None,
+                 soccer_scorer_snapshot: list | None = None) -> None:
     """
     その日の動画のIDを残す。
 
@@ -898,6 +899,8 @@ def record_video(kind: str, date_key: str, video_id: str,
         entry['preview_binding']=preview_binding
     if source_topics is not None:
         entry['source_topics'] = source_topics
+    if soccer_scorer_snapshot is not None:
+        entry['soccer_scorer_snapshot'] = soccer_scorer_snapshot
     if experiment:
         entry.update(experiment)
     if host_tracking:
@@ -2457,6 +2460,11 @@ def main():
         print("[info] YouTube認証情報が未設定のため、アップロードをスキップします")
         return
 
+    from soccer_scorer_recheck import KINDS as scorer_kinds, snapshot as scorer_snapshot
+    scorer_fields = {}
+    if rec_kind in scorer_kinds and rec_kind != 'soccer_week':
+        scorer_fields['soccer_scorer_snapshot'] = scorer_snapshot(rec_kind, _json_or_empty(args.games))
+
     # scopes は渡さない。
     #
     # 渡すと更新要求に scope が乗り、付与済みと一致しない場合に
@@ -2715,7 +2723,7 @@ def main():
             record_video(rec_kind, key, vid, body["snippet"]["title"],
                          publish_at=publish_at,preview_binding=preview_binding,
                          host_tracking=__import__('host_split').publication(args.video, args.narration), privacy=args.privacy,
-                         experiment=experiment, source_topics=source_topics)
+                         experiment=experiment, source_topics=source_topics, **scorer_fields)
             if args.kind == 'soccer_club_topic':
                 __import__('soccer_club_topics').record_published(
                     _json_or_empty(args.narration), vid, args.publish_at)

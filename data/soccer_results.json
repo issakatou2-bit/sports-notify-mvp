@@ -407,5 +407,25 @@
       }
     ]
   },
-  "short_content_version": "1108"
+  "short_content_version": "1108",
+  "scorer_corrections": {
+    "401915490": {
+      "source": "https://www.uefa.com/newsfiles/uefacup/2027/2050152_FR.pdf#page=1",
+      "goals": [
+        {
+          "minute": "73",
+          "side": "home",
+          "previous_scorer": "久保建英",
+          "scorer": "Lucas Paes",
+          "own_goal": true
+        }
+      ],
+      "players": [
+        {
+          "name_en": "Takefusa Kubo",
+          "goals": 1
+        }
+      ]
+    }
+  }
 }

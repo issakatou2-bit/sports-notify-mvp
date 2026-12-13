@@ -278,6 +278,8 @@ def publish(data, out, ledger, *, goal_short=False):
     if ident in ledger or not publications.eligible(data, publications.load(refresh=True), goal_short=goal_short): return
     import host_split
     kind = 'soccer_goal_short' if goal_short else 'soccer_now'
+    from soccer_scorer_recheck import snapshot
+    scorer_snapshot = snapshot(kind, data)
     import sanity
     # 完成原稿を同じCLIで点検し、失敗した回は投稿要求・pending記録より前で止める。
     subprocess.run(sanity.command(kind, Path(out)/'narration.json',
@@ -314,7 +316,7 @@ def publish(data, out, ledger, *, goal_short=False):
     if tracking:
         from upload_youtube import record_video
         record_video(kind, host_split.today()+':'+str(ident), response['id'], meta['title'],
-                     host_tracking=tracking)
+                     host_tracking=tracking, soccer_scorer_snapshot=scorer_snapshot)
     ledger[ident].update(status='uploaded',video_id=response['id'], **quality_fields); checkpoint()
 
 

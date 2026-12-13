@@ -25184,7 +25184,22 @@
       "duration_seconds": 29.07,
       "short_information_count": 9,
       "short_content_policy": "short-content-20261027-v1",
-      "privacy": "public"
+      "privacy": "public",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401915490",
+          "league": "EL",
+          "match": "レアル・ソシエダ 3-2 トレンセ",
+          "players": [
+            {
+              "name": "久保建英",
+              "name_en": "Takefusa Kubo",
+              "goals": 2,
+              "assists": 1
+            }
+          ]
+        }
+      ]
     },
     "2026-12-13:401876373": {
       "video_id": "B3OPjcxZMWc",

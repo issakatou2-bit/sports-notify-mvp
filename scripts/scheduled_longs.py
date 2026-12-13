@@ -13,6 +13,7 @@ import metan_tone
 import phase2_shorts
 import soccer_national as national
 import soccer_national_topics as short
+from soccer_results import correct_scorer
 import soccer_weekly_long as weekly
 import topic_dialogue
 import video_visibility
@@ -48,9 +49,14 @@ def saved_matches():
     """朝の結果の保存版を読む。上書き前の結果も履歴で取得する。"""
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT, encoding='utf-8')
-    yield from load(ROOT / MATCH_FILE).get('games', [])
+    current = load(ROOT / MATCH_FILE)
+    corrections = current.get('scorer_corrections', {})
+    yield from current.get('games', [])
     for sha in git('log', '-16', '--format=%H', '--', MATCH_FILE).splitlines():
-        yield from json.loads(git('show', sha + ':' + MATCH_FILE)).get('games', [])
+        for game in json.loads(git('show', sha + ':' + MATCH_FILE)).get('games', []):
+            if game['id'] in corrections:
+                correct_scorer(game, corrections[game['id']])
+            yield game
 
 
 def cup_material(day, games):
