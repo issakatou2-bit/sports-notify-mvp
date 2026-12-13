@@ -163,6 +163,8 @@ EXPRESSIONS = {
     "困り": ("困り", "開", "閉", "考え", "考え"),
 }
 DEFAULT_EXPR = "基本"
+# ずんだもんの驚きは両手を口元へ。ばんざいは腕と顔の前後関係に違和感がある（12/11 本人）。
+SURPRISE_ARMS = {"ずんだもん": ("差分_右腕_口元", "差分_左腕_口元")}
 
 # 台詞から表情を決める言葉。
 #
@@ -250,7 +252,8 @@ def _face(who: str, portrait_dir: str, expr: str, blink: bool, mouth: int,
     if ck in _FACE_CACHE:
         return _FACE_CACHE[ck]
     # 部品の読み込みは共通のもの。短編も同じところを使う。
-    parts = video_common._parts(who, portrait_dir)
+    arms = SURPRISE_ARMS.get(who, ()) if expr == "驚き" else ()
+    parts = video_common._parts(who, portrait_dir, arms)
     if not parts:
         _FACE_CACHE[ck] = None
         return None
@@ -260,6 +263,8 @@ def _face(who: str, portrait_dir: str, expr: str, blink: bool, mouth: int,
     else:
         br, ey, mo, ra, la = (EXPRESSIONS.get(expr)
                               or EXPRESSIONS[DEFAULT_EXPR])
+        if arms:
+            ra, la = arms
         if blink:
             ey = "閉"
         # 喋っているあいだだけ口が動く。表情の口は、閉じている
@@ -273,7 +278,8 @@ def _face(who: str, portrait_dir: str, expr: str, blink: bool, mouth: int,
         # 配布元の重ね順に合わせる)
         for g, tag in (("右腕", ra), ("左腕", la),
                        ("眉", br), ("目", ey), ("口", mo)):
-            part = (parts.get(g) or {}).get(tag)
+            group = "差分" if tag.startswith("差分_") else g
+            part = (parts.get(group) or {}).get(tag)
             if part is not None:
                 art = Image.alpha_composite(art, part)
 
