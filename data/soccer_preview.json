@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:08:23.546467+00:00",
+  "generated_at": "2026-12-14T13:04:46.369347+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -14,7 +14,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2026-12-14T06:06:07.453229+00:00",
+          "retrieved_at": "2026-12-14T13:02:29.048612+00:00",
           "payload": {
             "matches": [
               {
@@ -9856,7 +9856,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2026-12-14T06:06:08.194076+00:00",
+          "retrieved_at": "2026-12-14T13:02:29.531709+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -11121,7 +11121,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2026-12-14T06:06:09.646235+00:00",
+          "retrieved_at": "2026-12-14T13:02:31.486941+00:00",
           "payload": {
             "matches": [
               {
@@ -21636,7 +21636,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2026-12-14T06:06:10.091322+00:00",
+          "retrieved_at": "2026-12-14T13:02:31.908350+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -22902,7 +22902,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2026-12-14T06:06:13.809855+00:00",
+          "retrieved_at": "2026-12-14T13:02:35.832031+00:00",
           "payload": {
             "matches": [
               {
@@ -32671,7 +32671,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2026-12-14T06:07:15.045005+00:00",
+          "retrieved_at": "2026-12-14T13:03:36.802749+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -33933,7 +33933,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2026-12-14T06:07:16.835647+00:00",
+          "retrieved_at": "2026-12-14T13:03:38.422132+00:00",
           "payload": {
             "matches": [
               {
@@ -41675,7 +41675,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2026-12-14T06:07:17.288502+00:00",
+          "retrieved_at": "2026-12-14T13:03:39.034792+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -42828,7 +42828,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2026-12-14T06:07:18.712617+00:00",
+          "retrieved_at": "2026-12-14T13:03:40.644931+00:00",
           "payload": {
             "matches": [
               {
@@ -51152,7 +51152,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2026-12-14T06:07:20.086460+00:00",
+          "retrieved_at": "2026-12-14T13:03:42.057296+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -52304,7 +52304,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2026-12-14T06:08:22.694082+00:00",
+          "retrieved_at": "2026-12-14T13:04:45.439961+00:00",
           "payload": {
             "matches": [
               {
@@ -59440,7 +59440,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2026-12-14T06:08:23.125058+00:00",
+          "retrieved_at": "2026-12-14T13:04:45.922693+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -60123,7 +60123,7 @@
                       "id": 10233,
                       "name": "Sabah FK",
                       "shortName": "Sabah FK",
-                      "tla": null,
+                      "tla": "SAB",
                       "crest": "https://crests.football-data.org/10233.png"
                     },
                     "playedGames": 6,
