@@ -24760,6 +24760,195 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-13": {
+      "video_id": "x82T2PtH4_c",
+      "url": "https://youtu.be/x82T2PtH4_c",
+      "title": "鈴木唯人がゴール｜マインツ対フライブルク 1-4 #Shorts",
+      "published_at": "2026-12-14T10:04:42.021721+00:00",
+      "publish_at": "2026-12-14T10:19:00Z",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401879208",
+          "league": "PL",
+          "match": "コベントリー 0-6 アストンヴィラ",
+          "players": [
+            {
+              "athlete_id": "302002",
+              "name": "坂元達裕",
+              "name_en": "Tatsuhiro Sakamoto",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "265958",
+              "name": "鈴木彩艶",
+              "name_en": "Zion Suzuki",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401879207",
+          "league": "PL",
+          "match": "クリスタル・パレス 2-1 マンチェスター・ユナイテッド",
+          "players": [
+            {
+              "athlete_id": "219362",
+              "name": "鎌田大地",
+              "name_en": "Daichi Kamada",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401882768",
+          "league": "PD",
+          "match": "レアル・ソシエダ 2-0 ヘタフェ",
+          "players": [
+            {
+              "athlete_id": "256587",
+              "name": "久保建英",
+              "name_en": "Takefusa Kubo",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401884706",
+          "league": "BL1",
+          "match": "マインツ 1-4 フライブルク",
+          "players": [
+            {
+              "athlete_id": "357030",
+              "name": "佐野海舟",
+              "name_en": "Kaishu Sano",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "303031",
+              "name": "鈴木唯人",
+              "name_en": "Yuito Suzuki",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "athlete_id": "346208",
+              "name": "後藤啓介",
+              "name_en": "Keisuke Goto",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "347980",
+              "name": "山本理仁",
+              "name_en": "Rihito Yamamoto",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401884707",
+          "league": "BL1",
+          "match": "ホッフェンハイム 3-1 バイエルン",
+          "players": [
+            {
+              "athlete_id": "238025",
+              "name": "町田浩樹",
+              "name_en": "Koki Machida",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "97111",
+              "name": "伊藤洋輝",
+              "name_en": "Hiroki Ito",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401876372",
+          "league": "FL1",
+          "match": "ロリアン 2-0 リール",
+          "players": [
+            {
+              "athlete_id": "274277",
+              "name": "上田綺世",
+              "name_en": "Ayase Ueda",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401876369",
+          "league": "FL1",
+          "match": "レンヌ 4-2 モナコ",
+          "players": [
+            {
+              "athlete_id": "159348",
+              "name": "南野拓実",
+              "name_en": "Takumi Minamino",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        }
+      ],
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-14",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-15",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月15日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/15 19:30の欧州サッカー"
+      },
+      "event_ids": [
+        "401879208",
+        "401879207",
+        "401882768",
+        "401884706",
+        "401884707",
+        "401876372",
+        "401876369"
+      ],
+      "duration_seconds": 23.73,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-14",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 49,
+        "weekday": 0
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-14T19:01:42.989646+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {
