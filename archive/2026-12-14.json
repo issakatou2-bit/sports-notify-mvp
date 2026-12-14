@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-12-14T09:53:55.243925+00:00",
+  "games": [
+    {
+      "game_id": "558497",
+      "league": "セリエA",
+      "home_team_id": "SA-102",
+      "away_team_id": "SA-107",
+      "home_team_name": "アタランタ",
+      "away_team_name": "ジェノア",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ジェノア vs アタランタ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/15 02:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 10,
+        "games_back": 6.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 20.0
+      },
+      "away_standing": {
+        "rank": 11,
+        "games_back": 7.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 22.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "アタランタ（昨季セリエA7位）とジェノア（昨季セリエA16位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "558496",
+      "league": "セリエA",
+      "home_team_id": "SA-109",
+      "away_team_id": "SA-5911",
+      "home_team_name": "ユベントス",
+      "away_team_name": "モンツァ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "モンツァ vs ユベントス",
+      "abbr_matchup": null,
+      "start_time_jst": "12/15 04:45",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 7,
+        "games_back": 5.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 15.0
+      },
+      "away_standing": {
+        "rank": 14,
+        "games_back": 8.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 26.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "ユベントス の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ユベントス（昨季セリエA6位）",
+          "weight": 2
+        }
+      ],
+      "log_notes": []
+    },
+    {
+      "game_id": "560684",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-322",
+      "away_team_id": "PL-73",
+      "home_team_name": "ハル・シティ",
+      "away_team_name": "トッテナム",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "トッテナム vs ハル・シティ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/15 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 11,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
+      },
+      "away_standing": {
+        "rank": 12,
+        "games_back": 4.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 14.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "ハル・シティには守田英正が所属",
+          "weight": 1
+        },
+        {
+          "tag": "jp_team",
+          "text": "トッテナムには高井幸大が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "トッテナム の試合",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "プレミアリーグ第15節で、現在11位のハル・シティが12位のトッテナムを迎える。両チームとも首位との勝ち点差が13～14と離れており、【シーズン中盤での厳しい立場】にある。本拠地で迎えるハル・シティには守田英正が、敵地を訪れるトッテナムには高井幸大が所属しており、両チームに日本人選手がいることも見どころとなる。試合では、この時点の順位に甘んじるわけにはいかない両チームの意地がどのように表現されるかに注目したい。",
+      "notification_hook": "守田英正と高井幸大、日本人対決。首位から遠い両チーム、ハル・シティ本拠地での攻防。"
+    },
+    {
+      "game_id": "564778",
+      "league": "ラ・リーガ",
+      "home_team_id": "PD-80",
+      "away_team_id": "PD-558",
+      "home_team_name": "エスパニョール",
+      "away_team_name": "セルタ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "セルタ vs エスパニョール",
+      "abbr_matchup": null,
+      "start_time_jst": "12/15 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 14,
+        "games_back": 10.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 31.0
+      },
+      "away_standing": {
+        "rank": 16,
+        "games_back": 11.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 35.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "エスパニョール（昨季ラ・リーガ11位）とセルタ（昨季ラ・リーガ6位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "昨季ラ・リーガで6位だったセルタが敵地を訪れ、昨季11位のエスパニョールと対戦する。両チームとも現在リーグ下位に沈んでおり、【エスパニョールは14位、セルタは16位】と成績が大きく落ち込んでいる状況だ。シーズンはまだ15試合の段階で、順位争いはこれからが本番となる。セルタの昨季の力がどこまで取り戻せるか、またエスパニョールが本拠地でこの相手にどう対抗するかが見どころになる。",
+      "notification_hook": "昨季6位セルタ、今季16位に転落。本拠地エスパニョール14位との下位対決で巻き返しなるか"
+    }
+  ],
+  "schedule_date": "2026-12-14",
+  "ai_status": {
+    "targets": 3,
+    "succeeded": 2,
+    "cost_usd": 0.0198
+  }
+}
