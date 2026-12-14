@@ -1,56 +1,36 @@
 {
-  "updated_at": "2026-12-13T06:02:06.842366+00:00",
+  "updated_at": "2026-12-14T06:01:45.265022+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 20
-    },
-    {
-      "name": "ESPN",
-      "items": 3
+      "items": 16
     }
   ],
-  "titles_count": 23,
+  "titles_count": 16,
   "teams": [
+    {
+      "team_id": "114",
+      "name": "ガーディアンズ",
+      "name_en": "Cleveland Guardians",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ジアンビの一振りが13年を救った"
+    },
     {
       "team_id": "143",
       "name": "フィリーズ",
       "name_en": "Philadelphia Phillies",
       "mentions": 1,
       "tone": "話題",
-      "gist": "フィリーズの投球が唯一無二の内容"
+      "gist": "フィリーズの投球は唯一無二"
     },
     {
-      "team_id": "116",
-      "name": "タイガース",
-      "name_en": "Detroit Tigers",
+      "team_id": "119",
+      "name": "ドジャース",
+      "name_en": "Los Angeles Dodgers",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ミゲル獲得の大型トレードの影響"
-    },
-    {
-      "team_id": "142",
-      "name": "ツインズ",
-      "name_en": "Minnesota Twins",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "ツインズがコーチ陣とマイナー層を補強"
-    },
-    {
-      "team_id": "113",
-      "name": "レッズ",
-      "name_en": "Cincinnati Reds",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "レッズ殿堂入りのカルデナス氏が87歳で死去"
-    },
-    {
-      "team_id": "139",
-      "name": "レイズ",
-      "name_en": "Tampa Bay Rays",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "レイズが163試合目でPO進出を懸けた一戦"
+      "gist": "ドジャース伝説の「4+1」試合を回顧"
     }
   ],
   "players": []
