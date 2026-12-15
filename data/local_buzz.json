@@ -1,36 +1,36 @@
 {
-  "updated_at": "2026-12-14T06:01:45.265022+00:00",
+  "updated_at": "2026-12-15T06:01:42.002943+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 16
+      "items": 19
     }
   ],
-  "titles_count": 16,
+  "titles_count": 19,
   "teams": [
-    {
-      "team_id": "114",
-      "name": "ガーディアンズ",
-      "name_en": "Cleveland Guardians",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "ジアンビの一振りが13年を救った"
-    },
-    {
-      "team_id": "143",
-      "name": "フィリーズ",
-      "name_en": "Philadelphia Phillies",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "フィリーズの投球は唯一無二"
-    },
     {
       "team_id": "119",
       "name": "ドジャース",
       "name_en": "Los Angeles Dodgers",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ドジャース伝説の「4+1」試合を回顧"
+      "gist": "ドジャースの有名な「4+1」試合を振り返る"
+    },
+    {
+      "team_id": "136",
+      "name": "マリナーズ",
+      "name_en": "Seattle Mariners",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ジュニアへの賭けが球団の象徴を生んだ"
+    },
+    {
+      "team_id": "146",
+      "name": "マーリンズ",
+      "name_en": "Miami Marlins",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "マーリンズがマカロー監督の2027年コーチ陣を確定"
     }
   ],
   "players": []
