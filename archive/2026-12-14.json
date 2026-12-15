@@ -119,7 +119,12 @@
           "weight": 2
         }
       ],
-      "log_notes": []
+      "log_notes": [],
+      "final_score": {
+        "home": 1,
+        "away": 2,
+        "winner": "away"
+      }
     },
     {
       "game_id": "560684",
