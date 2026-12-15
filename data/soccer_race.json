@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-14T10:04:43.896778+00:00",
-  "date_jst": "2026-12-14",
-  "source_at": "2026-12-14T06:08:23.546467+00:00",
+  "updated_at": "2026-12-15T10:04:06.702380+00:00",
+  "date_jst": "2026-12-15",
+  "source_at": "2026-12-15T06:07:58.601220+00:00",
   "competitions": [
     {
       "code": "PL",
-      "round": 14,
-      "round_complete": false,
+      "round": 15,
+      "round_complete": true,
       "name_jp": "プレミアリーグ",
       "played": 15,
       "clubs": 20,
@@ -65,12 +65,12 @@
           ]
         },
         {
-          "name": "田中碧",
-          "club_jp": "リーズ",
+          "name": "守田英正",
+          "club_jp": "ハル・シティ",
           "position": 6,
           "points": 24,
-          "out": false,
-          "out_note": "",
+          "out": true,
+          "out_note": "Groin injury - Unknown return date",
           "lines": [
             {
               "line": 5,
@@ -91,16 +91,42 @@
           ]
         },
         {
+          "name": "田中碧",
+          "club_jp": "リーズ",
+          "position": 7,
+          "points": 24,
+          "out": false,
+          "out_note": "",
+          "lines": [
+            {
+              "line": 5,
+              "position": 7,
+              "side": "outside",
+              "diff": 1,
+              "label": "EL圏内",
+              "text": "EL圏内まで勝点1"
+            },
+            {
+              "line": 4,
+              "position": 7,
+              "side": "outside",
+              "diff": 2,
+              "label": "CL圏内",
+              "text": "CL圏内まで勝点2"
+            }
+          ]
+        },
+        {
           "name": "鈴木彩艶",
           "club_jp": "アストンヴィラ",
-          "position": 8,
+          "position": 9,
           "points": 22,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 5,
-              "position": 8,
+              "position": 9,
               "side": "outside",
               "diff": 3,
               "label": "EL圏内",
@@ -108,37 +134,11 @@
             },
             {
               "line": 4,
-              "position": 8,
+              "position": 9,
               "side": "outside",
               "diff": 4,
               "label": "CL圏内",
               "text": "CL圏内まで勝点4"
-            }
-          ]
-        },
-        {
-          "name": "守田英正",
-          "club_jp": "ハル・シティ",
-          "position": 11,
-          "points": 21,
-          "out": true,
-          "out_note": "Groin injury - Unknown return date",
-          "lines": [
-            {
-              "line": 5,
-              "position": 11,
-              "side": "outside",
-              "diff": 4,
-              "label": "EL圏内",
-              "text": "EL圏内まで勝点4"
-            },
-            {
-              "line": 4,
-              "position": 11,
-              "side": "outside",
-              "diff": 5,
-              "label": "CL圏内",
-              "text": "CL圏内まで勝点5"
             }
           ]
         },
@@ -248,14 +248,14 @@
             },
             {
               "position": 6,
-              "team": "リーズ",
-              "team_en": "Leeds United FC",
+              "team": "ハル・シティ",
+              "team_en": "Hull City AFC",
               "played": 15,
               "points": 24,
-              "gf": 19,
-              "ga": 12,
+              "gf": 21,
+              "ga": 14,
               "jp": [
-                "田中碧"
+                "守田英正"
               ]
             }
           ],
@@ -267,7 +267,7 @@
           },
           "jp": [
             "三笘薫",
-            "田中碧",
+            "守田英正",
             "遠藤航"
           ]
         },
@@ -301,6 +301,18 @@
           "outside": [
             {
               "position": 6,
+              "team": "ハル・シティ",
+              "team_en": "Hull City AFC",
+              "played": 15,
+              "points": 24,
+              "gf": 21,
+              "ga": 14,
+              "jp": [
+                "守田英正"
+              ]
+            },
+            {
+              "position": 7,
               "team": "リーズ",
               "team_en": "Leeds United FC",
               "played": 15,
@@ -310,16 +322,6 @@
               "jp": [
                 "田中碧"
               ]
-            },
-            {
-              "position": 7,
-              "team": "チェルシー",
-              "team_en": "Chelsea FC",
-              "played": 15,
-              "points": 23,
-              "gf": 30,
-              "ga": 27,
-              "jp": []
             }
           ],
           "diff": 1,
@@ -329,6 +331,7 @@
             "out": []
           },
           "jp": [
+            "守田英正",
             "田中碧",
             "遠藤航"
           ]
@@ -337,7 +340,7 @@
     },
     {
       "code": "PD",
-      "round": 15,
+      "round": 16,
       "round_complete": false,
       "name_jp": "ラ・リーガ",
       "played": 17,
@@ -503,8 +506,8 @@
     },
     {
       "code": "SA",
-      "round": 14,
-      "round_complete": false,
+      "round": 15,
+      "round_complete": true,
       "name_jp": "セリエA",
       "played": 15,
       "clubs": 20,
@@ -616,10 +619,10 @@
               "position": 7,
               "team": "ユベントス",
               "team_en": "Juventus FC",
-              "played": 14,
+              "played": 15,
               "points": 24,
-              "gf": 23,
-              "ga": 15,
+              "gf": 24,
+              "ga": 17,
               "jp": []
             }
           ],
