@@ -353,12 +353,18 @@ def _presenter(im,t):
 def finish(im,t,spec):
     _body_effect(im,t)
     width=860 if im.info.get('v3_outro') and soccer_look.focus() else 610
+    # 締めは中央右にめたんが立つので、出典は左の480幅に2行で収める（12/15 頭が出典の右端にかかっていた）。
+    if im.info.get('v3_outro'):width=480
     source=spec.get('source','');body=lines(source,22,width)
     # 折り返すなら「音声」と「出典」の間で折る（11/26 めたんの名前で長くなり football-data. / org と途中で折れた）。
     parts=[p for p in source.split('　') if p]
     if len(body)>1 and len(parts)==2 and all(len(lines(p,22,width))==1 for p in parts):body=parts
     if len(body)>2:raise ValueError('出典が2行に入りません')
-    for i,line in enumerate(body):text(im,L,1166+i*28,line,22,MUTED,width=860 if im.info.get('v3_outro') and soccer_look.focus() else 610,role='source')
+    for i,line in enumerate(body):text(im,L,1166+i*28,line,22,MUTED,width=width,role='source')
+    # 締めの画面は帯を出さない。中央のめたんが帯の字に重なっていた（12/15 第三者講評の指摘を実物で確認）。
+    if im.info.get('v3_outro'):
+        _presenter(im,t)
+        return im
     d=ImageDraw.Draw(im);d.rectangle((L,1400,R,1440),fill=PITCH)
     if STYLE_V2:
         # 新しい見た目：下の帯は縞と黄の二重線をやめ、上だけ細い線
@@ -608,10 +614,11 @@ def check_frame(im,clubs):
         alpha=art.getchannel('A').crop((0,0,art.width,min(art.height,item['cut'])))
         px,py=item['at']
         for e in im.info.get('v3_layout',[]):
-            if e['role'] not in ('text','badge','team_badge'):continue
+            # 帯と出典の字も隠れたら止める（12/15 締めの帯が立ち絵の下に隠れていたのに通った）。
+            if e['role'] not in ('text','badge','team_badge','ticker','source'):continue
             if e['role']=='team_badge' and not any(b.get('inline') and b['box']==e['box'] for b in im.info.get('v4_badges',[])):continue
             x,y,right,bottom=e['box']
-            if bottom> BOTTOM:continue
+            if bottom> BOTTOM and e['role'] not in ('ticker','source'):continue
             region=(max(0,round(x-px)),max(0,round(y-py)),min(alpha.width,round(right-px)),min(alpha.height,round(bottom-py)))
             if region[2]<=region[0] or region[3]<=region[1]:continue
             crop=alpha.crop(region)
