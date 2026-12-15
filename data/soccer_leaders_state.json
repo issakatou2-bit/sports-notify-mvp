@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T10:04:49.136367+00:00",
+  "updated_at": "2026-12-15T10:04:16.779847+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -40,7 +40,7 @@
           "value": 7,
           "matches": 15,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 4
         },
         {
           "rank": 3,
@@ -51,7 +51,18 @@
           "value": 7,
           "matches": 15,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 4
+        },
+        {
+          "rank": 3,
+          "name": "Oliver McBurnie",
+          "name_jp": null,
+          "team": "Hull City",
+          "team_jp": "ハル・シティ",
+          "value": 7,
+          "matches": 14,
+          "jp": false,
+          "rank_size": 4
         },
         {
           "rank": 3,
@@ -62,10 +73,10 @@
           "value": 7,
           "matches": 14,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 4
         },
         {
-          "rank": 6,
+          "rank": 7,
           "name": "Morgan Rogers",
           "name_jp": null,
           "team": "Chelsea",
@@ -73,10 +84,10 @@
           "value": 6,
           "matches": 15,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 5
         },
         {
-          "rank": 6,
+          "rank": 7,
           "name": "Harvey Barnes",
           "name_jp": null,
           "team": "Newcastle United",
@@ -84,10 +95,10 @@
           "value": 6,
           "matches": 15,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 5
         },
         {
-          "rank": 6,
+          "rank": 7,
           "name": "Evanilson",
           "name_jp": "エヴァニウソン",
           "team": "AFC Bournemouth",
@@ -95,10 +106,10 @@
           "value": 6,
           "matches": 15,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 5
         },
         {
-          "rank": 6,
+          "rank": 7,
           "name": "Marcus Tavernier",
           "name_jp": null,
           "team": "AFC Bournemouth",
@@ -106,22 +117,11 @@
           "value": 6,
           "matches": 15,
           "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 6,
-          "name": "Alysson",
-          "name_jp": null,
-          "team": "Aston Villa",
-          "team_jp": "アストンヴィラ",
-          "value": 6,
-          "matches": 14,
-          "jp": false,
-          "rank_size": 6
+          "rank_size": 5
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
@@ -198,10 +198,10 @@
         },
         {
           "rank": 7,
-          "name": "Alejandro Grimaldo",
+          "name": "Roberto Fernández",
           "name_jp": null,
-          "team": "Atlético Madrid",
-          "team_jp": "アトレティコ・マドリード",
+          "team": "Espanyol",
+          "team_jp": "エスパニョール",
           "value": 8,
           "matches": 16,
           "jp": false,
@@ -209,12 +209,12 @@
         },
         {
           "rank": 7,
-          "name": "Roberto Fernández",
+          "name": "Alejandro Grimaldo",
           "name_jp": null,
-          "team": "Espanyol",
-          "team_jp": "エスパニョール",
+          "team": "Atlético Madrid",
+          "team_jp": "アトレティコ・マドリード",
           "value": 8,
-          "matches": 15,
+          "matches": 16,
           "jp": false,
           "rank_size": 2
         },
@@ -242,7 +242,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "ger.1:goals": {
       "leader": "Patrik Schick",
@@ -363,7 +363,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
@@ -390,7 +390,7 @@
           "team": "Monza",
           "team_jp": "モンツァ",
           "value": 12,
-          "matches": 13,
+          "matches": 14,
           "jp": false,
           "rank_size": 1
         },
@@ -400,13 +400,13 @@
           "name_jp": "クルストヴィッチ",
           "team": "Atalanta",
           "team_jp": "アタランタ",
-          "value": 9,
-          "matches": 14,
+          "value": 10,
+          "matches": 15,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 1
         },
         {
-          "rank": 3,
+          "rank": 4,
           "name": "Marcus Thuram",
           "name_jp": null,
           "team": "Internazionale",
@@ -414,7 +414,7 @@
           "value": 9,
           "matches": 13,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 1
         },
         {
           "rank": 5,
@@ -484,7 +484,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "fra.1:goals": {
       "leader": "Esteban Lepaul",
@@ -605,7 +605,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "eng.1:assists": {
       "leader": "Declan Rice",
@@ -726,7 +726,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
@@ -759,10 +759,10 @@
         },
         {
           "rank": 2,
-          "name": "Alberto Moleiro",
-          "name_jp": "アルベルト・モレイロ",
-          "team": "Villarreal",
-          "team_jp": "ビジャレアル",
+          "name": "Javi Hernandez",
+          "name_jp": "ハビ・エルナンデス",
+          "team": "Espanyol",
+          "team_jp": "エスパニョール",
           "value": 7,
           "matches": 16,
           "jp": false,
@@ -770,12 +770,12 @@
         },
         {
           "rank": 2,
-          "name": "Javi Hernandez",
-          "name_jp": "ハビ・エルナンデス",
-          "team": "Espanyol",
-          "team_jp": "エスパニョール",
+          "name": "Alberto Moleiro",
+          "name_jp": "アルベルト・モレイロ",
+          "team": "Villarreal",
+          "team_jp": "ビジャレアル",
           "value": 7,
-          "matches": 15,
+          "matches": 16,
           "jp": false,
           "rank_size": 3
         },
@@ -847,7 +847,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "ger.1:assists": {
       "leader": "Harry Kane",
@@ -968,7 +968,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "ita.1:assists": {
       "leader": "Mattia Zaccagni",
@@ -995,7 +995,7 @@
           "team": "Atalanta",
           "team_jp": "アタランタ",
           "value": 7,
-          "matches": 12,
+          "matches": 13,
           "jp": false,
           "rank_size": 2
         },
@@ -1089,7 +1089,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1210,7 +1210,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-14"
+      "snapshot_date": "2026-12-15"
     }
   }
 }
