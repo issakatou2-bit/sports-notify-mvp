@@ -5959,5 +5959,249 @@
         }
       }
     ]
+  },
+  "2026-12-16": {
+    "day": "2026-12-16",
+    "video_id": "tGrH7G9606g",
+    "title": "【欧州サッカー】鎌田パレス対サンダーランド リーグ杯の決勝トーナメント #Shorts",
+    "published_at": "2026-12-16T10:09:03.586910+00:00",
+    "binding": {
+      "material_sha256": "d7d712821ed16c6c37b2f4a2d746960fcf7e609ee252f01c79155a17e2e407b4",
+      "narration_sha256": "0cac528559ce1ee24ca0e78218437e248e921d963a70528623aabfd943a50de7"
+    },
+    "games": [
+      {
+        "game_id": "espn-401932163",
+        "espn_event_id": "401932163",
+        "league": "リーグ杯",
+        "competition_code": "EFL",
+        "home": "Crystal Palace FC",
+        "away": "Sunderland AFC",
+        "start_utc": "2026-12-17T04:30:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はリーグ杯の決勝トーナメントです。",
+            "source": "quarterfinals",
+            "retrieved_at": "2026-12-16T09:53:43.763819+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "season_player",
+            "score": 82,
+            "text": "鎌田大地は今季のプレミアリーグで1得点3アシストです。",
+            "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+            "retrieved_at": "2026-12-16T10:01:48.928218+00:00",
+            "values": {
+              "name": "鎌田大地",
+              "goals": 1,
+              "assists": 3
+            }
+          },
+          {
+            "kind": "domestic_home",
+            "score": 55,
+            "text": "クリスタルパレスはプレミアリーグで勝点11です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-12-16T10:01:58.627419+00:00",
+            "values": {
+              "competition": "PL",
+              "side": "home",
+              "team_id": "384",
+              "rank": 20,
+              "points": 11,
+              "played": 15,
+              "tied": true
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月17日4時30分、クリスタルパレス対サンダーランド。この試合はリーグ杯の決勝トーナメントよ。鎌田大地は今季のプレミアリーグで1得点3アシストよ。クリスタルパレスはプレミアリーグで勝点11よ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-16T09:53:43.763819+00:00",
+            "competition": "EFL",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-16T09:53:43.763819+00:00",
+            "competition": "EFL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "espn-401932187",
+        "espn_event_id": "401932187",
+        "league": "リーグ杯",
+        "competition_code": "EFL",
+        "home": "Liverpool FC",
+        "away": "AFC Bournemouth",
+        "start_utc": "2026-12-17T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はリーグ杯の決勝トーナメントです。",
+            "source": "quarterfinals",
+            "retrieved_at": "2026-12-16T09:53:43.763819+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "domestic_away",
+            "score": 55,
+            "text": "ボーンマスはプレミアリーグで勝点22です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-12-16T10:01:58.627419+00:00",
+            "values": {
+              "competition": "PL",
+              "side": "away",
+              "team_id": "349",
+              "rank": 11,
+              "points": 22,
+              "played": 15,
+              "tied": true
+            }
+          },
+          {
+            "kind": "domestic_home",
+            "score": 55,
+            "text": "リバプールはプレミアリーグで現在4位、勝点26です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+            "retrieved_at": "2026-12-16T10:01:58.627419+00:00",
+            "values": {
+              "competition": "PL",
+              "side": "home",
+              "team_id": "364",
+              "rank": 4,
+              "points": 26,
+              "played": 15,
+              "tied": false
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月17日5時、リバプール対ボーンマス。この試合はリーグ杯の決勝トーナメントよ。ボーンマスはプレミアリーグで勝点22よ。リバプールはプレミアリーグで現在4位、勝点26よ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-16T09:53:43.763819+00:00",
+            "competition": "EFL",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-16T09:53:43.763819+00:00",
+            "competition": "EFL",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "espn-401938082",
+        "espn_event_id": "401938082",
+        "league": "コパ・デル・レイ",
+        "competition_code": "CDR",
+        "home": "Reus FC Reddis",
+        "away": "Real Sociedad de Fútbol",
+        "start_utc": "2026-12-17T03:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はコパ・デル・レイの決勝トーナメントです。",
+            "source": "round of 32",
+            "retrieved_at": "2026-12-16T09:53:43.763819+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "domestic_away",
+            "score": 55,
+            "text": "レアル・ソシエダはラ・リーガで現在6位、勝点25です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+            "retrieved_at": "2026-12-16T10:01:58.487527+00:00",
+            "values": {
+              "competition": "PD",
+              "side": "away",
+              "team_id": "89",
+              "rank": 6,
+              "points": 25,
+              "played": 17,
+              "tied": false
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月17日3時、ホームのクラブ対レアル・ソシエダ。この試合はコパ・デル・レイの決勝トーナメントよ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-16T09:53:43.763819+00:00",
+            "competition": "CDR",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-16T09:53:43.763819+00:00",
+            "competition": "CDR",
+            "season": null
+          }
+        }
+      },
+      {
+        "game_id": "espn-401938069",
+        "espn_event_id": "401938069",
+        "league": "コパ・デル・レイ",
+        "competition_code": "CDR",
+        "home": "Sant Andreu",
+        "away": "Valencia CF",
+        "start_utc": "2026-12-17T05:00:00+09:00",
+        "reasons": [
+          {
+            "kind": "knockout",
+            "score": 90,
+            "text": "この試合はコパ・デル・レイの決勝トーナメントです。",
+            "source": "round of 32",
+            "retrieved_at": "2026-12-16T09:53:43.763819+00:00",
+            "values": {
+              "phase": "knockout"
+            }
+          },
+          {
+            "kind": "domestic_away",
+            "score": 55,
+            "text": "バレンシアはラ・リーガで現在15位、勝点17です。",
+            "source": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+            "retrieved_at": "2026-12-16T10:01:58.487527+00:00",
+            "values": {
+              "competition": "PD",
+              "side": "away",
+              "team_id": "94",
+              "rank": 15,
+              "points": 17,
+              "played": 16,
+              "tied": false
+            }
+          }
+        ],
+        "expectation": null,
+        "spoken": "日本時間12月17日5時、ホームのクラブ対バレンシア。この試合はコパ・デル・レイの決勝トーナメントよ。",
+        "standings": {
+          "home": {
+            "as_of": "2026-12-16T09:53:43.763819+00:00",
+            "competition": "CDR",
+            "season": null
+          },
+          "away": {
+            "as_of": "2026-12-16T09:53:43.763819+00:00",
+            "competition": "CDR",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }
