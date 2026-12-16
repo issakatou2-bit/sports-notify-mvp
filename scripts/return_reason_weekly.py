@@ -43,7 +43,11 @@ def by_outro(store, published):
         plan = variants.get(row.get('video'))
         if plan:
             groups.setdefault(plan['variant'], []).append(row)
-    return dict(range=latest.get('range'), source='latest video report; top 200 only',
+    rows_all = latest.get('videos', [])
+    # 取得は200件を超えても続きを取る（test_analytics_paging）。固定の「上位200件」表示は件数と食い違っていた（12/16 第三者講評054）。
+    return dict(range=latest.get('range'), source='latest video report',
+        fetched=len(rows_all), compared=sum(len(rows) for rows in groups.values()),
+        verdict='判定不能' if not groups else None,
         groups={key: dict(videos=len(rows), views=sum(r.get('views',0) for r in rows),
             likes=sum(r.get('likes',0) for r in rows),
             subscribersGained=sum(r.get('subscribersGained',0) for r in rows))
