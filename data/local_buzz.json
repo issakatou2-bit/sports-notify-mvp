@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T06:01:42.002943+00:00",
+  "updated_at": "2026-12-16T06:01:43.356337+00:00",
   "sources": [
     {
       "name": "MLB公式",
@@ -9,12 +9,20 @@
   "titles_count": 19,
   "teams": [
     {
-      "team_id": "119",
-      "name": "ドジャース",
-      "name_en": "Los Angeles Dodgers",
+      "team_id": "114",
+      "name": "ガーディアンズ",
+      "name_en": "Cleveland Guardians",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ドジャースの有名な「4+1」試合を振り返る"
+      "gist": "2007年開幕時の降雪を乗り越えた"
+    },
+    {
+      "team_id": "120",
+      "name": "ナショナルズ",
+      "name_en": "Washington Nationals",
+      "mentions": 1,
+      "tone": "好調",
+      "gist": "ナショナルズ球場改修に4.1億ドル債券承認"
     },
     {
       "team_id": "136",
@@ -22,7 +30,15 @@
       "name_en": "Seattle Mariners",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ジュニアへの賭けが球団の象徴を生んだ"
+      "gist": "なじみの顔が戻り27年コーチ陣決定"
+    },
+    {
+      "team_id": "143",
+      "name": "フィリーズ",
+      "name_en": "Philadelphia Phillies",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "選手育成部門の人事異動を発表"
     },
     {
       "team_id": "146",
@@ -30,7 +46,31 @@
       "name_en": "Miami Marlins",
       "mentions": 1,
       "tone": "話題",
-      "gist": "マーリンズがマカロー監督の2027年コーチ陣を確定"
+      "gist": "マッカロー監督の27年コーチ陣が確定"
+    },
+    {
+      "team_id": "111",
+      "name": "レッドソックス",
+      "name_en": "Boston Red Sox",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "70年代の大胆なユニフォームを振り返る"
+    },
+    {
+      "team_id": "116",
+      "name": "タイガース",
+      "name_en": "Detroit Tigers",
+      "mentions": 1,
+      "tone": "好調",
+      "gist": "タイガースらが子供の願いを叶える"
+    },
+    {
+      "team_id": "139",
+      "name": "レイズ",
+      "name_en": "Tampa Bay Rays",
+      "mentions": 1,
+      "tone": "好調",
+      "gist": "新球場の着工へ大きく前進"
     }
   ],
   "players": []
