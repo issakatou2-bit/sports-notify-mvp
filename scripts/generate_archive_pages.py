@@ -443,6 +443,20 @@ def render_game(g: dict) -> str:
     return "\n".join(parts)
 
 
+def is_thin_day(data: dict, day_videos=()) -> bool:
+    """注目試合も動画も無い日。ページは1行だけになるので、検索には出さない。
+
+    12/17 の点検で、sitemap の 190 URL のうち 21 がこの1行だけのページだった。
+    中身の無いページが多いと、サイト全体の評価（AdSense の審査も）を下げる。
+    URL は残す（前後の日のリンクが切れないように）が、noindex にして sitemap から外す。
+    """
+    return not [g for g in data.get("games", []) if g.get("is_notable")] and not list(day_videos)
+
+
+def thin_robots(games, day_videos) -> str:
+    return '<meta name="robots" content="noindex,follow" />\n' if not games and not day_videos else ""
+
+
 def render_day_page(archive_date: str, data: dict, prev_date, next_date, videos=None) -> str:
     games = [g for g in data.get("games", []) if g.get("is_notable")]
     jp_date = display_date(archive_date, games)
@@ -471,7 +485,7 @@ def render_day_page(archive_date: str, data: dict, prev_date, next_date, videos=
         canonical=f"{SITE_URL}archive/{archive_date}.html",
         root="../",
         style=STYLE + site_videos.VIDEO_STYLE,
-        extra_head=build_jsonld(games, archive_date) + breadcrumb(archive_date, jp_date)[1]
+        extra_head=thin_robots(games, day_videos) + build_jsonld(games, archive_date) + breadcrumb(archive_date, jp_date)[1]
                    + site_videos.video_jsonld(day_videos) + analytics_script(),
     )
 
@@ -620,7 +634,7 @@ def display_date(archive_date: str, games: list) -> str:
     return f"{y}年{int(mo)}月{int(d)}日"
 
 
-def render_sitemap(entries: list, site_root: pathlib.Path = None) -> str:
+def render_sitemap(entries: list, site_root: pathlib.Path = None, thin=()) -> str:
     """
     sitemap.xml を組み立てる。日付ページは数が増えていく一方で、トップから
     直接リンクされているわけではないため、クローラーに存在を伝える手段として
@@ -640,6 +654,7 @@ def render_sitemap(entries: list, site_root: pathlib.Path = None) -> str:
         (f"{SITE_URL}watch-champions-league.html", None),
         (f"{SITE_URL}sports-reading.html", None),
         (f"{SITE_URL}privacy.html", None),
+        (f"{SITE_URL}terms.html", None),
         (f"{SITE_URL}standings.html", None),
         (f"{SITE_URL}quiz.html", None),
         (f"{SITE_URL}lineup.html", None),
@@ -660,7 +675,8 @@ def render_sitemap(entries: list, site_root: pathlib.Path = None) -> str:
         for f in sorted(topics_dir.glob("*.html")):
             if f.name != "index.html":
                 urls.append((f"{SITE_URL}topics/{f.name}", None))
-    urls += [(f"{SITE_URL}archive/{d}.html", None) for d, _ in entries]
+    thin = set(thin)
+    urls += [(f"{SITE_URL}archive/{d}.html", None) for d, _ in entries if d not in thin]
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
     lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
@@ -717,6 +733,7 @@ def main():
     labels = {}
     details = {}
     generated = 0
+    thin = set()
     videos = load_published_videos()
     for date_str, path in entries:
         data = records[date_str]
@@ -730,6 +747,9 @@ def main():
         generated += 1
 
         notable = [g for g in data.get("games", []) if g.get("is_notable")]
+        day_videos = [e for d, _, e in site_videos.published_entries(videos) if d == date_str]
+        if is_thin_day(data, day_videos):
+            thin.add(date_str)
         if notable:
             summaries[date_str] = notable[0].get("matchup", "")
         labels[date_str] = display_date(date_str, notable)
@@ -748,7 +768,7 @@ def main():
     site_root = pathlib.Path(args.site_root)
     site_root.mkdir(parents=True, exist_ok=True)
     (site_root / "sitemap.xml").write_text(
-        render_sitemap(entries, site_root), encoding="utf-8"
+        render_sitemap(entries, site_root, thin), encoding="utf-8"
     )
     (site_root / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8"
