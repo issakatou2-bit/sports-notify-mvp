@@ -229,7 +229,9 @@ class BufferTests(unittest.TestCase):
             @classmethod
             def now(cls, tz=None):
                 return datetime(2026,9,11,16,31,tzinfo=timezone.utc)
-        records = {key:{'2026-09-11':self.record} for key, *_ in daily.SOURCES.values()}
+        # サッカーの枠は別の試験（SoccerSlots）で見る。ここは MLB の夕方4枠の追いつきだけ。
+        records = {key:{'2026-09-11':self.record} for kind, (key, *_) in daily.SOURCES.items()
+                   if not kind.startswith('soccer') and kind != 'daily_soccer'}
         entries = {'2026-09-11:morning:twitter':{'state':'sent'},
                    '2026-09-11:morning:instagram':{'state':'sending'}}
         with patch.object(daily,'datetime',Clock), patch.object(daily.Path,'read_text',return_value=json.dumps(records)), \
@@ -631,6 +633,217 @@ class EachKindSpeaksForItself(unittest.TestCase):
         """台帳の鍵に枠が入るか。**入らないと1日1枠しか投げられない。**"""
         keys = {'2026-09-17:' + k + ':twitter' for k in daily.SOURCES}
         self.assertEqual(len(keys), len(daily.SOURCES))
+
+
+class SoccerSlots(unittest.TestCase):
+    """サッカー3枠（今夜の欧州サッカー・昨日の結果・得点速報）を既存の配信に載せる（12/17）。"""
+
+    NOW = datetime(2026, 12, 17, 11, 0, tzinfo=timezone.utc)      # 日本時間 12/17 20:00
+    JST_DAY = '2026-12-17'
+
+    def run_row(self, wf, created, updated, rid=77, conclusion='success', event='schedule'):
+        return {'id': rid, 'path': '.github/workflows/' + wf, 'head_branch': 'main',
+                'conclusion': conclusion, 'event': event, 'repository': {'full_name': daily.REPO},
+                'created_at': created, 'updated_at': updated}
+
+    def due_rows(self, records, deliveries=None, late=False, now=None, runs=None):
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return now or SoccerSlots.NOW
+        runs = runs or [{'id': 500, 'conclusion': 'success', 'created_at': '2026-12-16T00:00:00Z',
+                         'updated_at': '2026-12-17T10:59:00Z'}]
+        with patch.object(daily, 'datetime', Clock), \
+             patch.object(daily.Path, 'read_text', return_value=json.dumps(records)), \
+             patch.object(daily, 'Ledger') as ledger, patch.object(daily, 'day_runs', return_value=runs), \
+             patch.dict(daily.os.environ, {'COLLESPO_SOCCER_NATIONAL': 'off'}):
+            ledger.return_value.data = {'deliveries': deliveries or {}}
+            return daily.due(('twitter', 'instagram', 'tiktok'), late)
+
+    def goal(self, ident, published, title='【欧州サッカー】鈴木唯人がゴール｜マインツ 1-4 フライブルク 日本人選手の結果 #Shorts'):
+        return {'video_id': 'abcdefgh%03d' % (int(ident) % 1000), 'published_at': published, 'title': title}
+
+    def test_the_three_slots_know_their_sources_and_words(self):
+        for kind in ('daily_soccer', 'soccer_results', 'soccer_goal_short'):
+            key, artifact, name, wf = daily.source_of(kind)
+            self.assertEqual(key, kind)
+            self.assertEqual(daily.KIND_WORDS[kind]['sport'], 'soccer')
+            self.assertEqual(wf, {'daily_soccer': 'soccer_daily.yml'}.get(kind, kind + '.yml'))
+        # 今夜の注目カードは、日付をまたいで翌朝に出さない（日次と同じ扱い）。
+        self.assertEqual(daily.eligible_editions(datetime(2026, 12, 16, 17, 0, tzinfo=timezone.utc),
+                                                 'daily_soccer', True), ['2026-12-17'])
+        self.assertEqual(daily.eligible_editions(datetime(2026, 12, 16, 17, 0, tzinfo=timezone.utc),
+                                                 'soccer_results', True), ['2026-12-17', '2026-12-16'])
+
+    def test_daily_soccer_follows_the_same_checks_as_other_slots(self):
+        run = self.run_row('soccer_daily.yml', '2026-12-17T10:05:00Z', '2026-12-17T10:30:00Z', event='workflow_run')
+        rec = {'video_id': 'abcdefghijk', 'published_at': '2026-12-17T10:09:00Z',
+               'publish_at': '2026-12-17T10:30:00Z', 'title': '【欧州サッカー】鎌田パレス対サンダーランド #Shorts'}
+        day, record = daily.select_record(run, {'daily_soccer': {'2026-12-17': rec}}, self.NOW, 'daily_soccer')
+        self.assertEqual(day, '2026-12-17')
+        # 予約の時刻より前は投げない。
+        with self.assertRaises(ValueError):
+            daily.select_record(run, {'daily_soccer': {'2026-12-17': rec}},
+                                datetime(2026, 12, 17, 10, 20, tzinfo=timezone.utc), 'daily_soccer')
+        # 別の流れの実行は受けない。
+        with self.assertRaises(ValueError):
+            daily.select_record({**run, 'path': '.github/workflows/soccer_results.yml'},
+                                {'daily_soccer': {'2026-12-17': rec}}, self.NOW, 'daily_soccer')
+        text = daily.caption('twitter', day, record, 'daily_soccer')
+        self.assertIn('12/17更新｜今夜の欧州サッカー', text)
+        self.assertNotIn('【欧州サッカー】', text)
+
+    def test_results_record_is_yesterdays_key_but_ledger_day_is_the_post_day(self):
+        run = self.run_row('soccer_results.yml', '2026-12-17T09:30:00Z', '2026-12-17T10:10:00Z')
+        rec = {'video_id': 'abcdefghijk', 'published_at': '2026-12-17T10:04:00Z',
+               'publish_at': '2026-12-17T10:19:00Z', 'title': '鈴木唯人がゴール｜マインツ対フライブルク 1-4 #Shorts'}
+        records = {'soccer_results': {'2026-12-16': rec}}
+        day, record = daily.select_record(run, records, self.NOW, 'soccer_results')
+        self.assertEqual(day, '2026-12-17')
+        with self.assertRaises(daily.MissingVideoRecord):
+            daily.select_record(run, {'soccer_results': {'2026-12-17': rec}}, self.NOW, 'soccer_results')
+        self.assertEqual(daily.record_day('soccer_results', day), '2026-12-16')
+        made_it = [{'id': 500, 'conclusion': 'success', 'created_at': '2026-12-17T09:30:00Z',
+                    'updated_at': '2026-12-17T10:10:00Z'}]
+        self.assertEqual(self.due_rows({'soccer_results': {'2026-12-16': rec}}, runs=made_it),
+                         [('soccer_results', 500)])
+        # 昨日の結果として台帳に入れば、二重には出さない。
+        sent = {'2026-12-17:soccer_results:' + s: {'state': 'sent'} for s in ('twitter', 'instagram', 'tiktok')}
+        self.assertEqual(self.due_rows({'soccer_results': {'2026-12-16': rec}}, sent, runs=made_it), [])
+
+    def test_goal_short_needs_a_match_edition_and_keeps_matches_apart(self):
+        run = self.run_row('soccer_goal_short.yml', '2026-12-17T08:00:00Z', '2026-12-17T10:10:00Z')
+        a = self.goal('401884706', '2026-12-17T09:02:00Z')
+        b = self.goal('401884707', '2026-12-17T09:40:00Z')
+        records = {'soccer_goal_short': {'2026-12-17:401884706': a, '2026-12-17:401884707': b}}
+        with self.assertRaises(ValueError):
+            daily.select_record(run, records, self.NOW, 'soccer_goal_short')
+        with self.assertRaises(ValueError):
+            daily.select_record(run, records, self.NOW, 'soccer_goal_short', edition='../x')
+        day, record = daily.select_record(run, records, self.NOW, 'soccer_goal_short',
+                                          edition='2026-12-17:401884707')
+        self.assertEqual((day, record), ('2026-12-17:401884707', b))
+        # 台帳の鍵は試合ごとに別になる（同じ日の2本が重ならない）。
+        keys = {x + ':soccer_goal_short:twitter' for x in ('2026-12-17:401884706', '2026-12-17:401884707')}
+        self.assertEqual(len(keys), 2)
+        # 元の実行で作られていない記録は受けない。
+        late = {**b, 'published_at': '2026-12-17T10:40:00Z'}
+        with self.assertRaises(ValueError):
+            daily.select_record(run, {'soccer_goal_short': {'2026-12-17:401884707': late}}, self.NOW,
+                                'soccer_goal_short', edition='2026-12-17:401884707')
+        # 古い日の速報は送らない（遅れの補完は昼まで）。
+        old = {'soccer_goal_short': {'2026-12-14:401884706': a}}
+        with self.assertRaises(ValueError):
+            daily.select_record(run, old, self.NOW, 'soccer_goal_short', edition='2026-12-14:401884706')
+
+    def test_goal_short_release_and_file_names_have_no_colon(self):
+        missing = daily.urllib.error.HTTPError('https://example.test', 404, 'Not Found', {}, None)
+        asset = {'assets': [{'name': 'collespo-soccer_goal_short-2026-12-17-401884706.mp4',
+                             'digest': 'sha256:media', 'browser_download_url': 'https://example.test/v'}]}
+        with patch.object(daily, 'github', side_effect=[missing, asset]) as api:
+            daily.host_video({'head_sha': 's', 'html_url': 'u'}, '2026-12-17:401884706', None, 'media',
+                             'soccer_goal_short')
+        self.assertEqual(api.call_args_list[0].args[0], '/releases/tags/social-soccer_goal_short-2026-12-17-401884706')
+        self.assertNotIn(':', api.call_args.args[2]['tag_name'])
+
+    def test_goal_short_video_is_picked_by_match_id_among_several(self):
+        def archive(names):
+            data = io.BytesIO()
+            with zipfile.ZipFile(data, 'w') as z:
+                for name in names:
+                    z.writestr(name, name.encode() * 200)
+            return data.getvalue()
+        names = ['build/soccer-goal-short/401884706/collespo_soccer_results.mp4',
+                 'build/soccer-goal-short/401884707/collespo_soccer_results.mp4', 'data/published_videos.json']
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'v.mp4'
+            a = daily.extract_video(archive(names), target, '401884706/collespo_soccer_results.mp4')
+            b = daily.extract_video(archive(names), target, '401884707/collespo_soccer_results.mp4')
+            self.assertNotEqual(a, b)
+            with self.assertRaises(ValueError):
+                daily.extract_video(archive(names), target, '401884708/collespo_soccer_results.mp4')
+            with self.assertRaises(ValueError):    # 試合IDを付けずに探すと、どれか決められない
+                daily.extract_video(archive(names), target, 'collespo_soccer_results.mp4')
+
+    def test_goal_shorts_are_capped_per_day_newest_first_and_not_repeated(self):
+        records = {'soccer_goal_short': {
+            '2026-12-17:1': self.goal('1', '2026-12-17T01:00:00Z'),
+            '2026-12-17:2': self.goal('2', '2026-12-17T05:00:00Z'),
+            '2026-12-17:3': self.goal('3', '2026-12-17T09:00:00Z'),
+            '2026-12-16:9': self.goal('9', '2026-12-16T05:00:00Z')}}
+        rows = self.due_rows(records)
+        self.assertEqual(daily.GOAL_SHORT_DAILY_CAP, 2)
+        self.assertEqual([r for r in rows if r[0] == 'soccer_goal_short'],
+                         [('soccer_goal_short', 500, '2026-12-17:3'), ('soccer_goal_short', 500, '2026-12-17:2')])
+        # 1本を全媒体へ送り終えたら、残りは1本だけ。
+        sent = {'2026-12-17:3:soccer_goal_short:' + s: {'state': 'sent'} for s in ('twitter', 'instagram', 'tiktok')}
+        rows = self.due_rows(records, sent)
+        self.assertEqual([r[2] for r in rows if r[0] == 'soccer_goal_short'], ['2026-12-17:2'])
+        # 2本とも送り終えたら、もう出さない（古い1本を後から足さない）。
+        sent.update({'2026-12-17:2:soccer_goal_short:' + s: {'state': 'sent'} for s in ('twitter', 'instagram', 'tiktok')})
+        self.assertEqual([r for r in self.due_rows(records, sent) if r[0] == 'soccer_goal_short'], [])
+        # 途中まで送った版は、上限に関係なく残りの媒体を続ける。
+        part = {'2026-12-17:3:soccer_goal_short:twitter': {'state': 'sent'}}
+        rows = self.due_rows(records, part)
+        self.assertEqual([r[2] for r in rows if r[0] == 'soccer_goal_short'], ['2026-12-17:3', '2026-12-17:2'])
+
+    def test_unpublished_future_goal_short_is_not_due(self):
+        rec = self.goal('1', '2026-12-17T10:50:00Z')
+        rec['publish_at'] = '2026-12-17T12:00:00Z'
+        self.assertEqual(self.due_rows({'soccer_goal_short': {'2026-12-17:1': rec}}), [])
+
+    def test_soccer_captions_read_as_ordinary_sentences_and_fit_x(self):
+        titles = {'soccer_results': '鈴木唯人がゴール｜マインツ対フライブルク 1-4 #Shorts',
+                  'soccer_goal_short': '【欧州サッカー】鈴木唯人がゴール｜マインツ 1-4 フライブルク 日本人選手の結果 #Shorts',
+                  'daily_soccer': '【欧州サッカー】鎌田パレス対サンダーランド リーグ杯の決勝トーナメント #Shorts'}
+        for kind, title in titles.items():
+            record = {'video_id': 'abcdefghijk', 'title': title}
+            for service in ('twitter', 'instagram', 'tiktok'):
+                text = daily.caption(service, '2026-12-17:401884706' if kind == 'soccer_goal_short' else '2026-12-17',
+                                     record, kind)
+                self.assertIn('12/17更新｜', text.split('\n')[0], kind)
+                self.assertNotIn('#MLB', text)
+                self.assertNotIn('2026', text.split('\n')[0])
+                self.assertIn('#サッカー', text)
+                self.assertNotIn('#Shorts', text.split('\n')[1])
+            self.assertLessEqual(daily.x_weight(daily.caption('twitter', '2026-12-17', record, kind)), 280)
+            self.assertTrue(daily.KIND_WORDS[kind]['lead'].endswith(('ます', 'ました')) or
+                            daily.KIND_WORDS[kind]['lead'].endswith('られます'), kind)
+
+    def test_main_reads_the_goal_short_artifact_and_file_of_the_given_match(self):
+        edition = '2026-12-17:401884706'
+        record = {'video_id': 'abcdefghijk', 'title': '鈴木唯人がゴール', 'published_at': '2026-12-17T09:02:00Z'}
+        available = [dict(id=daily.CHANNELS[s], service=s, name='collespo' if s == 'tiktok' else 'collespo_jp')
+                     for s in daily.CHANNELS]
+        def github(path, *args, **kwargs):
+            if path.endswith('/artifacts'):
+                return dict(artifacts=[dict(name='collespo-goal-social-123', expired=False, size_in_bytes=10, id=1),
+                                       dict(name='collespo-goal-social-999', expired=False, size_in_bytes=10, id=2)])
+            return dict(id=123)
+        with ExitStack() as stack:
+            for name, kwargs in {
+                'github': dict(side_effect=github),
+                'select_record': dict(return_value=(edition, record)),
+                'verify_youtube': dict(return_value=dict(title='鈴木唯人がゴール')),
+                'extract_video': dict(return_value='digest'), 'verify_media': dict(return_value=30),
+                'graphql': dict(return_value=dict(channels=available)),
+            }.items():
+                stack.enter_context(patch.object(daily, name, **kwargs))
+            stack.enter_context(patch.object(daily.os, 'environ', {'BUFFER_CHANNELS': 'twitter,instagram,tiktok'}))
+            stack.enter_context(patch('sys.argv', ['buffer_daily.py', '--source-run', '123',
+                                                   '--kind', 'soccer_goal_short', '--edition', edition]))
+            stack.enter_context(patch.object(Path, 'read_text', return_value='{}'))
+            stack.enter_context(patch.object(Path, 'mkdir'))
+            output = stack.enter_context(patch('sys.stdout', new_callable=io.StringIO))
+            daily.main()
+            self.assertEqual(daily.select_record.call_args.kwargs.get('edition', daily.select_record.call_args.args[-1]), edition)
+            self.assertEqual(daily.extract_video.call_args.args[2], '401884706/collespo_soccer_results.mp4')
+            self.assertIn('Validation only', output.getvalue())
+            self.assertIn('12/17更新｜日本人選手の得点・アシスト', output.getvalue())
+
+    def test_bluesky_is_not_doubled_for_daily_soccer(self):
+        source = Path(daily.__file__).read_text(encoding='utf-8')
+        self.assertIn("args.kind not in ('daily', 'daily_soccer')", source)
 
 
 class StillProcessingIsNotAFailure(unittest.TestCase):

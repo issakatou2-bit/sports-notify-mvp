@@ -160,6 +160,14 @@ DEFAULT_KIND = 'daily'
 SOURCES = {
     'soccer_national': ('soccer_national', 'collespo-national-social', 'collespo_national.mp4',
                         'soccer_national.yml'),
+    # サッカー3枠（12/17 本人了承）。どれも専用の成果物に mp4 と記録だけを入れて保存する。
+    # 得点速報は1実行で複数の試合を作るので、成果物名に実行ID、ファイル名に試合IDが入る。
+    'daily_soccer': ('daily_soccer', 'collespo-soccer-social', 'collespo_short.mp4',
+                     'soccer_daily.yml'),
+    'soccer_results': ('soccer_results', 'collespo-soccer-results-social',
+                       'collespo_soccer_results.mp4', 'soccer_results.yml'),
+    'soccer_goal_short': ('soccer_goal_short', 'collespo-goal-social-{run}',
+                          '{match}/collespo_soccer_results.mp4', 'soccer_goal_short.yml'),
     'daily': ('daily', 'collespo-video', 'collespo_short.mp4',
               'daily_notify.yml'),
     'morning': ('morning', 'collespo-social-shorts', 'players.mp4',
@@ -171,6 +179,30 @@ SOURCES = {
     'morning_postseason': ('morning_postseason', 'collespo-social-shorts',
                            'postseason.mp4', 'morning_recap.yml'),
 }
+
+
+# 試合ごとに1本できる枠。記録の鍵が「日付:試合ID」で、この全体を版（edition）として扱う。
+# 台帳の鍵は「日付:試合ID:枠:媒体」になり、同じ日の別の試合と重ならない。
+PER_MATCH = ('soccer_goal_short',)
+# 得点速報を1日（記録の日付）に送る上限。
+# 日本人の得点は週末に1日2〜4試合重なる。毎回送ると、同じ日の
+# 今夜の注目カード・昨日の結果と合わせて1日に5本以上になり、
+# 見る人の画面が速報で埋まる。YouTube には全部出ているので、SNS は
+# 新しい順に2本だけにする（古い速報ほど、夕方に出す意味が薄い）。
+GOAL_SHORT_DAILY_CAP = 2
+# 日付をまたいで補完しない枠。「明日」「今夜」の予告は、その日が始まったら出さない。
+NO_CARRYOVER = ('daily', 'daily_soccer')
+# 記録の日付が、動画を作った日より何日前か。結果は前日の試合なので記録は前日の日付になる。
+RECORD_DAY_SHIFT = {'soccer_results': 1}
+MATCH_EDITION = re.compile(r'\d{4}-\d{2}-\d{2}:\d+')
+
+
+def record_day(kind: str, day: str) -> str:
+    """実行した日（台帳・文面の日付）から、published_videos.json の鍵を出す。"""
+    shift = RECORD_DAY_SHIFT.get(kind, 0)
+    if not shift:
+        return day
+    return (datetime.fromisoformat(day) - timedelta(days=shift)).date().isoformat()
 
 
 def source_of(kind: str):
@@ -208,12 +240,12 @@ def eligible_editions(now, kind, late_edition=False):
     """
     local = now.astimezone(JST)
     days = [local.date().isoformat()]
-    if late_edition and kind != 'daily' and local.hour < 12:
+    if late_edition and kind not in NO_CARRYOVER and local.hour < 12:
         days.append((local.date() - timedelta(days=1)).isoformat())
     return days
 
 
-def select_record(run, records, now, kind=DEFAULT_KIND, late_edition=False):
+def select_record(run, records, now, kind=DEFAULT_KIND, late_edition=False, edition=None):
     key, _, _, wf = source_of(kind)
     if run.get('head_branch') != 'main' or run.get('path') != '.github/workflows/' + wf:
         raise ValueError('Source must be ' + wf)
@@ -227,10 +259,20 @@ def select_record(run, records, now, kind=DEFAULT_KIND, late_edition=False):
     if run.get('repository', {}).get('full_name') != REPO:
         raise ValueError('Unexpected source repository')
     created = instant(run['created_at'])
-    day = created.astimezone(JST).date().isoformat()
-    if day not in eligible_editions(now, kind, late_edition):
+    if kind in PER_MATCH:
+        # 1回の実行が複数の試合を作る。どの試合かは版（日付:試合ID）で指す。
+        if not edition or not MATCH_EDITION.fullmatch(edition):
+            raise ValueError('A match edition (date:id) is required for ' + kind)
+        day = edition
+        stale = edition.split(':', 1)[0] not in eligible_editions(now, kind, late_edition)
+        lookup = edition
+    else:
+        day = created.astimezone(JST).date().isoformat()
+        stale = day not in eligible_editions(now, kind, late_edition)
+        lookup = record_day(kind, day)
+    if stale:
         raise ValueError('Stale source: only the current JST edition may be posted')
-    record = records.get(key, {}).get(day)
+    record = records.get(key, {}).get(lookup)
     if not record:
         raise MissingVideoRecord('No matching YouTube record for ' + key)
     if not re.fullmatch(r'[A-Za-z0-9_-]{11}', record.get('video_id', '')):
@@ -255,7 +297,9 @@ def run_for_record(runs, day, record, kind=DEFAULT_KIND):
         return None
     for run in runs:
         try:
-            if instant(run['created_at']).astimezone(JST).date().isoformat() != day:
+            # 試合ごとの枠は版が「日付:試合ID」なので日付では絞らない（時刻の範囲で足りる）。
+            if kind not in PER_MATCH and \
+                    instant(run['created_at']).astimezone(JST).date().isoformat() != day:
                 continue
             if run.get('conclusion') in allowed and instant(run['created_at']) <= at <= instant(run['updated_at']):
                 return run
@@ -308,6 +352,40 @@ def latest_run(workflow: str, day: str, tries: int = 3):
     return None
 
 
+def match_candidates(kind, recs, deliveries, services, now, late_edition):
+    """試合ごとの枠のうち、いま送ってよい版。[(版, 記録)]
+
+    1日あたり GOAL_SHORT_DAILY_CAP 本まで。台帳に1媒体でも入った版は「その日の枠を
+    使った」と数える（途中まで送った版は、残りの媒体を続けて送る）。
+    まだ何も送っていない版は、公開が新しい順に、残りの枠の数だけ。
+    """
+    days = eligible_editions(now, kind, late_edition)
+    started, fresh = {}, {}
+    for edition, rec in recs.items():
+        if not MATCH_EDITION.fullmatch(edition) or not isinstance(rec, dict):
+            continue
+        day = edition.split(':', 1)[0]
+        if day not in days:
+            continue
+        try:
+            published = instant(rec['published_at'])
+        except Exception:                                # noqa: BLE001
+            continue
+        sent = [deliveries.get(edition + ':' + kind + ':' + s) for s in services]
+        if any(sent):
+            started.setdefault(day, []).append((edition, rec, all(sent)))
+        else:
+            fresh.setdefault(day, []).append((published, edition, rec))
+    out = []
+    for day in days:
+        used = started.get(day, [])
+        out += [(edition, rec) for edition, rec, complete in sorted(used) if not complete]
+        room = max(0, GOAL_SHORT_DAILY_CAP - len(used))
+        newest = sorted(fresh.get(day, []), key=lambda row: row[0], reverse=True)[:room]
+        out += [(edition, rec) for _, edition, rec in newest]
+    return out
+
+
 def due(services, late_edition=False) -> list:
     """いま投げられる枠。**公開済みで、まだ投げていないものだけ。**
 
@@ -330,8 +408,13 @@ def due(services, late_edition=False) -> list:
     for kind, (key, _artifact, _name, wf) in sorted(SOURCES.items()):
         if kind == 'soccer_national' and os.environ.get('COLLESPO_SOCCER_NATIONAL', 'off') != 'on':
             continue
-        for day in eligible_editions(now, kind, late_edition):
-            rec = (records.get(key) or {}).get(day)
+        if kind in PER_MATCH:
+            found = match_candidates(kind, records.get(key) or {},
+                                     ledger.data['deliveries'], services, now, late_edition)
+        else:
+            found = [(day, (records.get(key) or {}).get(record_day(kind, day)))
+                     for day in eligible_editions(now, kind, late_edition)]
+        for day, rec in found:
             if not rec or not rec.get('video_id'):
                 continue
             try:
@@ -340,14 +423,15 @@ def due(services, late_edition=False) -> list:
                 continue
             if when > now:
                 continue             # まだ公開されていない
-            if all(ledger.data['deliveries'].get(day + ':' + kind + ':' + s)
-                   for s in services):
+            if kind not in PER_MATCH and all(
+                    ledger.data['deliveries'].get(day + ':' + kind + ':' + s)
+                    for s in services):
                 continue             # sent/処理中とも二重投入しない
             if wf not in runs:
                 runs[wf] = day_runs(wf)
             run = run_for_record(runs[wf] or [], day, rec, kind)
             if run:
-                out.append((kind, run['id']))
+                out.append((kind, run['id'], day) if kind in PER_MATCH else (kind, run['id']))
             else:
                 print('[warn] %s %s は公開済み・未送信だが、元の実行が見つかりません'
                       % (day, kind), file=sys.stderr)
@@ -403,7 +487,7 @@ def extract_video(archive, destination, wanted='collespo_short.mp4'):
     with zipfile.ZipFile(io.BytesIO(archive)) as source:
         hits = [e for e in source.infolist()
                 if e.filename.lower().endswith('.mp4')
-                and e.filename.split('/')[-1] == wanted]
+                and (e.filename == wanted or e.filename.endswith('/' + wanted))]
         if len(hits) != 1:
             raise ValueError('Expected exactly one %s in the artifact'
                              % wanted)
@@ -438,7 +522,8 @@ def verify_media(path):
 
 def host_video(run, day, path, digest, kind=DEFAULT_KIND):
     source_of(kind)
-    tag = 'social-' + kind + '-' + day
+    slug = day.replace(':', '-')          # 「日付:試合ID」の版は、タグ・ファイル名にコロンを使えない
+    tag = 'social-' + kind + '-' + slug
     try:
         release = github('/releases/tags/' + tag)
     except urllib.error.HTTPError as exc:
@@ -460,7 +545,7 @@ def host_video(run, day, path, digest, kind=DEFAULT_KIND):
             if exc.code != 422:
                 raise
             release = github('/releases/tags/' + tag)
-    name = 'collespo-' + kind + '-' + day + '.mp4'
+    name = 'collespo-' + kind + '-' + slug + '.mp4'
     asset = next((a for a in release['assets'] if a['name'] == name), None)
     if asset:
         if asset.get('digest') != 'sha256:' + digest:
@@ -513,6 +598,12 @@ KIND_WORDS = {
     'daily_soccer': {'short': '今夜の欧州サッカー', 'long': '今夜の注目カード',
                      'lead': 'キックオフ前に見どころを確かめられます',
                      'cut': '｜', 'sport': 'soccer'},
+    'soccer_results': {'short': '欧州サッカーの結果', 'long': '欧州サッカーの結果',
+                       'lead': '試合の結果と、日本人選手の出場や得点をまとめました',
+                       'cut': '\x00', 'sport': 'soccer'},
+    'soccer_goal_short': {'short': '日本人選手の得点・アシスト', 'long': '日本人選手の得点・アシスト速報',
+                          'lead': '終わった試合の得点とアシストを、結果とあわせて確かめられます',
+                          'cut': '\x00', 'sport': 'soccer'},
     'soccer_race': {'short': '欧州サッカー 順位争い',
                     'long': '欧州サッカー 順位争い',
                     'lead': '圏内と圏外の境目がどうなっているかを見ます',
@@ -617,7 +708,7 @@ def caption(service, day, record, kind=DEFAULT_KIND):
     w = words(kind, record)
     import video_titles
     source_title = record['title'] if w['sport'] == 'soccer' else video_titles.team_city_text(record['title'])
-    title = ht.strip_tags(source_title.split(w['cut'])[0].replace('【MLB】', '').strip())
+    title = ht.strip_tags(source_title.split(w['cut'])[0].replace('【MLB】', '').replace('【欧州サッカー】', '').strip())
     if kind == DEFAULT_KIND:
         title = re.split(r'｜\d{1,2}/\d{1,2}の注目試合', title)[0].strip()
     lead = friendly_lead(title) if kind == DEFAULT_KIND else title
@@ -630,7 +721,7 @@ def caption(service, day, record, kind=DEFAULT_KIND):
                  lead='日本時間の日程とシリーズの状況を動画で紹介します')
     details = [lead] + ([reason] if reason and reason != lead else [])
     youtube = 'https://www.youtube.com/watch?v=' + record['video_id']
-    stamp = day[5:].replace('-', '/')
+    stamp = day[5:10].replace('-', '/')
     if service == 'twitter':
         # Retain the topic and links. Drop optional whole sentences, never half a fact.
         for summary in dict.fromkeys(('\n'.join(details), lead)):
@@ -861,6 +952,7 @@ def main():
     parser.add_argument('--kind', default=DEFAULT_KIND,
                         choices=sorted(SOURCES),
                         help='投げる枠（既定 daily）')
+    parser.add_argument('--edition', help='試合ごとの枠の版（日付:試合ID）。--list-due が出す')
     parser.add_argument('--reconcile', action='store_true')
     parser.add_argument('--list-due', action='store_true',
                         help='いま投げられる枠と実行IDを1行ずつ出す')
@@ -875,8 +967,8 @@ def main():
     if args.list_due:
         # 投げられる枠を1行ずつ。ワークフローがこれを読んで回す。
         rows = due(selected_services(os.environ.get('BUFFER_CHANNELS')), args.late_edition)
-        for kind, run_id in rows:
-            print('%s\t%s' % (kind, run_id))
+        for row in rows:
+            print('\t'.join(str(x) for x in row))
         if not rows:
             print('[info] いま投げられる枠はありません', file=sys.stderr)
         return
@@ -890,7 +982,7 @@ def main():
     records = json.loads(Path('data/published_videos.json').read_text(encoding='utf-8'))
     try:
         day, record = select_record(run, records, datetime.now(timezone.utc), args.kind,
-                                    args.late_edition)
+                                    args.late_edition, args.edition)
     except MissingVideoRecord:
         reason=verified_ps_skip(run,args.kind)
         if not reason:raise
@@ -915,13 +1007,15 @@ def main():
             raise ValueError('Owned channel is missing: ' + service)
     artifacts = github('/actions/runs/' + str(args.source_run) + '/artifacts')['artifacts']
     selected = [a for a in artifacts
-                if a['name'] == _artifact and not a['expired']]
+                if a['name'] == _artifact.replace('{run}', str(args.source_run))
+                and not a['expired']]
     if len(selected) != 1 or selected[0]['size_in_bytes'] > MAX_BYTES:
         raise ValueError('Expected one unexpired source video artifact')
     artifact = github('/actions/artifacts/' + str(selected[0]['id']) + '/zip', raw=True)
     output = Path('build/buffer'); output.mkdir(parents=True, exist_ok=True)
     video = output / 'collespo_short.mp4'
-    digest = extract_video(artifact, video, _file)
+    wanted = _file.replace('{match}', day.split(':', 1)[-1]) if args.kind in PER_MATCH else _file
+    digest = extract_video(artifact, video, wanted)
     duration = verify_media(video)
     texts = {service: caption(service, day, record, args.kind)
              for service in services}
@@ -950,7 +1044,8 @@ def main():
     # 夕方の枠は Bluesky にも出す（YouTube へのリンクの投稿。動画カードつき）。
     # 10/8 本人「各チャネル、出せる数は出せる限り出したい」。19:00 の日次は daily_notify が出しているので除く。
     # 同じ投稿を二度作らない仕組み（asset_sns.bsky_once）をそのまま使う。
-    if args.kind != 'daily' and os.environ.get('BLUESKY_APP_PASSWORD'):
+    # 今夜の欧州サッカー（daily_soccer）は soccer_daily が自分で Bluesky に出している。
+    if args.kind not in ('daily', 'daily_soccer') and os.environ.get('BLUESKY_APP_PASSWORD'):
         try:
             import asset_sns
             words = KIND_WORDS.get(args.kind, {})

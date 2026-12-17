@@ -100,6 +100,28 @@ class AuditTests(unittest.TestCase):
                 self.post()['text']=caption+'\nhttps://youtu.be/abcdefghijk\ncollespo.com'
                 next(iter(self.ledger['deliveries'].values()))['text']=self.post()['text']
                 self.assertFalse(self.run_audit()['findings'])
+    def test_soccer_slots_added_to_buffer_stay_inside_the_form(self):
+        """12/17: 今夜の欧州サッカー・結果・得点速報の本文を「形式外」にしない（実際の文面で確かめる）。"""
+        import buffer_daily as daily
+        cases = [('daily_soccer', '2026-10-17', '【欧州サッカー】鎌田パレス対サンダーランド リーグ杯の決勝トーナメント #Shorts'),
+                 ('soccer_results', '2026-10-17', '鈴木唯人がゴール｜マインツ対フライブルク 1-4 #Shorts'),
+                 ('soccer_goal_short', '2026-10-17:401884706',
+                  '【欧州サッカー】鈴木唯人がゴール｜マインツ 1-4 フライブルク 日本人選手の結果 #Shorts')]
+        for kind, day, title in cases:
+            for service in ('twitter', 'instagram', 'tiktok'):
+                with self.subTest(kind=kind, service=service):
+                    text = daily.caption(service, day, {'video_id': 'abcdefghijk', 'title': title}, kind)
+                    self.setUp()
+                    self.posts['twitter'] = []
+                    self.ledger['deliveries'] = {}
+                    self.set_service(service, text)
+                    # 台帳の鍵は「日付:試合ID:枠:媒体」。末尾の媒体で読めること。
+                    self.ledger['deliveries'][day + ':' + kind + ':' + service] = \
+                        self.ledger['deliveries'].pop('2026-10-17:daily:' + service)
+                    self.videos['soccer'] = {kind: {day: {'video_id': 'abcdefghijk'}}}
+                    result = self.run_audit()
+                    self.assertEqual(result['findings'], [], text)
+
     def test_duplicate_conflict(self):
         duplicate=deepcopy(self.post()); duplicate['text']='APSC'
         self.posts['twitter'].append(duplicate)

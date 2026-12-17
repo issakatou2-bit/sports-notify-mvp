@@ -16,10 +16,14 @@ on:
         options: [validate, publish, reconcile, publish_due]
         default: validate
       kind:
-        description: '投げる枠（daily / morning / morning_voices / morning_press / morning_postseason）'
+        description: '投げる枠（daily / morning / morning_voices / morning_press / morning_postseason / daily_soccer / soccer_results / soccer_goal_short）'
         type: choice
-        options: [daily, morning, morning_voices, morning_press, morning_postseason, soccer_national]
+        options: [daily, morning, morning_voices, morning_press, morning_postseason, soccer_national, daily_soccer, soccer_results, soccer_goal_short]
         default: daily
+      edition:
+        description: '試合ごとの枠（soccer_goal_short）だけ。日付:試合ID（例 2026-12-14:401884706）'
+        required: false
+        type: string
       retry_rejected:
         description: 'Buffer に拒否された枠を手で送り直す（publish のときだけ。先に実投稿と照合するので二重にはならない）'
         type: boolean
@@ -82,6 +86,7 @@ jobs:
           PYTHONUNBUFFERED: '1'
           COLLESPO_SOCCER_NATIONAL: ${{ vars.COLLESPO_SOCCER_NATIONAL == 'on' && 'on' || 'off' }}
           RETRY_REJECTED: ${{ inputs.retry_rejected && 'true' || 'false' }}
+          EDITION_INPUT: ${{ inputs.edition || '' }}
         run: |
           if [ "$MODE" = "reconcile" ]; then
             python scripts/buffer_daily.py --reconcile
@@ -103,12 +108,13 @@ jobs:
             # 明日の予告(daily)を当日の予告として再配信しない。
             python scripts/buffer_daily.py --list-due --late-edition > /tmp/due.tsv
             FAILED=0
-            while IFS="$(printf '\t')" read -r KIND RUN; do
+            # 試合ごとの枠（soccer_goal_short）は3列目に版（日付:試合ID）が付く。
+            while IFS="$(printf '\t')" read -r KIND RUN EDITION; do
               [ -n "$KIND" ] || continue
-              echo "::group::$KIND （実行 $RUN）"
+              echo "::group::$KIND $EDITION （実行 $RUN）"
               python scripts/buffer_daily.py \
-                --kind "$KIND" --source-run "$RUN" --publish --late-edition \
-                || { echo "::error::$KIND を投げられませんでした"; FAILED=1; }
+                --kind "$KIND" --source-run "$RUN" ${EDITION:+--edition "$EDITION"} --publish --late-edition \
+                || { echo "::error::$KIND $EDITION を投げられませんでした"; FAILED=1; }
               echo "::endgroup::"
             done < /tmp/due.tsv
 
@@ -121,6 +127,7 @@ jobs:
           # 定時の回は rejected を送り直さないので、手で送り直す入口を置く。
           if [ "$MODE" = "publish" ] && [ "${RETRY_REJECTED:-false}" = "true" ]; then args+=(--retry-rejected); fi
           DAILY=0
+          if [ -n "${EDITION_INPUT:-}" ]; then args+=(--edition "$EDITION_INPUT"); fi
           python scripts/buffer_daily.py --source-run "$SOURCE_RUN" \
             --kind "${{ inputs.kind || 'daily' }}" "${args[@]}" || DAILY=$?
 
@@ -129,11 +136,11 @@ jobs:
           # 夕方の枠がSNSに出るのが毎晩6〜8時間遅れていた。台帳で二重投入は防がれる。
           if [ "${GITHUB_EVENT_NAME:-}" = "workflow_run" ]; then
             python scripts/buffer_daily.py --list-due > /tmp/due.tsv || true
-            while IFS="$(printf '\t')" read -r KIND RUN; do
+            while IFS="$(printf '\t')" read -r KIND RUN EDITION; do
               [ -n "$KIND" ] || continue
               [ "$KIND" = "daily" ] && continue
-              echo "::group::$KIND （実行 $RUN）"
-              python scripts/buffer_daily.py --kind "$KIND" --source-run "$RUN" --publish \
+              echo "::group::$KIND $EDITION （実行 $RUN）"
+              python scripts/buffer_daily.py --kind "$KIND" --source-run "$RUN" ${EDITION:+--edition "$EDITION"} --publish \
                 || echo "::warning::$KIND を投げられませんでした（23:47の回で再挑戦）"
               echo "::endgroup::"
             done < /tmp/due.tsv
