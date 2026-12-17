@@ -276,12 +276,34 @@ def canvas(t,clubs,label='欧州サッカー',tints=()):
     return im
 
 
+_KANA_RUN=re.compile(r'[ァ-ヺー・]+$')
+
+
+def _dot_break(current):
+    """行末のカタカナ名の中で、折ってよい「・」の直後の位置。無ければ None。
+
+    「リンカーン・レッド・イン／プス」と名前の途中で折れ、投稿前検査で毎日の回が止まった（12/17）。
+    名前が1行に入らないときは「・」の後ろで折る。「ラ・リーガ」のように前が2字以下の「・」は名前の中なので折らない。
+    """
+    m=_KANA_RUN.search(current)
+    if not m:return None
+    run=m.group()
+    for i in range(len(run)-1,-1,-1):
+        if run[i]=='・' and len(re.search(r'[ァ-ヺー]*$',run[:i]).group())>=3 and m.start()+i+1<len(current):
+            return m.start()+i+1
+    return None
+
+
 def lines(value,size,width):
     out=[];current=''
     for part in str(value).split('\n'):
         for ch in part:
             if current and measure(current+ch,size)[1]>width:
-                out.append(current);current=''
+                cut=_dot_break(current) if re.fullmatch(r'[ァ-ヺー・]',ch) else None
+                if cut and measure(current[cut:]+ch,size)[1]<=width:
+                    out.append(current[:cut]);current=current[cut:]
+                else:
+                    out.append(current);current=''
             if measure(ch,size)[1]>width:raise ValueError('文字が行幅に入りません')
             current+=ch
         if current:out.append(current);current=''
