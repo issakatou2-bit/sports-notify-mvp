@@ -25601,6 +25601,65 @@
       "short_information_count": 13,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-18:401915620": {
+      "video_id": "DrCObsmGDNs",
+      "url": "https://youtu.be/DrCObsmGDNs",
+      "title": "【欧州サッカー】山本理仁が1アシスト｜カウノ・ジャルギリス 0-3 フライブルク 日本人選手の結果 #Shorts",
+      "published_at": "2026-12-17T22:47:15.842612+00:00",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401915620",
+          "league": "UECL",
+          "match": "Kauno Zalgiris 0-3 フライブルク",
+          "players": [
+            {
+              "athlete_id": "303031",
+              "name": "鈴木唯人",
+              "name_en": "Yuito Suzuki",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "346208",
+              "name": "後藤啓介",
+              "name_en": "Keisuke Goto",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "347980",
+              "name": "山本理仁",
+              "name_en": "Rihito Yamamoto",
+              "goals": 0,
+              "assists": 1
+            }
+          ]
+        }
+      ],
+      "host_assignment": {
+        "day": "2026-12-18",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 49,
+        "weekday": 4
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-18T07:44:41.557824+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "duration_seconds": 28.43,
+      "short_information_count": 8,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_national": {
