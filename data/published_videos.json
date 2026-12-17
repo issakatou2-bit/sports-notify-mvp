@@ -10562,6 +10562,54 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-17": {
+      "video_id": "djcgrImm0Dc",
+      "url": "https://youtu.be/djcgrImm0Dc",
+      "title": "【欧州サッカー】南野モナコがカンファレンスリーグで勝点10差のリンカーン・レッド・インプスと対戦 #Shorts",
+      "published_at": "2026-12-17T13:48:29.416200+00:00",
+      "preview_binding": {
+        "material_sha256": "f3f0de681fbbadaf618596f37297a25ad93b3cd085201a50611cfe4a0dbb899b",
+        "narration_sha256": "747435169db25c9b642c0bf3502131f8a6e7a208e28bb1de9b8e04e952fceaf0"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-17",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-18",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 54.9,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-17",
+        "kind": "daily_soccer",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 49,
+        "weekday": 3
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-17T13:42:28.695301+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_night_apsc",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "weekly": {
