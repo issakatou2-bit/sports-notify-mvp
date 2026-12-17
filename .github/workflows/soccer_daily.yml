@@ -337,8 +337,9 @@ jobs:
           SITE_URL: https://collespo.com/
         run: python scripts/post_threads.py --games data/soccer_games.json
 
+      # Buffer が TikTok を受け持つ間は直接出さない（MLB の daily_notify と同じ。12/17 サッカーも Buffer へ）。
       - name: Post to TikTok
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success'))))
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success'))) && (vars.BUFFER_ENABLED != 'true' || (vars.BUFFER_CHANNELS != '' && !contains(vars.BUFFER_CHANNELS, 'tiktok'))))
         continue-on-error: true
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
