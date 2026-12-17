@@ -37883,14 +37883,14 @@
         "reason": "クラブの表示名/読みが未登録"
       }
     ],
-    "rescued": [],
     "source_errors": [
       {
         "competition": "EL",
         "day": "2026-12-17",
         "reason": "URLError _ssl.c:1001: The handshake operation timed out"
       }
-    ]
+    ],
+    "rescued": []
   },
   "schedule_date": "2026-12-17",
   "preview_angles_version": 1
