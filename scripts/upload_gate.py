@@ -78,6 +78,9 @@ def wrap_issues(layout, words):
 
         if not boundaries:
             continue
+        # 1行に入らない長いカタカナ名は「・」の直後で折ってよい（前が3字以上の「・」だけ。「ラ・／リーガ」は不可）。
+        boundaries = [b for b in boundaries if not (
+            joined[b - 1] == '・' and len(re.search(r'[ァ-ヺー]*$', joined[:b - 1]).group()) >= 3)]
         for word in words:
             if any(match.start() < boundary < match.end()
                    for match in re.finditer(re.escape(word), joined) for boundary in boundaries):

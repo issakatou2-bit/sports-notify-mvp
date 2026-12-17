@@ -195,5 +195,32 @@ def test_uploader_holds_private_video_before_building_youtube(episode, monkeypat
     assert upload_gate.read_json(video.with_suffix('.upload-hold.json'))['status'] == 'passed'
 
 
+# 12/17 「リンカーン・レッド・イン／プス」で毎日の回が止まった。長い名前は「・」の直後で折ってよい。
+def kana_rows(lines):
+    return [row('text', t, [258, 513 + i * 42, 671, 545 + i * 42]) for i, t in enumerate(lines)]
+
+
+@pytest.mark.parametrize(('lines', 'expected'), [
+    (['リンカーン・レッド・', 'インプス'], []),
+    (['リンカーン・', 'レッド・インプス'], []),
+    (['リンカーン・レッド・イン', 'プス'], ['text の「リンカーン・レッド・インプス」が行の途中で折り返されています']),
+    (['ラ・', 'リーガ'], ['text の「ラ・リーガ」が行の途中で折り返されています']),
+])
+def test_long_katakana_name_may_break_after_dot(lines, expected):
+    words = ['リンカーン・レッド・インプス', 'ラ・リーガ']
+    assert list(upload_gate.wrap_issues(kana_rows(lines), words)) == expected
+
+
+def test_card_lines_break_long_name_after_dot():
+    import soccer_v5_cards as cards
+    name = 'リンカーン・レッド・インプス'
+    for width in (300, 360, 413, 500):
+        rows = cards.lines(name, 40, width)
+        assert ''.join(rows) == name and len(rows) > 1
+        assert all(r.endswith('・') for r in rows[:-1]), rows
+        assert not list(upload_gate.wrap_issues(kana_rows(rows), [name]))
+    assert cards.lines(name, 40, 2000) == [name]
+
+
 if __name__ == '__main__':
     raise SystemExit(pytest.main([__file__, '-q', '-p', 'no:cacheprovider']))
