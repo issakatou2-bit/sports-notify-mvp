@@ -300,8 +300,18 @@ if "三笘薫" in _jp:
 else:
     print("ok  三笘薫が名簿から引けないため、この検査は飛ばします")
 # ふつうに出ている選手には印が付かない。
-check("出ている選手に印は付かない",
-      _jp.get("遠藤航", {}).get("out"), False)
+# 実際の出場可否の資料に頼らない（12/17、遠藤航が本当に負傷し1/30まで離脱と
+# 出て、この検査が main で赤になった）。誰も離脱していない日を作って確かめる。
+_orig_unavailable = sr._unavailable
+sr._unavailable = lambda: {"三笘薫"}
+try:
+    _jp_fit = {x["name"]: x for x in sr.build(_pl)["competitions"][0]["jp"]}
+finally:
+    sr._unavailable = _orig_unavailable
+if "遠藤航" in _jp_fit:
+    check("出ている選手に印は付かない", _jp_fit["遠藤航"].get("out"), False)
+else:
+    print("ok  遠藤航が名簿から引けないため、この検査は飛ばします")
 # **材料が取れない日は誰にも印を付けない**（名前が丸ごと消えるのを避ける）。
 check("材料が無い日は空", isinstance(sr._unavailable(), set), True)
 
