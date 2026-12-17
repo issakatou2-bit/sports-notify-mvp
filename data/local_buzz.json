@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-16T06:01:43.356337+00:00",
+  "updated_at": "2026-12-17T06:01:54.419575+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 19
+      "items": 21
     }
   ],
-  "titles_count": 19,
+  "titles_count": 21,
   "teams": [
     {
       "team_id": "114",
@@ -14,15 +14,39 @@
       "name_en": "Cleveland Guardians",
       "mentions": 1,
       "tone": "話題",
-      "gist": "2007年開幕時の降雪を乗り越えた"
+      "gist": "2007年開幕時の雪を乗り越えたクリーブランド"
     },
     {
       "team_id": "120",
       "name": "ナショナルズ",
       "name_en": "Washington Nationals",
       "mentions": 1,
-      "tone": "好調",
-      "gist": "ナショナルズ球場改修に4.1億ドル債券承認"
+      "tone": "話題",
+      "gist": "ワシントン市議会、球場改修に4.1億ドルの債券承認"
+    },
+    {
+      "team_id": "135",
+      "name": "パドレス",
+      "name_en": "San Diego Padres",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "「Operation Holiday Joy」でサンディエゴ"
+    },
+    {
+      "team_id": "141",
+      "name": "ブルージェイズ",
+      "name_en": "Toronto Blue Jays",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ブルージェイズ、3大陸から国際契約選手9人"
+    },
+    {
+      "team_id": "145",
+      "name": "ホワイトソックス",
+      "name_en": "Chicago White Sox",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "オニオン、ホワイトソックス放送席入りの理由3つを語る"
     },
     {
       "team_id": "136",
@@ -30,7 +54,7 @@
       "name_en": "Seattle Mariners",
       "mentions": 1,
       "tone": "話題",
-      "gist": "なじみの顔が戻り27年コーチ陣決定"
+      "gist": "なじみの顔が復帰、マリナーズが27年コーチ陣決定"
     },
     {
       "team_id": "143",
@@ -38,15 +62,7 @@
       "name_en": "Philadelphia Phillies",
       "mentions": 1,
       "tone": "話題",
-      "gist": "選手育成部門の人事異動を発表"
-    },
-    {
-      "team_id": "146",
-      "name": "マーリンズ",
-      "name_en": "Miami Marlins",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "マッカロー監督の27年コーチ陣が確定"
+      "gist": "フィリーズ、育成部門の人事異動を発表"
     },
     {
       "team_id": "111",
@@ -54,23 +70,7 @@
       "name_en": "Boston Red Sox",
       "mentions": 1,
       "tone": "話題",
-      "gist": "70年代の大胆なユニフォームを振り返る"
-    },
-    {
-      "team_id": "116",
-      "name": "タイガース",
-      "name_en": "Detroit Tigers",
-      "mentions": 1,
-      "tone": "好調",
-      "gist": "タイガースらが子供の願いを叶える"
-    },
-    {
-      "team_id": "139",
-      "name": "レイズ",
-      "name_en": "Tampa Bay Rays",
-      "mentions": 1,
-      "tone": "好調",
-      "gist": "新球場の着工へ大きく前進"
+      "gist": "プルオーバーとポリエステル、ボストンの70年代ルック"
     }
   ],
   "players": []
