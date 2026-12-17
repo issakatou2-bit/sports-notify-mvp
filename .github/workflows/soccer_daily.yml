@@ -384,6 +384,17 @@ jobs:
             !build/**/portrait/**
           if-no-files-found: ignore
 
+      - name: Save video for existing SNS delivery
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && steps.upload.outputs.uploaded == 'true')))
+        uses: actions/upload-artifact@v4
+        with:
+          name: collespo-soccer-social
+          path: |
+            build/soccer/collespo_short.mp4
+            data/published_videos.json
+            !build/**/portrait/**
+          if-no-files-found: error
+          retention-days: 7
       # 試合があった回だけ検品する。開催が無い日は作らないのが正しいので、
       # そこを赤くすると毎週何度も嘘の警報が鳴る。
       - name: Confirm the video went out

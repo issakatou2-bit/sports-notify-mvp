@@ -88,6 +88,18 @@ jobs:
             !build/**/portrait/**
           if-no-files-found: ignore
           retention-days: 7
+      # 試合ごとの mp4 と記録だけを SNS 配信用に残す（buffer_daily.py の soccer_goal_short 枠）。
+      - name: Save videos for existing SNS delivery
+        if: (github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.plan.outputs.go == '1')
+        uses: actions/upload-artifact@v4
+        with:
+          name: collespo-goal-social-${{ github.run_id }}
+          path: |
+            build/soccer-goal-short/*/collespo_soccer_results.mp4
+            data/published_videos.json
+            !build/**/portrait/**
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Keep unsaved data records
         if: (github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (always() && hashFiles('build/data-save-recovery/**/FAILED') != '')
         uses: actions/upload-artifact@v4

@@ -199,6 +199,17 @@ jobs:
             data/soccer_results.json
             !build/**/portrait/**
           if-no-files-found: ignore
+      - name: Save video for existing SNS delivery
+        if: (github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && ((github.event_name == 'schedule' && vars.SOCCER_RESULTS_PUBLISH == 'true' || github.event_name == 'workflow_dispatch' && inputs.publish && inputs.privacy != 'private') && steps.gate.outputs.count != '0'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: collespo-soccer-results-social
+          path: |
+            build/soccer_results/collespo_soccer_results.mp4
+            data/published_videos.json
+            !build/**/portrait/**
+          if-no-files-found: error
+          retention-days: 7
       - name: Confirm reservation
         if: (github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && ((github.event_name == 'schedule' && vars.SOCCER_RESULTS_PUBLISH == 'true' || github.event_name == 'workflow_dispatch' && inputs.publish && inputs.privacy != 'private') && steps.gate.outputs.count != '0'))
         run: python scripts/verify_published.py --kind soccer_results --games data/soccer_results.json
