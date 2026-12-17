@@ -14,7 +14,7 @@
 - トップは games.json・news.json が空の日（オフ）にほぼ空になる。
 - アクセス解析は無い（site_analytics.py は GoatCounter を差し込む作りだが、data/site_analytics.json の goatcounter が空）。
 - AdSense は自動広告のローダだけ（枠なし）。A8 は WOWOW 1件、楽天は本2点。
-- /archive/2026-07-25.html の題が「7月26日」になっている（日付ずれ。要原因確認）。
+- /archive/2026-07-25.html の題が「7月26日」なのは意図どおり（URL は作った日、題は試合の日。検索に載った URL を動かさないため。generate_archive_pages.display_date）。
 - 残す物：MLB 公式 API・football-data.org・ESPN の取得層、日本時間表記、出典を書く方針、/topics/ の型（数字の表＋出典）、用語集・クイズ、privacy・terms・about、ads.txt。
 
 ## 2. データの出どころ（12/17 に実際に取って確認）
@@ -28,9 +28,8 @@
 ## 3. 作る物（順番どおり）
 
 ### 段階0：土台の掃除（すぐ・小さい）
-- 空の日別アーカイブは `noindex` にして sitemap から外す。
-- sitemap に lastmod を付ける。terms.html を足す。
-- 日付ずれの原因を直す。
+- 空の日別アーカイブは `noindex` にして sitemap から外す（#527）。
+- terms.html を sitemap に足す（lastmod は推測しない今の決まりを守る）。
 - /soccer.html の古い開幕カードを外し、新しいリーグページへ案内する。
 - アクセス解析を入れる（GoatCounter か Cloudflare Web Analytics。登録は本人）。Search Console は確認済みのファイルがあるので、本人に表示回数を見てもらうか、権限を足してもらう。
 
