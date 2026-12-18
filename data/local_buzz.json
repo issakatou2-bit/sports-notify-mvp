@@ -1,40 +1,20 @@
 {
-  "updated_at": "2026-12-18T06:02:13.559881+00:00",
+  "updated_at": "2026-12-18T17:24:16.358574+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 20
-    },
-    {
-      "name": "ESPN",
-      "items": 8
+      "items": 21
     }
   ],
-  "titles_count": 28,
+  "titles_count": 21,
   "teams": [
     {
       "team_id": "135",
       "name": "パドレス",
       "name_en": "San Diego Padres",
-      "mentions": 2,
-      "tone": "話題",
-      "gist": "ドジャース王朝は終わりか、パドレスも動く"
-    },
-    {
-      "team_id": "119",
-      "name": "ドジャース",
-      "name_en": "Los Angeles Dodgers",
-      "mentions": 2,
-      "tone": "話題",
-      "gist": "ドジャース王朝は終わりか、パドレスも動く"
-    },
-    {
-      "team_id": "141",
-      "name": "ブルージェイズ",
-      "name_en": "Toronto Blue Jays",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ジャッジはまだMVP級か、ブルージェイズは復調するか"
+      "gist": "軍人家族向けホリデー企画で笑顔に"
     },
     {
       "team_id": "145",
@@ -42,23 +22,7 @@
       "name_en": "Chicago White Sox",
       "mentions": 1,
       "tone": "話題",
-      "gist": "オニオンがホワイトソックス中継入りを決めた3つの理由"
-    },
-    {
-      "team_id": "115",
-      "name": "ロッキーズ",
-      "name_en": "Colorado Rockies",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "ドジャース王朝は終わりか、ロッキーズも動く"
-    },
-    {
-      "team_id": "134",
-      "name": "パイレーツ",
-      "name_en": "Pittsburgh Pirates",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "スキーンズ「パイレーツとの長期契約は消えていない」"
+      "gist": "Onionが実況ブース参加の3理由を語る"
     },
     {
       "team_id": "111",
@@ -66,7 +30,7 @@
       "name_en": "Boston Red Sox",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ボストンの70年代ユニフォームを振り返る"
+      "gist": "ボストンの大胆な70年代ルックを紹介"
     },
     {
       "team_id": "112",
@@ -74,7 +38,15 @@
       "name_en": "Chicago Cubs",
       "mentions": 1,
       "tone": "話題",
-      "gist": "マーヴ・リーヴィ氏がWS観戦記録でカブス史に名を残す"
+      "gist": "マーヴ・レヴィがWS観戦でカブス史に名"
+    },
+    {
+      "team_id": "121",
+      "name": "メッツ",
+      "name_en": "New York Mets",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "メッツの子ども向けホリデーパーティー開催"
     }
   ],
   "players": []

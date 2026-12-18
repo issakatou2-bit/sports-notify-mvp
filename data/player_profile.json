@@ -1,124 +1,109 @@
 {
-  "generated_at": "2026-12-18T06:01:21.484838+00:00",
-  "date_jst": "2026-12-18",
-  "name": "佐々木朗希",
-  "player_id": "808963",
-  "team": "ドジャース",
-  "group": "pitching",
+  "generated_at": "2026-12-18T17:23:34.210006+00:00",
+  "date_jst": "2026-12-19",
+  "name": "鈴木誠也",
+  "player_id": "673548",
+  "team": "パドレス",
+  "group": "hitting",
   "why": "現地で名前が挙がっている",
   "headline": "",
   "score": null,
   "bio": {
-    "name_en": "Roki Sasaki",
-    "age": 25,
-    "birth_city": "Rikuzentakata",
+    "name_en": "Seiya Suzuki",
+    "age": 32,
+    "birth_city": "Arakawa",
     "birth_state": null,
     "birth_country": "Japan",
-    "birth_date": "2001-11-03",
-    "debut": "2025-03-19",
+    "birth_date": "1994-08-18",
+    "debut": "2022-04-07",
     "draft_year": null,
     "bats": "Right",
     "throws": "Right",
-    "number": "11",
-    "position": "Pitcher",
+    "number": "27",
+    "position": "Outfielder",
     "nickname": null,
-    "height": "6' 2\"",
-    "weight": 187
+    "height": "5' 11\"",
+    "weight": 182
   },
   "teams": [
     {
-      "team": "ドジャース",
-      "from": 2025,
+      "team": "カブス",
+      "from": 2022,
       "to": 2026
     }
   ],
   "career": {
-    "games": 36,
-    "avg": ".281",
-    "hr": 310,
-    "rbi": 750,
-    "ops": ".949",
-    "sb": 176,
-    "hits": 1194,
-    "wins": 6,
-    "losses": 6,
-    "era": "4.48",
-    "so": 151,
-    "ip": "158.2",
-    "whip": "1.34"
+    "games": 675,
+    "avg": ".269",
+    "hr": 113,
+    "rbi": 382,
+    "ops": ".823",
+    "sb": 39,
+    "hits": 683
   },
   "this_season": {
-    "games": 26,
-    "avg": ".275",
-    "hr": 30,
-    "rbi": 81,
-    "ops": ".889",
-    "sb": 11,
-    "hits": 144,
-    "wins": 5,
-    "losses": 5,
-    "era": "4.49",
-    "so": 123,
-    "ip": "122.1",
-    "whip": "1.32"
+    "games": 143,
+    "avg": ".270",
+    "hr": 26,
+    "rbi": 86,
+    "ops": ".841",
+    "sb": 3,
+    "hits": 147
   },
   "last_season": {
-    "games": 10,
-    "avg": ".282",
-    "hr": 55,
-    "rbi": 102,
-    "ops": "1.014",
-    "sb": 20,
-    "hits": 172,
-    "wins": 1,
-    "losses": 1,
-    "era": "4.46",
-    "so": 28,
-    "ip": "36.1",
-    "whip": "1.43"
+    "games": 151,
+    "avg": ".245",
+    "hr": 32,
+    "rbi": 103,
+    "ops": ".804",
+    "sb": 5,
+    "hits": 140
   },
   "recent": [
     {
-      "date": "2026-09-27",
-      "line": "1.0回 自責0 2奪三振",
-      "opponent": "San Francisco Giants"
+      "date": "2026-09-25",
+      "line": "3打数2安打",
+      "opponent": "Boston Red Sox"
     },
     {
       "date": "2026-09-25",
-      "line": "1.0回 自責0 2奪三振",
-      "opponent": "San Francisco Giants"
+      "line": "4打数0安打",
+      "opponent": "Boston Red Sox"
+    },
+    {
+      "date": "2026-09-24",
+      "line": "3打数2安打 1本塁打 1打点",
+      "opponent": "Miami Marlins"
+    },
+    {
+      "date": "2026-09-23",
+      "line": "4打数1安打",
+      "opponent": "Miami Marlins"
     },
     {
       "date": "2026-09-22",
-      "line": "1.0回 自責0 2奪三振",
-      "opponent": "San Diego Padres"
-    },
-    {
-      "date": "2026-08-26",
-      "line": "3.1回 自責4 3奪三振",
-      "opponent": "Atlanta Braves"
-    },
-    {
-      "date": "2026-08-19",
-      "line": "5.0回 自責2 6奪三振",
-      "opponent": "Colorado Rockies"
+      "line": "6打数2安打",
+      "opponent": "Miami Marlins"
     }
   ],
   "awards": [
     {
       "season": "2025",
-      "name": "World Series Championship"
+      "name": "NL Player of the Week"
+    },
+    {
+      "season": "2022",
+      "name": "NL Rookie of the Month"
+    },
+    {
+      "season": "2022",
+      "name": "NL Player of the Week"
     }
   ],
   "quotes": [
     {
-      "who": "RotoBaller",
-      "text": "カミロ・ドバルか佐々木朗希か、どちらを先発起用すべき？ファンタジー野球（2026年）",
-      "kind": "headline"
-    },
-    {
-      "who": "RotoBaller",
-      "text": "ペドロ・ペイジズか佐々木朗希か、どちらをドラフトすべき？ファンタジー野球（2026年）",
+      "who": "Sports Illustrated",
+      "text": "パドレスノート：クローネンワースにトレード候補の声、タイ・フランスの契約を解説、ダルビッシュ有が鈴木誠也の獲得に一役",
       "kind": "headline"
     }
   ]
