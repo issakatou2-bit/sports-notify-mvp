@@ -219,12 +219,22 @@ def schedule_section(preview: dict) -> str:
     return "\n".join(out)
 
 
-def highlights_section(preview: dict) -> str:
+def highlights_section(preview: dict, now=None) -> str:
+    # 試合が終わったカードは出さない。開幕前に選んだ「序盤の注目カード」が
+    # 12月になっても残り、古いページに見えていた（12/17 サイトの点検）。
+    from datetime import datetime, timezone
+    now = now or datetime.now(timezone.utc)
     picks = []
     for c in preview.get("competitions", []):
         if soccer_preview.is_stale(c):
             continue
         for m in c.get("highlights", []):
+            try:
+                kickoff = datetime.fromisoformat(str(m.get("utc") or "").replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if kickoff.tzinfo is None or kickoff <= now:
+                continue
             picks.append((c.get("name_jp", c.get("code")), m))
     picks.sort(key=lambda x: -x[1].get("score", 0))
 
