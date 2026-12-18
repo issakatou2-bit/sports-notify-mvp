@@ -1,36 +1,32 @@
 {
-  "updated_at": "2026-12-17T06:01:54.419575+00:00",
+  "updated_at": "2026-12-18T06:02:13.559881+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 21
+      "items": 20
+    },
+    {
+      "name": "ESPN",
+      "items": 8
     }
   ],
-  "titles_count": 21,
+  "titles_count": 28,
   "teams": [
-    {
-      "team_id": "114",
-      "name": "ガーディアンズ",
-      "name_en": "Cleveland Guardians",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "2007年開幕時の雪を乗り越えたクリーブランド"
-    },
-    {
-      "team_id": "120",
-      "name": "ナショナルズ",
-      "name_en": "Washington Nationals",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "ワシントン市議会、球場改修に4.1億ドルの債券承認"
-    },
     {
       "team_id": "135",
       "name": "パドレス",
       "name_en": "San Diego Padres",
-      "mentions": 1,
+      "mentions": 2,
       "tone": "話題",
-      "gist": "「Operation Holiday Joy」でサンディエゴ"
+      "gist": "ドジャース王朝は終わりか、パドレスも動く"
+    },
+    {
+      "team_id": "119",
+      "name": "ドジャース",
+      "name_en": "Los Angeles Dodgers",
+      "mentions": 2,
+      "tone": "話題",
+      "gist": "ドジャース王朝は終わりか、パドレスも動く"
     },
     {
       "team_id": "141",
@@ -38,7 +34,7 @@
       "name_en": "Toronto Blue Jays",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ブルージェイズ、3大陸から国際契約選手9人"
+      "gist": "ジャッジはまだMVP級か、ブルージェイズは復調するか"
     },
     {
       "team_id": "145",
@@ -46,23 +42,23 @@
       "name_en": "Chicago White Sox",
       "mentions": 1,
       "tone": "話題",
-      "gist": "オニオン、ホワイトソックス放送席入りの理由3つを語る"
+      "gist": "オニオンがホワイトソックス中継入りを決めた3つの理由"
     },
     {
-      "team_id": "136",
-      "name": "マリナーズ",
-      "name_en": "Seattle Mariners",
+      "team_id": "115",
+      "name": "ロッキーズ",
+      "name_en": "Colorado Rockies",
       "mentions": 1,
       "tone": "話題",
-      "gist": "なじみの顔が復帰、マリナーズが27年コーチ陣決定"
+      "gist": "ドジャース王朝は終わりか、ロッキーズも動く"
     },
     {
-      "team_id": "143",
-      "name": "フィリーズ",
-      "name_en": "Philadelphia Phillies",
+      "team_id": "134",
+      "name": "パイレーツ",
+      "name_en": "Pittsburgh Pirates",
       "mentions": 1,
       "tone": "話題",
-      "gist": "フィリーズ、育成部門の人事異動を発表"
+      "gist": "スキーンズ「パイレーツとの長期契約は消えていない」"
     },
     {
       "team_id": "111",
@@ -70,7 +66,15 @@
       "name_en": "Boston Red Sox",
       "mentions": 1,
       "tone": "話題",
-      "gist": "プルオーバーとポリエステル、ボストンの70年代ルック"
+      "gist": "ボストンの70年代ユニフォームを振り返る"
+    },
+    {
+      "team_id": "112",
+      "name": "カブス",
+      "name_en": "Chicago Cubs",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "マーヴ・リーヴィ氏がWS観戦記録でカブス史に名を残す"
     }
   ],
   "players": []
