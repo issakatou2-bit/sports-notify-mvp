@@ -25046,6 +25046,101 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-17": {
+      "video_id": "kiVs-4KesYY",
+      "url": "https://youtu.be/kiVs-4KesYY",
+      "title": "山本理仁が1アシスト｜カウノ・ジャルギリス対フライブルク 0-3 #Shorts",
+      "published_at": "2026-12-18T01:34:06.663601+00:00",
+      "publish_at": "2026-12-18T01:48:00Z",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401915620",
+          "league": "UECL",
+          "match": "Kauno Zalgiris 0-3 フライブルク",
+          "players": [
+            {
+              "athlete_id": "303031",
+              "name": "鈴木唯人",
+              "name_en": "Yuito Suzuki",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "346208",
+              "name": "後藤啓介",
+              "name_en": "Keisuke Goto",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "347980",
+              "name": "山本理仁",
+              "name_en": "Rihito Yamamoto",
+              "goals": 0,
+              "assists": 1
+            }
+          ]
+        },
+        {
+          "event_id": "401915625",
+          "league": "UECL",
+          "match": "FC Lugano 2-0 Sint-Truidense",
+          "players": [
+            {
+              "athlete_id": "328492",
+              "name": "高井幸大",
+              "name_en": "Kota Takai",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        }
+      ],
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-18",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-19",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月19日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/19 19:30の欧州サッカー"
+      },
+      "event_ids": [
+        "401915627",
+        "401915616",
+        "401915620",
+        "401915625"
+      ],
+      "duration_seconds": 22.87,
+      "short_information_count": 3,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-18",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 49,
+        "weekday": 4
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-18T10:32:02.648671+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {

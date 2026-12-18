@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:results:2026-12-17",
+  "domain": "soccer",
+  "kind": "results",
+  "key_parts": {
+    "material_day": "2026-12-17"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_results/2026-12-17",
+      "service": "youtube",
+      "video_id": "kiVs-4KesYY",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-18T01:48:00Z",
+      "event_day": null,
+      "material_day": "2026-12-17",
+      "edition_day": "2026-12-18",
+      "run_at": "2026-12-18T01:34:06.663601+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "50201589029",
+      "attempt": "1",
+      "recorded_at": "2026-12-18T01:34:06.687805+00:00",
+      "fingerprint": "34a1081c8c064d48c6638a2e8fe49205a7596679cccd1f2f8d7f6ee680aec062",
+      "event_id": "a9ba96fdb1eec7b06cb117084405860bee82772746d0e625b6805a1a6637848e"
+    }
+  ]
+}
