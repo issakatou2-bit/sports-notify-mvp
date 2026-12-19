@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T10:04:53.654931+00:00",
-  "date_jst": "2026-12-18",
-  "source_at": "2026-12-18T06:09:15.573973+00:00",
+  "updated_at": "2026-12-19T10:12:21.529276+00:00",
+  "date_jst": "2026-12-19",
+  "source_at": "2026-12-19T06:09:07.426176+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -507,9 +507,9 @@
     {
       "code": "SA",
       "round": 15,
-      "round_complete": true,
+      "round_complete": false,
       "name_jp": "セリエA",
-      "played": 15,
+      "played": 16,
       "clubs": 20,
       "ready": true,
       "jp": [
@@ -564,10 +564,10 @@
               "position": 6,
               "team": "フロジノーネ",
               "team_en": "Frosinone Calcio",
-              "played": 15,
+              "played": 16,
               "points": 27,
-              "gf": 35,
-              "ga": 26,
+              "gf": 37,
+              "ga": 32,
               "jp": []
             }
           ],
@@ -609,10 +609,10 @@
               "position": 6,
               "team": "フロジノーネ",
               "team_en": "Frosinone Calcio",
-              "played": 15,
+              "played": 16,
               "points": 27,
-              "gf": 35,
-              "ga": 26,
+              "gf": 37,
+              "ga": 32,
               "jp": []
             },
             {
@@ -639,23 +639,32 @@
     {
       "code": "BL1",
       "round": 13,
-      "round_complete": true,
+      "round_complete": false,
       "name_jp": "ブンデスリーガ",
-      "played": 13,
+      "played": 14,
       "clubs": 18,
       "ready": true,
       "jp": [
         {
+          "name": "伊藤洋輝",
+          "club_jp": "バイエルン",
+          "position": 2,
+          "points": 29,
+          "out": false,
+          "out_note": "",
+          "lines": []
+        },
+        {
           "name": "鈴木唯人",
           "club_jp": "フライブルク",
-          "position": 3,
+          "position": 4,
           "points": 27,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 4,
-              "position": 3,
+              "position": 4,
               "side": "inside",
               "diff": 5,
               "label": "CL圏内",
@@ -666,14 +675,14 @@
         {
           "name": "後藤啓介",
           "club_jp": "フライブルク",
-          "position": 3,
+          "position": 4,
           "points": 27,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 4,
-              "position": 3,
+              "position": 4,
               "side": "inside",
               "diff": 5,
               "label": "CL圏内",
@@ -684,26 +693,8 @@
         {
           "name": "山本理仁",
           "club_jp": "フライブルク",
-          "position": 3,
-          "points": 27,
-          "out": false,
-          "out_note": "",
-          "lines": [
-            {
-              "line": 4,
-              "position": 3,
-              "side": "inside",
-              "diff": 5,
-              "label": "CL圏内",
-              "text": "CL圏内。落ちるまで勝点5"
-            }
-          ]
-        },
-        {
-          "name": "伊藤洋輝",
-          "club_jp": "バイエルン",
           "position": 4,
-          "points": 26,
+          "points": 27,
           "out": false,
           "out_note": "",
           "lines": [
@@ -711,9 +702,9 @@
               "line": 4,
               "position": 4,
               "side": "inside",
-              "diff": 4,
+              "diff": 5,
               "label": "CL圏内",
-              "text": "CL圏内。落ちるまで勝点4"
+              "text": "CL圏内。落ちるまで勝点5"
             }
           ]
         },
@@ -732,14 +723,6 @@
               "diff": 1,
               "label": "EL圏内",
               "text": "EL圏内。落ちるまで勝点1"
-            },
-            {
-              "line": 4,
-              "position": 6,
-              "side": "outside",
-              "diff": 6,
-              "label": "CL圏内",
-              "text": "CL圏内まで勝点6"
             }
           ]
         },
@@ -758,14 +741,6 @@
               "diff": 1,
               "label": "EL圏内",
               "text": "EL圏内。落ちるまで勝点1"
-            },
-            {
-              "line": 4,
-              "position": 6,
-              "side": "outside",
-              "diff": 6,
-              "label": "CL圏内",
-              "text": "CL圏内まで勝点6"
             }
           ]
         },
@@ -831,6 +806,16 @@
           "inside": [
             {
               "position": 3,
+              "team": "レバークーゼン",
+              "team_en": "Bayer 04 Leverkusen",
+              "played": 13,
+              "points": 28,
+              "gf": 32,
+              "ga": 19,
+              "jp": []
+            },
+            {
+              "position": 4,
               "team": "フライブルク",
               "team_en": "SC Freiburg",
               "played": 13,
@@ -841,18 +826,6 @@
                 "山本理仁",
                 "後藤啓介",
                 "鈴木唯人"
-              ]
-            },
-            {
-              "position": 4,
-              "team": "バイエルン",
-              "team_en": "FC Bayern München",
-              "played": 13,
-              "points": 26,
-              "gf": 32,
-              "ga": 13,
-              "jp": [
-                "伊藤洋輝"
               ]
             }
           ],
@@ -881,14 +854,13 @@
               ]
             }
           ],
-          "diff": 4,
+          "diff": 5,
           "moved": {
             "line": 4,
             "in": [],
             "out": []
           },
           "jp": [
-            "伊藤洋輝",
             "堂安律",
             "小杉啓太",
             "山本理仁",
@@ -929,10 +901,10 @@
               "position": 7,
               "team": "ブレーメン",
               "team_en": "SV Werder Bremen",
-              "played": 13,
+              "played": 14,
               "points": 19,
               "gf": 25,
-              "ga": 23,
+              "ga": 25,
               "jp": []
             },
             {
