@@ -25755,6 +25755,51 @@
       "short_information_count": 8,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-20:401878740": {
+      "video_id": "tZkWf4FiEOA",
+      "url": "https://youtu.be/tZkWf4FiEOA",
+      "title": "【欧州サッカー】坂元達裕がゴール｜ボーンマス 1-1 コベントリー 日本人選手の結果 #Shorts",
+      "published_at": "2026-12-19T17:16:48.293205+00:00",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401878740",
+          "league": "PL",
+          "match": "ボーンマス 1-1 コベントリー",
+          "players": [
+            {
+              "athlete_id": "302002",
+              "name": "坂元達裕",
+              "name_en": "Tatsuhiro Sakamoto",
+              "goals": 1,
+              "assists": 0
+            }
+          ]
+        }
+      ],
+      "host_assignment": {
+        "day": "2026-12-20",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 49,
+        "weekday": 6
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-20T02:13:56.863025+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "duration_seconds": 23.37,
+      "short_information_count": 6,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_national": {
