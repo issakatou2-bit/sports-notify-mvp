@@ -1,36 +1,32 @@
 {
-  "updated_at": "2026-12-18T17:24:16.358574+00:00",
+  "updated_at": "2026-12-19T06:01:59.741745+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 21
+      "items": 20
+    },
+    {
+      "name": "ESPN",
+      "items": 7
     }
   ],
-  "titles_count": 21,
+  "titles_count": 27,
   "teams": [
     {
-      "team_id": "135",
-      "name": "パドレス",
-      "name_en": "San Diego Padres",
+      "team_id": "114",
+      "name": "ガーディアンズ",
+      "name_en": "Cleveland Guardians",
       "mentions": 1,
       "tone": "話題",
-      "gist": "軍人家族向けホリデー企画で笑顔に"
+      "gist": "ア・リーグ中地区、クリーブランドは今も首位格か"
     },
     {
-      "team_id": "145",
-      "name": "ホワイトソックス",
-      "name_en": "Chicago White Sox",
+      "team_id": "141",
+      "name": "ブルージェイズ",
+      "name_en": "Toronto Blue Jays",
       "mentions": 1,
       "tone": "話題",
-      "gist": "Onionが実況ブース参加の3理由を語る"
-    },
-    {
-      "team_id": "111",
-      "name": "レッドソックス",
-      "name_en": "Boston Red Sox",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "ボストンの大胆な70年代ルックを紹介"
+      "gist": "ジャッジはMVPか、ブルージェイズは復活するか"
     },
     {
       "team_id": "112",
@@ -38,7 +34,7 @@
       "name_en": "Chicago Cubs",
       "mentions": 1,
       "tone": "話題",
-      "gist": "マーヴ・レヴィがWS観戦でカブス史に名"
+      "gist": "NFL伝説マーヴ・リーヴィとカブスWS観戦の記録"
     },
     {
       "team_id": "121",
@@ -46,7 +42,7 @@
       "name_en": "New York Mets",
       "mentions": 1,
       "tone": "話題",
-      "gist": "メッツの子ども向けホリデーパーティー開催"
+      "gist": "メッツの子ども向け祝賀会、贈り物と顔なじみの選手"
     }
   ],
   "players": []

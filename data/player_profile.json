@@ -1,127 +1,98 @@
 {
-  "generated_at": "2026-12-18T17:23:34.210006+00:00",
+  "generated_at": "2026-12-19T06:01:20.681291+00:00",
   "date_jst": "2026-12-19",
-  "name": "鈴木誠也",
-  "player_id": "673548",
+  "name": "ダルビッシュ有",
+  "player_id": "506433",
   "team": "パドレス",
-  "group": "hitting",
+  "group": "pitching",
   "why": "現地で名前が挙がっている",
   "headline": "",
   "score": null,
   "bio": {
-    "name_en": "Seiya Suzuki",
-    "age": 32,
-    "birth_city": "Arakawa",
+    "name_en": "Yu Darvish",
+    "age": 40,
+    "birth_city": "Osaka",
     "birth_state": null,
     "birth_country": "Japan",
-    "birth_date": "1994-08-18",
-    "debut": "2022-04-07",
+    "birth_date": "1986-08-16",
+    "debut": "2012-04-09",
     "draft_year": null,
     "bats": "Right",
     "throws": "Right",
-    "number": "27",
-    "position": "Outfielder",
-    "nickname": null,
-    "height": "5' 11\"",
-    "weight": 182
+    "number": "11",
+    "position": "Pitcher",
+    "nickname": "Yu-San",
+    "height": "6' 5\"",
+    "weight": 220
   },
   "teams": [
     {
+      "team": "レンジャーズ",
+      "from": 2012,
+      "to": 2017
+    },
+    {
+      "team": "ドジャース",
+      "from": 2017,
+      "to": 2017
+    },
+    {
       "team": "カブス",
-      "from": 2022,
-      "to": 2026
+      "from": 2018,
+      "to": 2020
+    },
+    {
+      "team": "パドレス",
+      "from": 2021,
+      "to": 2025
     }
   ],
   "career": {
-    "games": 675,
-    "avg": ".269",
-    "hr": 113,
-    "rbi": 382,
-    "ops": ".823",
-    "sb": 39,
-    "hits": 683,
-    "wins": 6,
-    "losses": 6,
-    "era": "4.48",
-    "so": 151,
-    "ip": "158.2",
-    "whip": "1.34"
+    "games": 297,
+    "wins": 115,
+    "losses": 93,
+    "era": "3.65",
+    "so": 2075,
+    "ip": "1778.0",
+    "whip": "1.14"
   },
-  "this_season": {
-    "games": 143,
-    "avg": ".270",
-    "hr": 26,
-    "rbi": 86,
-    "ops": ".841",
-    "sb": 3,
-    "hits": 147,
+  "this_season": {},
+  "last_season": {
+    "games": 15,
     "wins": 5,
     "losses": 5,
-    "era": "4.49",
-    "so": 123,
-    "ip": "122.1",
-    "whip": "1.32"
+    "era": "5.38",
+    "so": 68,
+    "ip": "72.0",
+    "whip": "1.18"
   },
-  "last_season": {
-    "games": 151,
-    "avg": ".245",
-    "hr": 32,
-    "rbi": 103,
-    "ops": ".804",
-    "sb": 5,
-    "hits": 140,
-    "wins": 1,
-    "losses": 1,
-    "era": "4.46",
-    "so": 28,
-    "ip": "36.1",
-    "whip": "1.43"
-  },
-  "recent": [
-    {
-      "date": "2026-09-25",
-      "line": "3打数2安打",
-      "opponent": "Boston Red Sox"
-    },
-    {
-      "date": "2026-09-25",
-      "line": "4打数0安打",
-      "opponent": "Boston Red Sox"
-    },
-    {
-      "date": "2026-09-24",
-      "line": "3打数2安打 1本塁打 1打点",
-      "opponent": "Miami Marlins"
-    },
-    {
-      "date": "2026-09-23",
-      "line": "4打数1安打",
-      "opponent": "Miami Marlins"
-    },
-    {
-      "date": "2026-09-22",
-      "line": "6打数2安打",
-      "opponent": "Miami Marlins"
-    }
-  ],
+  "recent": [],
   "awards": [
     {
-      "season": "2025",
-      "name": "NL Player of the Week"
-    },
-    {
       "season": "2022",
-      "name": "NL Rookie of the Month"
+      "name": "NL Pitcher of the Month"
     },
     {
       "season": "2022",
       "name": "NL Player of the Week"
+    },
+    {
+      "season": "2021",
+      "name": "NL All-Star"
+    },
+    {
+      "season": "2020",
+      "name": "NL Pitcher of the Month"
+    },
+    {
+      "season": "2017",
+      "name": "AL All-Star"
     }
   ],
   "quotes": [
     {
-      "who": "Sports Illustrated",
-      "text": "パドレスノート：クローネンワースにトレード候補の声、タイ・フランスの契約を解説、ダルビッシュ有が鈴木誠也の獲得に一役",
+      "who": "Al Bat",
+      "text": "MLB: ダルビッシュ有が裏で動いた、鈴木誠也のパドレス入りを実現させた経緯",
       "kind": "headline"
     }
   ]
