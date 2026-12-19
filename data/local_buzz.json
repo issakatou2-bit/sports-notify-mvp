@@ -1,40 +1,20 @@
 {
-  "updated_at": "2026-12-19T06:01:59.741745+00:00",
+  "updated_at": "2026-12-19T16:32:16.552166+00:00",
   "sources": [
     {
       "name": "MLB公式",
       "items": 20
-    },
-    {
-      "name": "ESPN",
-      "items": 7
     }
   ],
-  "titles_count": 27,
+  "titles_count": 20,
   "teams": [
-    {
-      "team_id": "114",
-      "name": "ガーディアンズ",
-      "name_en": "Cleveland Guardians",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "ア・リーグ中地区、クリーブランドは今も首位格か"
-    },
-    {
-      "team_id": "141",
-      "name": "ブルージェイズ",
-      "name_en": "Toronto Blue Jays",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "ジャッジはMVPか、ブルージェイズは復活するか"
-    },
     {
       "team_id": "112",
       "name": "カブス",
       "name_en": "Chicago Cubs",
       "mentions": 1,
       "tone": "話題",
-      "gist": "NFL伝説マーヴ・リーヴィとカブスWS観戦の記録"
+      "gist": "NFL伝説マーヴ・レヴィがWS観戦の快挙"
     },
     {
       "team_id": "121",
@@ -42,7 +22,7 @@
       "name_en": "New York Mets",
       "mentions": 1,
       "tone": "話題",
-      "gist": "メッツの子ども向け祝賀会、贈り物と顔なじみの選手"
+      "gist": "メッツ恒例の子ども向けホリデーパーティー"
     }
   ],
   "players": []
