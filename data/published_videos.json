@@ -25917,6 +25917,60 @@
       "short_information_count": 6,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-21:401884697": {
+      "video_id": "3qZfyPQoXAk",
+      "url": "https://youtu.be/3qZfyPQoXAk",
+      "title": "【欧州サッカー】後藤啓介がゴール｜フライブルク 2-1 シュツットガルト 日本人選手の結果 #Shorts",
+      "published_at": "2026-12-20T16:46:35.224144+00:00",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401884697",
+          "league": "BL1",
+          "match": "フライブルク 2-1 シュツットガルト",
+          "players": [
+            {
+              "athlete_id": "303031",
+              "name": "鈴木唯人",
+              "name_en": "Yuito Suzuki",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "athlete_id": "346208",
+              "name": "後藤啓介",
+              "name_en": "Keisuke Goto",
+              "goals": 1,
+              "assists": 0
+            }
+          ]
+        }
+      ],
+      "host_assignment": {
+        "day": "2026-12-21",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 50,
+        "weekday": 0
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-20T16:44:05.612397+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_before_0840",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "duration_seconds": 30.6,
+      "short_information_count": 9,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_national": {
