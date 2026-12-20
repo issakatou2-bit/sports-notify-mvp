@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-19T10:12:21.529276+00:00",
-  "date_jst": "2026-12-19",
-  "source_at": "2026-12-19T06:09:07.426176+00:00",
+  "updated_at": "2026-12-20T10:09:40.183799+00:00",
+  "date_jst": "2026-12-20",
+  "source_at": "2026-12-20T06:07:35.287473+00:00",
   "competitions": [
     {
       "code": "PL",
       "round": 15,
-      "round_complete": true,
+      "round_complete": false,
       "name_jp": "プレミアリーグ",
-      "played": 15,
+      "played": 16,
       "clubs": 20,
       "ready": true,
       "jp": [
         {
-          "name": "三笘薫",
-          "club_jp": "ブライトン",
+          "name": "遠藤航",
+          "club_jp": "リバプール",
           "position": 3,
-          "points": 27,
+          "points": 29,
           "out": true,
-          "out_note": "Hamstring injury - Unknown return date",
+          "out_note": "Muscular injury - Expected back 30 Jan",
           "lines": [
             {
               "line": 4,
@@ -32,27 +32,27 @@
               "line": 5,
               "position": 3,
               "side": "inside",
-              "diff": 3,
+              "diff": 4,
               "label": "EL圏内",
-              "text": "EL圏内。落ちるまで勝点3"
+              "text": "EL圏内。落ちるまで勝点4"
             }
           ]
         },
         {
-          "name": "遠藤航",
-          "club_jp": "リバプール",
+          "name": "三笘薫",
+          "club_jp": "ブライトン",
           "position": 4,
-          "points": 26,
+          "points": 27,
           "out": true,
-          "out_note": "Muscular injury - Expected back 30 Jan",
+          "out_note": "Hamstring injury - Unknown return date",
           "lines": [
             {
               "line": 4,
               "position": 4,
               "side": "inside",
-              "diff": 1,
+              "diff": 0,
               "label": "CL圏内",
-              "text": "CL圏内。落ちるまで勝点1"
+              "text": "CL圏内だが、すぐ下と勝点で並んでいる"
             },
             {
               "line": 5,
@@ -65,80 +65,80 @@
           ]
         },
         {
+          "name": "田中碧",
+          "club_jp": "リーズ",
+          "position": 5,
+          "points": 27,
+          "out": false,
+          "out_note": "",
+          "lines": [
+            {
+              "line": 4,
+              "position": 5,
+              "side": "outside",
+              "diff": 0,
+              "label": "CL圏内",
+              "text": "CL圏内と勝点で並んでいる"
+            },
+            {
+              "line": 5,
+              "position": 5,
+              "side": "inside",
+              "diff": 2,
+              "label": "EL圏内",
+              "text": "EL圏内。落ちるまで勝点2"
+            }
+          ]
+        },
+        {
           "name": "守田英正",
           "club_jp": "ハル・シティ",
-          "position": 6,
+          "position": 8,
           "points": 24,
           "out": true,
           "out_note": "Groin injury - Unknown return date",
           "lines": [
             {
-              "line": 5,
-              "position": 6,
+              "line": 4,
+              "position": 8,
               "side": "outside",
-              "diff": 1,
-              "label": "EL圏内",
-              "text": "EL圏内まで勝点1"
+              "diff": 3,
+              "label": "CL圏内",
+              "text": "CL圏内まで勝点3"
             },
             {
-              "line": 4,
-              "position": 6,
-              "side": "outside",
-              "diff": 2,
-              "label": "CL圏内",
-              "text": "CL圏内まで勝点2"
-            }
-          ]
-        },
-        {
-          "name": "田中碧",
-          "club_jp": "リーズ",
-          "position": 7,
-          "points": 24,
-          "out": false,
-          "out_note": "",
-          "lines": [
-            {
               "line": 5,
-              "position": 7,
+              "position": 8,
               "side": "outside",
-              "diff": 1,
+              "diff": 3,
               "label": "EL圏内",
-              "text": "EL圏内まで勝点1"
-            },
-            {
-              "line": 4,
-              "position": 7,
-              "side": "outside",
-              "diff": 2,
-              "label": "CL圏内",
-              "text": "CL圏内まで勝点2"
+              "text": "EL圏内まで勝点3"
             }
           ]
         },
         {
           "name": "鈴木彩艶",
           "club_jp": "アストンヴィラ",
-          "position": 9,
+          "position": 11,
           "points": 22,
           "out": false,
           "out_note": "",
           "lines": [
             {
-              "line": 5,
-              "position": 9,
+              "line": 4,
+              "position": 11,
               "side": "outside",
-              "diff": 3,
-              "label": "EL圏内",
-              "text": "EL圏内まで勝点3"
+              "diff": 5,
+              "label": "CL圏内",
+              "text": "CL圏内まで勝点5"
             },
             {
-              "line": 4,
-              "position": 9,
+              "line": 5,
+              "position": 11,
               "side": "outside",
-              "diff": 4,
-              "label": "CL圏内",
-              "text": "CL圏内まで勝点4"
+              "diff": 5,
+              "label": "EL圏内",
+              "text": "EL圏内まで勝点5"
             }
           ]
         },
@@ -149,30 +149,13 @@
           "points": 20,
           "out": false,
           "out_note": "",
-          "lines": [
-            {
-              "line": 5,
-              "position": 12,
-              "side": "outside",
-              "diff": 5,
-              "label": "EL圏内",
-              "text": "EL圏内まで勝点5"
-            },
-            {
-              "line": 4,
-              "position": 12,
-              "side": "outside",
-              "diff": 6,
-              "label": "CL圏内",
-              "text": "CL圏内まで勝点6"
-            }
-          ]
+          "lines": []
         },
         {
           "name": "坂元達裕",
           "club_jp": "コベントリー",
-          "position": 15,
-          "points": 15,
+          "position": 14,
+          "points": 16,
           "out": false,
           "out_note": "",
           "lines": []
@@ -212,6 +195,71 @@
           "inside": [
             {
               "position": 3,
+              "team": "リバプール",
+              "team_en": "Liverpool FC",
+              "played": 16,
+              "points": 29,
+              "gf": 23,
+              "ga": 16,
+              "jp": [
+                "遠藤航"
+              ]
+            },
+            {
+              "position": 4,
+              "team": "ブライトン",
+              "team_en": "Brighton & Hove Albion FC",
+              "played": 15,
+              "points": 27,
+              "gf": 28,
+              "ga": 11,
+              "jp": [
+                "三笘薫"
+              ]
+            }
+          ],
+          "outside": [
+            {
+              "position": 5,
+              "team": "リーズ",
+              "team_en": "Leeds United FC",
+              "played": 16,
+              "points": 27,
+              "gf": 22,
+              "ga": 12,
+              "jp": [
+                "田中碧"
+              ]
+            },
+            {
+              "position": 6,
+              "team": "ブレントフォード",
+              "team_en": "Brentford FC",
+              "played": 16,
+              "points": 25,
+              "gf": 29,
+              "ga": 17,
+              "jp": []
+            }
+          ],
+          "diff": 0,
+          "moved": {
+            "line": 4,
+            "in": [],
+            "out": []
+          },
+          "jp": [
+            "三笘薫",
+            "田中碧",
+            "遠藤航"
+          ]
+        },
+        {
+          "at": 5,
+          "label": "EL圏内",
+          "inside": [
+            {
+              "position": 4,
               "team": "ブライトン",
               "team_en": "Brighton & Hove Albion FC",
               "played": 15,
@@ -223,117 +271,49 @@
               ]
             },
             {
-              "position": 4,
-              "team": "リバプール",
-              "team_en": "Liverpool FC",
-              "played": 15,
-              "points": 26,
-              "gf": 21,
-              "ga": 15,
-              "jp": [
-                "遠藤航"
-              ]
-            }
-          ],
-          "outside": [
-            {
               "position": 5,
-              "team": "ブレントフォード",
-              "team_en": "Brentford FC",
-              "played": 15,
-              "points": 25,
-              "gf": 28,
-              "ga": 13,
-              "jp": []
-            },
-            {
-              "position": 6,
-              "team": "ハル・シティ",
-              "team_en": "Hull City AFC",
-              "played": 15,
-              "points": 24,
-              "gf": 21,
-              "ga": 14,
-              "jp": [
-                "守田英正"
-              ]
-            }
-          ],
-          "diff": 1,
-          "moved": {
-            "line": 4,
-            "in": [],
-            "out": []
-          },
-          "jp": [
-            "三笘薫",
-            "守田英正",
-            "遠藤航"
-          ]
-        },
-        {
-          "at": 5,
-          "label": "EL圏内",
-          "inside": [
-            {
-              "position": 4,
-              "team": "リバプール",
-              "team_en": "Liverpool FC",
-              "played": 15,
-              "points": 26,
-              "gf": 21,
-              "ga": 15,
-              "jp": [
-                "遠藤航"
-              ]
-            },
-            {
-              "position": 5,
-              "team": "ブレントフォード",
-              "team_en": "Brentford FC",
-              "played": 15,
-              "points": 25,
-              "gf": 28,
-              "ga": 13,
-              "jp": []
-            }
-          ],
-          "outside": [
-            {
-              "position": 6,
-              "team": "ハル・シティ",
-              "team_en": "Hull City AFC",
-              "played": 15,
-              "points": 24,
-              "gf": 21,
-              "ga": 14,
-              "jp": [
-                "守田英正"
-              ]
-            },
-            {
-              "position": 7,
               "team": "リーズ",
               "team_en": "Leeds United FC",
-              "played": 15,
-              "points": 24,
-              "gf": 19,
+              "played": 16,
+              "points": 27,
+              "gf": 22,
               "ga": 12,
               "jp": [
                 "田中碧"
               ]
             }
           ],
-          "diff": 1,
+          "outside": [
+            {
+              "position": 6,
+              "team": "ブレントフォード",
+              "team_en": "Brentford FC",
+              "played": 16,
+              "points": 25,
+              "gf": 29,
+              "ga": 17,
+              "jp": []
+            },
+            {
+              "position": 7,
+              "team": "ニューカッスル",
+              "team_en": "Newcastle United FC",
+              "played": 16,
+              "points": 25,
+              "gf": 25,
+              "ga": 21,
+              "jp": []
+            }
+          ],
+          "diff": 2,
           "moved": {
             "line": 5,
             "in": [],
             "out": []
           },
           "jp": [
-            "守田英正",
-            "田中碧",
-            "遠藤航"
+            "三笘薫",
+            "田中碧"
           ]
         }
       ]
@@ -343,29 +323,29 @@
       "round": 16,
       "round_complete": false,
       "name_jp": "ラ・リーガ",
-      "played": 17,
+      "played": 18,
       "clubs": 20,
       "ready": true,
       "jp": [
         {
           "name": "久保建英",
           "club_jp": "レアル・ソシエダ",
-          "position": 6,
+          "position": 7,
           "points": 25,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 5,
-              "position": 6,
+              "position": 7,
               "side": "outside",
-              "diff": 1,
+              "diff": 4,
               "label": "EL圏内",
-              "text": "EL圏内まで勝点1"
+              "text": "EL圏内まで勝点4"
             },
             {
               "line": 4,
-              "position": 6,
+              "position": 7,
               "side": "outside",
               "diff": 6,
               "label": "CL圏内",
@@ -414,34 +394,30 @@
               "position": 5,
               "team": "セビージャ",
               "team_en": "Sevilla FC",
-              "played": 16,
-              "points": 26,
-              "gf": 28,
+              "played": 17,
+              "points": 29,
+              "gf": 32,
               "ga": 23,
               "jp": []
             },
             {
               "position": 6,
-              "team": "レアル・ソシエダ",
-              "team_en": "Real Sociedad de Fútbol",
+              "team": "ビジャレアル",
+              "team_en": "Villarreal CF",
               "played": 17,
-              "points": 25,
-              "gf": 28,
-              "ga": 34,
-              "jp": [
-                "久保建英"
-              ]
+              "points": 27,
+              "gf": 29,
+              "ga": 21,
+              "jp": []
             }
           ],
-          "diff": 5,
+          "diff": 2,
           "moved": {
             "line": 4,
             "in": [],
             "out": []
           },
-          "jp": [
-            "久保建英"
-          ]
+          "jp": []
         },
         {
           "at": 5,
@@ -461,9 +437,9 @@
               "position": 5,
               "team": "セビージャ",
               "team_en": "Sevilla FC",
-              "played": 16,
-              "points": 26,
-              "gf": 28,
+              "played": 17,
+              "points": 29,
+              "gf": 32,
               "ga": 23,
               "jp": []
             }
@@ -471,28 +447,28 @@
           "outside": [
             {
               "position": 6,
-              "team": "レアル・ソシエダ",
-              "team_en": "Real Sociedad de Fútbol",
+              "team": "ビジャレアル",
+              "team_en": "Villarreal CF",
               "played": 17,
-              "points": 25,
-              "gf": 28,
-              "ga": 34,
-              "jp": [
-                "久保建英"
-              ]
+              "points": 27,
+              "gf": 29,
+              "ga": 21,
+              "jp": []
             },
             {
               "position": 7,
-              "team": "アスレティック・ビルバオ",
-              "team_en": "Athletic Club",
-              "played": 16,
-              "points": 24,
-              "gf": 26,
-              "ga": 17,
-              "jp": []
+              "team": "レアル・ソシエダ",
+              "team_en": "Real Sociedad de Fútbol",
+              "played": 18,
+              "points": 25,
+              "gf": 28,
+              "ga": 37,
+              "jp": [
+                "久保建英"
+              ]
             }
           ],
-          "diff": 1,
+          "diff": 2,
           "moved": {
             "line": 5,
             "in": [],
@@ -532,20 +508,20 @@
               "position": 3,
               "team": "ACミラン",
               "team_en": "AC Milan",
-              "played": 15,
-              "points": 34,
-              "gf": 31,
-              "ga": 15,
+              "played": 16,
+              "points": 35,
+              "gf": 32,
+              "ga": 16,
               "jp": []
             },
             {
               "position": 4,
               "team": "ローマ",
               "team_en": "AS Roma",
-              "played": 15,
+              "played": 16,
               "points": 33,
               "gf": 41,
-              "ga": 14,
+              "ga": 17,
               "jp": []
             }
           ],
@@ -554,24 +530,24 @@
               "position": 5,
               "team": "コモ",
               "team_en": "Como 1907",
-              "played": 15,
-              "points": 32,
-              "gf": 25,
-              "ga": 13,
+              "played": 16,
+              "points": 33,
+              "gf": 26,
+              "ga": 14,
               "jp": []
             },
             {
               "position": 6,
-              "team": "フロジノーネ",
-              "team_en": "Frosinone Calcio",
+              "team": "ユベントス",
+              "team_en": "Juventus FC",
               "played": 16,
               "points": 27,
-              "gf": 37,
-              "ga": 32,
+              "gf": 27,
+              "ga": 17,
               "jp": []
             }
           ],
-          "diff": 1,
+          "diff": 0,
           "moved": {
             "line": 4,
             "in": [],
@@ -587,26 +563,36 @@
               "position": 4,
               "team": "ローマ",
               "team_en": "AS Roma",
-              "played": 15,
+              "played": 16,
               "points": 33,
               "gf": 41,
-              "ga": 14,
+              "ga": 17,
               "jp": []
             },
             {
               "position": 5,
               "team": "コモ",
               "team_en": "Como 1907",
-              "played": 15,
-              "points": 32,
-              "gf": 25,
-              "ga": 13,
+              "played": 16,
+              "points": 33,
+              "gf": 26,
+              "ga": 14,
               "jp": []
             }
           ],
           "outside": [
             {
               "position": 6,
+              "team": "ユベントス",
+              "team_en": "Juventus FC",
+              "played": 16,
+              "points": 27,
+              "gf": 27,
+              "ga": 17,
+              "jp": []
+            },
+            {
+              "position": 7,
               "team": "フロジノーネ",
               "team_en": "Frosinone Calcio",
               "played": 16,
@@ -614,19 +600,9 @@
               "gf": 37,
               "ga": 32,
               "jp": []
-            },
-            {
-              "position": 7,
-              "team": "ユベントス",
-              "team_en": "Juventus FC",
-              "played": 15,
-              "points": 24,
-              "gf": 24,
-              "ga": 17,
-              "jp": []
             }
           ],
-          "diff": 5,
+          "diff": 6,
           "moved": {
             "line": 5,
             "in": [],
@@ -648,11 +624,20 @@
         {
           "name": "伊藤洋輝",
           "club_jp": "バイエルン",
-          "position": 2,
+          "position": 3,
           "points": 29,
           "out": false,
           "out_note": "",
-          "lines": []
+          "lines": [
+            {
+              "line": 4,
+              "position": 3,
+              "side": "inside",
+              "diff": 4,
+              "label": "CL圏内",
+              "text": "CL圏内。落ちるまで勝点4"
+            }
+          ]
         },
         {
           "name": "鈴木唯人",
@@ -666,9 +651,9 @@
               "line": 4,
               "position": 4,
               "side": "inside",
-              "diff": 5,
+              "diff": 2,
               "label": "CL圏内",
-              "text": "CL圏内。落ちるまで勝点5"
+              "text": "CL圏内。落ちるまで勝点2"
             }
           ]
         },
@@ -684,9 +669,9 @@
               "line": 4,
               "position": 4,
               "side": "inside",
-              "diff": 5,
+              "diff": 2,
               "label": "CL圏内",
-              "text": "CL圏内。落ちるまで勝点5"
+              "text": "CL圏内。落ちるまで勝点2"
             }
           ]
         },
@@ -702,45 +687,45 @@
               "line": 4,
               "position": 4,
               "side": "inside",
-              "diff": 5,
+              "diff": 2,
               "label": "CL圏内",
-              "text": "CL圏内。落ちるまで勝点5"
+              "text": "CL圏内。落ちるまで勝点2"
             }
           ]
         },
         {
           "name": "堂安律",
           "club_jp": "フランクフルト",
-          "position": 6,
+          "position": 8,
           "points": 20,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 6,
-              "position": 6,
-              "side": "inside",
+              "position": 8,
+              "side": "outside",
               "diff": 1,
               "label": "EL圏内",
-              "text": "EL圏内。落ちるまで勝点1"
+              "text": "EL圏内まで勝点1"
             }
           ]
         },
         {
           "name": "小杉啓太",
           "club_jp": "フランクフルト",
-          "position": 6,
+          "position": 8,
           "points": 20,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 6,
-              "position": 6,
-              "side": "inside",
+              "position": 8,
+              "side": "outside",
               "diff": 1,
               "label": "EL圏内",
-              "text": "EL圏内。落ちるまで勝点1"
+              "text": "EL圏内まで勝点1"
             }
           ]
         },
@@ -748,7 +733,7 @@
           "name": "佐野海舟",
           "club_jp": "マインツ",
           "position": 12,
-          "points": 16,
+          "points": 17,
           "out": false,
           "out_note": "",
           "lines": [
@@ -766,7 +751,7 @@
           "name": "川﨑颯太",
           "club_jp": "マインツ",
           "position": 12,
-          "points": 16,
+          "points": 17,
           "out": false,
           "out_note": "",
           "lines": [
@@ -783,18 +768,18 @@
         {
           "name": "町田浩樹",
           "club_jp": "ホッフェンハイム",
-          "position": 13,
+          "position": 14,
           "points": 16,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 6,
-              "position": 13,
+              "position": 14,
               "side": "outside",
-              "diff": 4,
+              "diff": 5,
               "label": "EL圏内",
-              "text": "EL圏内まで勝点4"
+              "text": "EL圏内まで勝点5"
             }
           ]
         }
@@ -806,13 +791,15 @@
           "inside": [
             {
               "position": 3,
-              "team": "レバークーゼン",
-              "team_en": "Bayer 04 Leverkusen",
-              "played": 13,
-              "points": 28,
-              "gf": 32,
-              "ga": 19,
-              "jp": []
+              "team": "バイエルン",
+              "team_en": "FC Bayern München",
+              "played": 14,
+              "points": 29,
+              "gf": 34,
+              "ga": 13,
+              "jp": [
+                "伊藤洋輝"
+              ]
             },
             {
               "position": 4,
@@ -834,35 +821,31 @@
               "position": 5,
               "team": "ライプツィヒ",
               "team_en": "RB Leipzig",
-              "played": 13,
-              "points": 22,
-              "gf": 36,
+              "played": 14,
+              "points": 25,
+              "gf": 38,
               "ga": 23,
               "jp": []
             },
             {
               "position": 6,
-              "team": "フランクフルト",
-              "team_en": "Eintracht Frankfurt",
-              "played": 13,
-              "points": 20,
-              "gf": 22,
-              "ga": 25,
-              "jp": [
-                "堂安律",
-                "小杉啓太"
-              ]
+              "team": "アウクスブルク",
+              "team_en": "FC Augsburg",
+              "played": 14,
+              "points": 21,
+              "gf": 34,
+              "ga": 27,
+              "jp": []
             }
           ],
-          "diff": 5,
+          "diff": 2,
           "moved": {
             "line": 4,
             "in": [],
             "out": []
           },
           "jp": [
-            "堂安律",
-            "小杉啓太",
+            "伊藤洋輝",
             "山本理仁",
             "後藤啓介",
             "鈴木唯人"
@@ -876,46 +859,46 @@
               "position": 5,
               "team": "ライプツィヒ",
               "team_en": "RB Leipzig",
-              "played": 13,
-              "points": 22,
-              "gf": 36,
+              "played": 14,
+              "points": 25,
+              "gf": 38,
               "ga": 23,
               "jp": []
             },
             {
               "position": 6,
-              "team": "フランクフルト",
-              "team_en": "Eintracht Frankfurt",
-              "played": 13,
-              "points": 20,
-              "gf": 22,
-              "ga": 25,
-              "jp": [
-                "堂安律",
-                "小杉啓太"
-              ]
+              "team": "アウクスブルク",
+              "team_en": "FC Augsburg",
+              "played": 14,
+              "points": 21,
+              "gf": 34,
+              "ga": 27,
+              "jp": []
             }
           ],
           "outside": [
             {
               "position": 7,
-              "team": "ブレーメン",
-              "team_en": "SV Werder Bremen",
+              "team": "エルバースベルク",
+              "team_en": "SV 07 Elversberg",
               "played": 14,
-              "points": 19,
-              "gf": 25,
-              "ga": 25,
+              "points": 20,
+              "gf": 27,
+              "ga": 28,
               "jp": []
             },
             {
               "position": 8,
-              "team": "エルバースベルク",
-              "team_en": "SV 07 Elversberg",
-              "played": 13,
-              "points": 19,
-              "gf": 26,
-              "ga": 27,
-              "jp": []
+              "team": "フランクフルト",
+              "team_en": "Eintracht Frankfurt",
+              "played": 14,
+              "points": 20,
+              "gf": 23,
+              "ga": 29,
+              "jp": [
+                "堂安律",
+                "小杉啓太"
+              ]
             }
           ],
           "diff": 1,
