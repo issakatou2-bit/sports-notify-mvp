@@ -1736,6 +1736,123 @@
           ]
         }
       ]
+    },
+    "taguchi-rangers": {
+      "checked_on": "2026-12-20",
+      "title": "田口麗斗 レンジャーズとマイナー契約と報道 日本で381試合 抑えで33セーブの年も",
+      "readings": {
+        "田口麗斗": "タグチカズト",
+        "田口": "タグチ",
+        "今永昇太": "イマナガショウタ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41945139.html"
+      ],
+      "hook": {
+        "score": "田口麗斗",
+        "result": "レンジャーズとマイナー契約",
+        "subject": "契約",
+        "big": "381",
+        "unit": "試合",
+        "note": "日本での通算登板（巨人・ヤクルト）"
+      },
+      "opening": "田口麗斗、レンジャーズに行くのだ！",
+      "ending": [
+        "今永と同じ球団になるのは、うれしい流れなのだ。",
+        "ええ。日本で12年投げた左腕が、マイナーからメジャーを目指すの。上がれば今永昇太とチームメートよ。"
+      ],
+      "items": [
+        {
+          "ask": "田口麗斗、レンジャーズに行くのだ！",
+          "text": "レンジャーズとマイナー契約で合意したと報じられているわ。正式発表はまだよ。日本では巨人とヤクルトで12年、381試合に投げてきたの。",
+          "head": "レンジャーズと契約（報道）",
+          "rows": [
+            [
+              "球団",
+              "レンジャーズ"
+            ],
+            [
+              "契約",
+              "マイナー契約（報道）"
+            ],
+            [
+              "発表",
+              "正式発表はまだ"
+            ]
+          ],
+          "big": {
+            "label": "日本での通算登板",
+            "value": "381",
+            "unit": "試合"
+          },
+          "source_names": "時事通信・スポニチ・MLBTR・NPB公式",
+          "sources": [
+            "https://www.jiji.com/jc/article?k=2026121900406&g=spo&m=rss",
+            "https://news.yahoo.co.jp/articles/02b674a6490f941c7a20db0729d8aee6dbf85030",
+            "https://www.mlbtraderumors.com/2026/12/rangers-sign-kazuto-taguchi-to-minors-contract.html",
+            "https://npb.jp/bis/players/41945139.html"
+          ]
+        },
+        {
+          "ask": "どんな役割で投げてきたのだ？",
+          "text": "巨人では先発で、2017年に13勝。ヤクルトでは抑えに回って、2023年は33セーブ、防御率1.86だったわ。",
+          "head": "先発から抑えへ",
+          "rows": [
+            [
+              "2017年（巨人）",
+              "13勝4敗 防御率3.01"
+            ],
+            [
+              "2022年（ヤクルト）",
+              "防御率1.25"
+            ],
+            [
+              "2023年（ヤクルト）",
+              "33セーブ 防御率1.86"
+            ]
+          ],
+          "big": {
+            "label": "2023年のセーブ",
+            "value": "33",
+            "unit": "セーブ"
+          },
+          "source_names": "NPB公式・MLBTR",
+          "sources": [
+            "https://npb.jp/bis/players/41945139.html",
+            "https://www.mlbtraderumors.com/2026/12/rangers-sign-kazuto-taguchi-to-minors-contract.html"
+          ]
+        },
+        {
+          "ask": "ここ数年は、出番が減っていたのだ…",
+          "text": "2026年は14試合、14回1/3で防御率3.14。ヤクルトから戦力外通告を受けて、プエルトリコのウインターリーグで投げていたの。",
+          "head": "2026年（ヤクルト）",
+          "rows": [
+            [
+              "投球回",
+              "14回1/3"
+            ],
+            [
+              "防御率",
+              "3.14"
+            ],
+            [
+              "オフ",
+              "プエルトリコで投球"
+            ]
+          ],
+          "big": {
+            "label": "2026年の登板",
+            "value": "14",
+            "unit": "試合"
+          },
+          "source_names": "NPB公式・スポニチ・サンケイスポーツ",
+          "sources": [
+            "https://npb.jp/bis/players/41945139.html",
+            "https://news.yahoo.co.jp/articles/02b674a6490f941c7a20db0729d8aee6dbf85030",
+            "https://news.yahoo.co.jp/articles/d3347175976194c0bf87142771bb9d340cdfe909"
+          ]
+        }
+      ]
     }
   }
 }
