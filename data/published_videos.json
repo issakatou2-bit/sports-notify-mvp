@@ -25141,6 +25141,123 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-19": {
+      "video_id": "brJoFbD8PvI",
+      "url": "https://youtu.be/brJoFbD8PvI",
+      "title": "坂元達裕がゴール｜ボーンマス対コベントリー 1-1 #Shorts",
+      "published_at": "2026-12-20T01:06:47.152653+00:00",
+      "publish_at": "2026-12-20T01:21:00Z",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401878740",
+          "league": "PL",
+          "match": "ボーンマス 1-1 コベントリー",
+          "players": [
+            {
+              "athlete_id": "302002",
+              "name": "坂元達裕",
+              "name_en": "Tatsuhiro Sakamoto",
+              "goals": 1,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401879201",
+          "league": "PL",
+          "match": "リーズ 3-0 フラム",
+          "players": [
+            {
+              "athlete_id": "253173",
+              "name": "田中碧",
+              "name_en": "Ao Tanaka",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401882762",
+          "league": "PD",
+          "match": "Barcelona 3-0 レアル・ソシエダ",
+          "players": [
+            {
+              "athlete_id": "256587",
+              "name": "久保建英",
+              "name_en": "Takefusa Kubo",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401884698",
+          "league": "BL1",
+          "match": "レバークーゼン 4-1 フランクフルト",
+          "players": [
+            {
+              "athlete_id": "219627",
+              "name": "堂安律",
+              "name_en": "Ritsu Doan",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "371596",
+              "name": "小杉啓太",
+              "name_en": "Keita Kosugi",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        }
+      ],
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-20",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-21",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月21日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/21 19:30の欧州サッカー"
+      },
+      "event_ids": [
+        "401878740",
+        "401879201",
+        "401882762",
+        "401884698",
+        "401884695"
+      ],
+      "duration_seconds": 22.07,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-20",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 49,
+        "weekday": 6
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-20T10:04:46.852284+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {
