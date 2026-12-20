@@ -1,28 +1,36 @@
 {
-  "updated_at": "2026-12-19T16:32:16.552166+00:00",
+  "updated_at": "2026-12-20T06:01:53.516861+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 20
+      "items": 24
     }
   ],
-  "titles_count": 20,
+  "titles_count": 24,
   "teams": [
+    {
+      "team_id": "140",
+      "name": "レンジャーズ",
+      "name_en": "Texas Rangers",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "名将テッド・ウィリアムズが初年度レンジャーズを指揮"
+    },
+    {
+      "team_id": "144",
+      "name": "ブレーブス",
+      "name_en": "Atlanta Braves",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "2A右腕とのトレードが球団を変えた"
+    },
     {
       "team_id": "112",
       "name": "カブス",
       "name_en": "Chicago Cubs",
       "mentions": 1,
       "tone": "話題",
-      "gist": "NFL伝説マーヴ・レヴィがWS観戦の快挙"
-    },
-    {
-      "team_id": "121",
-      "name": "メッツ",
-      "name_en": "New York Mets",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "メッツ恒例の子ども向けホリデーパーティー"
+      "gist": "マーヴ・レヴィがカブスとWS観戦で独自の足跡"
     }
   ],
   "players": []
