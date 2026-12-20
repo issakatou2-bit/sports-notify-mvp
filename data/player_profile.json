@@ -1,114 +1,96 @@
 {
-  "generated_at": "2026-12-20T06:01:12.131099+00:00",
-  "date_jst": "2026-12-20",
-  "name": "西田陸浮",
-  "player_id": "807747",
+  "generated_at": "2026-12-20T16:50:25.601795+00:00",
+  "date_jst": "2026-12-21",
+  "name": "菅野智之",
+  "player_id": "608372",
   "team": "ロッキーズ",
-  "group": "hitting",
+  "group": "pitching",
   "why": "順番",
   "headline": "",
   "score": null,
   "bio": {
-    "name_en": "Rikuu Nishida",
-    "age": 25,
-    "birth_city": "Osaka",
+    "name_en": "Tomoyuki Sugano",
+    "age": 37,
+    "birth_city": "Kanagawa",
     "birth_state": null,
     "birth_country": "Japan",
-    "birth_date": "2001-05-06",
-    "debut": "2026-05-25",
-    "draft_year": 2023,
-    "bats": "Left",
+    "birth_date": "1989-10-11",
+    "debut": "2025-03-30",
+    "draft_year": null,
+    "bats": "Right",
     "throws": "Right",
-    "number": null,
-    "position": "Outfielder",
+    "number": "11",
+    "position": "Pitcher",
     "nickname": null,
-    "height": "5' 6\"",
-    "weight": 150
+    "height": "6' 1\"",
+    "weight": 227
   },
   "teams": [
     {
-      "team": "ホワイトソックス",
+      "team": "オリオールズ",
+      "from": 2025,
+      "to": 2025
+    },
+    {
+      "team": "ロッキーズ",
       "from": 2026,
       "to": 2026
     }
   ],
   "career": {
-    "games": 12,
-    "avg": ".241",
-    "hr": 0,
-    "rbi": 2,
-    "ops": ".482",
-    "sb": 0,
-    "hits": 7,
-    "wins": 115,
-    "losses": 93,
-    "era": "3.65",
-    "so": 2075,
-    "ip": "1778.0",
-    "whip": "1.14"
+    "games": 59,
+    "wins": 22,
+    "losses": 22,
+    "era": "5.00",
+    "so": 202,
+    "ip": "311.1",
+    "whip": "1.32"
   },
   "this_season": {
-    "games": 12,
-    "avg": ".241",
-    "hr": 0,
-    "rbi": 2,
-    "ops": ".482",
-    "sb": 0,
-    "hits": 7,
-    "wins": 5,
-    "losses": 5,
-    "era": "4.49",
-    "so": 123,
-    "ip": "122.1",
+    "games": 29,
+    "wins": 12,
+    "losses": 12,
+    "era": "5.37",
+    "so": 96,
+    "ip": "154.1",
     "whip": "1.32"
   },
   "last_season": {
-    "games": 119,
-    "avg": ".247",
-    "hr": 6,
-    "rbi": 45,
-    "ops": ".692",
-    "sb": 2,
-    "hits": 82,
-    "wins": 5,
-    "losses": 5,
-    "era": "5.38",
-    "so": 68,
-    "ip": "72.0",
-    "whip": "1.18"
+    "games": 30,
+    "wins": 10,
+    "losses": 10,
+    "era": "4.64",
+    "so": 106,
+    "ip": "157.0",
+    "whip": "1.33"
   },
   "recent": [
     {
-      "date": "2026-06-07",
-      "line": "2打数1安打",
-      "opponent": "Philadelphia Phillies"
+      "date": "2026-09-25",
+      "line": "6.2回 自責4 5奪三振",
+      "opponent": "Chicago White Sox"
     },
     {
-      "date": "2026-06-06",
-      "line": "2打数1安打",
-      "opponent": "Philadelphia Phillies"
+      "date": "2026-09-20",
+      "line": "5.0回 自責1 5奪三振",
+      "opponent": "Seattle Mariners"
     },
     {
-      "date": "2026-06-05",
-      "line": "1打数0安打",
-      "opponent": "Philadelphia Phillies"
+      "date": "2026-09-14",
+      "line": "5.0回 自責6 2奪三振",
+      "opponent": "San Diego Padres"
     },
     {
-      "date": "2026-06-03",
-      "line": "3打数0安打",
-      "opponent": "Minnesota Twins"
+      "date": "2026-09-09",
+      "line": "6.0回 自責5 5奪三振",
+      "opponent": "New York Yankees"
     },
     {
-      "date": "2026-06-01",
-      "line": "4打数1安打",
-      "opponent": "Minnesota Twins"
+      "date": "2026-09-02",
+      "line": "6.0回 自責3 4奪三振",
+      "opponent": "Baltimore Orioles"
     }
   ],
-  "awards": [
-    {
-      "season": "2024",
-      "name": "CAR Post-Season All-Star"
-    }
-  ],
+  "awards": [],
   "quotes": []
 }
