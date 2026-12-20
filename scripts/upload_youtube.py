@@ -2162,7 +2162,11 @@ def build_metadata(games_path: str, date_label: str, kind: str = "daily",
          if kind == "longform"
          # 得点王争いなど、v4 の枠でもずんだもんが話す回は2人とも載せる（11/25 見本で抜けていた）。
          or any(seg.get("speaker") in (3, "3") for seg in (_soccer_v4.get("segments") or []))
-         else "音声: VOICEVOX:四国めたん" if kind in ("soccer_results", "soccer_voices") or (os.environ.get('COLLESPO_SHORT_LOOK') == 'v4' and _soccer_mode and _soccer_v4.get('soccer_v4_mode') == _soccer_mode) else "音声: VOICEVOX:ずんだもん"),
+         else "音声: VOICEVOX:四国めたん" if kind in ("soccer_results", "soccer_voices") or (os.environ.get('COLLESPO_SHORT_LOOK') == 'v4' and _soccer_mode and _soccer_v4.get('soccer_v4_mode') == _soccer_mode)
+         # 台本が全部めたんなら、見た目の版に関係なくめたんを載せる。
+         # 12/19・12/20 の毎日のサッカー（v6・めたん1人）で「ずんだもん」と書き、投稿前の検査で止まった。
+         or (bool(_soccer_v4.get("segments")) and all(str(seg.get("speaker")) == "2" for seg in _soccer_v4["segments"]))
+         else "音声: VOICEVOX:ずんだもん"),
         # 出典は競技で変わる。サッカーの動画にMLBのAPI名が出ていては嘘になる。
         _voices_material['screen_source'] if kind == "soccer_voices" else "出典: ESPN・football-data.org（取得時にスコア照合）" if kind == "soccer_results" else SPORTS.get(sport, SPORTS["mlb"])["source"],
     ]
