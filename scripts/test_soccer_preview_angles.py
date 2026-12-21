@@ -192,5 +192,38 @@ class Angles(unittest.TestCase):
         get.assert_not_called();self.assertEqual(data['games'][0]['preview_angles'][0]['kind'],'points')
 
 
+    def test_length_repair_is_allowed_only_when_it_is_a_material_fact(self):
+        # 12/21：尺の補充が足した文を、照合が「本文の不一致」として止めていた。
+        import soccer_minimum as minimum
+        g=game();g['preview_angle_context']=dict(standings=evidence(table()))
+        data=self.attached(g);doc=preview.program(data)['narration']
+        options=minimum.candidates('preview',data,doc)
+        self.assertTrue(options)
+        index,text=options[0]
+        self.assertTrue(text.endswith('わ。'),text)  # めたんの口調にそろえてある
+        fixed=copy.deepcopy(doc);minimum.append(fixed,index,text)
+        self.assertEqual(a.check(fixed),[])
+        self.assertEqual(minimum.restore(doc,fixed,'preview',data),fixed)
+        for bad in ('素の語尾','材料に無い文','記録だけ'):
+            changed=copy.deepcopy(fixed)
+            if bad=='素の語尾':
+                plain=text[:-2]+'ます。'
+                changed['segments'][index]['text']=changed['segments'][index]['text'][:-len(text)]+plain
+                changed['minimum_repair'][-1]['text']=plain
+            if bad=='材料に無い文':
+                changed['segments'][index]['text']=changed['segments'][index]['text'][:-len(text)]+'レアル・ソシエダは首位よ。'
+                changed['minimum_repair'][-1]['text']='レアル・ソシエダは首位よ。'
+            if bad=='記録だけ':
+                changed['segments'][index]['text']=doc['segments'][index]['text']
+            self.assertTrue(a.check(changed),bad)
+
+    def test_tied_rank_is_not_said_as_a_plain_rank_in_fillers(self):
+        # 12/21：9位タイのチェルシーを「9位で勝点23」と足していた。本文・題は同順位の順位を言わない。
+        from soccer_story_lines import preview_facts
+        g=game();g['home_standing']=dict(rank=9,points=23,tied=True);g['away_standing']=dict(rank=11,points=22)
+        facts=preview_facts(g,[])
+        self.assertTrue(any('勝点23' in f and '9位' not in f for f in facts),facts)
+        self.assertTrue(any('11位で勝点22' in f for f in facts),facts)
+
 if __name__=='__main__':
     unittest.main(argv=[__file__])

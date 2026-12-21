@@ -17,6 +17,12 @@ def normalized(text):
     return re.sub(r'[\s。、！？]', '', text.replace('です', ''))
 
 
+def voiced(segs, index, text):
+    """めたんが読む札へ足す文は、めたんの口調にそろえる（中身は metan_tone.added）。"""
+    import metan_tone
+    return metan_tone.added(segs, index, text)
+
+
 def candidates(mode, data, narr):
     """現在読んでいる札に対応する材料だけ。候補は有限、同じ文は再利用しない。"""
     segs = narr['segments']
@@ -24,7 +30,10 @@ def candidates(mode, data, narr):
     found = []
 
     def add(index, text):
-        if normalized(text) not in spoken and text not in [t for _, t in found]:
+        # 読んだかどうかは口調をそろえる前の文で見る（「勝点23よ」では本文の「勝点23、」に当たらない）。
+        plain, text = text, voiced(segs, index, text)
+        if normalized(plain) not in spoken and normalized(text) not in spoken \
+                and text not in [t for _, t in found]:
             found.append((index, text))
 
     if mode == 'race':

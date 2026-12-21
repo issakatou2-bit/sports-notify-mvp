@@ -333,7 +333,11 @@ def check(document):
     generated = material.get('retrieved_at')
     games = material.get('games') or []
     errors = []
-    for seg in document.get('segments', []):
+    # 尺の補充（soccer_minimum）が末尾に足した文。材料の事実と一致する物だけ外して照合する。
+    repairs = {}
+    for change in document.get('minimum_repair') or []:
+        repairs.setdefault(change.get('index'), []).append(str(change.get('text') or ''))
+    for index, seg in enumerate(document.get('segments', [])):
         if seg.get('kind') != 'preview':
             continue
         ident = str((seg.get('meta') or {}).get('game_id'))
@@ -352,7 +356,19 @@ def check(document):
             probe = [dict(copy.deepcopy(seg), text=expected)]
             metan_tone.revise(probe)
             expected = probe[0]['text']
-        if seg.get('text') != expected or (seg.get('meta') or {}).get('preview_angles') != chosen(g, generated):
+        text = seg.get('text') or ''
+        if repairs.get(index):
+            from soccer_story_lines import preview_facts
+            allowed = {metan_tone.added(document['segments'], index, fact) for fact in preview_facts(g, [])}
+            for extra in reversed(repairs[index]):
+                if extra not in allowed or not text.endswith(extra):
+                    errors.append('予告の角度: 尺の補充が保存材料の事実と不一致')
+                    text = None
+                    break
+                text = text[:-len(extra)]
+            if text is None:
+                continue
+        if text != expected or (seg.get('meta') or {}).get('preview_angles') != chosen(g, generated):
             errors.append('予告の角度: 数字・名前・本文が保存材料と不一致')
     focus = document.get('preview_angles_game_id')
     lead = next((g for g in games if str(g.get('game_id')) == focus), None)

@@ -48,7 +48,8 @@ def preview_facts(game, previous):
         club = names.display(game[side+'_team_name'])
         standing = game.get(side+'_standing') if isinstance(game.get(side+'_standing'),dict) else {}
         rank, points = standing.get('rank'), standing.get('points')
-        rank_ok = type(rank) is int and rank > 0
+        # 同じ勝点で並ぶ順位は、本文・題と同じく「9位」と言い切らない（12/21 チェルシー）。
+        rank_ok = type(rank) is int and rank > 0 and not standing.get('tied')
         point_ok = type(points) is int and points >= 0
         if rank_ok or point_ok:
             value = (f'{rank}位' if rank_ok else '')
