@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:club_topic:401884697%3Alate-winner",
+  "domain": "soccer",
+  "kind": "club_topic",
+  "key_parts": {
+    "legacy_key": "401884697:late-winner"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_club_topic/401884697:late-winner",
+      "service": "youtube",
+      "video_id": "ptVKvFBTzIc",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-21T03:06:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-21",
+      "run_at": "2026-12-21T01:25:24.399115+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "50706984560",
+      "attempt": "1",
+      "recorded_at": "2026-12-21T01:25:24.433068+00:00",
+      "fingerprint": "8ecb936fdb48d6ca4e9c3076cf96b5e2131343fd0fbc85299d049743337e16f9",
+      "event_id": "bddb1b2ef8d5460dc1be776a163536a1da6c51275be2203e4519ff8ae3b729b4"
+    }
+  ]
+}
