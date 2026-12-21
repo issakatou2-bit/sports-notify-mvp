@@ -137,10 +137,293 @@
       "notification_hook": "4位ベティスが敵地で8位ビルバオに挑む、ラ・リーガ上位争いの一戦。"
     }
   ],
-  "schedule_date": "2026-12-21",
   "ai_status": {
     "targets": 2,
     "succeeded": 2,
     "cost_usd": 0.00805
-  }
+  },
+  "source_errors": [],
+  "fixture_coverage": [
+    {
+      "competition": "PL",
+      "status": "success",
+      "events": 15,
+      "label": "取得成功"
+    },
+    {
+      "competition": "PD",
+      "status": "success",
+      "events": 6,
+      "label": "取得成功"
+    },
+    {
+      "competition": "BL1",
+      "status": "success",
+      "events": 3,
+      "label": "取得成功"
+    },
+    {
+      "competition": "SA",
+      "status": "success",
+      "events": 5,
+      "label": "取得成功"
+    },
+    {
+      "competition": "FL1",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "EL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "UECL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "FAC",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "EFL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CDR",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "DFB",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CI",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CDF",
+      "status": "success",
+      "events": 11,
+      "label": "取得成功"
+    }
+  ],
+  "club_registration_check": {
+    "days": 7,
+    "checked_at": "2026-12-20T19:02:20.713921+09:00",
+    "missing": [
+      {
+        "club": "AS Nancy Lorraine",
+        "game_ids": [
+          "espn-401937584"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Anglet Genets",
+        "game_ids": [
+          "espn-401937570"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Bourg-Peronnas",
+        "game_ids": [
+          "espn-401937574"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Bressuire",
+        "game_ids": [
+          "espn-401937570"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Castanet",
+        "game_ids": [
+          "espn-401937566"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Concarneau",
+        "game_ids": [
+          "espn-401937578"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "FC Fleury 91",
+        "game_ids": [
+          "espn-401937578"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Pays de Saint-Omer",
+        "game_ids": [
+          "espn-401937583"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Racing Besancon",
+        "game_ids": [
+          "espn-401937583"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Reipertswiller",
+        "game_ids": [
+          "espn-401937580"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Riviera",
+        "game_ids": [
+          "espn-401937573"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Sablé FC",
+        "game_ids": [
+          "espn-401937568"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Sochaux",
+        "game_ids": [
+          "espn-401937599"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "US Marseille Endoume",
+        "game_ids": [
+          "espn-401937574"
+        ],
+        "candidates": [
+          {
+            "id": "Olympique de Marseille",
+            "display": "マルセイユ"
+          }
+        ]
+      },
+      {
+        "club": "Valenciennes",
+        "game_ids": [
+          "espn-401937596"
+        ],
+        "candidates": []
+      }
+    ],
+    "source_errors": []
+  },
+  "source": "ESPN・football-data.org・FPL",
+  "preview_selection": {
+    "day": "2026-12-20",
+    "threshold": 30,
+    "max_games": 4,
+    "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
+    "selected_ids": [
+      "espn-401937596",
+      "espn-401937573",
+      "560699",
+      "560697"
+    ],
+    "count": 4,
+    "reason": "",
+    "rejected": [
+      {
+        "id": "espn-401937566",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401937584",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401937599",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401937568",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401937570",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401937578",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401937583",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401937574",
+        "reason": "クラブの表示名/読みが未登録"
+      },
+      {
+        "id": "espn-401937580",
+        "reason": "クラブの表示名/読みが未登録"
+      }
+    ],
+    "source_errors": [],
+    "rescued": [
+      {
+        "id": "espn-401937596",
+        "reason": "日本人所属クラブの相手を原語表示で救済",
+        "clubs": {
+          "home": "Valenciennes"
+        },
+        "speech": "未確認のクラブ名はホーム/アウェーのクラブと読み上げる",
+        "score": 39,
+        "selected": true,
+        "outcome": "selected"
+      },
+      {
+        "id": "espn-401937573",
+        "reason": "日本人所属クラブの相手を原語表示で救済",
+        "clubs": {
+          "home": "Riviera"
+        },
+        "speech": "未確認のクラブ名はホーム/アウェーのクラブと読み上げる",
+        "score": 39,
+        "selected": true,
+        "outcome": "selected"
+      }
+    ]
+  },
+  "schedule_date": "2026-12-21",
+  "preview_angles_version": 1
 }
