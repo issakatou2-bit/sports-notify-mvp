@@ -168,6 +168,7 @@ jobs:
         run: |
           if python scripts/soccer_stake.py --published-today; then
             echo "count=0" >> "$GITHUB_OUTPUT"
+            echo "stake=true" >> "$GITHUB_OUTPUT"
             echo "今日は注目試合（懸かっている物）を予約したので、今夜の注目試合は出しません" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -356,12 +357,29 @@ jobs:
           python scripts/post_tiktok.py \
             --video build/soccer/collespo_short.mp4 --kind daily_soccer
 
+      # その日の結末（出た・見送った・止まった）を残す。翌朝の健康診断は材料が次の日の分に
+      # 取り直された後に走るので、これが無いと見送りも停止も「要確認」としか出せない（12/18〜20）。
+      - name: Record tonight's outcome for the health check
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (always()))
+        continue-on-error: true
+        run: >-
+          python scripts/soccer_preview_outcome.py
+          --uploaded '${{ steps.upload.outputs.uploaded }}'
+          --stake '${{ steps.gate.outputs.stake }}'
+          --gate '${{ steps.gate.outcome }}'
+          --count '${{ steps.gate.outputs.count }}'
+          --length-skip '${{ steps.length.outputs.skip }}'
+          --sanity '${{ steps.sanity.outcome }}'
+          --retry '${{ steps.retry.outcome }}'
+          --upload '${{ steps.upload.outcome }}'
+          --run-id '${{ github.run_id }}'
+
       - name: Commit record
         if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (always()))
         run: |
           bash scripts/commit_data.sh \
             "soccer daily: ${{ github.run_id }}" \
-            data/published_videos.json data/published_tiktok.json data/soccer_games.json data/token_usage.json data/soccer_availability.json data/soccer_preview_history.json data/club_display_names.json
+            data/published_videos.json data/published_tiktok.json data/soccer_games.json data/token_usage.json data/soccer_availability.json data/soccer_preview_history.json data/club_display_names.json data/soccer_preview_outcomes.json
 
       - name: Save video as artifact
         if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (always()))

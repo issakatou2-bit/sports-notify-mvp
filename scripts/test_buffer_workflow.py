@@ -15,7 +15,7 @@ if os.name == 'nt':
 
 @unittest.skipUnless(BASH, 'bash is needed to exercise the runner shell')
 class BatchDelivery(unittest.TestCase):
-    def execute(self, mode, fail='', event=''):
+    def execute(self, mode, fail='', event='', source_path=''):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/buffer_daily.yml').read_text(encoding='utf-8')
         script = next(s['run'] for s in yaml.safe_load(workflow)['jobs']['deliver']['steps']
                       if s.get('name') == 'Validate or distribute the daily video')
@@ -36,7 +36,8 @@ python() {
                                   capture_output=True, env={**os.environ, 'MODE': mode,
                                   'FAIL': fail, 'SOURCE_RUN': '123',
                                   'TEST_DIR': directory.replace('\\', '/'),
-                                  'GITHUB_EVENT_NAME': event})
+                                  'GITHUB_EVENT_NAME': event,
+                                  'SOURCE_PATH': source_path})
 
     def test_failure_is_reported_after_remaining_kinds_are_attempted(self):
         result = self.execute('publish_due', 'first')
@@ -83,6 +84,30 @@ python() {
         result = self.execute('publish', event='workflow_dispatch')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.count('CALL:'), 1)
+
+    def test_soccer_signal_sends_only_tonights_soccer(self):
+        # 欧州サッカーの作り終わりの合図は、その枠だけ。MLB の予告や夕方の枠を追わない。
+        result = self.execute('publish', event='workflow_run',
+                              source_path='.github/workflows/soccer_daily.yml')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.count('CALL:'), 1)
+        self.assertIn('--source-run 123 --kind daily_soccer --publish --wait-public 35 --skip-if-unpublished',
+                      result.stdout)
+
+    def test_mlb_signal_is_unchanged(self):
+        result = self.execute('publish', event='workflow_run',
+                              source_path='.github/workflows/daily_notify.yml')
+        self.assertIn('--source-run 123 --kind daily --publish', result.stdout)
+        self.assertNotIn('daily_soccer', result.stdout)
+
+    def test_soccer_signal_does_not_rerun_asset_backfill(self):
+        workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/buffer_daily.yml').read_text(encoding='utf-8')
+        jobs = yaml.safe_load(workflow)
+        on = jobs.get('on', jobs.get(True))
+        self.assertIn('毎日 19:00　欧州サッカー', on['workflow_run']['workflows'])
+        step = next(s for s in jobs['jobs']['deliver']['steps']
+                    if s.get('name') == 'Backfill only reviewed v3 assets after publication')
+        self.assertIn("github.event.workflow_run.path != '.github/workflows/soccer_daily.yml'", step['if'])
 
 
 if __name__ == '__main__':

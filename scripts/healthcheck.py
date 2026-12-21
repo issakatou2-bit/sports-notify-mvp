@@ -355,6 +355,23 @@ def check_videos(day: str, only_past: bool = False, now=None) -> tuple:
             # 「試合の無い日は欠けてよい」と一律に見逃していたので、
             # サッカーが1本も出ていないことに何週間も気付かなかった。
             # 開催があったかどうかは手元のデータで分かる。
+            # 制作の回が残したその日の結末を先に読む。材料のファイルは夜のうちに
+            # 次の日の分へ取り直されるので、翌朝はそれだけでは見送りと停止を分けられない。
+            import soccer_preview_outcome
+            outcome = soccer_preview_outcome.lookup(load('data/soccer_preview_outcomes.json'), day)
+            run = f"（実行 {outcome['run_id']}）" if outcome.get('run_id') else ''
+            if outcome.get('state') == 'skip':
+                lines.append(f"| {at} | {label} | 見送り | {outcome.get('reason') or '制作側が見送り'} |")
+                skipped += 1
+                continue
+            if outcome.get('state') in ('held', 'failed'):
+                missing += 1
+                lines.append(f"| {at} | {label} | **出ていない** | 止まった：{outcome.get('reason')}{run} |")
+                continue
+            if outcome.get('state') == 'unknown':
+                missing += 1
+                lines.append(f"| {at} | {label} | **要確認** | {outcome.get('reason')}{run} |")
+                continue
             soccer = load('data/soccer_games.json') or {}
             import soccer_preview_assessment
             state,count,reason=soccer_preview_assessment.assessment(soccer,day)

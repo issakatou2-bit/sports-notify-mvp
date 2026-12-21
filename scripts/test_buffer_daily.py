@@ -947,5 +947,79 @@ class SnapshotCaption(unittest.TestCase):
         self.assertIn('実行一覧を取れません', err.getvalue())
 
 
+class SoccerSignalWaitsForPublication(unittest.TestCase):
+    """欧州サッカーの作り終わりを合図に、公開の予約まで待ってから送る（12/17・12/18 送られず）。"""
+
+    AT = datetime(2026, 12, 21, 10, 30, tzinfo=timezone.utc)       # 日本時間 19:30 の予約
+
+    def test_wait_is_only_within_the_allowed_minutes(self):
+        now = datetime(2026, 12, 21, 10, 10, tzinfo=timezone.utc)
+        self.assertEqual(daily.wait_for_publication(self.AT, 35, now), 20 * 60 + daily.PUBLICATION_MARGIN)
+        # 待つ指定が無い・長すぎる・もう過ぎた、は待たない。
+        self.assertIsNone(daily.wait_for_publication(self.AT, 0, now))
+        self.assertIsNone(daily.wait_for_publication(self.AT, 15, now))
+        self.assertIsNone(daily.wait_for_publication(self.AT, 35, self.AT + timedelta(minutes=5)))
+
+    def test_future_publication_is_still_a_value_error(self):
+        # 今までの呼び手（ValueError で止める所）の動きは変えない。
+        self.assertTrue(issubclass(daily.FuturePublication, ValueError))
+        run = {'id': 9, 'path': '.github/workflows/soccer_daily.yml', 'head_branch': 'main',
+               'conclusion': 'success', 'event': 'workflow_run', 'repository': {'full_name': daily.REPO},
+               'created_at': '2026-12-21T10:01:00Z', 'updated_at': '2026-12-21T10:09:00Z'}
+        rec = {'video_id': 'abcdefghijk', 'published_at': '2026-12-21T10:07:00Z',
+               'publish_at': '2026-12-21T10:30:00Z'}
+        with self.assertRaises(daily.FuturePublication) as caught:
+            daily.select_record(run, {'daily_soccer': {'2026-12-21': rec}},
+                                datetime(2026, 12, 21, 10, 10, tzinfo=timezone.utc), 'daily_soccer')
+        self.assertEqual(caught.exception.at, self.AT)
+
+    def main_with(self, argv, select, verify):
+        sleeps = []
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(daily, 'github', return_value={'id': 9}))
+            stack.enter_context(patch.object(Path, 'read_text', return_value='{}'))
+            picked = stack.enter_context(patch.object(daily, 'select_record', side_effect=select))
+            checked = stack.enter_context(patch.object(daily, 'verify_youtube', side_effect=verify))
+            ps = stack.enter_context(patch.object(daily, 'verified_ps_skip', return_value=None))
+            stack.enter_context(patch.object(daily.time, 'sleep', side_effect=sleeps.append))
+            stack.enter_context(patch.object(daily.os, 'environ', {'BUFFER_CHANNELS': 'twitter'}))
+            stack.enter_context(patch('sys.argv', ['buffer_daily.py', '--source-run', '9',
+                                                   '--kind', 'daily_soccer'] + argv))
+            out = stack.enter_context(patch('sys.stdout', new_callable=io.StringIO))
+            daily.main()
+        return sleeps, picked, checked, ps, out.getvalue()
+
+    def test_waits_for_the_reservation_then_rechecks_youtube(self):
+        soon = datetime.now(timezone.utc) + timedelta(minutes=20)
+        record = {'video_id': 'abcdefghijk'}
+        sleeps, picked, checked, _ps, out = self.main_with(
+            ['--publish', '--wait-public', '35'],
+            [daily.FuturePublication(soon), ('2026-12-21', record)],
+            daily.VideoNotPublic('予約のまま'))
+        self.assertEqual(picked.call_count, 2)
+        self.assertTrue(19 * 60 < sleeps[0] <= 20 * 60 + daily.PUBLICATION_MARGIN)
+        # 予約を待った回は、YouTube の切り替えの遅れを2回まで見直してから見送る。
+        self.assertEqual(checked.call_count, 3)
+        self.assertEqual(sleeps[1:], [60, 60])
+        self.assertIn('[skip]', out)
+
+    def test_without_wait_a_future_reservation_still_stops(self):
+        soon = datetime.now(timezone.utc) + timedelta(minutes=20)
+        with self.assertRaises(daily.FuturePublication):
+            self.main_with(['--publish'], [daily.FuturePublication(soon)], None)
+
+    def test_unpublished_day_is_skipped_quietly(self):
+        sleeps, _picked, checked, ps, out = self.main_with(
+            ['--publish', '--wait-public', '35', '--skip-if-unpublished'],
+            daily.MissingVideoRecord('none'), None)
+        self.assertEqual(checked.call_count, 0)
+        self.assertEqual(ps.call_count, 0)
+        self.assertEqual(sleeps, [])
+        self.assertIn('公開していません', out)
+        # 指定が無いときは、今までどおり記録が無いのは誤り。
+        with self.assertRaises(daily.MissingVideoRecord):
+            self.main_with(['--publish'], daily.MissingVideoRecord('none'), None)
+
+
 if __name__ == '__main__':
     unittest.main(argv=[sys.argv[0]])
