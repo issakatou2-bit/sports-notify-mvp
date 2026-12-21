@@ -830,7 +830,12 @@
           "text": "ヘタフェ（昨季ラ・リーガ7位）とレバンテ（昨季ラ・リーガ18位）の対戦",
           "weight": 0
         }
-      ]
+      ],
+      "final_score": {
+        "home": 1,
+        "away": 0,
+        "winner": "home"
+      }
     },
     {
       "game_id": "564790",
@@ -887,7 +892,12 @@
           "text": "アラベス（昨季ラ・リーガ14位）とエルチェ（昨季ラ・リーガ13位）の対戦",
           "weight": 0
         }
-      ]
+      ],
+      "final_score": {
+        "home": 2,
+        "away": 0,
+        "winner": "home"
+      }
     },
     {
       "game_id": "565893",
@@ -949,7 +959,12 @@
           "text": "ボルシアMGには町野修斗・宇野禅斗・橋岡大樹・板倉滉が所属",
           "weight": 2
         }
-      ]
+      ],
+      "final_score": {
+        "home": 2,
+        "away": 1,
+        "winner": "home"
+      }
     },
     {
       "game_id": "558483",
@@ -1006,7 +1021,12 @@
           "text": "アタランタ（昨季セリエA7位）とナポリ（昨季セリエA2位）の対戦",
           "weight": 1
         }
-      ]
+      ],
+      "final_score": {
+        "home": 2,
+        "away": 2,
+        "winner": "draw"
+      }
     },
     {
       "game_id": "564796",
@@ -1068,7 +1088,12 @@
           "text": "レアル・マドリード（昨季ラ・リーガ2位）",
           "weight": 2
         }
-      ]
+      ],
+      "final_score": {
+        "home": 0,
+        "away": 3,
+        "winner": "away"
+      }
     }
   ],
   "schedule_date": "2026-12-20",
