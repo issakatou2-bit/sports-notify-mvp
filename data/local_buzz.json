@@ -1,24 +1,20 @@
 {
-  "updated_at": "2026-12-21T06:02:08.013587+00:00",
+  "updated_at": "2026-12-21T20:48:58.152804+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 16
-    },
-    {
-      "name": "ESPN",
-      "items": 4
+      "items": 18
     }
   ],
-  "titles_count": 20,
+  "titles_count": 18,
   "teams": [
     {
       "team_id": "120",
       "name": "ナショナルズ",
       "name_en": "Washington Nationals",
       "mentions": 1,
-      "tone": "話題",
-      "gist": "ジョンソンの名試合でワシントン初優勝"
+      "tone": "好調",
+      "gist": "ウォルター・ジョンソンの名試合で初優勝"
     },
     {
       "team_id": "140",
@@ -26,15 +22,7 @@
       "name_en": "Texas Rangers",
       "mentions": 1,
       "tone": "話題",
-      "gist": "テッド・ウィリアムズがレンジャーズ初年度の監督に"
-    },
-    {
-      "team_id": "108",
-      "name": "エンゼルス",
-      "name_en": "Los Angeles Angels",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "エンゼルス、野球運営責任者の候補を大幅に絞る"
+      "gist": "テッド・ウィリアムズが初年度レンジャーズを指揮"
     },
     {
       "team_id": "144",
@@ -42,7 +30,7 @@
       "name_en": "Atlanta Braves",
       "mentions": 1,
       "tone": "話題",
-      "gist": "2Aの右腕とのトレードがブレーブスを一変させた"
+      "gist": "2A右腕とのトレードが球団を変えた"
     }
   ],
   "players": []
