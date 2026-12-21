@@ -168,6 +168,19 @@ def check(segments):
             yield i, ending
 
 
+def added(segments, index, text):
+    """後から札に足す文を、その札の話し手の口調にそろえる。
+
+    12/21 の今夜の欧州サッカーは、尺の補充が「チェルシーは9位で勝点23です。」を素のまま足し、
+    投稿前の点検（めたんの語尾「です」・予告の本文の照合）で止まった。
+    """
+    segment = segments[index]
+    if (segment.get("speaker") in (2, "2") and segment.get("voice_host") != "ui"
+            and not _literal_quote(segment) and metan_enabled(segments)):
+        return fix(text)
+    return text
+
+
 def revise(segments):
     for segment in segments:
         if segment.get("speaker") in (2, "2") and segment.get("text") and not _literal_quote(segment):

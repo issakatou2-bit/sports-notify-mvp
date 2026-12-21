@@ -165,5 +165,25 @@ class MinimumTests(unittest.TestCase):
                 slots.run_compat('race',folder/'data.json',audio_dir=folder/'audio',out=folder/'video')
 
 
+    def test_metan_filler_uses_her_tone_and_skips_facts_already_read(self):
+        # 12/21：「チェルシーは9位で勝点23です。」を素のまま足し、語尾の点検で止まった。
+        data = dict(games=[dict(game_id='a', home_team_name='Liverpool FC', away_team_name='Arsenal FC',
+                                home_standing=dict(rank=2, points=20), away_standing=dict(rank=3, points=19),
+                                jp_by_side={})])
+        seg = dict(kind='preview', text='リバプールは勝点20、アーセナルは勝点19で迎えるわ。', speaker=2,
+                   meta=dict(game_id='a'))
+        narr = dict(segments=[seg])
+        texts = [t for _, t in minimum.candidates('preview', data, narr)]
+        self.assertTrue(texts)
+        self.assertTrue(all(not t.endswith('です。') for t in texts), texts)
+        # 口調をそろえる前の文で「もう読んだか」を見る（勝点だけの文は本文と重なる）。
+        narr['segments'][0]['text'] = 'リバプールは勝点20、アーセナルは3位で勝点19よ。'
+        rows = [t for _, t in minimum.candidates('preview', data, narr)]
+        self.assertFalse(any('アーセナルは3位で勝点19' in t for t in rows), rows)
+        # 雨衣が1人で読む回は口調を変えない。
+        with patch.dict(os.environ, COLLESPO_SOLO_HOST='ui'):
+            ui = [t for _, t in minimum.candidates('preview', data, dict(segments=[dict(seg, voice_host='ui')]))]
+        self.assertIn('リバプールは2位で勝点20です。', ui)
+
 if __name__ == '__main__':
     unittest.main(argv=[sys.argv[0]])
