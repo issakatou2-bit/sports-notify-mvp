@@ -215,6 +215,33 @@ class MissingVideoRecord(ValueError):
     pass
 
 
+class FuturePublication(ValueError):
+    """YouTube の公開予約がまだ先。at に予約の時刻（UTC）。"""
+
+    def __init__(self, at):
+        super().__init__('YouTube publication is still in the future')
+        self.at = at
+
+
+# 予約の時刻ちょうどは YouTube 側の切り替えが間に合わないことがあるので、少し後に見る。
+PUBLICATION_MARGIN = 90
+
+
+def wait_for_publication(at, minutes, now):
+    """予約の時刻まで待つ秒数。待ってよい長さ（分）を超える・待つ必要が無いなら None。
+
+    今夜の欧州サッカーは 19:10 ごろ作り終わり、公開は 19:30 の予約。
+    作り終わった合図で配信を起こすと、まだ公開前で投げられない。
+    19:47 の定時は数時間遅れて日付をまたぎ、12/17・12/18 は送られなかった。
+    """
+    if not minutes:
+        return None
+    wait = (at - now).total_seconds() + PUBLICATION_MARGIN
+    if wait <= 0 or wait > minutes * 60:
+        return None
+    return wait
+
+
 def verified_ps_skip(run, kind):
     """A missing record alone is an error; require this run's explicit PS skip."""
     if kind != 'daily':return None
@@ -279,8 +306,9 @@ def select_record(run, records, now, kind=DEFAULT_KIND, late_edition=False, edit
         raise ValueError('Malformed YouTube record for ' + key)
     if not created <= instant(record['published_at']) <= instant(run['updated_at']):
         raise ValueError('Video record was not produced during this workflow run')
-    if instant(record.get('publish_at') or record['published_at']) > now:
-        raise ValueError('YouTube publication is still in the future')
+    at = instant(record.get('publish_at') or record['published_at'])
+    if at > now:
+        raise FuturePublication(at)
     return day, record
 
 
@@ -960,6 +988,10 @@ def main():
     parser.add_argument('--retry-rejected', action='store_true')
     parser.add_argument('--late-edition', action='store_true',
                         help='遅延した夕方枠だけ03:00 JSTまで前日版を補完（daily対象外）')
+    parser.add_argument('--wait-public', type=int, default=0, metavar='MINUTES',
+                        help='公開の予約がこの分数以内なら、その時刻まで待ってから投げる')
+    parser.add_argument('--skip-if-unpublished', action='store_true',
+                        help='元の実行が動画を公開していない日（見送り・保留）は何もせず終わる')
     args = parser.parse_args()
     if args.kind == 'soccer_national' and os.environ.get('COLLESPO_SOCCER_NATIONAL', 'off') != 'on':
         print('日本代表のSNS公開も既定offです')
@@ -980,17 +1012,39 @@ def main():
     services = selected_services(os.environ.get('BUFFER_CHANNELS'))
     run = github('/actions/runs/' + str(args.source_run))
     records = json.loads(Path('data/published_videos.json').read_text(encoding='utf-8'))
+    def pick():
+        return select_record(run, records, datetime.now(timezone.utc), args.kind,
+                             args.late_edition, args.edition)
     try:
-        day, record = select_record(run, records, datetime.now(timezone.utc), args.kind,
-                                    args.late_edition, args.edition)
+        try:
+            day, record = pick()
+        except FuturePublication as exc:
+            wait = wait_for_publication(exc.at, args.wait_public, datetime.now(timezone.utc))
+            if wait is None:
+                raise
+            print('[info] 公開の予約まで %d 秒待ってから投げます（%s）' % (wait, args.kind))
+            time.sleep(wait)
+            day, record = pick()
     except MissingVideoRecord:
+        if args.skip_if_unpublished:
+            print('[info] 元の実行はこの枠の動画を公開していません（見送り・保留の日）。SNS には投げません')
+            return
         reason=verified_ps_skip(run,args.kind)
         if not reason:raise
         print('[info] Source PS program explicitly skipped; no SNS post: '+reason)
         return
     _key, _artifact, _file, _wf = source_of(args.kind)
+    # 予約の時刻を待った回は、YouTube 側の切り替えの遅れを少しだけ待つ（2回まで見直す）。
+    tries = 3 if args.wait_public else 1
     try:
-        snippet = verify_youtube(record)
+        for attempt in range(tries):
+            try:
+                snippet = verify_youtube(record)
+                break
+            except VideoNotPublic:
+                if attempt + 1 >= tries:
+                    raise
+                time.sleep(60)
     except VideoNotPublic as exc:
         message = f'{day} / {args.kind} / {record["video_id"]}: 飛ばした（{exc.reason}）'
         print('[skip] ' + message)

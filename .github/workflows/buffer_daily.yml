@@ -28,8 +28,10 @@ on:
         description: 'Buffer に拒否された枠を手で送り直す（publish のときだけ。先に実投稿と照合するので二重にはならない）'
         type: boolean
         default: false
+  # 欧州サッカー（今夜の注目試合）は 19:10 ごろ作り終わり 19:30 公開。19:47 の定時は
+  # 数時間遅れて日付をまたぎ、12/17・12/18 は SNS に出なかった。作り終わりを合図に、その枠だけ送る。
   workflow_run:
-    workflows: [毎日 19:00頃　明日の注目試合]
+    workflows: [毎日 19:00頃　明日の注目試合, 毎日 19:00　欧州サッカー]
     types: [completed]
 
 concurrency:
@@ -48,7 +50,8 @@ jobs:
         (github.event_name == 'schedule' ||
          (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')))
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # 欧州サッカーの合図の回は、公開の予約（19:30）まで最大35分待つ。
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Ignore a sample-only source run
@@ -80,6 +83,7 @@ jobs:
           BUFFER_CHANNELS: ${{ vars.BUFFER_CHANNELS }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.source_run }}
+          SOURCE_PATH: ${{ github.event.workflow_run.path || '' }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           MODE: ${{ github.event_name == 'schedule' && 'publish_due' || github.event_name == 'workflow_run' && 'publish' || inputs.mode || 'validate' }}
@@ -121,6 +125,14 @@ jobs:
             if [ "$FAILED" -ne 0 ] || [ "${RECON:-0}" -ne 0 ]; then exit 1; fi
             exit 0
           fi
+          # 欧州サッカーの合図は、今夜の欧州サッカー（daily_soccer）だけを扱う。
+          # MLB の予告や夕方の枠は今までどおり（19:00 の MLB の合図と定時の回）。
+          # 公開しなかった日（試合なし・保留）は何もしない。二重送信は台帳で防ぐ。
+          if [ "${GITHUB_EVENT_NAME:-}" = "workflow_run" ] && [ "${SOURCE_PATH:-}" = ".github/workflows/soccer_daily.yml" ]; then
+            python scripts/buffer_daily.py --source-run "$SOURCE_RUN" --kind daily_soccer \
+              --publish --wait-public 35 --skip-if-unpublished
+            exit $?
+          fi
           args=()
           if [ "$MODE" = "publish" ]; then args+=(--publish); fi
           # 11/8 の夕方、GitHub のリリース置き場が 504 で読めず、6件が rejected のまま止まった。
@@ -151,6 +163,7 @@ jobs:
           (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') &&
           (
           always() && vars.V3_SNS_ENABLED == 'true' &&
+          github.event.workflow_run.path != '.github/workflows/soccer_daily.yml' &&
           (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.mode == 'publish_due')
           )
         env:
