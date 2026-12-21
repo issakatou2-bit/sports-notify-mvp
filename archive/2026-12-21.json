@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-21T09:53:50.739006+00:00",
+  "games": [
+    {
+      "game_id": "560701",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-61",
+      "away_team_id": "PL-58",
+      "home_team_name": "チェルシー",
+      "away_team_name": "アストンヴィラ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "アストンヴィラ vs チェルシー",
+      "abbr_matchup": null,
+      "start_time_jst": "12/22 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 9,
+        "games_back": 4.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 14.0
+      },
+      "away_standing": {
+        "rank": 11,
+        "games_back": 5.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 15.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "アストンヴィラには鈴木彩艶が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "チェルシー の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "チェルシー（昨季プレミアリーグ10位）とアストンヴィラ（昨季プレミアリーグ4位）の対戦",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "現在リーグ15試合を消化した段階で、チェルシーは9位、アストンヴィラは11位と【首位との勝ち点差がそれぞれ14と15】という、ともに上位争いから一定の距離がある状況での対戦である。しかし昨季プレミアリーグの成績を見ると、アストンヴィラは4位で安定した力を持つチームであるのに対し、チェルシーは10位と、このシーズン両チームの立場に大きな変化が生じている。日本代表の鈴wooden彩艶が所属するアストンヴィラがチェルシーの本拠地で、この順位変動をどう映し出すのかに注目したい。",
+      "notification_hook": "昨季4位アストンヴィラ、本拠地のチェルシーに挑む。鈴木彩艶の活躍がカギ"
+    },
+    {
+      "game_id": "564788",
+      "league": "ラ・リーガ",
+      "home_team_id": "PD-77",
+      "away_team_id": "PD-90",
+      "home_team_name": "アスレティック・ビルバオ",
+      "away_team_name": "レアル・ベティス",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "レアル・ベティス vs アスレティック・ビルバオ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/22 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 8,
+        "games_back": 9.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 27.0
+      },
+      "away_standing": {
+        "rank": 4,
+        "games_back": 6.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 20.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "アスレティック・ビルバオ（昨季ラ・リーガ12位）とレアル・ベティス（昨季ラ・リーガ5位）の対戦",
+          "weight": 0
+        },
+        {
+          "tag": "quality",
+          "text": "アスレティック・ビルバオ8位 と レアル・ベティス4位",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "レアル・ベティスは現在リーグ4位と上位に位置する一方で、敵地を訪れるこの試合の相手アスレティック・ビルバオは8位に甘んじており、【両者の勝ち点差は7】である。昨季ラ・リーガではレアル・ベティスが5位、アスレティック・ビルバオが12位と成績に開きがあり、今季も順位に反映されている状況での対戦となる。上位チームとしての立場を守るレアル・ベティスと、順位を上げたいアスレティック・ビルバオの思惑が交錯する中、どちらが敵地での勝利を手にするかが注目される。",
+      "notification_hook": "4位ベティスが敵地で8位ビルバオに挑む、ラ・リーガ上位争いの一戦。"
+    }
+  ],
+  "schedule_date": "2026-12-21",
+  "ai_status": {
+    "targets": 2,
+    "succeeded": 2,
+    "cost_usd": 0.00805
+  }
+}
