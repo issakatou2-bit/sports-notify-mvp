@@ -25258,6 +25258,159 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-20": {
+      "video_id": "pjFknONE-kQ",
+      "url": "https://youtu.be/pjFknONE-kQ",
+      "title": "後藤啓介がゴール｜フライブルク対シュツットガルト 2-1 #Shorts",
+      "published_at": "2026-12-21T01:21:33.533318+00:00",
+      "publish_at": "2026-12-21T01:36:00Z",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401878739",
+          "league": "PL",
+          "match": "ブライトン 4-0 イプスウィッチ",
+          "players": [
+            {
+              "athlete_id": "286347",
+              "name": "前田大然",
+              "name_en": "Daizen Maeda",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401878738",
+          "league": "PL",
+          "match": "サンダーランド 2-2 クリスタル・パレス",
+          "players": [
+            {
+              "athlete_id": "219362",
+              "name": "鎌田大地",
+              "name_en": "Daichi Kamada",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401884697",
+          "league": "BL1",
+          "match": "フライブルク 2-1 シュツットガルト",
+          "players": [
+            {
+              "athlete_id": "303031",
+              "name": "鈴木唯人",
+              "name_en": "Yuito Suzuki",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "athlete_id": "346208",
+              "name": "後藤啓介",
+              "name_en": "Keisuke Goto",
+              "goals": 1,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401884694",
+          "league": "BL1",
+          "match": "ウニオン・ベルリン 1-5 ホッフェンハイム",
+          "players": [
+            {
+              "athlete_id": "238025",
+              "name": "町田浩樹",
+              "name_en": "Koki Machida",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401884693",
+          "league": "BL1",
+          "match": "シャルケ 2-1 ボルシアMG",
+          "players": [
+            {
+              "athlete_id": "297565",
+              "name": "田中聡",
+              "name_en": "Satoshi Tanaka",
+              "goals": 0,
+              "assists": 0
+            },
+            {
+              "athlete_id": "341707",
+              "name": "宇野禅斗",
+              "name_en": "Zento Uno",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        },
+        {
+          "event_id": "401874785",
+          "league": "SA",
+          "match": "トリノ 1-0 カリアリ",
+          "players": [
+            {
+              "athlete_id": "265965",
+              "name": "菅原由勢",
+              "name_en": "Yukinari Sugawara",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        }
+      ],
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-21",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-22",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "event_ids": [
+        "401878739",
+        "401878738",
+        "401884697",
+        "401884694",
+        "401884693",
+        "401874785"
+      ],
+      "duration_seconds": 21.9,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-21",
+        "kind": "soccer_results",
+        "phase": 1,
+        "planned_host": "ui",
+        "rule": "half-jst-week-v1",
+        "week": 50,
+        "weekday": 0
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-21T01:19:41.764428+00:00",
+        "comparison_eligible": false,
+        "label": "予定めたん（雨衣不可のため）",
+        "mode": "live",
+        "planned_host": "metan",
+        "reason": "ui_worker_stale",
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {
