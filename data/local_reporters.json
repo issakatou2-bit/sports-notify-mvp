@@ -1,36 +1,37 @@
 {
-  "updated_at": "2026-12-20T16:51:55.132678+00:00",
+  "short_content_version": "1108",
+  "updated_at": "2026-12-21T06:02:57.833621+00:00",
   "hours": 30,
   "reporters": 38,
   "collected": 4,
   "posts": [
-    {
-      "handle": "samdykstramilb.bsky.social",
-      "author": "Sam Dykstra",
-      "team": "全国",
-      "outlet": "MLB Pipeline",
-      "text": "Have to respect this pun, but boy, do I feel bad about it.",
-      "likes": 13,
-      "reposts": 3,
-      "replies": 0,
-      "at": "2026-12-19T20:46:21.727Z",
-      "uri": "at://did:plc:bdxjovzqrf4q66ptu3dplmeb/app.bsky.feed.post/3n52evtppdk2u",
-      "jp_players": [],
-      "jp": "このダジャレには敬意を表したいけど、いやあ、罪悪感がすごい。"
-    },
     {
       "handle": "maccerullo.bsky.social",
       "author": "Mac Cerullo",
       "team": "レッドソックス",
       "outlet": "Boston Herald",
       "text": "With a little over 10% of the vote known we can safely say Jon Lester won't be a first-ballot Hall of Famer, but the former Red Sox ace should still feel great about how the vote is trending. Shoutout to @notmrtibbs.com and his team as always. www.bostonherald.com/2026/12/20/m...",
-      "likes": 7,
+      "likes": 8,
       "reposts": 1,
       "replies": 0,
       "at": "2026-12-20T13:10:34.845Z",
       "uri": "at://did:plc:3e3m65k5o27wcievtfdmmnyi/app.bsky.feed.post/3n543vr5uuc2v",
       "jp_players": [],
-      "jp": "開票済みは10%強だが、ジョン・レスターが一発での殿堂入りは難しいと言って差し支えない。それでも元レッドソックスのエースは、得票の推移に胸を張っていい。いつも通り @notmrtibbs.com とチームに感謝。"
+      "jp": "開票が1割ちょっと進んだ時点で、ジョン・レスターの1回目での殿堂入りはなさそうだが、元レッドソックスのエースにとって投票の流れは十分に喜べるものだ。今年も@notmrtibbs.comとチームに感謝。"
+    },
+    {
+      "handle": "chandlerrome.bsky.social",
+      "author": "Chandler Rome",
+      "team": "アストロズ",
+      "outlet": "The Athletic",
+      "text": "Join us for a live episode of Crush City Territory tonight at 8 p.m. CT. Please bring questions because, I don't know if you've noticed, but not a lot is happening in baseball - www.youtube.com/watch?v=fTvG...",
+      "likes": 6,
+      "reposts": 1,
+      "replies": 0,
+      "at": "2026-12-20T22:40:20.591Z",
+      "uri": "at://did:plc:hqnn3kfpfuhkhv2b4izkrzpa/app.bsky.feed.post/3n553qla2gsec",
+      "jp_players": [],
+      "jp": "今夜午後8時(中部時間)からCrush City Territoryのライブ配信。気づいていたかもしれないが、野球界はほとんど動きがないので、質問をぜひ持ってきてほしい。"
     },
     {
       "handle": "samdykstramilb.bsky.social",
@@ -44,16 +45,35 @@
       "at": "2026-12-20T05:09:09.131Z",
       "uri": "at://did:plc:bdxjovzqrf4q66ptu3dplmeb/app.bsky.feed.post/3n53ayvlur22e",
       "jp_players": [],
-      "jp": "ちょっと待って"
+      "jp": "すみません、ちょっといいですか"
     }
   ],
   "headlines": [
     {
       "query": "Shohei Ohtani",
-      "title": "Shohei Ohtani Seiko Watch: Price, Release Date and Specs",
+      "title": "Shohei Ohtani Reveals Pitching Goal For 2027 Season",
+      "source": "Dodgers Nation",
+      "at": "Sun, 20 Dec 2026 23:41:42 GMT",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSmRWVE1xaEJFV3hORFNsWUtlZVpvOTlDOEoyakZVNFE5TnJaSmhXQjJqcmxCY3RwNEtROEoyblFUYUpNdWRSbEItVndGeWtJUzVVTUswNXRnSTM1M3ltYVZJSTVKLWFMRERuMm4zRVVvb1hJZmdHTVpEWXZRLVQ0SDlURjZRaURPUnl3VEN5VnNHT2M?oc=5",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-20"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-20"
+        }
+      ],
+      "published_date": "2026-12-20",
+      "jp": "大谷翔平、2027年シーズンの投球に関する目標を明かす"
+    },
+    {
+      "query": "Shohei Ohtani",
+      "title": "Shohei Ohtani Is Baseball’s Only ‘Titan’ on SI’s 2026 Power List",
       "source": "DodgersBeat",
-      "at": "Sun, 20 Dec 2026 11:53:03 GMT",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1hV2U0dEhrY1dmcWJ6Y2tEb2NxQUZjQ1luTHZxaXh1a21INEkzOEdpX3JKY2pTMDVQdi12OGg3ZHA0VUVwQjFoNzlhMmlNcFNEczlPVmg4QnVvNWYxRnNFYTlIQnJEdVlvcVFnRDRzWjVoa2txTTZKdkw3TQ?oc=5",
+      "at": "Sun, 20 Dec 2026 23:09:45 GMT",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBnWERmay1EeEFGVkZHN1ljdEw4cURTZWVOTmtVN3B2V0wxX25QM0x4OEpCdUpuRzJ1Q21LQzRNLXc0SC1BdmFGNHFUTlNsTERyeWdhZTdWN05sSGI0alVjR0tSalJ3MUp3X2VXMTRyd0lxVWtqbjRwSnNkTGxvQQ?oc=5",
       "publication_evidence": [
         {
           "source": "at",
@@ -65,14 +85,14 @@
         }
       ],
       "published_date": "2026-12-20",
-      "jp": "大谷翔平 セイコーウォッチ：価格・発売日・スペック"
+      "jp": "大谷翔平、SIの2026年パワーリストで野球界唯一の「Titan」に選出"
     },
     {
       "query": "Shohei Ohtani",
-      "title": "shohei ohtani's little league home run against the angels 😂",
-      "source": "Yahoo Sports",
-      "at": "Sun, 20 Dec 2026 01:44:00 GMT",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbldhUkZHanYyclVGUUYxOUt3cEFCUk9mRjJ5MDRqMWpBZWxtR0hqZFJTbktiaEZ2T0N2bFllSmN4VkRCQV9DYmlrRk56WVpYcGJCX2ljXzNSMVRiX0pMQV9IVDBzVmx2RVB1aDAzQlBwbVlCTDdUX0w2c0FrZmotclZ1WTNtZ0dXX01TeXc5QndzUQ?oc=5",
+      "title": "Shohei Ohtani Exploring Fit Improvements With New Balance Cleats",
+      "source": "Dodger Blue",
+      "at": "Sun, 20 Dec 2026 22:10:56 GMT",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdk5IWlh0UXZ5TUc2N2NEOXNXRTAwd3IwbVNDbkQyOTdsR3lteXpJOG1aOFp4WFB6RmRJLS1BM0IzOUNuT3FKUWltb2FlYnlYdU9fV0NpUnc3NDJod2ZYWkFYMmV6MlpiVHo5WEQyX2JYamw4aG1zNnBnalg5elc4RWphZ1NaVmdLU0tCRDBVONIBlAFBVV95cUxQZ3ppOHpSVlJHNGhCS1Y2N1cwYThJR2swQmN5Vnl1NEZEeEl5VlRSdGEyVjA1OTFFM2dzUW5hSFlfOExPLVpRdkZ2eHltSU14M1VYeDVlYUM2UUN1WXpOd2xOVVBIeGlMM0VlNDJhUWE4X28zd1dmMVMyZXBYXy1XMmpUV25RZlZ0WnllemllWkpXUmVi?oc=5",
       "publication_evidence": [
         {
           "source": "at",
@@ -84,52 +104,52 @@
         }
       ],
       "published_date": "2026-12-20",
-      "jp": "大谷翔平の少年野球時代、エンゼルス相手のホームラン😂"
+      "jp": "大谷翔平、New Balanceのスパイクでフィット感の改善を模索"
     },
     {
       "query": "Shohei Ohtani",
-      "title": "Dodgers’ impact on baseball can be traced back to massive 1998 Winter Meetings decision",
-      "source": "Dodgers Way",
-      "at": "Sun, 20 Dec 2026 15:20:00 GMT",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOGdZVXhhbnJ6M0VHMUJUT2dKeVRoMEc4clJLRTdad2ZnSFg5STlfSzVBUTNUa19MMEtFSlc5SUF4c1FyVjdxQWZySjVTUmI5S2ZQeUQ3RGc4bzFjQ2U2RnN2eEd0RXpDTXJiaVBRLTZqWWNRQkdfNXd3WHRScGtBVmhHMVpheVppYWVBNUdHcTBmc2lYaWl3anBqTms?oc=5",
+      "title": "“Simply Didn’t Have the Time”: Shohei Ohtani Reveals Personal Decision He Made Right After Dodgers’ Elimination",
+      "source": "EssentiallySports",
+      "at": "Mon, 21 Dec 2026 00:26:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOdGg4SVAyWnVPelc1UkxNZWc4OXpDS2xBR1FiZzF2eFM5VmJHM053WlhIMmJCTmhwdVE3eXBvdDhlQ0VNLU5Zc083Tk95NWtmSkVMSkdxcDRyUXdDT29pMlJyMlZndWFFV1JzQ3AzRE5LRlRUSjAyZm4tdFA1ZTRlVGdYSGdMQU9uZm9hQ3RwNkprRVVwY2hldFlxQ2xWc1ZqOWVqUWtHZkVXbUhGMFRPa2xqYk5KODgyRzNqWjBSVW5jNllrOTRWQUZfLVRWVXJ5UENGcHQyLUcxMGMxZ0ZJZy0tX3lzVGNXWThsWk9EdHk?oc=5",
       "publication_evidence": [
         {
           "source": "at",
-          "date": "2026-12-20"
+          "date": "2026-12-21"
         },
         {
           "source": "published_date",
-          "date": "2026-12-20"
+          "date": "2026-12-21"
         }
       ],
-      "published_date": "2026-12-20",
-      "jp": "ドジャースが野球界に与えた影響は、1998年ウインターミーティングでの大きな決断までさかのぼれる"
-    },
-    {
-      "query": "Shohei Ohtani",
-      "title": "Dodgers' Shohei Ohtani Japan Lockout Scenario Comes With Huge Risk",
-      "source": "NewsBreak: Local News & Alerts",
-      "at": "Sat, 19 Dec 2026 19:05:12 GMT",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNaVVETVMzR2M5NzJ4QzQtS3ZpdHlLSG91TE13c0JkU0NRSVB2cVliajI1OERTOWZpWEpGRnR0aUpIRUl0OUNKd1BObG56TTljZGQ0Z0NtQ2owclhabWhVX3dueXFsSTVhVy1QYTJ1WlRZRUN4ZWhKWEhfb1Q3YXZSOEJXeXJHNjhVcUhVR0RPaFhacmc1QnE3elc4NlZuWXJ5RWVkVzBYMXdlRzRkRGw2cW9TNVJxdzhQYmhIVzgxcUtkd1JHdUQ0ODhQVENxX0J6YkhZ?oc=5",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-19"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-19"
-        }
-      ],
-      "published_date": "2026-12-19",
-      "jp": "ドジャース・大谷翔平の日本でのロックアウト対応シナリオには大きなリスクが伴う"
+      "published_date": "2026-12-21",
+      "jp": "「単純にその時間がなかった」：大谷翔平、ドジャース敗退直後に下した個人的な決断を明かす"
     },
     {
       "query": "Yu Darvish",
-      "title": "“Padres Owners Have Kept Faith”: MLB Insider Praises Ownership for Upholding Peter Seidler’s Vision",
-      "source": "EssentiallySports",
-      "at": "Sun, 20 Dec 2026 04:16:00 GMT",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNX0hLSUVSS1ZONjYtV1B2S25jZ3pxc3B3TmpLTm8yMjNqSTFPQlJ2b2NLcjZlMXBna2loaUNhVHJseTEtSjJuZDdxNXVEQVRSeU1NTWZsemJWSHVDX19id1RzT1FMZ2J0S2xFdndmYW1uWWFpSnBBZ1BmemtoTEk4ckFmVGdEbm42S2xZZUV3QnN2UFAtVVpDSUF2cjVlRXR4N0dKcnlIVVJtVkVUSEt4WkN2Zk5iN3FHMG9KbnlpbDR0czJCUmFxdEJfVm96eGhNaTJSMjFnb1M2RmRGSU9aN0Fn?oc=5",
+      "title": "How Yu Darvish Helped Recruit Seiya Suzuki to the Padres",
+      "source": "roundtable.io",
+      "at": "Mon, 21 Dec 2026 01:43:01 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRWdic3h0TUZMYXpoRUlKMWFCLXJwS2Y2ZEtITmF3VU5ZVGo1NjB4N3QzS1VxVHk0OXk3SDRuSWp1MUJSUnRKOGpJYVo1SUozdGNneTdEVXQtTWxPTnh4MVFHZmZjSXI3RTQ4TVZwZkNEZmdkWEpRLTdrU2J3Sm9tQWNNUFNIcHJqcVBDVVI2MEMzbnZfYzNKNmFnNVVpdG1mdVlR?oc=5",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "published_date": "2026-12-21",
+      "jp": "ダルビッシュ有はいかにして鈴木誠也のパドレス入りを後押ししたか"
+    },
+    {
+      "query": "Yu Darvish",
+      "title": "Japanese Pitcher Hiroki Ito Joins Cubs After Emotional Farewell to Nippon Ham",
+      "source": "조선일보",
+      "at": "Sun, 20 Dec 2026 20:45:33 GMT",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORjltbTNqYld3elF5c1ZFYjJiTFpxdkhRZE9kN0s0ZEdtNmdtaHo0c2daMkFrZEhWaWF6MV9BcGdCemNJbDhjRXA2V3V2NEVPLWJiMXJYdHZRbmJWLXlyN24tcmtuVjNWMTJ4Qi0tQmowak4yaEpCLVJMRHJKVmRyNXlQYlRpZw?oc=5",
       "publication_evidence": [
         {
           "source": "at",
@@ -141,14 +161,33 @@
         }
       ],
       "published_date": "2026-12-20",
-      "jp": "「パドレスのオーナー陣は信念を貫いている」MLB関係者がピーター・サイドラー氏の理念を守る姿勢を称賛"
+      "jp": "日本人投手の伊藤大海、涙の別れを経て日本ハムからカブスへ"
+    },
+    {
+      "query": "Roki Sasaki",
+      "title": "Why the Dodgers Could Wait Months to Put Shohei Ohtani Back in the Rotation",
+      "source": "DodgersBeat",
+      "at": "Sun, 20 Dec 2026 21:25:53 GMT",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE90SFRCTlhpN0lWNnQ5SE1NSDZtUVpsbkNmTF80Zm81T1FLbkJOZC01eDNwNF94VWNmb1N3Nm5EMGhlQ3VwUUJmVzdHYjBSc2F4a2pVYTlVd0xqdGplbkhiR3JoMGx3dmVBQXpvTVQzVTUxN05YTkJoOUdtQjVPdw?oc=5",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-20"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-20"
+        }
+      ],
+      "published_date": "2026-12-20",
+      "jp": "ドジャースが大谷翔平のローテーション復帰を数か月待つ可能性がある理由"
     },
     {
       "query": "Roki Sasaki",
       "title": "Dodgers Confident With Starting Pitching Depth",
-      "source": "Dodger Blue",
-      "at": "Sun, 20 Dec 2026 14:10:33 GMT",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPOEZ5OUhZTVpqOW9rSmFwM1o1RmpEajJ6a0ctWkN3bERsNTZvVTM4NmlzN3ZBQVhsenRUdG5YUDBVeGFzcmo5QlpaTTJKbHFjOUlQN0JLYksyTFVWWktaYkpqNnE0WGhTMEdzZ3o5aG4zNVhFMDJIbi01MGNIRmhJZGpvNDNDdUFzV2FYam90cVl3Rzgyc0NR0gGcAUFVX3lxTE9oZllrVWR6Nkx3MmRUekNYRURQSnh4dXhfaWEyYVQ2bWwzZEkyNmlWTm1VNEoyMjF3NzMzZ1J3QnBNTU8yb2dNdXVJVTZUblhaRHhwZ3l5elUzRjJfWkx3bHpQY3I1bzRoREViU3NwblBZbGpxUkdpQUhteXp1Z05OUEhxam9ndGtyNUV3TFp4SVB6STFFZm1KYWNSTQ?oc=5",
+      "source": "Yardbarker",
+      "at": "Sun, 20 Dec 2026 14:27:07 GMT",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTnllbkNBYjhFX0xrZHRiQjZwbWZ1QVU5RVJoaTQyLUlqWFlTYThxNmZ4RkRGd2xxVVFCclhCVWlOV0poc3ZoTEthVWtZa2dnMUVLbTdNSkpCUnJWZk8tWHdONzQxUDhjUDllYVg1ZzZNM3R1NUI4OWxXeFdscDQwQU5nMmhxMklaZkpfa1BBaS1WVWljc3JwTmdOMU5sYWE0ZHBHMU5UUQ?oc=5",
       "publication_evidence": [
         {
           "source": "at",
@@ -160,54 +199,34 @@
         }
       ],
       "published_date": "2026-12-20",
-      "jp": "ドジャース、先発投手の層の厚さに自信"
-    },
-    {
-      "query": "Roki Sasaki",
-      "title": "MLB Will No Longer Exempt Dodgers' Uniforms After Pride Night Investigation",
-      "source": "Sports Illustrated",
-      "at": "Sat, 19 Dec 2026 23:01:49 GMT",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbEttVVM0eVprV1NxUjBuUGg3UzFmLXdXTWRDSmEzdjQ2d1ZwZzM4T09TcGNlNUdjVnhHamhPNDJLdU9ianRYbE9wUmxpVk92SWtPdTE2VXBGeTR6ak9pa1g1dFVnMFZjX1V6THlxU043Ulcxb2t2X0FxSVlMOHV0Ml9raVF0N3VvYUtiLXdJSmRmaC1NMjA3eEJ2MThQdTdm?oc=5",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-19"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-19"
-        }
-      ],
-      "published_date": "2026-12-19",
-      "jp": "MLB、プライドナイト調査を受けドジャースのユニフォームへの特例を撤廃"
-    },
-    {
-      "query": "Roki Sasaki",
-      "title": "MLB Lockout Talks End 2026 Without Salary Cap Discussion",
-      "source": "DodgersBeat",
-      "at": "Sun, 20 Dec 2026 15:20:47 GMT",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1sT1VDSW41eV8xel9Rbi1iMnFHb2hfWjR4ZW90TlhxRUFRNmtJa2tUVGF0b3FLdDlPUElabURkdzRPd1JRWHRzRDJZQXM1cEVBU19pNnhJWG9xV294OTFpVkllM3VPdUtSRUxyblZCZ29sbHlxdkNNRkFOSTJIZw?oc=5",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "published_date": "2026-12-20",
-      "jp": "MLBのロックアウト協議、サラリーキャップ論議のないまま2026年を終える"
+      "jp": "ドジャース、先発投手陣の層の厚さに自信"
     }
   ],
   "headline_pool": [
     {
       "query": "Shohei Ohtani",
-      "title": "Shohei Ohtani Seiko Watch: Price, Release Date and Specs",
+      "title": "Shohei Ohtani Reveals Pitching Goal For 2027 Season",
+      "source": "Dodgers Nation",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSmRWVE1xaEJFV3hORFNsWUtlZVpvOTlDOEoyakZVNFE5TnJaSmhXQjJqcmxCY3RwNEtROEoyblFUYUpNdWRSbEItVndGeWtJUzVVTUswNXRnSTM1M3ltYVZJSTVKLWFMRERuMm4zRVVvb1hJZmdHTVpEWXZRLVQ0SDlURjZRaURPUnl3VEN5VnNHT2M?oc=5",
+      "at": "Sun, 20 Dec 2026 23:41:42 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-20"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-20"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "Shohei Ohtani",
+      "title": "Shohei Ohtani Is Baseball’s Only ‘Titan’ on SI’s 2026 Power List",
       "source": "DodgersBeat",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1hV2U0dEhrY1dmcWJ6Y2tEb2NxQUZjQ1luTHZxaXh1a21INEkzOEdpX3JKY2pTMDVQdi12OGg3ZHA0VUVwQjFoNzlhMmlNcFNEczlPVmg4QnVvNWYxRnNFYTlIQnJEdVlvcVFnRDRzWjVoa2txTTZKdkw3TQ?oc=5",
-      "at": "Sun, 20 Dec 2026 11:53:03 GMT",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBnWERmay1EeEFGVkZHN1ljdEw4cURTZWVOTmtVN3B2V0wxX25QM0x4OEpCdUpuRzJ1Q21LQzRNLXc0SC1BdmFGNHFUTlNsTERyeWdhZTdWN05sSGI0alVjR0tSalJ3MUp3X2VXMTRyd0lxVWtqbjRwSnNkTGxvQQ?oc=5",
+      "at": "Sun, 20 Dec 2026 23:09:45 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -222,10 +241,10 @@
     },
     {
       "query": "Shohei Ohtani",
-      "title": "shohei ohtani's little league home run against the angels 😂",
-      "source": "Yahoo Sports",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbldhUkZHanYyclVGUUYxOUt3cEFCUk9mRjJ5MDRqMWpBZWxtR0hqZFJTbktiaEZ2T0N2bFllSmN4VkRCQV9DYmlrRk56WVpYcGJCX2ljXzNSMVRiX0pMQV9IVDBzVmx2RVB1aDAzQlBwbVlCTDdUX0w2c0FrZmotclZ1WTNtZ0dXX01TeXc5QndzUQ?oc=5",
-      "at": "Sun, 20 Dec 2026 01:44:00 GMT",
+      "title": "Shohei Ohtani Exploring Fit Improvements With New Balance Cleats",
+      "source": "Dodger Blue",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdk5IWlh0UXZ5TUc2N2NEOXNXRTAwd3IwbVNDbkQyOTdsR3lteXpJOG1aOFp4WFB6RmRJLS1BM0IzOUNuT3FKUWltb2FlYnlYdU9fV0NpUnc3NDJod2ZYWkFYMmV6MlpiVHo5WEQyX2JYamw4aG1zNnBnalg5elc4RWphZ1NaVmdLU0tCRDBVONIBlAFBVV95cUxQZ3ppOHpSVlJHNGhCS1Y2N1cwYThJR2swQmN5Vnl1NEZEeEl5VlRSdGEyVjA1OTFFM2dzUW5hSFlfOExPLVpRdkZ2eHltSU14M1VYeDVlYUM2UUN1WXpOd2xOVVBIeGlMM0VlNDJhUWE4X28zd1dmMVMyZXBYXy1XMmpUV25RZlZ0WnllemllWkpXUmVi?oc=5",
+      "at": "Sun, 20 Dec 2026 22:10:56 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -240,46 +259,64 @@
     },
     {
       "query": "Shohei Ohtani",
-      "title": "Dodgers’ impact on baseball can be traced back to massive 1998 Winter Meetings decision",
-      "source": "Dodgers Way",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOGdZVXhhbnJ6M0VHMUJUT2dKeVRoMEc4clJLRTdad2ZnSFg5STlfSzVBUTNUa19MMEtFSlc5SUF4c1FyVjdxQWZySjVTUmI5S2ZQeUQ3RGc4bzFjQ2U2RnN2eEd0RXpDTXJiaVBRLTZqWWNRQkdfNXd3WHRScGtBVmhHMVpheVppYWVBNUdHcTBmc2lYaWl3anBqTms?oc=5",
-      "at": "Sun, 20 Dec 2026 15:20:00 GMT",
+      "title": "“Simply Didn’t Have the Time”: Shohei Ohtani Reveals Personal Decision He Made Right After Dodgers’ Elimination",
+      "source": "EssentiallySports",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOdGg4SVAyWnVPelc1UkxNZWc4OXpDS2xBR1FiZzF2eFM5VmJHM053WlhIMmJCTmhwdVE3eXBvdDhlQ0VNLU5Zc083Tk95NWtmSkVMSkdxcDRyUXdDT29pMlJyMlZndWFFV1JzQ3AzRE5LRlRUSjAyZm4tdFA1ZTRlVGdYSGdMQU9uZm9hQ3RwNkprRVVwY2hldFlxQ2xWc1ZqOWVqUWtHZkVXbUhGMFRPa2xqYk5KODgyRzNqWjBSVW5jNllrOTRWQUZfLVRWVXJ5UENGcHQyLUcxMGMxZ0ZJZy0tX3lzVGNXWThsWk9EdHk?oc=5",
+      "at": "Mon, 21 Dec 2026 00:26:00 GMT",
       "publication_evidence": [
         {
           "source": "at",
-          "date": "2026-12-20"
+          "date": "2026-12-21"
         },
         {
           "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "Shohei Ohtani",
-      "title": "Dodgers' Shohei Ohtani Japan Lockout Scenario Comes With Huge Risk",
-      "source": "NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNaVVETVMzR2M5NzJ4QzQtS3ZpdHlLSG91TE13c0JkU0NRSVB2cVliajI1OERTOWZpWEpGRnR0aUpIRUl0OUNKd1BObG56TTljZGQ0Z0NtQ2owclhabWhVX3dueXFsSTVhVy1QYTJ1WlRZRUN4ZWhKWEhfb1Q3YXZSOEJXeXJHNjhVcUhVR0RPaFhacmc1QnE3elc4NlZuWXJ5RWVkVzBYMXdlRzRkRGw2cW9TNVJxdzhQYmhIVzgxcUtkd1JHdUQ0ODhQVENxX0J6YkhZ?oc=5",
-      "at": "Sat, 19 Dec 2026 19:05:12 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-19"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-19"
+          "date": "2026-12-21"
         }
       ],
       "corroborated_by": []
     },
     {
       "query": "Yu Darvish",
-      "title": "“Padres Owners Have Kept Faith”: MLB Insider Praises Ownership for Upholding Peter Seidler’s Vision",
-      "source": "EssentiallySports",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNX0hLSUVSS1ZONjYtV1B2S25jZ3pxc3B3TmpLTm8yMjNqSTFPQlJ2b2NLcjZlMXBna2loaUNhVHJseTEtSjJuZDdxNXVEQVRSeU1NTWZsemJWSHVDX19id1RzT1FMZ2J0S2xFdndmYW1uWWFpSnBBZ1BmemtoTEk4ckFmVGdEbm42S2xZZUV3QnN2UFAtVVpDSUF2cjVlRXR4N0dKcnlIVVJtVkVUSEt4WkN2Zk5iN3FHMG9KbnlpbDR0czJCUmFxdEJfVm96eGhNaTJSMjFnb1M2RmRGSU9aN0Fn?oc=5",
-      "at": "Sun, 20 Dec 2026 04:16:00 GMT",
+      "title": "How Yu Darvish Helped Recruit Seiya Suzuki to the Padres",
+      "source": "roundtable.io",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRWdic3h0TUZMYXpoRUlKMWFCLXJwS2Y2ZEtITmF3VU5ZVGo1NjB4N3QzS1VxVHk0OXk3SDRuSWp1MUJSUnRKOGpJYVo1SUozdGNneTdEVXQtTWxPTnh4MVFHZmZjSXI3RTQ4TVZwZkNEZmdkWEpRLTdrU2J3Sm9tQWNNUFNIcHJqcVBDVVI2MEMzbnZfYzNKNmFnNVVpdG1mdVlR?oc=5",
+      "at": "Mon, 21 Dec 2026 01:43:01 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "Yu Darvish",
+      "title": "Japanese Pitcher Hiroki Ito Joins Cubs After Emotional Farewell to Nippon Ham",
+      "source": "조선일보",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORjltbTNqYld3elF5c1ZFYjJiTFpxdkhRZE9kN0s0ZEdtNmdtaHo0c2daMkFrZEhWaWF6MV9BcGdCemNJbDhjRXA2V3V2NEVPLWJiMXJYdHZRbmJWLXlyN24tcmtuVjNWMTJ4Qi0tQmowak4yaEpCLVJMRHJKVmRyNXlQYlRpZw?oc=5",
+      "at": "Sun, 20 Dec 2026 20:45:33 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-20"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-20"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "Roki Sasaki",
+      "title": "Why the Dodgers Could Wait Months to Put Shohei Ohtani Back in the Rotation",
+      "source": "DodgersBeat",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE90SFRCTlhpN0lWNnQ5SE1NSDZtUVpsbkNmTF80Zm81T1FLbkJOZC01eDNwNF94VWNmb1N3Nm5EMGhlQ3VwUUJmVzdHYjBSc2F4a2pVYTlVd0xqdGplbkhiR3JoMGx3dmVBQXpvTVQzVTUxN05YTkJoOUdtQjVPdw?oc=5",
+      "at": "Sun, 20 Dec 2026 21:25:53 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -295,9 +332,9 @@
     {
       "query": "Roki Sasaki",
       "title": "Dodgers Confident With Starting Pitching Depth",
-      "source": "Dodger Blue",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPOEZ5OUhZTVpqOW9rSmFwM1o1RmpEajJ6a0ctWkN3bERsNTZvVTM4NmlzN3ZBQVhsenRUdG5YUDBVeGFzcmo5QlpaTTJKbHFjOUlQN0JLYksyTFVWWktaYkpqNnE0WGhTMEdzZ3o5aG4zNVhFMDJIbi01MGNIRmhJZGpvNDNDdUFzV2FYam90cVl3Rzgyc0NR0gGcAUFVX3lxTE9oZllrVWR6Nkx3MmRUekNYRURQSnh4dXhfaWEyYVQ2bWwzZEkyNmlWTm1VNEoyMjF3NzMzZ1J3QnBNTU8yb2dNdXVJVTZUblhaRHhwZ3l5elUzRjJfWkx3bHpQY3I1bzRoREViU3NwblBZbGpxUkdpQUhteXp1Z05OUEhxam9ndGtyNUV3TFp4SVB6STFFZm1KYWNSTQ?oc=5",
-      "at": "Sun, 20 Dec 2026 14:10:33 GMT",
+      "source": "Yardbarker",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTnllbkNBYjhFX0xrZHRiQjZwbWZ1QVU5RVJoaTQyLUlqWFlTYThxNmZ4RkRGd2xxVVFCclhCVWlOV0poc3ZoTEthVWtZa2dnMUVLbTdNSkpCUnJWZk8tWHdONzQxUDhjUDllYVg1ZzZNM3R1NUI4OWxXeFdscDQwQU5nMmhxMklaZkpfa1BBaS1WVWljc3JwTmdOMU5sYWE0ZHBHMU5UUQ?oc=5",
+      "at": "Sun, 20 Dec 2026 14:27:07 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -312,28 +349,10 @@
     },
     {
       "query": "Roki Sasaki",
-      "title": "MLB Will No Longer Exempt Dodgers' Uniforms After Pride Night Investigation",
-      "source": "Sports Illustrated",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbEttVVM0eVprV1NxUjBuUGg3UzFmLXdXTWRDSmEzdjQ2d1ZwZzM4T09TcGNlNUdjVnhHamhPNDJLdU9ianRYbE9wUmxpVk92SWtPdTE2VXBGeTR6ak9pa1g1dFVnMFZjX1V6THlxU043Ulcxb2t2X0FxSVlMOHV0Ml9raVF0N3VvYUtiLXdJSmRmaC1NMjA3eEJ2MThQdTdm?oc=5",
-      "at": "Sat, 19 Dec 2026 23:01:49 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-19"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-19"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "Roki Sasaki",
-      "title": "MLB Lockout Talks End 2026 Without Salary Cap Discussion",
+      "title": "MLB Lockout: Bruce Meyer on International Signings",
       "source": "DodgersBeat",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1sT1VDSW41eV8xel9Rbi1iMnFHb2hfWjR4ZW90TlhxRUFRNmtJa2tUVGF0b3FLdDlPUElabURkdzRPd1JRWHRzRDJZQXM1cEVBU19pNnhJWG9xV294OTFpVkllM3VPdUtSRUxyblZCZ29sbHlxdkNNRkFOSTJIZw?oc=5",
-      "at": "Sun, 20 Dec 2026 15:20:47 GMT",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1xb2s0bW03WFc5ZHVoby1qTjRudDk3LUJibHZCaFA4MzZBZTZjMWFpMGE5bG0xem0tYnZtLVZVSzVmX1JHSE5RUnh2QXRjNERjRVNFa0hTdXRnUXFiMm1ERGdRbEszVXp5cGMtUWsxdW9VczROdVc1bEtqOA?oc=5",
+      "at": "Sun, 20 Dec 2026 19:43:16 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -348,10 +367,10 @@
     },
     {
       "query": "Yoshinobu Yamamoto",
-      "title": "Corbin Burnes or Foster Griffin: Who Should I Start? Fantasy Baseball (2026)",
-      "source": "RotoBaller",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORDlHbTFNRVUyVVhRcjNlNzZmVmZGNnBuUks3MDlScXVqUTVmcVZyTnVKTmh6MzlfWWRuOU9vOVZMbkpkYWZYTER1U0RQMndKaDdrdlNiTXZEUlFDUnlZMWlreVBaWFZNanVLeE1fVnZacE9PbjhjeVJ2WUEydUxhcjYxOC03eF9UUnQyaF82bG90V3ZFV0hyWWt0U1NNMFVZd2c?oc=5",
-      "at": "Sun, 20 Dec 2026 00:22:30 GMT",
+      "title": "Yoshinobu Yamamoto's $325 Million Contract Protects None of His 2027 Pay if Lockout Cancels Games",
+      "source": "Yahoo Sports",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeFdaTXNtQjZTVlVVY0ktVkNBaTRrMGZCZzU4bXJxXzhPb3d3bDVoTWVMVERmSFBBSF9TaGh2ZUJsR2U2NGNDMlgyMzQyVXdnTG9VdURGcmJPaDFpcHZpclpGQ21lWXJrNEFweExodFN4ZTdqQnREb3NZaF9sVnloRWlIb1pZaDd5UEdGTzQ2d2RWbWZnQWhfWQ?oc=5",
+      "at": "Sun, 20 Dec 2026 23:47:08 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -366,18 +385,36 @@
     },
     {
       "query": "Yoshinobu Yamamoto",
-      "title": "Clay Holmes Had ‘Crazy Day’ Signing With Dodgers Before MLB Lockout",
-      "source": "Dodger Blue",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTHVDYWxocURDSWl1cUhzMkdtQ2dOZjhod0VqQTg5SDhWbnB1QVBWN2xGbEZxekcyd2hBZjJ0QURLQlM0NFFVQ0pMc2plZ2ZLVzhRdWRUZHpaWkFPMVI5am5LbjBFNFJQREVUMVpZNGsxUDVlVlJlVXRCNXg5TE13NllaT1J3YVd5eTRIMmdxZGwwRmpCSGlWakR4RDXSAaIBQVVfeXFMUDVVaUc4SWlmMUZTMlo3UDRrSjItSHlGRHlUTkJYMGs4ekNFQ1EtbW9pR0E4U1FUM0RQSUJuS2Q5akFQZkNwMmpiOS1zYm5aRzNyREJ6NlpLX2thYmxrNjI1c0laQ3B3a1lVeGRhb2NjY0JGN2ZHbVlLNUdub2F6cHJjaGVZXzNKQTBLOUVWTHBmQWhqVkhLYk5jRmhGdThzcWV3?oc=5",
-      "at": "Sat, 19 Dec 2026 18:15:30 GMT",
+      "title": "all respect between yoshinobu yamamoto and chris sale 🫡",
+      "source": "Yahoo Sports",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNOXlEeEZMajc5a1lzcjRpVEtnOGFiU2RvdHlEdkVtRUx3SUhTZHJacWNIZU8taGkxUERHNnJYd2dCZ0RRN3hqRVlqb3ZRUVMzU3Z0Vmc0dXFVSlQ5ZVJSeTMtTFVoS3pxazQxVk5BTmVYZ05IWndHSktpMFo0TTJFWXVmb0tRSTUxZmNrS2xrNnlvZklFTmxmY3o0RQ?oc=5",
+      "at": "Mon, 21 Dec 2026 00:03:00 GMT",
       "publication_evidence": [
         {
           "source": "at",
-          "date": "2026-12-19"
+          "date": "2026-12-21"
         },
         {
           "source": "published_date",
-          "date": "2026-12-19"
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "Tomoyuki Sugano",
+      "title": "Rockies Need To Steer Clear of Reunion With Tomoyuki Sugano, Michael Lorenzen",
+      "source": "Sports Illustrated",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWlhDZWYzWS16LThKV3VHUUtBY2JpZUxrOFVDS2ZIVXIzQ0RwdUpxeDRoT2NtOFhna3M0WnVFRXVUV2xzX2ljbDhCWXMxRnM1b2JlR2RGSkxhQnJCc0o5TGRHeTkzdXYzaVI3dlBXNFNqSTZMZkYtSmhQb0hQOHJOaTBQenhKWFRGMkhfN09uSzU1VWctZmNxUjJBSThCMWpCWTBoSXhZUjc1cGdRb2F3MHFn?oc=5",
+      "at": "Mon, 21 Dec 2026 01:00:00 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
         }
       ],
       "corroborated_by": []
@@ -396,6 +433,42 @@
         {
           "source": "published_date",
           "date": "2026-12-20"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "Tomoyuki Sugano",
+      "title": "Poll: Which Of The Rockies’ Pitching Acquisitions Will Be The Most Valuable In 2027?",
+      "source": "MLB Trade Rumors",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbFRybWJ6YXdQWGR5cGE5ajgyRlVraGpCZUYwUEFiNW5KUTJLRmJPS0wyZU5pWmhWVXJOYTF0Z09hd1VMaW9OZ0xRMG5ySVhUaGN3SzdPLUFPeWRDQUhEX3FPaUJreVh3c2JlYVFuNWRjSi15c0FPZlA3WkRfeVV1bTd0c2dJMUJ3ZWkxb1BPbUIxSVhEZFZwVEh5aWdEa0hOTE9RZEdXV1pZNmNPeHdzYldFZTQzZkM2S1BLVDA4eEh3U28?oc=5",
+      "at": "Sun, 20 Dec 2026 19:56:19 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-20"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-20"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "Tomoyuki Sugano",
+      "title": "Can Rockies Make Pitching Staff Work Next Season?",
+      "source": "Yahoo Sports",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMl9VRUcxUG9MU2cwVmlMTkNMNnIxR0dZVlhKOGhjOXhqWXB6Sk9Kdk43dFVmbVNIRC1yV2Q5bnNDLUxreDJnaFFKaWh4SE1qRndSQUs0bGltWXNoRkFoc1ZpMVR6LURkdnMtZ0h0ckF2Z054TUNFR3FsVjJvQ00tSUg2bXlyV1pXV3Q1SnFVdjY?oc=5",
+      "at": "Mon, 21 Dec 2026 00:57:00 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
         }
       ],
       "corroborated_by": []
@@ -438,10 +511,10 @@
     },
     {
       "query": "Shota Imanaga",
-      "title": "Australian Baseball League now available on MLB.TV",
-      "source": "MLB.com",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQb3dMTXhBYkR1bUtieDRVdjhzWHdaV2NxVmRlOUxISVRsVFM5RndtVHBlZk80Y0hrdFp6S2thOEJ6a2tmb204TEo0YWhXaXppSGJrbm5RWi1tMlFTUUUxV28wUWFCdnl6R1FZckR6LS1Xa3R2d1lEaklCUDh1eWxyVVlYUHBZY1XSAZMBQVVfeXFMUDhhUW1xYlV1aEVCdlVkeUtHTWtyb1B4UUpObXJVSjhLZVBiOEVVd3RiYkkzbzE1RkhCN01mZWl6VXVtbW1XRnktUGVLaG1TVnBFMjIyU0JLN0pUQjRLcENLeWJrdnVveUstbG5BVE1sSDRSeXAyaUlWRTFHeGtJb05tWGl1X0p1Yjd3WmpQakFNazVv?oc=5",
-      "at": "Sun, 20 Dec 2026 10:45:32 GMT",
+      "title": "Rangers Should Gamble on Casey Mize to Help Backstop Starting Rotation",
+      "source": "Sports Illustrated",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTXE1bWFTR01neVlkV05sUmFuckdWTjFKdTRFcGZQMmk5b3RKZVYyVjhucmhtbUtFbHA4NXpncEdybmROTjcwQ2hSd0VrRWZrU1FHSGZiMlhCMVFkcVNUMnExOXZNdGJDb2RGUUtQcG5aaEVrN2dpUkpCMGdGdHJzSmhMRlZ2SnlzT2FuU0txMzdWaHNILVluUkIxWmhsOTg?oc=5",
+      "at": "Sun, 20 Dec 2026 20:05:00 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -450,42 +523,60 @@
         {
           "source": "published_date",
           "date": "2026-12-20"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "Shota Imanaga",
+      "title": "Chicago Cubs Make New Addition With Ties to Hated Rival",
+      "source": "Yardbarker",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY25vaWgtU1E2Nk5CYmZJaHZKVDBxMjY2cDhrdmhGaERhcUUzN3BXcjFrRDFyX1lya1dsTEhjQ3hESEJKNFNuQjJMcHkxaXJsRVlTQ1VoU1gtamEyUzVkTVNTT3BSM01qMUpIMTNNNjFDR1EyR25rYnNEdTNldTZ5SlppZUpiS1M1SndsTzNWVkZEamV4c2k2akdta1I0TUhXTWl5cHRIeTRuX2FLME1MZUl5RQ?oc=5",
+      "at": "Mon, 21 Dec 2026 00:41:40 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
         }
       ],
       "corroborated_by": []
     },
     {
       "query": "Seiya Suzuki",
-      "title": "Seiya Suzuki's $110 Million Contract With Padres Includes Interesting Perks",
-      "source": "Sports Illustrated",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZWx5eHRKRG9zVXVjWTlfZ3ZSbWQ2MXFJZ1RsNnptUVpBOXZIeDEzeko1MDhyQ1hqLVhYb0h4ck5CaXNicXMteG54QnZrSWd6MlFBcjB4d3F3RFNuRm9jdmF5cUxpWVdlNzNTT0hYWFYzUlRrajZpQ3hOd3ktelhzM0E3dW5BNW9v?oc=5",
-      "at": "Sat, 19 Dec 2026 23:00:02 GMT",
+      "title": "Seiya Suzuki, Jarren Duran Additions Elevate Padres' Defense Into the Stratosphere",
+      "source": "Padres Mission",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPNmVmY0dPN01ReklkbXFNZlBoU0E2UnI5b3hyamF5TW9JVGhWMkhqaWJlb0dKRnoyWFZMVExkWVNHaGJCYjdGOEpwc2FCeG80MnpRYWdhdERmYmNMbmpNeG1rblhWelRGRXFoRDZEWEJEdXVwamh0MVV4V1lvTzJQUXpPVFRfYjB5Zi05UnFQdkF5SFRfM3NJdGNuVGt3M1JfTUwzTG5PR0M3bjZkeDdWSkhhVjJhM0dVSEFDOWc3Yk9RUFo5ZDJES1BwSERfZU5PWEFlYjExNURqZw?oc=5",
+      "at": "Sun, 20 Dec 2026 17:07:02 GMT",
       "publication_evidence": [
         {
           "source": "at",
-          "date": "2026-12-19"
+          "date": "2026-12-20"
         },
         {
           "source": "published_date",
-          "date": "2026-12-19"
+          "date": "2026-12-20"
         }
       ],
       "corroborated_by": []
     },
     {
-      "query": "Yuki Matsui",
-      "title": "Painting Corners Baseball (@paintingcornersbaseball)",
-      "source": "Substack",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5IOUdGcXlBdTVJNkx4UXU3dEhHNFg3dGw0dk9PMlktcUpSQXg1MFJIc1hFZV8yZUw0a2NxcTBuX19EcFBLZWd5U0l3V0FqRlVqNFJTUkVjWDFqTnJwdjVWTEZPU3g0RjI0d2Y3V0tPMA?oc=5",
-      "at": "Sat, 19 Dec 2026 23:42:26 GMT",
+      "query": "Kodai Senga",
+      "title": "Red Sox Floated as Trade Option for $75 Million Mets Pitcher",
+      "source": "NESN",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUENhaG9TOHZfOGRTV2tRTnBNWl81RzdGbXpSRnhPcS1zdEVkUmVFakZqbEZIbFpaWWhKUi1ZZ182M1p5SkNwMVl4QWxBQ21rRjQwMGVnU3c2OHN5SzYtaHk2aWFWemFiWkg1LWZGMmhQWDdpcEktRGlVMHdqdEhqY29meDFCWHdteFlIMWduMzlBTkR2YWNzM3phWjJqbTgycVJWN0pabEd1eFpKRm9KS2dGbEw?oc=5",
+      "at": "Sun, 20 Dec 2026 19:35:28 GMT",
       "publication_evidence": [
         {
           "source": "at",
-          "date": "2026-12-19"
+          "date": "2026-12-20"
         },
         {
           "source": "published_date",
-          "date": "2026-12-19"
+          "date": "2026-12-20"
         }
       ],
       "corroborated_by": []
@@ -545,173 +636,11 @@
       "corroborated_by": []
     },
     {
-      "query": "MLB playoff race",
-      "title": "The Athletic’s NFL Simulator 2026: Live forecast of playoff picture and outcomes for every team",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdDZ1bXc2WHpRS0tsb25VdjhNWFRJQ3IzUmtHNTQtLVh4cFdkWTlGeE9MZlZaMWlzaURNQnNESHA2d1dCelV4eU1UVm1ObVpFbUVNNEFiOXE0dVNwYUtzTXlRbE5ncnN4eDBVYlJLckpRb0JLYUx5OEZNM2xHZWo4VFgxSnp6dFE?oc=5",
-      "at": "Sun, 20 Dec 2026 04:37:14 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB playoff race",
-      "title": "NFL Sunday Playbook: Division crowns, playoff berths and more on the line in Week 15 - The Athletic",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQV3NEM3lnbnpLUU5VU3ZyQXlsLVhuSjZOYTF6VkNPOGVaQzdCdGpnbE1lVUI2bHdHMk96Y29wU0tkamd2bVVTVkJKWnBqTGhBaUMycFFVSUJBRnRXMi1hRDhkR25XdElOYnpqem5zZ0J5V0RKb0R2REVzd1hjOGxjaFdleHk?oc=5",
-      "at": "Sun, 20 Dec 2026 15:28:27 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB playoff race",
-      "title": "Green Bay Packers 2026 NFL Playoff Simulator - The Athletic",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNX2IzS0JOZ1hqUlNXQkRhakFneFMydXVsUHY3ajg0QnZEMXhJS2VUUWF4WTdGbVlrX2ZDM0dDblVMQnFFV3dnbmpNbDRTc1hOMm5LR2hiVlZDZ19yelEwZUlnR1h3blo0RnZXVmU2Um5EbHJZeFMyeVV0cktOcVF2MVRfYXcwblhwa3VpaDFQY2F6RmdSNW01RG1sTjZUb3JGOC1RU2FIX0JlNGJ4WDFocU42aTBaXzg1?oc=5",
-      "at": "Sun, 20 Dec 2026 04:37:00 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB playoff race",
-      "title": "Chicago Bears 2026 NFL Playoff Simulator - The Athletic",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOOXFOdzRMNjdpNlROOHJMdlRocDM1cWI5ZVVkdFJvcHBnX0ppcXVyV3pseEs2T3VBWHVkTUZteWVaNkN3SkFoTDFlYzNVYXNZNm5wVks4MnduMjB3bDNmZUc0VTdnWnBnamlmNHQ1dHhDci1hdmVjcU0xdHVLWkpsUXZjMGtSWXhJZC1SX2JVNVBHNDVyamFqNWVCYmlPdl9sOTMwcXJQeTNVUmVNd1I5dGFpVQ?oc=5",
-      "at": "Sun, 20 Dec 2026 04:37:00 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB playoff race",
-      "title": "2026 NFL playoff forecast for every team: Latest odds and updates - The Athletic",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeUtFRXdjemdlUnkxMkJRQkl5M2hVYUJmNEpYNzVTbC1mMkp2Q3BXdE5tdlBDSkNSTExkeWs2SWV4V2hIOXJpb1MtWjY0clFqU0FOajFDVENSRUxxNWtQRlRnZEhqdXNKcFdERXZZOUREQk5XS09IV2lXdWlub2o2eEJHWHktcjdya214aUszclFhMkRHeU44WVIxWmdUZG9Zc0d1NzRvUGlHdw?oc=5",
-      "at": "Sun, 20 Dec 2026 04:37:00 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB playoff race",
-      "title": "Philadelphia Eagles 2026 NFL Playoff Simulator - The Athletic",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNHgzYWRwZUUxU0xsZ2x4alRDcFc5bWs4dnpKTDhHMkZTSldONTZpZVZjSWtWaWM5UWZaZmk5aHp2N2xEb0EyT0JFcnJoa1hrVVhJWXhiZDJvZGNTODZLSlBOZm1aNmRrT2NYVnZMblBaZ0VZeEd6VDg2UEluMVhTd0FQS1hlTk0tQzhHMUoyN0VuZG9WaUcycDI0YkJKcWhjc21rOUJuaUtPTEU5UVA1NjYxWFF0TFkzVVZn?oc=5",
-      "at": "Sun, 20 Dec 2026 04:37:14 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB wild card",
-      "title": "2026 NFL Playoff Picture, Week 15: Bills Clinch AFC East Title With Takedown of Bears",
-      "source": "Sports Illustrated",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE12UV9hdWkxTDVJY09PR1RZZnZEMXJtU0o5eWNOdzZSV2NOUnE1T1lwUFhoTHZCMzdiUjNWV29heVMybDEydVhleVEzbXQ0V2d4V2hNRDdpUEpKQ2ViNnM0V2p4eEsxc1R2WHY0cU1ndXRGRVZNbk9MMjNiNFI?oc=5",
-      "at": "Sun, 20 Dec 2026 00:57:20 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB wild card",
-      "title": "M8 MLBB World Championship Wildcard: Results and qualified teams for Main Stage",
-      "source": "Sportskeeda",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdjBCOEYyWE5INUJ5UFR0Z1FlblRBVGxhR3ZvZy1taWcxN3k3TDRvTkxGdHpXNkFkdF8xdFBKV3RJMjl3bU1mVi13TksxeVJYU0lxb2NXMkxITFFZaEF0UmQzT19GdDhLMXlvYjhfT09YQmQwRkptNWZxRUhxYTRhaWtzN2VwN0NHQk9fWjNfei1odDBBSi1BajJKWkl4UkVxTzZuSmhIZWVMYWdLcjl1Yw?oc=5",
-      "at": "Sun, 20 Dec 2026 13:52:00 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB injury",
-      "title": "Ohtani could return to Japan during MLB lockout, but injury risks loom",
-      "source": "Chosunbiz",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5La0FGb2tLbEJQMm5oTExVNUN6YXo0WUZBX2N3dEJUSllocF9ENF9XWTdncDJpdDFXOTdVYXJ2ZXhCVlN1THJKMng3ZFdDNkpCeUdUUFFhVzR4UjFIN2tZc2VycTViX0xmUWl1RUpZZjRNOGRLMmNmdExFXzd1UDjSAZMBQVVfeXFMTTRQemNRSG5nbFVnajRmUThwM2dqMFNlc1c4djFDUjFKb0VzaC1rOXAwQzlpTTNvMHI5cnFhNkN2RTBXXzhfY196OFlKY2Qta3dna2RMUmpnN1pEekhoOVZDVVZtTl8wVEhJaS1zNlMtVGE0NWxHTU1lZEdlaGoyeFJ2VXkzbTdldjdlY25LR3BZb00w?oc=5",
-      "at": "Sun, 20 Dec 2026 00:30:00 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB injury",
-      "title": "WATCH: Boston Red Sox Two-Way Prospect Working His Way Back From Injury",
+      "query": "Munetaka Murakami",
+      "title": "White Sox Emerge as One of MLB's Best Drafting Teams",
       "source": "roundtable.io",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWVFRUmpZVzFGeWlPYnpFeDZBa3FnYXJxVFZIWVFSQVk5ZmRaUWZXZjFtQUpSUDNaY3FON2IxVzZ5dnFJalo3UEJwRmE4Vk80QmQ0Q3BCaUJodGI2NDZUREdoNTRwM0M4YXpGRVhkeEdNejlxQk9CTGwxejJUX3F5TllUQ3U3YzRxandOOFNTNm5jTnpnd1dZVWEzZ3pDbld1cU1Dcjczek1QS1A3YzJoVEl1WFZGdlU?oc=5",
-      "at": "Sun, 20 Dec 2026 04:51:30 GMT",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNS1k2V1BOSVMwZ2dVTDlVOGM2MnhFcUV5clhIY2ctWU9nVEhkUm5DR014emxiNEhVNExyRGNLSmFtX2paVW5EaUNrdENITUtLMXVzaWZiYVNhYTFuNEdEZUlTUzN4YjV3ZVFZN08tanhkVFBfSWlaVE1BQnBMTi12emJaQjQtWkFmRXRzc3VnckY1ejlpTDBpTzI4WXRFdEVp?oc=5",
+      "at": "Sun, 20 Dec 2026 22:28:18 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -725,11 +654,11 @@
       "corroborated_by": []
     },
     {
-      "query": "MLB trade",
-      "title": "MLB Salary Arbitration Lockout: Why Raises for Skenes Are Frozen",
-      "source": "Yardbarker",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQmFEYXRYQU1QWWdNWjItRTRkcllvWEZqLTZxQS1DYVdSYUtQeEwzUVNIRFdKSEtqd1h1dnAtMzJ6ZmxpSkJwYzN6YkF3RlFmU1QyVm9hUUxTdVdKNXhHSkRJalI5Y1NnemhVYTBCanZLUUkzSXFLM2hTNWFId3IwaGoya0FtWVRVZmpWck12QThxclpqSnJ6cmV5SkhUT1JscUVLeU4xQkN5VmJURWhON0JOcE1ndHV0RU1pM093?oc=5",
-      "at": "Sun, 20 Dec 2026 14:14:44 GMT",
+      "query": "Tatsuya Imai",
+      "title": "Astros' Expected Rotation Features Gamble Projections Can't Clear Up",
+      "source": "Sports Illustrated",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQa21rOFVGZkxfRGpueTJrVzh1WnhtNVVNeDYtOWw0c2MxOXVJVDROQkYzV2JrazlnM3RBVXA0ei1hY0FaalV1Sm4zem83b0NUTmZFamJZLTFKT2RtYTFvV01GRDh2aXBWZ2RpSFZvemhYWllFUXRfRDE3QjhiNC01Vkt0TXBaQV9vVkVHQ3RCTjkzdV95UlRXeHFpQUFYa0VDTXVpSA?oc=5",
+      "at": "Sun, 20 Dec 2026 21:00:00 GMT",
       "publication_evidence": [
         {
           "source": "at",
@@ -743,19 +672,253 @@
       "corroborated_by": []
     },
     {
+      "query": "MLB playoff race",
+      "title": "NFL playoff picture Week 15: Lions roar back into NFC North race with win over Vikings",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPaVRuaF9HRzNZbkFfTE1BY2FaVlVOOUdhUHlwS0xFM0RnTlQ4dUZuYmlZRzhaaUZwM0g2cHNLbVFMQmJvRm1Ga21Hd2t1U1Awc29adXpxSk0wNlRTTURXdTl3TkdGdTN4TDc5VHFJeWhmYmNhYlBzek80OTZrSFMyWUlXNUZBdkhKNFljUnB1ZGt4UzNqOUtKN1Jn?oc=5",
+      "at": "Mon, 21 Dec 2026 04:59:36 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB playoff race",
+      "title": "NFL Playoff Picture: AFC & NFC Seeds After Sunday's Slate",
+      "source": "FOX Sports",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVnhhbHZxOHZSTndxbTIxX0p3RWpuS3AwWFZLMENWU2hTdnpfNkJmNmlMa19zanJuZHg3bWpyWFZtek91QTJxYlktSDlQMmFXRzJ0S2hZaktQUWZ3bUtpeDZrZm1yS29pbWQzYzNlRFlmX1FWNmRIdVhTX0k0VEFhVUtiMHdPS1lTUllzZ3ViSdIBjwFBVV95cUxQOWt3YUxVRC1JdEZqRHBGSXc2MW1HV1hiNGt0MXJkaFhRaElYaTZDOFFoUjJsWFBPaVMtcUVnNjdwUlRpR3hpdGVBa2dNcTYxS09iNXY4b2xUQ2FiX1ZWWU14SWwtT19FZnZWMGpvWXFvSWR0RmFYb1J3NkV4VnRUcHY3WGNXVDRVU2tjNVVJRQ?oc=5",
+      "at": "Mon, 21 Dec 2026 04:32:00 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB playoff race",
+      "title": "Luis Gutierrez, San Diego Padres, P - News, Stats, Bio",
+      "source": "CBS Sports",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1wV2JJZGoyVlNGVWQwWnhJLWpVd3R3WTJmdUFkaHNZVE15Nk1jZUI5MGYwOWJMSzNjdTFxaHlJbXlXZktjOVRwb0REcnpUN2dIRTJuZmh1STh5NEpzOU9ybU9OQkl2NGFzSVJqemZWTQ?oc=5",
+      "at": "Mon, 21 Dec 2026 04:35:35 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB playoff race",
+      "title": "Rams Stay Alive in Playoff Race as Myles Garrett, Blake Corum Take Over Second Half Against Cowboys",
+      "source": "Sports Illustrated",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNM0hOUERfdkhGQjE2dEZxTWRPV2hVRTVSb3BRNnRrQk9oaFNvVjdjVXJhY2RwdGFSWGtPVWkxMmg3MFUzRGN2UnJnUTlmN0t2QXU1UkN1a0NJQkticDQ0NE5feklkeW12d3JYdzZSTF94MW1zSnFCUkJycEVqZzRqUg?oc=5",
+      "at": "Mon, 21 Dec 2026 01:05:08 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB playoff race",
+      "title": "Rams beat Cowboys, eliminate Dallas from playoff race",
+      "source": "theScore",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA4Y0tXLUp5YWFVcnpNU255eXdFX2ZBR3JXS29IR0ZIMjRUUzREaVhTZXdxQW5lQ2o1R3BIeHAtMElRM05McmplS2JqbEVLZw?oc=5",
+      "at": "Mon, 21 Dec 2026 00:51:22 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB playoff race",
+      "title": "Rams again ride Blake Corum, keep playoff hopes alive with win over Cowboys",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdTJCRm5ZVms4WGdOMkpKTmUyX0szMDMwaGlpaG9SOGhBaTBNUGxFWmJ3NlpfdElkdDNHUHFaeDBUNDVwTU5RSkZSeEUxeUQ4S1J4YUtJdnVsaU12NGhJV2VsTWtOc2c4eDFIMTcwcnVucFJaUDdBU3lHMHRWemhiOWZIVXA0UjIxSGFjenNMSWVIUWRGSXU2TnZFNkJPdw?oc=5",
+      "at": "Mon, 21 Dec 2026 03:59:35 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB wild card",
+      "title": "White Sox’s Josh Barfield out of running for Angels’ baseball operations job",
+      "source": "Sox On 35th",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU0lQTE9iQlltTTZKbzV4dmZYeHdoNXRIZFR3eHpRNUZTam9YSEpsOHRjeGx1LWRzMlBzb2tkbjVCZnAtT1JPN1g4aFdubEFYdU10ZUtlcFZnR0c3M2hfQzVXNTVqdmV0a19RSWR0dFBBbnJMQmxqX3Job1U3VDRhTkxRbjRwNk5lYmlrNThheVRZZnIyaFZOQUxJSEdWRzhVbEZz?oc=5",
+      "at": "Mon, 21 Dec 2026 00:17:51 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB wild card",
+      "title": "MLB Rumors: Cubs Linked to Affordable Free Agent Closer for Bullpen Depth",
+      "source": "NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOZV8wbVJWQUdKRGpiX2pKX0hNUmR2S05KYlJfalpQTExpZUw5a0NHNmpVOTdiSGM4Y2g1SEFuRUJha0NCNTluNlVZd3pHR1hoX2ZJUGhCTWg2cktfY0ZVWVMtQW94eHZTS09FNE9velZZUkUySXA2UGt2T2NTXzUwR3AwdDVEdjdoWnQybTlZWV9nLURPS1Q5TUpZOTYyck14VE4wdzRhaXV4Wk1oamd3U241a0NadTJoMThqc0dRRnI5VzU4cnpzdkVqMnN0UGVpRFo2RFg2WWw?oc=5",
+      "at": "Mon, 21 Dec 2026 03:35:00 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB wild card",
+      "title": "Boston Red Sox Star Brayan Bello Sends Out Heartfelt Post",
+      "source": "Heavy.com",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTXBIUDNZYldyekNXNDFMT3AwUUdLNGs3Q2NkN0lCMThDM1VranJjX05GTm1CQy1zV003SThDcFQzOEJNVGFvSnZucmpxYWE0NE1OT25sMmtPdFVXLUhFTXhybWNlT3laUzhMX3RGcGV4NWR1dFczVm9Bb25jNjJiclQ3djJlQQ?oc=5",
+      "at": "Mon, 21 Dec 2026 04:21:00 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB wild card",
+      "title": "New England Patriots 2026 NFL Playoff Simulator - The Athletic",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQOWw4LVBqUzEyWkc1YkJBYWRudHZxTGQ3bXdBS2gwTmtRYnBHVC1EY0xzZEx3cm1nNHlqbUx0RDZkN1BLUV9aRUpLU2pjWkd0TG1pRUNYZEtZc3FIQjc0TnktRldCYTh5UUtGUXl3MXZGYzM1cjRWamVWMF94TjQyeUtCZHhSMGlaYlhib2luNmpCTGE2VkJrOHZsck9IbVFIblgtVE9fYTAtYjFDNlNIS2dIMzlaZXVKUE1XTw?oc=5",
+      "at": "Mon, 21 Dec 2026 00:29:25 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB wild card",
+      "title": "Dodgers’ impact on baseball can be traced back to massive 1998 Winter Meetings decision",
+      "source": "Dodgers Way",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOGdZVXhhbnJ6M0VHMUJUT2dKeVRoMEc4clJLRTdad2ZnSFg5STlfSzVBUTNUa19MMEtFSlc5SUF4c1FyVjdxQWZySjVTUmI5S2ZQeUQ3RGc4bzFjQ2U2RnN2eEd0RXpDTXJiaVBRLTZqWWNRQkdfNXd3WHRScGtBVmhHMVpheVppYWVBNUdHcTBmc2lYaWl3anBqTms?oc=5",
+      "at": "Sun, 20 Dec 2026 15:20:00 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-20"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-20"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB wild card",
+      "title": "Vancouver Canucks 2026-27 NHL playoff odds and projections",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVjR2WHEwaUZURlNLeVJVZU9nc3kyT3dCdzhIY3NYdWJNRDNIbTk2NFBEdXk5X2ZGeG4xWUk1am8xSFRQcWxFQm5IeHRrekJCd2h1UlQybFhLUEp4My11YUhNdHd3SmNlNkhsdzg0VnkyYzh6SjRueUFQYTJFN0liVlg0WXUxbXFydWNtY3NfUktnOWdUczF6NS1EcV9YOW5sOVc4MURKc19vVGVpWC1aUmR5NEo2LUxieUpwYU9GTy13LUo0czBn?oc=5",
+      "at": "Mon, 21 Dec 2026 00:43:04 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
       "query": "MLB trade",
-      "title": "“Trade Him”: MLB Insider Sounds Alarm Over Astros’ Jeremy Pena Dilemma",
+      "title": "Eliezer Hernandez Returns to Atlanta Braves After Three Releases",
+      "source": "조선일보",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdjE4b21LaWNEQ0ktU2Q5LTVZTVJnSDdzQjNrRVZxbkdCVzRWUUVTSm9JUTNBYkJJeG1jNUFjMTBQOTF3aEJseDQ2eDAtV3E2X0NxTnhWVTNaNWV3M3FEVjEyRlgtQ1lOYUZXaVJPMWg4UEYxcGRBdENYNHBQWS1fbjZwd1lfZw?oc=5",
+      "at": "Mon, 21 Dec 2026 04:48:32 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-21"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-21"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB trade",
+      "title": "Braves Take Risky Reunion Gamble With DFA’d Pitcher",
       "source": "EssentiallySports",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSXVGTDVYX0ZWbU8taUlybnBwb3U5TTJHMmR2T0dUSXB3MnpDU1dRekZlaG0xTmdHdHlkUV9MQUFQV1dkMVR3OWRsWk5PWVYxVGU3SlZkQ0UzWjJMcmdKYTcxWXd1czVIZHFqMEtlNzZtRkxPb2ZjZUNiVkNZQ0xPVDJBNXVzUTY1UU5EbzZMWTJ6bjZzbEl4VWtHQkNsbWUydUJ0M2h0YUNrVHE3TTNMX0hUbHhneWJxMDdF?oc=5",
-      "at": "Sun, 20 Dec 2026 05:05:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUEdQcDRIenhac2o5akRmZ3VBdk1veU5uRWhjMXVKbmo0YWp0cmFmemxGaHlTYlhwcHkzUS1GZE94czJHX2NOMWJHaFNMOUhvRVFXb3gwVjdnQmFEWWNNMWtlcUVFSjRGNGlzc2JiTWJ0WG9xR3NlLThLdDJwT08xMU5QTzFwZENHMWpUbDdBN2EzdjVmRGY5SDZDQVNOUVVVa1l0QzFR?oc=5",
+      "at": "Mon, 21 Dec 2026 03:52:00 GMT",
       "publication_evidence": [
         {
           "source": "at",
-          "date": "2026-12-20"
+          "date": "2026-12-21"
         },
         {
           "source": "published_date",
-          "date": "2026-12-20"
+          "date": "2026-12-21"
         }
       ],
       "corroborated_by": []
@@ -779,19 +942,37 @@
       "corroborated_by": []
     },
     {
-      "query": "MLB home run record",
-      "title": "Most Unbreakable Red Sox Records: Ted Williams' .406 Average, David Ortiz's 54 Homers & More",
-      "source": "Yahoo Sports",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOdGExZEs1QzBVMTFqVjF6cXZoMkNvNkllbjhIVm5LaEdVT0xMelQ5c3BUT24zTm9HZXVRN09ORmJQYmNUTGtyQkkzWHplOHNWd3VzdklNMzQ2R1kyMVZwZUE0MG53anVHYW14RmhSSDU2SUxTa3lnM3A2Nk5kYWpySGpILVZIZy1DMzV2UERB?oc=5",
-      "at": "Sat, 19 Dec 2026 23:27:58 GMT",
+      "query": "MLB manager",
+      "title": "Sources: Angels significantly pare down candidate list for head of baseball ops",
+      "source": "ESPN",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSThna2hkbUJNYWpPUmFKc2QwMEVseUZRS09ESWlEU0Nlb21oVnQ0UklyUjVfYTdvSWtoZndvejVDQjNLajYtaGNaMjFZeDZibjRldGdGWjVNRU1mREVLSWVMOFJhNXBvZzNCQ2hnbFZGVVp6WVNCQ0loTmVBTEZ4VUdNNW0xeG5JRGRuQmY5VEM1UGpnSERQZkh2eGdQUQ?oc=5",
+      "at": "Sun, 20 Dec 2026 18:03:00 GMT",
       "publication_evidence": [
         {
           "source": "at",
-          "date": "2026-12-19"
+          "date": "2026-12-20"
         },
         {
           "source": "published_date",
-          "date": "2026-12-19"
+          "date": "2026-12-20"
+        }
+      ],
+      "corroborated_by": []
+    },
+    {
+      "query": "MLB manager",
+      "title": "Boston Red Sox: Top Executive Named As Finalist for Angels Head of Baseball Operations",
+      "source": "Yahoo Sports",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbDMwbE5PaW9sYWx4S2VWN1VLVEN5VkVsRTZLamdkMllQMTgtQVRUbDZLdnl3ckRack1oZ0pONzVwcWY1Qy1PU0VwOWU5c2RIWDVUanVPdGdpOERkRmxXZUphaFNGT1BEM1Jxb3dCMFFQRk5id3ZwQXVSa25rd3lTT1d1c2lwLWdr?oc=5",
+      "at": "Sun, 20 Dec 2026 20:43:00 GMT",
+      "publication_evidence": [
+        {
+          "source": "at",
+          "date": "2026-12-20"
+        },
+        {
+          "source": "published_date",
+          "date": "2026-12-20"
         }
       ],
       "corroborated_by": []
@@ -813,43 +994,6 @@
         }
       ],
       "corroborated_by": []
-    },
-    {
-      "query": "MLB manager",
-      "title": "Revisiting Ben Cherington's best and worst Winter Meetings moves as MLB lockout disrupts Pirates offseason",
-      "source": "Rum Bunter",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPS2lycG5DeTgxNkc2UDduZEFVeEpIWmZCRVUyN1V0eTlfUkc1SHRnaXRwSklGRXZfV1RPVkVoUXBOQkFDQWVLOERZMmNkZnRPbTJGMExQLWZIOWd4QVVlcm9aMVhncXBScnpkY3NTNXFURGRPUmJ2enVCTVFWdVhNSWFnLS03Y1gyVFhwXzlmQ3JYMXBFUFFVc2RHLXpTVEFvRktHYjlWYUlZTHBpeVotVFdaRXE5djVRdUJmWFpXMTNJc0JCT2xmS245eG1La1BfWWJLV3RuUzM?oc=5",
-      "at": "Sun, 20 Dec 2026 12:13:00 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
-    },
-    {
-      "query": "MLB manager",
-      "title": "MLB notes: Ex-Red Sox ace should feel great about Hall of Fame vote trend",
-      "source": "Boston Herald",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaU1qRjNwYzRJaG85MW52eXBTM1JENTFnaTFPLVV5RjRJWFNuZXFGQ1k4ZS1TSG1Fa0swMEE5c0Q4MllvY0sweEFrUFczc1lXLVRKRzdpUnNZR295NTRGQ0ZnSGtRSU9VLWY1VlZrX1h0YXN0YlFkRnJwREVLWG53VFBvc2tJWVluYmRndEtWWWRiZWFmMzI4Q3ZrRkVxX2RBTkVYR1hVUDlHdVg3b0hlM0IwNA?oc=5",
-      "at": "Sun, 20 Dec 2026 10:31:32 GMT",
-      "publication_evidence": [
-        {
-          "source": "at",
-          "date": "2026-12-20"
-        },
-        {
-          "source": "published_date",
-          "date": "2026-12-20"
-        }
-      ],
-      "corroborated_by": []
     }
-  ],
-  "short_content_version": "1108"
+  ]
 }

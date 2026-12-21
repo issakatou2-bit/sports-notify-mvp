@@ -1,20 +1,40 @@
 {
-  "updated_at": "2026-12-20T16:51:02.076378+00:00",
+  "updated_at": "2026-12-21T06:02:08.013587+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 24
+      "items": 16
+    },
+    {
+      "name": "ESPN",
+      "items": 4
     }
   ],
-  "titles_count": 24,
+  "titles_count": 20,
   "teams": [
+    {
+      "team_id": "120",
+      "name": "ナショナルズ",
+      "name_en": "Washington Nationals",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ジョンソンの名試合でワシントン初優勝"
+    },
     {
       "team_id": "140",
       "name": "レンジャーズ",
       "name_en": "Texas Rangers",
       "mentions": 1,
       "tone": "話題",
-      "gist": "テッド・ウィリアムズがレンジャーズ初年度に監督を務めた"
+      "gist": "テッド・ウィリアムズがレンジャーズ初年度の監督に"
+    },
+    {
+      "team_id": "108",
+      "name": "エンゼルス",
+      "name_en": "Los Angeles Angels",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "エンゼルス、野球運営責任者の候補を大幅に絞る"
     },
     {
       "team_id": "144",
@@ -22,15 +42,7 @@
       "name_en": "Atlanta Braves",
       "mentions": 1,
       "tone": "話題",
-      "gist": "2A右腕とのトレードが球団を変えた"
-    },
-    {
-      "team_id": "112",
-      "name": "カブス",
-      "name_en": "Chicago Cubs",
-      "mentions": 1,
-      "tone": "話題",
-      "gist": "マーヴ・レヴィがカブスのWS観戦で独自の足跡"
+      "gist": "2Aの右腕とのトレードがブレーブスを一変させた"
     }
   ],
   "players": []
