@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T10:09:37.461735+00:00",
+  "updated_at": "2026-12-21T10:05:15.231689+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -60,9 +60,20 @@
           "team": "Everton",
           "team_jp": "エバートン",
           "value": 7,
+          "matches": 16,
+          "jp": false,
+          "rank_size": 4
+        },
+        {
+          "rank": 5,
+          "name": "Bruno Fernandes",
+          "name_jp": null,
+          "team": "Manchester United",
+          "team_jp": "マンチェスター・ユナイテッド",
+          "value": 7,
           "matches": 15,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 4
         },
         {
           "rank": 5,
@@ -73,7 +84,7 @@
           "value": 7,
           "matches": 15,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 4
         },
         {
           "rank": 5,
@@ -84,10 +95,21 @@
           "value": 7,
           "matches": 14,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 4
         },
         {
-          "rank": 8,
+          "rank": 9,
+          "name": "Pascal Gross",
+          "name_jp": "パスカル・グロス",
+          "team": "Brighton & Hove Albion",
+          "team_jp": "ブライトン",
+          "value": 6,
+          "matches": 16,
+          "jp": false,
+          "rank_size": 6
+        },
+        {
+          "rank": 9,
           "name": "Evanilson",
           "name_jp": "エヴァニウソン",
           "team": "AFC Bournemouth",
@@ -95,40 +117,18 @@
           "value": 6,
           "matches": 16,
           "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 8,
-          "name": "Marcus Tavernier",
-          "name_jp": null,
-          "team": "AFC Bournemouth",
-          "team_jp": "ボーンマス",
-          "value": 6,
-          "matches": 16,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 8,
-          "name": "Morgan Rogers",
-          "name_jp": null,
-          "team": "Chelsea",
-          "team_jp": "チェルシー",
-          "value": 6,
-          "matches": 15,
-          "jp": false,
-          "rank_size": 4
+          "rank_size": 6
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
       "leader_jp": "ハフィーニャ",
       "leader_value": 24,
-      "second_value": 15,
-      "gap": 9,
+      "second_value": 17,
+      "gap": 7,
       "top": [
         {
           "rank": 1,
@@ -147,8 +147,8 @@
           "name_jp": "キリアン・エムバペ",
           "team": "Real Madrid",
           "team_jp": "レアル・マドリード",
-          "value": 15,
-          "matches": 17,
+          "value": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 1
         },
@@ -205,10 +205,32 @@
           "value": 9,
           "matches": 17,
           "jp": false,
-          "rank_size": 1
+          "rank_size": 2
         },
         {
-          "rank": 8,
+          "rank": 7,
+          "name": "Adrián Niño",
+          "name_jp": null,
+          "team": "Málaga",
+          "team_jp": "マラガ",
+          "value": 9,
+          "matches": 13,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 9,
+          "name": "Alejandro Grimaldo",
+          "name_jp": null,
+          "team": "Atlético Madrid",
+          "team_jp": "アトレティコ・マドリード",
+          "value": 8,
+          "matches": 17,
+          "jp": false,
+          "rank_size": 3
+        },
+        {
+          "rank": 9,
           "name": "Georges Mikautadze",
           "name_jp": null,
           "team": "Villarreal",
@@ -216,33 +238,11 @@
           "value": 8,
           "matches": 17,
           "jp": false,
-          "rank_size": 2
-        },
-        {
-          "rank": 8,
-          "name": "Alejandro Grimaldo",
-          "name_jp": null,
-          "team": "Atlético Madrid",
-          "team_jp": "アトレティコ・マドリード",
-          "value": 8,
-          "matches": 16,
-          "jp": false,
-          "rank_size": 2
-        },
-        {
-          "rank": 10,
-          "name": "Álex Baena",
-          "name_jp": null,
-          "team": "Atlético Madrid",
-          "team_jp": "アトレティコ・マドリード",
-          "value": 7,
-          "matches": 16,
-          "jp": false,
-          "rank_size": 5
+          "rank_size": 3
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     },
     "ger.1:goals": {
       "leader": "Patrik Schick",
@@ -286,10 +286,10 @@
         },
         {
           "rank": 4,
-          "name": "Younes Ebnoutalib",
+          "name": "Igor Matanovic",
           "name_jp": null,
-          "team": "Eintracht Frankfurt",
-          "team_jp": "フランクフルト",
+          "team": "SC Freiburg",
+          "team_jp": "フライブルク",
           "value": 8,
           "matches": 14,
           "jp": false,
@@ -297,12 +297,12 @@
         },
         {
           "rank": 4,
-          "name": "Igor Matanovic",
+          "name": "Younes Ebnoutalib",
           "name_jp": null,
-          "team": "SC Freiburg",
-          "team_jp": "フライブルク",
+          "team": "Eintracht Frankfurt",
+          "team_jp": "フランクフルト",
           "value": 8,
-          "matches": 13,
+          "matches": 14,
           "jp": false,
           "rank_size": 4
         },
@@ -337,7 +337,7 @@
           "value": 7,
           "matches": 13,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 4
         },
         {
           "rank": 8,
@@ -348,29 +348,37 @@
           "value": 7,
           "matches": 13,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 4
         },
         {
           "rank": 8,
-          "name": "Michael Olise",
-          "name_jp": "マイケル・オリーズ",
-          "team": "Bayern Munich",
-          "team_jp": "バイエルン",
+          "name": "Yuito Suzuki",
+          "name_jp": "鈴木唯人",
+          "team": "SC Freiburg",
+          "team_jp": "フライブルク",
           "value": 7,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 3
+          "matches": 13,
+          "jp": true,
+          "rank_size": 4
         }
       ],
-      "jp": [],
-      "snapshot_date": "2026-12-20"
+      "jp": [
+        {
+          "name": "Yuito Suzuki",
+          "name_jp": "鈴木唯人",
+          "team_jp": "フライブルク",
+          "rank": 8,
+          "value": 7
+        }
+      ],
+      "snapshot_date": "2026-12-21"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
       "leader_jp": "ドニエル・マレン",
       "leader_value": 14,
-      "second_value": 12,
-      "gap": 2,
+      "second_value": 13,
+      "gap": 1,
       "top": [
         {
           "rank": 1,
@@ -389,8 +397,8 @@
           "name_jp": null,
           "team": "Monza",
           "team_jp": "モンツァ",
-          "value": 12,
-          "matches": 14,
+          "value": 13,
+          "matches": 15,
           "jp": false,
           "rank_size": 1
         },
@@ -400,13 +408,13 @@
           "name_jp": "クルストヴィッチ",
           "team": "Atalanta",
           "team_jp": "アタランタ",
-          "value": 10,
-          "matches": 15,
+          "value": 11,
+          "matches": 16,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 1
         },
         {
-          "rank": 3,
+          "rank": 4,
           "name": "Marcus Thuram",
           "name_jp": null,
           "team": "Internazionale",
@@ -414,7 +422,7 @@
           "value": 10,
           "matches": 14,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 1
         },
         {
           "rank": 5,
@@ -447,7 +455,18 @@
           "value": 7,
           "matches": 16,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
+        },
+        {
+          "rank": 7,
+          "name": "Mateo Pellegrino",
+          "name_jp": null,
+          "team": "Fiorentina",
+          "team_jp": "フィオレンティーナ",
+          "value": 7,
+          "matches": 16,
+          "jp": false,
+          "rank_size": 5
         },
         {
           "rank": 7,
@@ -458,7 +477,7 @@
           "value": 7,
           "matches": 15,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 7,
@@ -469,22 +488,11 @@
           "value": 7,
           "matches": 13,
           "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 7,
-          "name": "Lautaro Martínez",
-          "name_jp": null,
-          "team": "Internazionale",
-          "team_jp": "インテル",
-          "value": 7,
-          "matches": 10,
-          "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     },
     "fra.1:goals": {
       "leader": "Esteban Lepaul",
@@ -605,7 +613,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     },
     "eng.1:assists": {
       "leader": "Florian Wirtz",
@@ -632,7 +640,7 @@
           "team": "Arsenal",
           "team_jp": "アーセナル",
           "value": 6,
-          "matches": 14,
+          "matches": 15,
           "jp": false,
           "rank_size": 2
         },
@@ -645,7 +653,18 @@
           "value": 5,
           "matches": 16,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 8
+        },
+        {
+          "rank": 3,
+          "name": "Maxim De Cuyper",
+          "name_jp": null,
+          "team": "Brighton & Hove Albion",
+          "team_jp": "ブライトン",
+          "value": 5,
+          "matches": 16,
+          "jp": false,
+          "rank_size": 8
         },
         {
           "rank": 3,
@@ -656,7 +675,7 @@
           "value": 5,
           "matches": 16,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 8
         },
         {
           "rank": 3,
@@ -667,7 +686,7 @@
           "value": 5,
           "matches": 15,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 8
         },
         {
           "rank": 3,
@@ -678,7 +697,7 @@
           "value": 5,
           "matches": 15,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 8
         },
         {
           "rank": 3,
@@ -689,7 +708,7 @@
           "value": 5,
           "matches": 13,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 8
         },
         {
           "rank": 3,
@@ -700,40 +719,29 @@
           "value": 5,
           "matches": 12,
           "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 9,
-          "name": "Pascal Gross",
-          "name_jp": "パスカル・グロス",
-          "team": "Brighton & Hove Albion",
-          "team_jp": "ブライトン",
-          "value": 4,
-          "matches": 15,
-          "jp": false,
           "rank_size": 8
         },
         {
-          "rank": 9,
-          "name": "Diego Gómez",
+          "rank": 3,
+          "name": "Ben White",
           "name_jp": null,
-          "team": "Brighton & Hove Albion",
-          "team_jp": "ブライトン",
-          "value": 4,
-          "matches": 15,
+          "team": "Arsenal",
+          "team_jp": "アーセナル",
+          "value": 5,
+          "matches": 10,
           "jp": false,
           "rank_size": 8
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
       "leader_jp": "ラミン・ヤマル",
       "leader_value": 11,
-      "second_value": 7,
-      "gap": 4,
+      "second_value": 8,
+      "gap": 3,
       "top": [
         {
           "rank": 1,
@@ -748,6 +756,17 @@
         },
         {
           "rank": 2,
+          "name": "Arda Güler",
+          "name_jp": null,
+          "team": "Real Madrid",
+          "team_jp": "レアル・マドリード",
+          "value": 8,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 1
+        },
+        {
+          "rank": 3,
           "name": "Javi Hernandez",
           "name_jp": "ハビ・エルナンデス",
           "team": "Espanyol",
@@ -755,21 +774,10 @@
           "value": 7,
           "matches": 17,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
-          "rank": 2,
-          "name": "Arda Güler",
-          "name_jp": null,
-          "team": "Real Madrid",
-          "team_jp": "レアル・マドリード",
-          "value": 7,
-          "matches": 17,
-          "jp": false,
-          "rank_size": 3
-        },
-        {
-          "rank": 2,
+          "rank": 3,
           "name": "Alberto Moleiro",
           "name_jp": "アルベルト・モレイロ",
           "team": "Villarreal",
@@ -777,7 +785,7 @@
           "value": 7,
           "matches": 17,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
           "rank": 5,
@@ -786,9 +794,20 @@
           "team": "Real Madrid",
           "team_jp": "レアル・マドリード",
           "value": 6,
+          "matches": 17,
+          "jp": false,
+          "rank_size": 5
+        },
+        {
+          "rank": 5,
+          "name": "Ángel Pérez",
+          "name_jp": null,
+          "team": "Alavés",
+          "team_jp": "アラベス",
+          "value": 6,
           "matches": 16,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 5,
@@ -799,7 +818,7 @@
           "value": 6,
           "matches": 16,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 5,
@@ -810,7 +829,7 @@
           "value": 6,
           "matches": 15,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
           "rank": 5,
@@ -821,10 +840,10 @@
           "value": 6,
           "matches": 12,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
-          "rank": 9,
+          "rank": 10,
           "name": "Iñigo Vicente",
           "name_jp": null,
           "team": "Racing Santander",
@@ -832,22 +851,11 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 7
-        },
-        {
-          "rank": 9,
-          "name": "Javi Guerra",
-          "name_jp": null,
-          "team": "Valencia",
-          "team_jp": "バレンシア",
-          "value": 5,
-          "matches": 17,
-          "jp": false,
-          "rank_size": 7
+          "rank_size": 6
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     },
     "ger.1:assists": {
       "leader": "Antonio Nusa",
@@ -942,7 +950,7 @@
           "value": 4,
           "matches": 14,
           "jp": false,
-          "rank_size": 7
+          "rank_size": 8
         },
         {
           "rank": 8,
@@ -953,7 +961,7 @@
           "value": 4,
           "matches": 14,
           "jp": false,
-          "rank_size": 7
+          "rank_size": 8
         },
         {
           "rank": 8,
@@ -964,21 +972,32 @@
           "value": 4,
           "matches": 14,
           "jp": false,
-          "rank_size": 7
+          "rank_size": 8
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     },
     "ita.1:assists": {
-      "leader": "Mattia Zaccagni",
-      "leader_jp": "マッティア・ザッカーニ",
-      "leader_value": 7,
+      "leader": "Nicola Zalewski",
+      "leader_jp": "ニコラ・ザレフスキ",
+      "leader_value": 8,
       "second_value": 7,
-      "gap": 0,
+      "gap": 1,
       "top": [
         {
           "rank": 1,
+          "name": "Nicola Zalewski",
+          "name_jp": "ニコラ・ザレフスキ",
+          "team": "Atalanta",
+          "team_jp": "アタランタ",
+          "value": 8,
+          "matches": 14,
+          "jp": false,
+          "rank_size": 1
+        },
+        {
+          "rank": 2,
           "name": "Mattia Zaccagni",
           "name_jp": "マッティア・ザッカーニ",
           "team": "Lazio",
@@ -986,15 +1005,15 @@
           "value": 7,
           "matches": 14,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 1
         },
         {
-          "rank": 1,
-          "name": "Nicola Zalewski",
-          "name_jp": "ニコラ・ザレフスキ",
-          "team": "Atalanta",
-          "team_jp": "アタランタ",
-          "value": 7,
+          "rank": 3,
+          "name": "Juan Miranda",
+          "name_jp": "フアン・ミランダ",
+          "team": "Bologna",
+          "team_jp": "ボローニャ",
+          "value": 6,
           "matches": 13,
           "jp": false,
           "rank_size": 2
@@ -1005,17 +1024,6 @@
           "name_jp": "アドリアン・ラビオ",
           "team": "AC Milan",
           "team_jp": "ACミラン",
-          "value": 6,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 2
-        },
-        {
-          "rank": 3,
-          "name": "Juan Miranda",
-          "name_jp": "フアン・ミランダ",
-          "team": "Bologna",
-          "team_jp": "ボローニャ",
           "value": 6,
           "matches": 12,
           "jp": false,
@@ -1056,21 +1064,21 @@
         },
         {
           "rank": 5,
-          "name": "Farès Ghedjemis",
+          "name": "Gvidas Gineitis",
           "name_jp": null,
-          "team": "Frosinone",
-          "team_jp": "フロジノーネ",
+          "team": "Torino",
+          "team_jp": "トリノ",
           "value": 5,
-          "matches": 14,
+          "matches": 15,
           "jp": false,
           "rank_size": 9
         },
         {
           "rank": 5,
-          "name": "Gvidas Gineitis",
+          "name": "Farès Ghedjemis",
           "name_jp": null,
-          "team": "Torino",
-          "team_jp": "トリノ",
+          "team": "Frosinone",
+          "team_jp": "フロジノーネ",
           "value": 5,
           "matches": 14,
           "jp": false,
@@ -1089,7 +1097,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1210,7 +1218,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-20"
+      "snapshot_date": "2026-12-21"
     }
   }
 }
