@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-20T16:50:32.608185+00:00",
+  "updated_at": "2026-12-21T10:01:58.745539+00:00",
   "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
   "players": {
+    "鈴木彩艶": {
+      "name_en": "Zion Suzuki",
+      "club_jp": "アストンヴィラ",
+      "minutes": 1260,
+      "goals": 0,
+      "assists": 0,
+      "chance_next": null,
+      "news": "",
+      "out": false,
+      "reason": ""
+    },
     "遠藤航": {
       "name_en": "Wataru Endo",
       "club_jp": "リバプール",
@@ -86,17 +97,6 @@
       "goals": 0,
       "assists": 0,
       "chance_next": 100,
-      "news": "",
-      "out": false,
-      "reason": ""
-    },
-    "鈴木彩艶": {
-      "name_en": "Zion Suzuki",
-      "club_jp": "アストンヴィラ",
-      "minutes": 1260,
-      "goals": 0,
-      "assists": 0,
-      "chance_next": null,
       "news": "",
       "out": false,
       "reason": ""
