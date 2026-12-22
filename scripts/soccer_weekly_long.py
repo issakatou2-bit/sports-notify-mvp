@@ -78,6 +78,28 @@ def club_label(value):
     return label
 
 
+UNKNOWN_OPPONENT = 'カップ戦の対戦相手'
+
+
+def label_or(value, fallback):
+    try:
+        return club_label(value)
+    except ValueError:
+        print(f'::warning::クラブ名の辞書に無いため「{fallback or "省略"}」にします: {value}')
+        return fallback
+
+
+def name_cup_opponents(game):
+    """国内カップで当たる下部のクラブが辞書に無くても、1週間分を止めない（12/7・12/21 に番組ごと落ちた）。
+    日本人選手の所属クラブとリーグ戦の相手は、これまでどおり英字のまま出さずに止める。"""
+    if game['league'] in results.LEAGUES:
+        return
+    own = {p['side'] for p in game['players']}
+    for side in ('home', 'away'):
+        if side not in own:
+            game[side]['name_jp'] = label_or(game[side]['name_jp'], UNKNOWN_OPPONENT)
+
+
 def display_names():
     import club_display_names as clubs
     names = set(results.ne.SOCCER_CLUB_NAME_JP.values())
@@ -175,10 +197,13 @@ def aggregate(nights, monday, context=None, availability=None):
             if key in seen:
                 # 同じ試合の内容が変わった場合は黙って片方を採らない。
                 fields = ('score', 'players', 'home', 'away', 'finished_utc')
+                game = copy.deepcopy(game)
+                name_cup_opponents(game)
                 if any(seen[key].get(k) != game.get(k) for k in fields):
                     raise ValueError('重複試合の材料が不一致: '+key)
                 continue
             seen[key] = copy.deepcopy(game)
+            name_cup_opponents(seen[key])
     games = sorted(seen.values(), key=lambda g: (g['start_utc'], str(g['id'])))
     people = {}
     for g in games:
@@ -227,8 +252,10 @@ def aggregate(nights, monday, context=None, availability=None):
         if choices:
             nxt = min(choices, key=lambda n: results.utc(n['start_utc']))
             opponent = nxt['away'] if identity(nxt['home']) == club_id else nxt['home']
-            p['next'] = dict(date=results.utc(nxt['start_utc']).astimezone(JST).date().isoformat(),
-                             opponent=club_label(opponent), source=nxt['source'])
+            opponent = label_or(opponent, None)
+            if opponent:
+                p['next'] = dict(date=results.utc(nxt['start_utc']).astimezone(JST).date().isoformat(),
+                                 opponent=opponent, source=nxt['source'])
     def order(p):
         tier = 0 if p['goals'] or p['assists'] else 1 if any(m['status'] == 'starter' for m in p['matches']) else 2 if p['appeared'] else 3
         return tier, -p['goals'], -p['assists'], p['name']
@@ -543,12 +570,17 @@ def validate_upload(args, now=None):
         raise ValueError('投稿用の材料と台本が一致しません')
     if args.force:
         raise ValueError('週まとめ長尺は週キーでの二重投稿を許可しません')
-    if data['key'] != now.date().isoformat() or args.video_date != data['key']:
-        raise ValueError('投稿は対象の月曜日に限ります')
-    if now < week_window(data['key'])[1]:
+    if args.video_date != data['key']:
+        raise ValueError('投稿日の鍵が材料の週と一致しません')
+    closed = week_window(data['key'])[1]
+    if now < closed:
         raise ValueError('月曜9時の締め前は投稿しません')
-    if args.publish_at != '20:30' or now >= datetime.combine(now.date(), time(20, 29), JST):
-        raise ValueError('月曜20:30の予約に間に合わないため投稿しません')
+    # GitHub の起動は9:15の予定が14〜23時にずれる（12/14 は22:56に始まり、出来た動画を捨てた）。
+    # 水曜9時までは受け付け、20:30を過ぎていたら upload_youtube がその場で公開する。
+    if now >= closed+timedelta(days=2):
+        raise ValueError('週の締めから2日を過ぎたため投稿しません')
+    if args.publish_at != '20:30':
+        raise ValueError('公開時刻は20:30の指定に限ります')
 
 
 def main():

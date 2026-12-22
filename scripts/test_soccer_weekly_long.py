@@ -166,10 +166,35 @@ class WeeklyTests(unittest.TestCase):
                 w.validate_upload(args, datetime(2026, 11, 2, 10, tzinfo=w.JST))
                 with self.assertRaisesRegex(ValueError, '締め前'):
                     w.validate_upload(args, datetime(2026, 11, 2, 8, tzinfo=w.JST))
-                with self.assertRaises(ValueError):
-                    w.validate_upload(args, datetime(2026, 11, 3, 7, tzinfo=w.JST))
-                with self.assertRaises(ValueError):
-                    w.validate_upload(args, datetime(2026, 11, 2, 20, 45, tzinfo=w.JST))
+                # 起動が遅れた週も出す（12/14 は22:56に始まり、出来た動画を捨てた）。
+                w.validate_upload(args, datetime(2026, 11, 2, 23, 20, tzinfo=w.JST))
+                w.validate_upload(args, datetime(2026, 11, 3, 12, tzinfo=w.JST))
+                with self.assertRaisesRegex(ValueError, '2日'):
+                    w.validate_upload(args, datetime(2026, 11, 4, 9, tzinfo=w.JST))
+                args.publish_at = '12:00'
+                with self.assertRaisesRegex(ValueError, '20:30'):
+                    w.validate_upload(args, datetime(2026, 11, 2, 10, tzinfo=w.JST))
+
+    def test_unknown_cup_opponent_does_not_stop_the_week(self):
+        nights = copy.deepcopy(self.nights)
+        game = nights[0]['games'][0]
+        own = {p['side'] for p in game['players']}
+        self.assertEqual(len(own), 1)
+        other = ({'home', 'away'}-own).pop()
+        game[other]['name_jp'] = 'Reus Unknown CF'
+        with self.assertRaisesRegex(ValueError, '英字'):
+            w.dialogue(w.aggregate(nights, '2026-11-02'))
+        game['league'], game['league_jp'] = 'CDR', 'コパ・デル・レイ'
+        data = w.aggregate(nights+nights, '2026-11-02')
+        doc = w.dialogue(data)
+        w.validate_document(doc)
+        public = str(doc['panels'])+' '.join(s['text'] for s in doc['segments'])+w.description(data)
+        self.assertIn(w.UNKNOWN_OPPONENT, public)
+        self.assertNotIn('Reus', public)
+        # 所属クラブが英字なら、カップ戦でも止める。
+        game[own.pop()]['name_jp'] = 'Mystery FC'
+        with self.assertRaisesRegex(ValueError, '英字'):
+            w.dialogue(w.aggregate(nights, '2026-11-02'))
 
     def test_card_fits_all_text_with_bundled_font(self):
         from PIL import Image, ImageDraw
