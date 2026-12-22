@@ -49,7 +49,7 @@ for _name, (_brow, _eye, _closed, _right, _left, _over) in LOOKS.items():
 
 
 # 台詞の中身 → 気持ち。上から順に、最初に当たった物。
-SAD = re.compile('けが|離脱|降格|苦しい|心配|敗れ|負け|届かな|出場の無|下位')
+SAD = re.compile('けが|離脱|降格|苦しい|心配|敗れ|負け|届かな|出場の無|下位|しかない')
 WOW = re.compile('1位|倍|いちばん上|記録|初めて|決勝点|逆転|試合終了まぎわ|ハットトリック')
 SPEAK = {
     Z: dict(call=('z_cheer',), ask=('z_think', 'z_arms', 'z_hear'), sad=('z_worry', 'z_down'), wow=('z_shock', 'z_gutsu', 'z_cheer'),
@@ -67,6 +67,12 @@ HEAR = {
 WIDE = {'z_shock', 'z_oh'}                 # 見開いた目。1本に2回まで
 
 
+def losing(text):
+    """「1勝4敗」のように負けの方が多い成績。笑顔で読まない。"""
+    m = re.search(r'(\d+)勝(?:\d+分け?)?(\d+)敗', text)
+    return bool(m) and int(m.group(2)) > int(m.group(1))
+
+
 def feeling(speaker, text):
     if text == 'コレスポ':
         return 'call'
@@ -74,7 +80,7 @@ def feeling(speaker, text):
         return 'wrong'
     if speaker == M and '紹介する' in text:
         return 'next'
-    if SAD.search(text):
+    if SAD.search(text) or losing(text):
         return 'sad'
     if speaker == Z and 'だと思うのだ' in text:
         return 'guess'

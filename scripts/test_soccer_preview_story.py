@@ -37,6 +37,14 @@ def made(ident):
 
 
 class Story(unittest.TestCase):
+    def test_a_losing_record_is_not_read_with_a_smile(self):
+        import cast_looks
+        for text, mood in (('直近5試合は、マンチェスターUが1勝4敗。', 'sad'), ('勝点は11しかないの。', 'sad'),
+                           ('アーセナルは4勝1敗よ。', 'plain'), ('アーセナルは1勝4分けよ。', 'plain')):
+            self.assertEqual(cast_looks.feeling('metan', text), mood, text)
+        looks = cast_looks.plan([('metan', '直近5試合は、マンチェスターUが1勝4敗。')])[0]
+        self.assertFalse(set(looks.values()) & {'z_nod', 'z_cheer', 'm_calm', 'm_happy', 'm_fun'}, looks)
+
     def test_picks_the_most_surprising_match(self):
         m = story.choose(DATA)
         self.assertEqual(m['id'], '560699')
