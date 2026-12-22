@@ -10,7 +10,7 @@ import metan_tone
 
 # 締めで高評価・登録をお願いする（11/16 本人「ショートの最後に高評価とか登録よびかけ、ほしいよね」）。
 OUTRO_TEXT = metan_tone.SHORT_OUTRO
-OUTRO_LINE = '毎日 MLB・欧州サッカー'
+OUTRO_LINE = 'MLB・欧州サッカーの日本人選手'  # 誰の動画かを一目で（チャンネルのバナーと同じ文、12/22）
 OUTRO_CTA = '高評価・チャンネル登録で応援を'
 OUTRO_SECONDS = 2.0
 OUTRO_MAX_SECONDS = 3.2
