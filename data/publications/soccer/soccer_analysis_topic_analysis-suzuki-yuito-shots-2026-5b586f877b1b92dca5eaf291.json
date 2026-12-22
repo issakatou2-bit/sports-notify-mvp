@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:analysis_topic:analysis-suzuki-yuito-shots-2026",
+  "domain": "soccer",
+  "kind": "analysis_topic",
+  "key_parts": {
+    "legacy_key": "analysis-suzuki-yuito-shots-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_analysis_topic/analysis-suzuki-yuito-shots-2026",
+      "service": "youtube",
+      "video_id": "00xmsfAbA1U",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-22T09:51:40Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-22",
+      "run_at": "2026-12-22T09:30:54.840442+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51021571888",
+      "attempt": "1",
+      "recorded_at": "2026-12-22T09:30:54.874346+00:00",
+      "fingerprint": "3f61f777c7442b8e617ed5ae8772cf6f68276a3d7c24469f29c55882dc16c843",
+      "event_id": "b1c4ef92397ebc269ee5733acbb550316e621a39ed2ef7fdfde866212324da36"
+    }
+  ]
+}
