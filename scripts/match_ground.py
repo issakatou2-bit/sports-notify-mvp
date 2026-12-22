@@ -31,10 +31,50 @@ def shots(shape):
     return sorted(p.stem for p in HOME.glob(f'{shape}_*.mp4'))
 
 
-def used(doc):
+def sink_source(im):
+    """ショートの二人の間の、出典の字の後ろを柔らかく沈める（白い服が重なると読めないため）。"""
+    from PIL import ImageDraw, ImageFilter
+    import short_cast
+    box = (short_cast.SOURCE_X-26, short_cast.SOURCE_TOP-36, short_cast.SOURCE_RIGHT+26, short_cast.SOURCE_TOP+136)
+    back = Image.new('L', (box[2]-box[0], box[3]-box[1]))
+    ImageDraw.Draw(back).rounded_rectangle((22, 26, back.width-22, back.height-26), 30, fill=135)
+    im.paste((8, 13, 32), box[:2], back.filter(ImageFilter.GaussianBlur(14)))
+
+
+def short_on():
+    return os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast' and bool(shots('tall'))
+
+
+NATIONAL = {'日本': (0, 46, 122)}
+
+
+def kits_of(clubs):
+    """クラブの表（name → primary・secondary）の頭の2つの服の色。色が分からない時は白と紺。"""
+    from PIL import ImageColor
+    found = []
+    for name, club in clubs.items():
+        pair = [NATIONAL[name]] if name in NATIONAL else [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club.get(k)]
+        if pair:
+            found.append(pair)
+    hero = found[0][0] if found else (240, 242, 246)
+    others = [c for pair in found[1:] for c in pair]+[(240, 242, 246), (28, 38, 78)]
+    return hero, next(c for c in others if sum(abs(a-b) for a, b in zip(hero, c)) >= 150)
+
+
+OTHER_LOOK = ('mlb_market_topic', 'mlb_season_insight', 'long_highlight')     # サッカーの置き場から出すが、下地の違う回
+
+
+def soccer_short(kind, sport):
+    """投稿の種類が、サッカーの共通の下地（soccer_v5_cards.canvas）で描くショートか。"""
+    return kind == 'daily' and sport == 'soccer' or kind in (
+        'soccer_race', 'soccer_leaders', 'soccer_week', 'soccer_results', 'soccer_voices', 'soccer_national',
+        'soccer_national_topic', 'soccer_analysis_topic', 'soccer_club_topic', 'soccer_stake')
+
+
+def used(doc, soccer_short=False):
     """この台本の動画にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
-    if doc.get('program') in SHORTS:
-        return os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast' and bool(shots('tall'))
+    if doc.get('program') in SHORTS or (soccer_short and doc.get('program') not in OTHER_LOOK):
+        return short_on()
     panels = doc.get('panels')
     grounds = isinstance(panels, dict) and any(p.get('ground') for p in panels.values() if isinstance(p, dict))
     return bool(grounds and os.environ.get('COLLESPO_LONG_GROUND', 'match') == 'match' and shots('wide'))
@@ -44,8 +84,8 @@ def _ffmpeg():
     found = shutil.which('ffmpeg')
     if found:
         return found
-    import imageio_ffmpeg
-    return imageio_ffmpeg.get_ffmpeg_exe()
+    # 投稿だけの作業場所には無い。映像を読む時だけ要る。
+    return __import__('imageio_ffmpeg').get_ffmpeg_exe()
 
 
 @lru_cache(maxsize=3)

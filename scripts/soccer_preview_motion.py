@@ -298,11 +298,8 @@ DESK = 1475          # 二人の胸上の下端（club_cast と同じ）
 
 def desk(im, tone):
     """二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。二人の間の出典の後ろも沈める。"""
-    import short_cast
-    box = (short_cast.SOURCE_X-26, short_cast.SOURCE_TOP-36, short_cast.SOURCE_RIGHT+26, short_cast.SOURCE_TOP+136)
-    back = Image.new('L', (box[2]-box[0], box[3]-box[1]))
-    ImageDraw.Draw(back).rounded_rectangle((22, 26, back.width-22, back.height-26), 30, fill=135)
-    im.paste((8, 13, 32), box[:2], back.filter(ImageFilter.GaussianBlur(14)))
+    import match_ground
+    match_ground.sink_source(im)
     shade = Image.new('RGBA', (W, H-DESK), (8, 13, 32, 135))
     im.paste(shade, (0, DESK), shade)
     ImageDraw.Draw(im).rectangle((0, DESK, W, DESK+7), fill=tone)

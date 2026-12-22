@@ -1,5 +1,8 @@
 """架空の試合の地（12/22）。服だけがクラブの色になり、元の赤紫・水色と切れ目が残らないことを確かめる。"""
 import os
+from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 import numpy as np
@@ -60,6 +63,52 @@ class Declared(unittest.TestCase):
             self.assertFalse(ground.used(dict(program='soccer_preview_story')))
         finally:
             del os.environ['COLLESPO_SHORT_GROUND']
+
+
+PROBE = """
+import numpy as np
+import review_render_v3 as r3
+import soccer_readable as sr
+import soccer_v5_cards as cards
+clubs = {'リバプール': dict(team_en='Liverpool', name_jp='リバプール', abbr='LIV', primary='#c8102e', secondary='#ffffff')}
+r3.set_program_clock(4)
+plain = cards.canvas(0, {})
+assert not plain.info['v5_ground'] and np.abs(np.asarray(plain)-np.asarray(cards.canvas(0, {}))).max() == 0
+im = cards.canvas(0, clubs)
+assert im.info['v5_ground'] and im.size == (1080, 1920)
+# 札を詰める処理が比べる地は、いま敷いた地と同じ（ずれると背景ごと札として動く）
+same = np.asarray(cards.backdrop(im.info)).astype(int)[300:]-np.asarray(im).astype(int)[300:]
+assert np.abs(same).max() == 0
+# 札が横から入る間も、後ろの試合は動かない
+s = sr.Screen(clubs, .1); s.panel(700, 1000)
+body = s.im.copy(); s.im.info['readable_zones'] = dict(body=[72, 330, 930, 1080])
+out = np.asarray(s._slide_v2(body, 3).convert('RGB')).astype(int)
+ground = np.asarray(cards.backdrop(s.im.info)).astype(int)
+assert np.abs(out[400:690]-ground[400:690]).max() <= 1
+assert np.abs(out[720:980]-ground[720:980]).max() > 5
+"""
+
+
+class Shorts(unittest.TestCase):
+    def test_shared_canvas_uses_the_ground(self):
+        env = {**os.environ, 'COLLESPO_STYLE': 'v2', 'COLLESPO_SHORT_LOOK': 'v4', 'COLLESPO_SOCCER_LOOK': 'v6', 'PYTHONUTF8': '1'}
+        env.pop('COLLESPO_SHORT_GROUND', None)
+        done = subprocess.run([sys.executable, '-c', PROBE], cwd=Path(__file__).resolve().parent, env=env,
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding='utf-8', timeout=180)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
+    def test_declared_for_every_short_on_the_canvas(self):
+        self.assertTrue(ground.used({}, ground.soccer_short('daily', 'soccer')))
+        self.assertTrue(ground.used({}, ground.soccer_short('soccer_race', 'soccer')))
+        for kind, sport in (('daily', 'mlb'), ('soccer_national_long', 'soccer'), ('mlb_market_topic', 'soccer'), ('asset', 'soccer')):
+            self.assertFalse(ground.used({}, ground.soccer_short(kind, sport)), kind)
+        self.assertFalse(ground.used(dict(program='mlb_market_topic'), True))
+
+    def test_kits_are_told_apart(self):
+        red = dict(primary='#dc0000', secondary='#ffffff')
+        self.assertEqual(ground.kits_of({'a': red, 'b': red}), ((220, 0, 0), (255, 255, 255)))
+        self.assertEqual(ground.kits_of({'a': dict(primary=None)})[0], (240, 242, 246))
+        self.assertEqual(ground.kits_of({'日本': {}, 'b': red}), ((0, 46, 122), (220, 0, 0)))
 
 
 class Kits(unittest.TestCase):
