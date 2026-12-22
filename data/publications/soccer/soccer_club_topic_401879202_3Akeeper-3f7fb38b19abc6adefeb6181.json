@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:club_topic:401879202%3Akeeper",
+  "domain": "soccer",
+  "kind": "club_topic",
+  "key_parts": {
+    "legacy_key": "401879202:keeper"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_club_topic/401879202:keeper",
+      "service": "youtube",
+      "video_id": "KDvajHfMqIo",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-22T03:46:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-22",
+      "run_at": "2026-12-22T03:25:40.305393+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "50962487403",
+      "attempt": "1",
+      "recorded_at": "2026-12-22T03:25:40.337746+00:00",
+      "fingerprint": "26484da0841e3623e1891dfd2133a04dcab7607c5e0431e10b876d98c3d4a616",
+      "event_id": "82079cdff7083337f6c93fab0fb2b8c1b1cb26e1922cf15d1e7d083b7bef2622"
+    }
+  ]
+}
