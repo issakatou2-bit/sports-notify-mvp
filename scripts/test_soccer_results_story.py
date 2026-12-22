@@ -1,4 +1,4 @@
-"""昨夜の日本人選手まとめ（12/23）。12/20（後藤啓介・鈴木唯人の得点）と12/10（久保建英の2得点1アシスト）の実際の材料で確かめる。"""
+"""昨夜の日本人選手まとめ（12/23）。12/20（後藤啓介・鈴木唯人の得点）と12/10（久保建英の1得点1アシスト。73分は後でオウンゴールに訂正）の実際の材料で確かめる。"""
 import copy
 import json
 import os
@@ -35,7 +35,7 @@ def doc_of(day='20261220'):
 class Story(unittest.TestCase):
     def test_title_names_the_scorers_and_counts_everyone(self):
         self.assertEqual(doc_of()['title'], '後藤啓介と鈴木唯人がゴール｜12月20日の日本人選手8人の結果 #Shorts')
-        self.assertEqual(doc_of('20261210')['title'], '久保建英が2得点1アシスト｜12月10日の日本人選手8人の結果 #Shorts')
+        self.assertEqual(doc_of('20261210')['title'], '久保建英が1得点1アシスト｜12月10日の日本人選手8人の結果 #Shorts')
 
     def test_goal_meaning_follows_the_score(self):
         goals = [dict(side=s) for s in ('away', 'away', 'home', 'home', 'home')]

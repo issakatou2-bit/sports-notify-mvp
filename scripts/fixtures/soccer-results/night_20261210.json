@@ -262,16 +262,11 @@
           "event_id": "401915490",
           "athlete_id": "256587",
           "status": "starter",
-          "goals": 2,
+          "goals": 1,
           "assists": 1,
           "yellow_cards": 0,
           "red_cards": 0,
           "plays": [
-            {
-              "minute": "73",
-              "goal": true,
-              "assist": false
-            },
             {
               "minute": "75",
               "goal": true,
@@ -315,11 +310,11 @@
         },
         {
           "minute": "73",
-          "scorer": "久保建英",
-          "athlete_id": "256587",
+          "scorer": "Lucas Paes",
+          "athlete_id": "",
           "side": "home",
-          "own_goal": false,
-          "japanese_goal": true,
+          "own_goal": true,
+          "japanese_goal": false,
           "japanese_assists": []
         },
         {
@@ -707,16 +702,11 @@
       "event_id": "401915490",
       "athlete_id": "256587",
       "status": "starter",
-      "goals": 2,
+      "goals": 1,
       "assists": 1,
       "yellow_cards": 0,
       "red_cards": 0,
       "plays": [
-        {
-          "minute": "73",
-          "goal": true,
-          "assist": false
-        },
         {
           "minute": "75",
           "goal": true,
