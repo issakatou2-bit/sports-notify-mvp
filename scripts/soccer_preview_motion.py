@@ -101,7 +101,9 @@ def table(ask, tell, v):
             d.ellipse((x-r, y-r, x+r, y+r), fill=tone+(alpha,))
         shown = str(v['rank'] if u >= 1 else round(now))
         wide = d.textlength(str(v['rank']), font=s2.num(250))
-        d.text((L-6, 602), shown, font=s2.num(250), fill=tone if u >= 1 else s2.WHITE, anchor='ls')
+        # 1けたの間も「位」のすぐ左に置く（左端に置くと「3　位」と間があく）。
+        room = max(0, wide-d.textlength(shown, font=s2.num(250)))
+        d.text((L-6+room, 602), shown, font=s2.num(250), fill=tone if u >= 1 else s2.WHITE, anchor='ls')
         d.text((L+max(wide, d.textlength(shown, font=s2.num(250)))+12, 600), '位', font=s2.jp(84), fill=s2.WHITE, anchor='ls')
     ask.live(0, hold+run, draw)
     st = ImageDraw.Draw(Image.new('RGBA', (W, H)))
