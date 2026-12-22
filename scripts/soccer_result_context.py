@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import notability_engine as ne
 import club_display_names as clubs
+import soccer_extra_fixtures as extra
 import soccer_results as results
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -77,7 +78,9 @@ def after_context(data,preview):
             if not comp:continue
             url=results.ESPN+'/'+comp['espn']+'/scoreboard'
             try:
-                payload=results.fetch_json(f'{url}?dates={day:%Y%m%d}-{day+timedelta(days=7):%Y%m%d}&limit=100')
+                # ESPN は日付の範囲の指定を断る（12/22 に 400）。1日ずつ取る。
+                payload=extra.fetch_board(comp,day,days=8)
+                if payload.get('source_errors'):print('[omit] 次の試合の一部の日:',code,payload['source_errors'])
                 for event in payload.get('events',[]):
                     g=event['competitions'][0];status=(g.get('status',{}).get('type') or {})
                     if status.get('completed') or status.get('state')!='pre':continue

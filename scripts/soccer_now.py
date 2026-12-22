@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import time
 
+import soccer_extra_fixtures as extra
 import soccer_results as results
 import soccer_voices as voices
 
@@ -192,8 +193,9 @@ def live_boards(now):
     for code, slug in results.LEAGUES.items():
         for day in (now.date(),):
             key = code+'_'+day.strftime('%Y%m%d')
-            first,last = day-timedelta(days=1),day+timedelta(days=1)
-            board = results.fetch_json(f'{results.ESPN}/{slug}/scoreboard?dates={first:%Y%m%d}-{last:%Y%m%d}&limit=100')
+            # ESPN は日付の範囲の指定を断る（12/22 に 400）。前日・当日・翌日を1日ずつ取る。
+            board = extra.fetch_board(dict(espn=slug), day-timedelta(days=1), days=3)
+            if board.get('source_errors'): raise ValueError(f"{code} の日程が取れません: {board['source_errors']}")
             selected = [e for e in board.get('events',[]) if relevant(e,code) and now-timedelta(hours=5) <= results.utc(e['date']) <= now+timedelta(hours=4)]
             boards[key] = dict(board, events=selected); events += selected
             for e in selected:
