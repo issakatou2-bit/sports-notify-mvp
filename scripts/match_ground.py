@@ -44,8 +44,8 @@ def _ffmpeg():
     found = shutil.which('ffmpeg')
     if found:
         return found
-    import imageio_ffmpeg
-    return imageio_ffmpeg.get_ffmpeg_exe()
+    # 投稿だけの作業場所には無い。映像を読む時だけ要る。
+    return __import__('imageio_ffmpeg').get_ffmpeg_exe()
 
 
 @lru_cache(maxsize=3)
