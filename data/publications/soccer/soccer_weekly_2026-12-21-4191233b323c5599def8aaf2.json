@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:weekly:2026-12-21",
+  "domain": "soccer",
+  "kind": "weekly",
+  "key_parts": {
+    "edition_day": "2026-12-21"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_weekly/2026-12-21",
+      "service": "youtube",
+      "video_id": "Dm1RbiDvRZo",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-22T11:30:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-22",
+      "run_at": "2026-12-22T03:45:48.611943+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "50961659098",
+      "attempt": "1",
+      "recorded_at": "2026-12-22T03:45:48.641485+00:00",
+      "fingerprint": "66605b878fc97fb9ecdfa78037cac7a74aae7f2f4cbb28892d5a282c6239bf6e",
+      "event_id": "dd861df6c11b096b6cb897d3997938926ff19f44b4652619550283db4d99400f"
+    }
+  ]
+}
