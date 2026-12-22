@@ -77,6 +77,29 @@ class WeeklyTests(unittest.TestCase):
                 m['status'] = 'none'
         self.assertEqual(w.title(self.data), '【欧州サッカー】日本人選手の1週間（10/28〜11/2）')
 
+    def test_single_goal_week_names_every_scorer(self):
+        # 12/22：後藤の決勝点の週に、題が「坂元達裕が1得点」だけになった。
+        for game in self.data['games']:
+            for p in game['players']:
+                p['goals'] = 0
+        chosen = [p for p in self.data['players'] if p['matches'] and p['matches'][0]['status'] != 'none'][:3]
+        for p in self.data['players']:
+            p['goals'] = p['assists'] = 0
+            for m in p['matches']:
+                m['goals'] = m['assists'] = 0
+        for p in chosen:
+            p['goals'] = p['matches'][0]['goals'] = 1
+            game = next(g for g in self.data['games'] if g['id'] == p['matches'][0]['event_id'])
+            next(q for q in game['players'] if q['name'] == p['name'])['goals'] = 1
+        self.assertEqual(sorted(w.scorers(self.data)), sorted(p['name'] for p in chosen))
+        self.assertTrue(w.headline(self.data).endswith('がゴール'))
+        self.assertEqual(w.cover(self.data)['head'][0], '日本人3人が')
+        self.assertTrue(w.dialogue(self.data)['segments'][2]['text'].endswith('がゴールを決めたのだ。'))
+
+    def test_late_entry_does_not_say_minutes(self):
+        self.assertEqual(w.appearance(dict(status='substitute', minutes=3, minutes_approx=True, goals=1)), '終盤に途中出場、1得点')
+        self.assertIn('約26分出場', w.appearance(dict(status='substitute', minutes=26, minutes_approx=True)))
+
     def test_script_and_cards_reject_invented_numbers(self):
         import sanity_internal
         doc = w.dialogue(self.data)

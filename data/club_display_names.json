@@ -3156,6 +3156,22 @@
       ],
       "reason": "国王杯のAPI表記を登録。カタルーニャ州レウス市のクラブで、市名の日本語表記を使う。所属は名簿で別途照合。",
       "source": "https://en.wikipedia.org/wiki/Reus_FC_Reddis"
+    },
+    {
+      "id": "Real Jaén",
+      "league": "CDR",
+      "current": "レアル・ハエン",
+      "display": "レアル・ハエン",
+      "short": "ハエン",
+      "reading": "レアル・ハエン",
+      "legacy": "レアル・ハエン",
+      "aliases": [
+        "Real Jaén CF",
+        "Real Jaen",
+        "Real Jaen CF"
+      ],
+      "reason": "国王杯のAPI表記を登録。日本語の項目名を確認。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/レアル・ハエン"
     }
   ]
 }

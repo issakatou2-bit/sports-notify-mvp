@@ -275,7 +275,19 @@ def period(data):
     return f'{days[0].month}/{days[0].day}〜{days[-1].month}/{days[-1].day}'
 
 
+def scorers(data):
+    """その週に1点ずつ決めた日本人選手を、番組で紹介する順に。"""
+    names = []
+    for game in sections(data)[0][2] if sections(data) else []:
+        names += [p['name'] for p in game_players(data, game) if p.get('goals') and p['name'] not in names]
+    return names
+
+
 def headline(data):
+    # 1点ずつの週は、1人だけを題にせず得点者を並べる（12/22 後藤の決勝点が題から外れていた）。
+    names = scorers(data)
+    if len(names) >= 2 and max(p['goals'] for p in data['players']) == 1:
+        return '・'.join(names[:3])+(f'など{len(names)}人' if len(names) > 3 else '')+'がゴール'
     for p in data['players']:
         if p['goals'] or p['assists']:
             bits = [f"{p[k]}{unit}" for k, unit in (('goals', '得点'), ('assists', 'アシスト')) if p[k]]
@@ -288,6 +300,11 @@ def headline(data):
 def cover(data):
     """longform_cover.render に渡す中身。見出しは題と同じ言葉。"""
     lead = headline(data)
+    names = scorers(data)
+    if lead.endswith('がゴール'):
+        # 名前を並べると人物に重なる。大きな字は人数、名前は下の行。
+        return dict(sport='soccer', tag='欧州サッカー', period=period(data), head=[f'日本人{len(names)}人が', 'ゴール'],
+                    sub='・'.join(names[:3]), mood='指さし')
     head = lead.split('が', 1) if 'が' in lead else [lead or '日本人選手']
     if len(head) == 2:
         head = [head[0]+'が', head[1]]
@@ -304,7 +321,10 @@ def title(data):
 
 def appearance(m):
     text = results.STATUS[m['status']]
-    if m['status'] != 'none' and m.get('minutes') is not None:
+    if m['status'] == 'substitute' and m.get('minutes') and m['minutes'] <= 5:
+        # 時間は90分までの計算。追加時間に決めた選手を「約3分出場」と言うと合わない（12/21 後藤）。
+        text = '終盤に'+text
+    elif m['status'] != 'none' and m.get('minutes') is not None:
         text += '、'+('約' if m.get('minutes_approx') else '')+str(m['minutes'])+'分出場'
     if m['status'] == 'none':
         return text
@@ -435,7 +455,7 @@ def dialogue(data):
                 for who, name in ((3, 'ずんだもん'), (2, 'めたん'))]
     opening = card('opening', '欧州サッカー 日本人選手の1週間',
                    [headline(data) or '今週の出場記録', period(data)+'（終了日・日本時間）', '月曜9:00から翌月曜9:00に終了'], 'opening')
-    say(3, (headline(data)+'なのだ。' if headline(data) else '日本人選手の1週間を振り返るのだ。'), opening)
+    say(3, (headline(data)+('を決めたのだ。' if headline(data).endswith('がゴール') else 'なのだ。') if headline(data) else '日本人選手の1週間を振り返るのだ。'), opening)
     first, last = period(data).split('〜')
     first_month, first_day = first.split('/')
     last_month, last_day = last.split('/')
