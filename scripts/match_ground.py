@@ -41,6 +41,18 @@ def sink_source(im):
     im.paste((8, 13, 32), box[:2], back.filter(ImageFilter.GaussianBlur(14)))
 
 
+DESK = 1475          # 二人の胸上の下端（soccer_national_topics_render.club_cast と同じ）
+
+
+def desk(im, tone):
+    """ショートの二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。"""
+    from PIL import ImageDraw
+    w, h = im.size
+    shade = Image.new('RGBA', (w, h-DESK), (8, 13, 32, 135))
+    im.paste(shade, (0, DESK), shade)
+    ImageDraw.Draw(im).rectangle((0, DESK, w, DESK+7), fill=tone)
+
+
 def short_on():
     return os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast' and bool(shots('tall'))
 

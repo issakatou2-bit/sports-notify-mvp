@@ -293,16 +293,13 @@ def ground(im, scene, clock=0.0, shot=0):
     im.paste(head, (0, 0), head.convert('L').point(lambda p: max(0, min(255, (p-70)*3))))     # 上の札の白い字を色で染めない
 
 
-DESK = 1475          # 二人の胸上の下端（club_cast と同じ）
 
 
 def desk(im, tone):
     """二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。二人の間の出典の後ろも沈める。"""
     import match_ground
     match_ground.sink_source(im)
-    shade = Image.new('RGBA', (W, H-DESK), (8, 13, 32, 135))
-    im.paste(shade, (0, DESK), shade)
-    ImageDraw.Draw(im).rectangle((0, DESK, W, DESK+7), fill=tone)
+    match_ground.desk(im, tone)
 
 
 def flags(im, scene):

@@ -226,7 +226,12 @@ class Screen:
                                 reserve_bottom=BODY_BOTTOM if spec.get('progressive_rows') else 0)
         body_only = self.im.copy()
         self.im.info['short_cast'] = True
-        paint_cast = spec.get('paint_cast', characters.corner_busts)
+        if self.im.info.get('v5_ground'):
+            # 予告・分析と同じ、実況席の大きめの胸上（12/22 本人「ずんだもんは1.2倍。めたんは1.3倍」）。
+            from soccer_national_topics_render import club_cast as usual
+        else:
+            usual = characters.corner_busts
+        paint_cast = spec.get('paint_cast', usual)
         paint_cast(self.im, speaker, line, elapsed, clock, ctx['duration'], caption=ctx)
         alpha = max(0., min(1., float(spec.get('caption_alpha', 1.))))
         visible = short_cast.caption(self.im, speaker, elapsed, alpha)

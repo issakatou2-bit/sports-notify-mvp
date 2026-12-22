@@ -274,6 +274,7 @@ def _plate(one,two,clock,shot):
     import match_ground as ground
     im=ground.plate(clock,one,two,(1080,1920),shot,.10)
     ground.sink_source(im)
+    ground.desk(im,one)
     return im
 
 
