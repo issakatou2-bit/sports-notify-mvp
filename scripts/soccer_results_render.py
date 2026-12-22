@@ -250,7 +250,8 @@ def numeric_material(data):
 def validate_frame(im,data,clubs):
     from visual_capture import layout_issues, renderer_layout
     body_problems = layout_issues(renderer_layout({'v3_outro': im.info.get('v3_outro'),
-        'duo_portraits': im.info.get('duo_portraits', []), 'duo_caption': im.info.get('duo_caption')}))
+        'duo_portraits': im.info.get('duo_portraits', []), 'duo_caption': im.info.get('duo_caption'),
+        'short_cast': im.info.get('short_cast')}))
     if soccer_look.v5() or im.info.get('soccer_readable'):
         import soccer_v5_cards as v5
         problems=v5.check_frame(im,clubs)

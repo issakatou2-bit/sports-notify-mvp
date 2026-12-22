@@ -169,4 +169,5 @@ def closing(draw, looks=None):
     text, color = footer['source']
     text = text.removeprefix('音声: ').replace('　出典: ', ' / ')
     source(im, text+'　立ち絵: 坂本アヒル', color)
+    im.info['short_cast'] = True     # 出典と胸上は本編と同じ所。点検もその位置で照らす。
     return im
