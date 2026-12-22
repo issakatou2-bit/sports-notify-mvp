@@ -1,0 +1,40 @@
+name: Channel banner
+
+# チャンネルのバナーを作って設定する。手動で動かす時だけ。定期実行はしない。
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "true で反映、false は画像を作るだけ"
+        required: true
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy google-api-python-client google-auth
+      - name: Update banner
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          WRITE_BANNER: ${{ inputs.write }}
+        run: |
+          ARGS=""
+          if [ "$WRITE_BANNER" = "true" ]; then ARGS="--write"; fi
+          python scripts/channel_banner.py --out build/banner.png $ARGS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: channel-banner
+          path: build/banner.png
+          retention-days: 7
