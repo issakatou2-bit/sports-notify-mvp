@@ -174,7 +174,8 @@ def mix_file(narration_wav, out_wav, bgm_path=None, cues=(), **kw):
     import wave
     voice = _read_wav(narration_wav)
     bgm = _decode(bgm_path) if bgm_path else None
-    y = mix(voice, bgm=bgm, cues=cues, **kw)
+    y, level, gain_db = master(mix(voice, bgm=bgm, cues=cues, **kw))
+    print(f"[info] 音量: {level['lufs']:.1f} LUFS を {gain_db:+.1f}dB")
     with wave.open(str(out_wav), "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)
@@ -200,6 +201,49 @@ def loudness(path=None, samples=None):
     log = result.stderr.decode('utf-8', errors='replace')
     measured = json.loads(log[log.rfind('{'):log.rfind('}') + 1])
     return dict(lufs=float(measured['input_i']), true_peak_dbtp=float(measured['input_tp']))
+
+
+# 完成の大きさ。YouTube は -14 LUFS を超えた音を下げるが、小さい音は上げない。
+# 12/22 の実測：公開済みのショートも長尺も -22 前後で、YouTube の記録でも目標より 8.4dB 小さかった。
+TARGET_LUFS = -15.0
+MAX_BOOST_DB = 12.0
+PEAK_DBTP = -2.0
+
+
+def limit(samples, ceiling_db, window=.005):
+    """天井を越える所だけ、前後 5 ミリ秒でなめらかに下げる。左右は同じ量だけ下げる。"""
+    ceiling = 10 ** (ceiling_db / 20)
+    peak = np.max(np.abs(samples), axis=1)
+    if not len(peak) or peak.max() <= ceiling:
+        return samples
+    need = np.minimum(1.0, ceiling / np.maximum(peak, 1e-9))
+    half = max(1, int(window * SR))
+    # 前後 half の最小値 → 同じ幅の平均。平均しても、必要な量より浅くならない。
+    low = np.pad(need, 2 * half, constant_values=1.0)
+    width, span = 1, 2 * half + 1
+    while width < span:
+        step = min(width, span - width)
+        low = np.minimum(low[:-step], low[step:])
+        width += step
+    total = np.cumsum(np.concatenate([[0.0], low]))
+    smooth = (total[span:] - total[:-span]) / span
+    return samples * smooth[:, None]
+
+
+def master(samples):
+    """完成の音を TARGET_LUFS へそろえる。(音, 前の大きさ, 上げ下げの dB) を返す。"""
+    import math
+    level = loudness(samples=samples)
+    if not math.isfinite(level['lufs']):
+        return samples, level, 0.0
+    gain_db = min(MAX_BOOST_DB, TARGET_LUFS - level['lufs'])
+    out = limit(samples * 10 ** (gain_db / 20), PEAK_DBTP - .5)
+    # 標本の間の山（真のピーク）が残った分は、全体を下げて収める。
+    over = loudness(samples=out)['true_peak_dbtp'] - PEAK_DBTP
+    if over > 0:
+        out = out * 10 ** (-over / 20)
+        gain_db -= over
+    return out, level, gain_db
 
 
 def _write_pcm(path, samples):
@@ -260,10 +304,8 @@ def mix_short_file(narration_wav, out_wav, bgm_path, cues=()):
         effect *= min(1.0, np.max(np.abs(voice)) * 10 ** (-12 / 20) / np.max(np.abs(effect)))
     fx = np.repeat(effect[:, None], 2, axis=1)
     mixed = v + b + fx
-    level = loudness(samples=mixed)
-    gain_db = min(0, -14 - level['lufs'], -2 - level['true_peak_dbtp'])
+    mixed, _, gain_db = master(mixed)
     gain = 10 ** (gain_db / 20)
-    mixed *= gain
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     _write_pcm(out_wav, mixed)
     final = loudness(path=out_wav)

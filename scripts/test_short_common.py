@@ -134,6 +134,18 @@ class ShortCommonTests(unittest.TestCase):
         self.assertEqual(sound.BGM_DB, -15)
         self.assertEqual(sound.DUCK_DB, -5)
 
+    def test_limiter_keeps_quiet_parts_and_catches_every_peak(self):
+        t = np.arange(sound.SR)/sound.SR
+        x = .2*np.sin(2*np.pi*200*t)
+        x[20000:20400] *= 6
+        x[-1] = 1.4
+        stereo = np.stack([x, x*.5], axis=1)
+        y = sound.limit(stereo, -2)
+        self.assertEqual(y.shape, stereo.shape)
+        self.assertLessEqual(np.max(np.abs(y)), 10**(-2/20)+1e-9)
+        np.testing.assert_allclose(y[:19000], stereo[:19000])
+        np.testing.assert_allclose(y[:, 1], y[:, 0]*.5, atol=1e-12)
+
     @unittest.skipUnless(shutil.which('ffmpeg'), 'FFmpegが必要')
     def test_measured_music_voice_gap_and_encoded_peak(self):
         # 声の大小と長い無音を含む対照で、既存BGMと切替音を実際に重ねる。
@@ -156,6 +168,11 @@ class ShortCommonTests(unittest.TestCase):
                 self.assertTrue(report['pass'])
                 self.assertAlmostEqual(report['bgm_below_voice_lu'], 15, delta=1)
                 self.assertLessEqual(report['mixed']['true_peak_dbtp'], -1.5)
+                if name == 'normal':
+                    # 小さい音のまま出さない（12/22、公開済みは目標より 8dB 小さかった）。
+                    self.assertAlmostEqual(report['mixed']['lufs'], sound.TARGET_LUFS, delta=1.5)
+                if name == 'quiet':
+                    self.assertAlmostEqual(report['gain_db'], sound.MAX_BOOST_DB, delta=.01)
                 subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', '-i', str(out/'mixed.wav'),
                     '-c:a', 'aac', '-b:a', '160k', str(out/'encoded.m4a')], check=True, capture_output=True)
                 encoded = sound.verify_short_video(out/'encoded.m4a')
