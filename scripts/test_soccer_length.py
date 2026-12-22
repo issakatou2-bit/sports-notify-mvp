@@ -85,6 +85,26 @@ class SoccerLength(unittest.TestCase):
                     self.assertEqual(len(self.snapshot(plan)['games']), 4)
                 print(f'10/15 synthetic 58.587 -> {seconds:.3f}s (motion={moving})')
 
+    def test_waiting_after_short_voice_is_cut_before_words(self):
+        """声が短い回は、言葉を削らず声の後の待ちだけを詰める（12/22 講評：約6秒の無音）。"""
+        with tempfile.TemporaryDirectory() as directory:
+            plan, audio = material('2026-10-15', Path(directory))
+            for seg, row in zip(plan['narration']['segments'], audio):
+                seconds = 5 if seg['kind'] == 'preview' else 14 if seg['kind'] != 'outro' else row['duration']
+                row['duration'] = seconds; wav(Path(row['file']), seconds)
+            texts = [s['text'] for s in plan['narration']['segments']]
+            with patch.object(slots.motion, 'enabled', return_value=False), patch.object(sn, 'synth_one') as synth, \
+                 patch('sys.stdout', new_callable=io.StringIO):
+                self.assertGreater(sum(slots.video_times(plan['narration']['segments'], audio)), 55)
+                slots.fit_preview(plan, audio)
+                synth.assert_not_called()
+                self.assertEqual([s['text'] for s in plan['narration']['segments']], texts)
+                times = slots.video_times(plan['narration']['segments'], audio)
+                self.assertLessEqual(sum(times), 55)
+                for seg, row, seconds in zip(plan['narration']['segments'], audio, times):
+                    if seg['kind'] == 'preview':
+                        self.assertLess(seconds - row['duration'], 2)
+
     def test_oct14_51_seconds_untouched(self):
         for moving in (False, True):
             with self.subTest(motion=moving), tempfile.TemporaryDirectory() as directory:

@@ -322,10 +322,15 @@ def durations(segments,audio,check_limit=True):
         if not path.is_file():raise ValueError('実音声がありません')
         actual=sn.audio_duration(path)
         if actual<=0 or abs(actual-float(voice.get('duration') or 0))>.05:raise ValueError('音声の尺が実測と違う')
-        times.append(short_common.duration(voice, max(actual,10.0 if seg['kind']=='preview' and seg['meta'].get('preview_duration_limit') else 3.0 if seg['kind']=='jp_roster' else 2.6 if seg['kind']=='outro' else 2.0)))
+        times.append(short_common.duration(voice, max(actual,(TIGHT_PREVIEW if voice.get('tight_preview') else 10.0) if seg['kind']=='preview' and seg['meta'].get('preview_duration_limit') else 3.0 if seg['kind']=='jp_roster' else 2.6 if seg['kind']=='outro' else 2.0)))
     limit=55 if any(s['meta'].get('preview_duration_limit') for s in segments) else 40
     if check_limit and sum(times)>limit:raise ValueError(f'{limit}秒を超えます: {sum(times):.3f}。声の設定は変えず原稿を短くしてください')
     return times
+
+
+# 尺が足りない時の1試合の表示の下限。声が終わっても10秒待つ決まりのまま言葉だけ削り、
+# 約6秒の無音が出た（12/22 第三者講評 djcgrImm0Dc）。
+TIGHT_PREVIEW=6.0
 
 
 def video_times(segments,audio):
@@ -387,6 +392,13 @@ def fit_preview(plan,audio):
     def fits():return sum(video_times(segments,audio))<=limit
     if fits():return
 
+    # 言葉を削る前に、声が終わった後の待ちを詰める。
+    for seg,row in zip(segments,audio):
+        if seg['kind']=='preview':row['tight_preview']=True
+    if fits():
+        print('[shorten] 声の後の待ちだけを詰める')
+        return
+
     def rewrite(index,text):
         seg=segments[index];row=audio[index]
         # 元音声は保持。音声を切ったり速度を上げたりせず、同じ話者で再合成する。
@@ -411,11 +423,11 @@ def fit_preview(plan,audio):
         if (segments[index]['meta'].get('interest') or {}).get('player'):
             for i,sentence in enumerate(sentences):
                 if sentence.startswith('期待選手は'):required=min(len(sentences),i+2)
-        while len(sentences)>required:
+        while len(sentences)>required and video_times([segments[index]],[audio[index]])[0]>TIGHT_PREVIEW:
             sentences.pop();rewrite(index,''.join(sentences))
             if fits():return
-            # 1試合10秒の表示下限まで縮んだら、それ以上削っても全尺は減らない。
-            if video_times([segments[index]],[audio[index]])[0]<=10:break
+            # 表示の下限まで縮んだら、それ以上削っても全尺は減らず、無音が増えるだけ。
+            if video_times([segments[index]],[audio[index]])[0]<=TIGHT_PREVIEW:break
     for count in (4,3):
         indices=[i for i,s in enumerate(segments) if s['kind']=='preview']
         if len(indices)>=count:
