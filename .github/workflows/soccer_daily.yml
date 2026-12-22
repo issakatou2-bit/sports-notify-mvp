@@ -31,6 +31,11 @@ on:
         type: boolean
         required: false
         default: false
+      sample_material:
+        description: 見本に使う保存済みの試合材料（sample_only の時だけ使う。空なら今日の試合）
+        type: string
+        required: false
+        default: ''
   # 11/20〜 19時の「明日の注目試合」→「欧州 注目試合（懸かっている物）」→ここ、の順につなぐ。
   # 懸かっている物の回を出した日は、下の Select で今夜の注目試合を出さない（本数は変えない）。
   workflow_run:
@@ -115,7 +120,12 @@ jobs:
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SAMPLE_MATERIAL: ${{ inputs.sample_only && inputs.sample_material || '' }}
         run: |
+          if [ -n "$SAMPLE_MATERIAL" ]; then
+            cp "$SAMPLE_MATERIAL" data/soccer_games.json
+            exit 0
+          fi
           # generated_at はUTCなので、比較もUTCで揃える。
           # 19時JST = 10時UTCの同じ日なので、この枠ではどちらでも同じだが、
           # 揃えておかないと実行時刻を動かしたときに黙って壊れる。
@@ -147,7 +157,7 @@ jobs:
       # 推測せずに読む。キーは要らない。落ちても止めない
       # （取れない日は誰も題から外さない作りにしてある）。
       - name: Check who can play
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && !(inputs.sample_only && inputs.sample_material != '')
         continue-on-error: true
         run: |
           python scripts/soccer_availability.py \
@@ -157,11 +167,11 @@ jobs:
       # 開幕前やオフの日は試合が無い。無い日に空の動画を出すより、
       # 何も出さない方がよい。ここで打ち切る。
       - name: Fetch supported cups and European fixtures
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && !(inputs.sample_only && inputs.sample_material != '')
         run: python scripts/soccer_extra_fixtures.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Select fixtures by material score
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && !(inputs.sample_only && inputs.sample_material != '')
         id: gate
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
@@ -199,8 +209,16 @@ jobs:
             sleep 2
           done
 
+      # いちばん意外な1試合だけの掛け合いの予告（12/22）。作れた日は、下の今までの作り方を飛ばす。
+      # 止めたい時は変数 SOCCER_PREVIEW_STORY を off にする。
+      - name: Make the one-match story preview
+        id: story
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0' && vars.SOCCER_PREVIEW_STORY != 'off')
+        continue-on-error: true
+        run: python scripts/soccer_preview_short.py --github-output "$GITHUB_OUTPUT"
+
       - name: Generate narration
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0')
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0' && steps.story.outputs.made != 'true')
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -214,7 +232,7 @@ jobs:
       # 種類の壊れ方を、ここで止める。数字の幅は記録より広く取って
       # あるので、引っかかったらまず組み立てを疑う。
       - name: Synthesize narration
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0')
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0' && steps.story.outputs.made != 'true')
         continue-on-error: true
         run: |
           python scripts/synthesize_narration.py \
@@ -223,12 +241,12 @@ jobs:
 
       - name: Fill short narration from unused facts
         id: length
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0')
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0' && steps.story.outputs.made != 'true')
         continue-on-error: true
         run: python scripts/soccer_minimum.py --mode preview --data data/soccer_games.json --narration build/soccer_narration.json --audio-dir build/soccer_audio
 
       - name: Sanity check
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0'))
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && steps.story.outputs.made != 'true'))
         id: sanity
         # ここで落ちても回は続ける。止めるのは公開だけ。
         # サイトもポッドキャストも記録も、この回の他の仕事は関係がない。
@@ -293,7 +311,7 @@ jobs:
           (
           steps.length.outputs.skip != 'true' &&
           steps.gate.outputs.count != '0' &&
-          ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success')
+          ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success' || steps.story.outputs.made == 'true')
           )
           )
         continue-on-error: true
@@ -320,7 +338,7 @@ jobs:
         run: python scripts/soccer_preview_history.py
 
       - name: Post to Bluesky
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success'))))
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success' || steps.story.outputs.made == 'true'))))
         continue-on-error: true
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
@@ -330,7 +348,7 @@ jobs:
         run: python scripts/post_bluesky.py --games data/soccer_games.json --kind daily_soccer
 
       - name: Post to Threads
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success'))))
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success' || steps.story.outputs.made == 'true'))))
         continue-on-error: true
         env:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
@@ -340,7 +358,7 @@ jobs:
 
       # Buffer が TikTok を受け持つ間は直接出さない（MLB の daily_notify と同じ。12/17 サッカーも Buffer へ）。
       - name: Post to TikTok
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success'))) && (vars.BUFFER_ENABLED != 'true' || (vars.BUFFER_CHANNELS != '' && !contains(vars.BUFFER_CHANNELS, 'tiktok'))))
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && ((github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success' || steps.story.outputs.made == 'true'))) && (vars.BUFFER_ENABLED != 'true' || (vars.BUFFER_CHANNELS != '' && !contains(vars.BUFFER_CHANNELS, 'tiktok'))))
         continue-on-error: true
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}

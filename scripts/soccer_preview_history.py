@@ -31,6 +31,12 @@ def snapshot(data,narration,published):
     if any(actual.get(k)!=v for k,v in binding(data,narration).items()):raise ValueError('公開予告の材料/原稿hashが一致しません')
     segments=[s for s in narration.get('segments',[]) if s.get('kind') in ('preview','game')]
     selected=(data.get('preview_selection') or {}).get('selected_ids')
+    story=narration.get('program')=='soccer_preview_story'
+    if story:
+        # 掛け合いの予告は1試合だけ。区間を1つにまとめ、選んだ試合の中の1つとして残す。
+        if selected is None or narration['event_id'] not in map(str,selected):raise ValueError('掛け合いの予告の試合が選定にありません')
+        selected=[narration['event_id']]
+        segments=[dict(text=''.join(s['text'] for s in narration['segments']),meta=dict(game_id=narration['event_id']))]
     games=[g for g in data['games'] if g.get('is_notable')]
     rows=[]
     for seg in segments:
