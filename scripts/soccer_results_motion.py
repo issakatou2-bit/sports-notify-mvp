@@ -98,7 +98,7 @@ def flow(ask, tell, v):
         r = 17 if goal['japanese'] else 12
         d.ellipse((x-r, axis-r, x+r, axis+r), fill=color, outline=v2.NAVY, width=3)
         wide = d.textlength(goal['minute'], font=s2.num(42))
-        middle, used = min(x, R-wide/2), lanes[goal['side']]
+        middle, used = min(x, R-4-wide/2), lanes[goal['side']]
         lane = next((k for k, right in enumerate(used) if right < middle-wide/2-10), len(used))     # 近い時刻は外側の段へ
         used[lane:lane+1] = [middle+wide/2]
         number(tell, d, (middle, axis-30-lane*38 if goal['side'] == 'home' else axis+62+lane*38), goal['minute'], 42, color, 'ms')

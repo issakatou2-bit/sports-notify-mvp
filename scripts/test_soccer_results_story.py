@@ -114,6 +114,15 @@ class Screen(unittest.TestCase):
         self.assertIn('後藤啓介', shown)
         self.assertIn('鈴木唯人', shown)
 
+    def test_late_goal_minute_stays_inside(self):
+        # 12/20 の「90+4」が GitHub 側の字の幅で1画素はみ出し、今までの形に戻っていた。
+        scene = next(s['meta']['scene'] for s in doc_of()['segments'] if s['meta'].get('head') == 'flow')
+        scene = dict(scene, goals=[dict(g, minute='90+9') for g in scene['goals']])
+        _, tell = motion.base.stages(scene)
+        boxes = [row['box'] for row in tell.texts if row['text'] == '90+9']
+        self.assertTrue(boxes)
+        self.assertLessEqual(max(b[2] for b in boxes), motion.R-2)
+
     def test_goalkeeper_scene(self):
         m = story.material(DATA)
         keeper = dict(next(p for p in m['players'] if not story.did(p)), position='GK', saves=6, conceded=0)
