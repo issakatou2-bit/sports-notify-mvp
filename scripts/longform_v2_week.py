@@ -27,13 +27,14 @@ NEUTRAL = (74, 92, 138)
 
 # ---------------------------------------------------------------- 部品の入れ物
 class Stage:
-    def __init__(self):
+    def __init__(self, width=W, height=H):
+        self.size = width, height
         self.items = []
         self.end = 0
         self.flat = self.part = None
 
     def layer(self, at=0, effect='up', dur=.5):
-        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        lay = Image.new('RGBA', self.size, (0, 0, 0, 0))
         self.items.append(dict(lay=lay, at=at, dur=dur, effect=effect))
         self.end = max(self.end, at+dur)
         return ImageDraw.Draw(lay)
@@ -42,7 +43,7 @@ class Stage:
         """draw(d, u)。u は 0〜1（1 が止まった形）。"""
         self.items.append(dict(draw=draw, at=at, dur=dur, effect='live'))
         self.end = max(self.end, at+dur)
-        draw(ImageDraw.Draw(Image.new('RGBA', (W, H))), 1)     # 字が入るかを最初に確かめる
+        draw(ImageDraw.Draw(Image.new('RGBA', self.size)), 1)     # 字が入るかを最初に確かめる
 
     def seal(self):
         for item in self.items:
@@ -54,13 +55,13 @@ class Stage:
     def at(self, t):
         if t >= self.end and self.flat is not None:
             return self.flat
-        out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        out = Image.new('RGBA', self.size, (0, 0, 0, 0))
         for item in self.items:
             u = s2.clamp((t-item['at'])/item['dur']) if item['dur'] else float(t >= item['at'])
             if t < item['at']:
                 continue
             if item['effect'] == 'live':
-                lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+                lay = Image.new('RGBA', self.size, (0, 0, 0, 0))
                 item['draw'](ImageDraw.Draw(lay), u)
                 out.alpha_composite(lay)
                 continue
@@ -81,7 +82,7 @@ class Stage:
                     continue
                 lay = lay.crop((0, 0, lay.width, lay.height-shift))
                 y += shift
-            out.alpha_composite(lay, (x, min(y, H-1)))
+            out.alpha_composite(lay, (x, min(y, self.size[1]-1)))
         if t >= self.end:
             self.flat = out
         return out

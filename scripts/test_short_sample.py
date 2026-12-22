@@ -40,6 +40,10 @@ class SampleOnlyTests(unittest.TestCase):
                 sample = current['workflow_dispatch']['inputs'].pop('sample_only')
                 self.assertEqual(sample['type'], 'boolean')
                 self.assertEqual(sample['default'], 'false')
+                # 見本だけに使う材料の指定（12/22〜、soccer_daily）。空が既定なので毎日の回は変わらない。
+                material = (current['workflow_dispatch']['inputs'] or {}).pop('sample_material', None)
+                if material is not None:
+                    self.assertEqual((material['type'], material['default'], material['required']), ('string', '', 'false'))
                 # nullのdispatchと、空のinputsは同じ既存入力なしとして比較。
                 if not original.get('workflow_dispatch'):
                     self.assertFalse(current['workflow_dispatch']['inputs'])

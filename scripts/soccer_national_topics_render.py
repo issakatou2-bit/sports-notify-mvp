@@ -23,7 +23,7 @@ FPS = 30
 VIDEO = topics.VIDEO
 CREDIT = '音声: VOICEVOX:ずんだもん・四国めたん　出典: ESPN'
 CTA = '高評価・チャンネル登録で応援を'
-CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story')  # 胸上の二人を下の左右に置く回
+CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story')  # 胸上の二人を下の左右に置く回
 
 
 def credit(doc, panel=None):
@@ -150,6 +150,9 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
             return club_outro(t, doc)
         import review_render_v3 as r3
         return r3.outro(t, credit=credit(doc), cta=CTA)
+    if doc.get('program') == 'soccer_preview_story':
+        import soccer_preview_motion
+        return soccer_preview_motion.frame(t, seg, doc, clubs, cast=club_cast, source=credit(doc))
     import soccer_readable as readable
     import soccer_v5_cards as cards
 
@@ -658,6 +661,8 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
         from soccer_club_topics import check as check_topics
     elif narr.get('program') == 'soccer_goal_story':
         from soccer_goal_story import check as check_topics
+    elif narr.get('program') == 'soccer_preview_story':
+        from soccer_preview_story import check as check_topics
     elif narr.get('program') in ('mlb_season_insight', 'long_highlight'):
         from phase2_shorts import check as check_topics
     else:
@@ -681,6 +686,9 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
         raise ValueError('実音声なし')
     hook_end = opening_frames(segments, frame_counts[0])
     cues = topic_transition_cues(segments, frame_counts, hook_end)
+    if narr.get('program') == 'soccer_preview_story':
+        import soccer_preview_motion
+        cues = soccer_preview_motion.track_cues(segments, times)
     track = short_common.add_audio(track, audio, times, out, cues=cues)
     clubs = clubs_for(narr); video = out / video_name; clock = 0; layouts = []
     timeline = render_timeline.Recorder(FPS, audio, narr)
