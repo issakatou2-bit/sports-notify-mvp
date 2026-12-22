@@ -38,6 +38,8 @@ def information(document, material=None):
         return importlib.import_module('soccer_national').information(document)
     if document.get('program') == 'soccer_club_topic':
         return importlib.import_module('soccer_club_topics').information(document)
+    if document.get('program') == 'soccer_goal_story':
+        return importlib.import_module('soccer_goal_story').information(document)
     if document.get('program') == 'soccer_stake':
         return importlib.import_module('soccer_stake').information(document)
     material = material or {}

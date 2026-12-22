@@ -27,10 +27,51 @@ def build(boards, summaries, clock, receipts=None):
     return selected, rejected
 
 
-def save(data, out):
-    """朝の結果と同じ原稿・尺調整・v5描画を通す。"""
+VIDEO = 'collespo_soccer_results.mp4'
+# 掛け合いの回の声と見た目（クラブ戦の話題ショートと同じ条件）。
+STORY_ENV = dict(COLLESPO_SOLO_HOST='metan', COLLESPO_HOST_SPLIT='off', COLLESPO_DUO='off', COLLESPO_STYLE='v2',
+                 COLLESPO_SOCCER_LOOK='v6', COLLESPO_SOCCER_FOCUS='on', COLLESPO_SHORT_LOOK='v4')
+
+
+def story_material(data, summaries):
+    """掛け合いの回の材料。作れない試合は None（今までの作り方に戻す）。"""
+    import soccer_goal_story as story
+    try:
+        made = story.material(data, summaries[data['games'][0]['id']])
+        if made:
+            story.narration(made)
+        return made
+    except Exception as error:
+        print('::warning::ゴールの掛け合いの材料が作れないため、今までの形で作ります:', type(error).__name__, error)
+        return None
+
+
+def save_story(data, material, out):
+    """この試合だけの意味を最初に見せる掛け合いの回（12/22）。"""
+    import soccer_goal_story as story
+    doc = story.narration(material)
+    (out/'material.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
+    (out/'narration.json').write_text(json.dumps(doc, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
+    env = dict(os.environ, **STORY_ENV)
+    for script, *args in (
+            ['synthesize_narration.py', '--narration', str(out/'narration.json'), '--out-dir', str(out/'audio')],
+            ['soccer_national_topics_render.py', '--out', str(out), '--video-name', VIDEO]):
+        subprocess.run([sys.executable, str(ROOT/'scripts'/script), *args], cwd=ROOT, check=True, env=env)
+    return out/VIDEO
+
+
+def save(data, out, material=None):
+    """掛け合いで作り、作れない時だけ朝の結果と同じ原稿・尺調整・描画を通す。"""
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if material:
+        try:
+            return save_story(data, material, out)
+        except (ValueError, subprocess.CalledProcessError) as error:
+            print('::warning::ゴールの掛け合いが作れないため、今までの形で作ります:', error)
+            # 途中の原稿・音声・合格記録を、今までの形の動画に使わない。
+            out.rename(out.with_name(out.name+'-story-failed'))
+            out.mkdir(parents=True)
     material = out/'material.json'
     material.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
     commands = [
@@ -88,7 +129,7 @@ def main():
         items, _ = build(boards, summaries, now.results.utc('2026-09-20T17:15:00Z'))
         for item in items:
             item['sample_fictional'] = True
-            print(save(item, args.out/item['games'][0]['id']))
+            print(save(item, args.out/item['games'][0]['id'], story_material(item, summaries)))
         return
     if os.environ.get('COLLESPO_SOCCER_GOAL_SHORT') != 'on':
         print('go=0' if args.plan else 'disabled')
@@ -103,7 +144,7 @@ def main():
         return
     for item in items:
         folder = args.out/item['games'][0]['id']
-        save(item, folder)
+        save(item, folder, story_material(item, summaries))
         now.publish(item, folder, ledger, goal_short=True)
 
 

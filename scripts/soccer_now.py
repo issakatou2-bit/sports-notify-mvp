@@ -249,7 +249,7 @@ def checkpoint_receipt(path, key, entry, extra=()):
         raise ValueError('本番台帳に記録できないため投稿停止')
 
 
-def goal_short_metadata(data):
+def goal_short_metadata(data, story=None):
     """得点速報の題・概要欄・タグ。ハッシュタグと tags に得点した日本人選手名を入れる。"""
     lines = results.description_lines(data)
     ended = results.utc(data['games'][0]['finished_utc']).astimezone(results.JST)
@@ -257,8 +257,13 @@ def goal_short_metadata(data):
     scorers = [p['name'] for p in data['players'] if p.get('status') != 'none' and p.get('goals')]
     names = list(dict.fromkeys(scorers or [p['name'] for p in data['players']
                                            if p.get('status') != 'none' and p.get('assists')]))[:3]
+    title = results.title(data)
+    if story:
+        import soccer_goal_story
+        title = story['title']
+        lines = [lines[0], '', soccer_goal_story.description(story)]
     lines += ['', ' '.join(['#サッカー', *['#' + n for n in names], '#Shorts'])]
-    return dict(title=results.title(data), description='\n'.join(lines),
+    return dict(title=title, description='\n'.join(lines),
                 tags=['サッカー', '欧州サッカー', '海外サッカー', 'コレスポ', *names])
 
 
@@ -306,7 +311,8 @@ def publish(data, out, ledger, *, goal_short=False):
     creds = Credentials(None, refresh_token=os.environ['YOUTUBE_REFRESH_TOKEN'],token_uri='https://oauth2.googleapis.com/token',client_id=os.environ['YOUTUBE_CLIENT_ID'],client_secret=os.environ['YOUTUBE_CLIENT_SECRET'])
     meta = metadata(data) if not goal_short else None
     if goal_short:
-        meta = goal_short_metadata(data)
+        saved = json.loads((Path(out)/'narration.json').read_text(encoding='utf8'))
+        meta = goal_short_metadata(data, saved if saved.get('program') == 'soccer_goal_story' else None)
     meta['description'] = host_split.credit(meta['description'])
     body = {'snippet':dict(title=meta['title'],description=meta['description'],categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja',**({'tags': meta['tags']} if meta.get('tags') else {})), 'status':dict(privacyStatus='public',selfDeclaredMadeForKids=False)}
     import localize_videos

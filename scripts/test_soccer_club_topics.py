@@ -79,6 +79,16 @@ class ClubTopics(unittest.TestCase):
         self.assertEqual(club.reservation(NOW, ledger, {}), booked + timedelta(minutes=90))
         self.assertIsNone(club.reservation(NOW.replace(hour=23, minute=45), {}, {}))
 
+    def test_goal_flash_match_does_not_repeat_the_goal(self):
+        before = club.candidates(self.pool, {}, NOW)
+        done = before[0]['event_id']
+        pool = club.with_flashed(self.pool, {done: {'kind':'soccer_goal_short'}, 'x': {'kind':'soccer_now'}})
+        self.assertEqual(pool['flashed'], [done])
+        after = club.candidates(pool, {}, NOW)
+        self.assertTrue(all(d['topic'] in club.AFTER_FLASH for d in after if d['event_id'] == done))
+        self.assertEqual([d['topic_key'] for d in after if d['event_id'] != done],
+                         [d['topic_key'] for d in before if d['event_id'] != done])
+
     def test_upload_validates_material_gate_and_sample_flag(self):
         doc = club.candidates(self.pool, {}, NOW)[0]
         self.assertIn(club.PROGRAM, upload_youtube.TOPIC_KINDS)

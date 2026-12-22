@@ -23,6 +23,7 @@ FPS = 30
 VIDEO = topics.VIDEO
 CREDIT = '音声: VOICEVOX:ずんだもん・四国めたん　出典: ESPN'
 CTA = '高評価・チャンネル登録で応援を'
+CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story')  # 胸上の二人を下の左右に置く回
 
 
 def credit(doc, panel=None):
@@ -130,7 +131,7 @@ def club_outro(t, doc):
     footer = {}
     token = short_cast.DEFERRED.set(footer)
     try:
-        im = r3.outro(t, credit=credit(doc), cta=CTA)
+        im = r3.outro(t, credit=credit(doc), cta=doc.get('outro_cta') or CTA)
     finally:
         short_cast.DEFERRED.reset(token)
     speaker, elapsed, line, clock = footer['presenter']
@@ -143,7 +144,7 @@ def club_outro(t, doc):
 
 def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
     """index 番目の区間の時刻 t の絵。問い（ずんだもん）と答え（めたん）の組は同じ画面。"""
-    club_topic = doc.get('program') == 'soccer_club_topic'
+    club_topic = doc.get('program') in CLUB_PROGRAMS
     if seg['kind'] == 'outro':
         if club_topic:
             return club_outro(t, doc)
@@ -222,7 +223,7 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
         rows = [(label, chr(10).join(balanced_lines(value, size, readable.R - readable.L - 56))) for label, value in rows]
 
     limit = fact_body_limit(spec) if mlb else readable.BODY_BOTTOM
-    if (followup or doc.get('news_material')) and meta.get('big'):
+    if (followup or doc.get('news_material') or doc.get('program') == 'soccer_goal_story') and meta.get('big'):
         facts = [tuple(r) for r in meta['rows']]
         # MLB は出典の行を外すだけ。折り返しは big_fact_screen で1回（2回折ると改行を測って Linux の raqm が落ちる）。
         if mlb:
@@ -655,6 +656,8 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
     import voice_manifest
     if narr.get('program') == 'soccer_club_topic':
         from soccer_club_topics import check as check_topics
+    elif narr.get('program') == 'soccer_goal_story':
+        from soccer_goal_story import check as check_topics
     elif narr.get('program') in ('mlb_season_insight', 'long_highlight'):
         from phase2_shorts import check as check_topics
     else:
@@ -751,6 +754,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--out', type=Path, default=ROOT / 'build/soccer_national_topics')
     ap.add_argument('--silent-sample', action='store_true', help='声が無い環境の見本（無音）。公開には使えない')
+    ap.add_argument('--video-name', default=VIDEO)
     args = ap.parse_args()
     render_settings()
     narr = national.read(args.out / 'narration.json')
@@ -758,7 +762,7 @@ def main():
         audio = silent_audio(narr, args.out / 'audio')
     else:
         audio = national.read(args.out / 'audio/manifest.json')['segments']
-    render(narr, audio, args.out, sample=args.silent_sample)
+    render(narr, audio, args.out, sample=args.silent_sample, video_name=args.video_name)
 
 
 if __name__ == '__main__':
