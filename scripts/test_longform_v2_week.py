@@ -1,6 +1,7 @@
 """週まとめの画面：キャラの向き、動いて止まること、効果音の時刻。"""
 import copy
 import unittest
+import unittest.mock
 
 from PIL import Image, ImageChops
 
@@ -58,8 +59,23 @@ class WeekScreenTests(unittest.TestCase):
         before = Image.new('RGB', (week.W, week.H), 'white').tobytes()
         with patch.object(motion, 'enabled', return_value=True):
             mixed = Image.frombytes('RGB', (week.W, week.H), video_common.crossfade(before, frame(.1, 40), 6, 7, (week.W, week.H)))
-        # 前の画面（白）が、四角い範囲だけに残らない。
-        self.assertLess(abs(mixed.getpixel((1130, 160))[0]-mixed.getpixel((1140, 160))[0]), 12)
+        # 前の画面が四角く残ったり、半透明で字幕に重なったりしない。
+        self.assertEqual(mixed.tobytes(), frame(.1, 40).tobytes())
+
+    def test_previous_screen_stays_ahead_of_the_chapter_band(self):
+        import video_common
+        chapters = [dict(title='今週', start=0), dict(title='ゴール', start=9)]
+        seg = dict(kind='talk', speaker=2, text='ええ。', chapter='ゴール')
+        with unittest.mock.patch('longform_render_v3.chapter_index', return_value=1):
+            def made(t):
+                return week.render(t, seg, '日本人選手の1週間', dict(v2=GOAL), chapters=chapters, progress=.1, panel_t=t, chapter_t=t, clock=40)
+            white = Image.new('RGB', (week.W, week.H), 'white').tobytes()
+
+            def cut(t):
+                return Image.frombytes('RGB', (week.W, week.H), video_common.crossfade(white, made(t), round(t*30), 8, (week.W, week.H)))
+            self.assertEqual(cut(.03).getpixel((1880, 400)), (255, 255, 255))      # 帯の右は前の画面
+            self.assertNotEqual(cut(.03).getpixel((200, 1000)), (255, 255, 255))    # 字幕は新しい画面
+            self.assertEqual(cut(.4).tobytes(), made(.4).tobytes())
 
     def test_long_text_stops_in_the_new_cards(self):
         bad = copy.deepcopy(GOAL)
