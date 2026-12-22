@@ -171,11 +171,16 @@ jobs:
         run: python scripts/soccer_extra_fixtures.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Select fixtures by material score
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && !(inputs.sample_only && inputs.sample_material != '')
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
         id: gate
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+          SAMPLE_MATERIAL: ${{ inputs.sample_only && inputs.sample_material || '' }}
         run: |
+          if [ -n "$SAMPLE_MATERIAL" ]; then
+            echo "count=1" >> "$GITHUB_OUTPUT"     # 保存済みの材料は選定まで済んでいる
+            exit 0
+          fi
           if python scripts/soccer_stake.py --published-today; then
             echo "count=0" >> "$GITHUB_OUTPUT"
             echo "stake=true" >> "$GITHUB_OUTPUT"
