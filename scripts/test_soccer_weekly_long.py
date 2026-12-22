@@ -77,6 +77,29 @@ class WeeklyTests(unittest.TestCase):
                 m['status'] = 'none'
         self.assertEqual(w.title(self.data), '【欧州サッカー】日本人選手の1週間（10/28〜11/2）')
 
+    def test_single_goal_week_names_every_scorer(self):
+        # 12/22：後藤の決勝点の週に、題が「坂元達裕が1得点」だけになった。
+        for game in self.data['games']:
+            for p in game['players']:
+                p['goals'] = 0
+        chosen = [p for p in self.data['players'] if p['matches'] and p['matches'][0]['status'] != 'none'][:3]
+        for p in self.data['players']:
+            p['goals'] = p['assists'] = 0
+            for m in p['matches']:
+                m['goals'] = m['assists'] = 0
+        for p in chosen:
+            p['goals'] = p['matches'][0]['goals'] = 1
+            game = next(g for g in self.data['games'] if g['id'] == p['matches'][0]['event_id'])
+            next(q for q in game['players'] if q['name'] == p['name'])['goals'] = 1
+        self.assertEqual(sorted(w.scorers(self.data)), sorted(p['name'] for p in chosen))
+        self.assertTrue(w.headline(self.data).endswith('がゴール'))
+        self.assertEqual(w.cover(self.data)['head'][0], '日本人3人が')
+        self.assertTrue(w.dialogue(self.data)['segments'][2]['text'].endswith('がゴールを決めたのだ。'))
+
+    def test_late_entry_does_not_say_minutes(self):
+        self.assertEqual(w.appearance(dict(status='substitute', minutes=3, minutes_approx=True, goals=1)), '終盤に途中出場、1得点')
+        self.assertIn('約26分出場', w.appearance(dict(status='substitute', minutes=26, minutes_approx=True)))
+
     def test_script_and_cards_reject_invented_numbers(self):
         import sanity_internal
         doc = w.dialogue(self.data)
@@ -166,10 +189,35 @@ class WeeklyTests(unittest.TestCase):
                 w.validate_upload(args, datetime(2026, 11, 2, 10, tzinfo=w.JST))
                 with self.assertRaisesRegex(ValueError, '締め前'):
                     w.validate_upload(args, datetime(2026, 11, 2, 8, tzinfo=w.JST))
-                with self.assertRaises(ValueError):
-                    w.validate_upload(args, datetime(2026, 11, 3, 7, tzinfo=w.JST))
-                with self.assertRaises(ValueError):
-                    w.validate_upload(args, datetime(2026, 11, 2, 20, 45, tzinfo=w.JST))
+                # 起動が遅れた週も出す（12/14 は22:56に始まり、出来た動画を捨てた）。
+                w.validate_upload(args, datetime(2026, 11, 2, 23, 20, tzinfo=w.JST))
+                w.validate_upload(args, datetime(2026, 11, 3, 12, tzinfo=w.JST))
+                with self.assertRaisesRegex(ValueError, '2日'):
+                    w.validate_upload(args, datetime(2026, 11, 4, 9, tzinfo=w.JST))
+                args.publish_at = '12:00'
+                with self.assertRaisesRegex(ValueError, '20:30'):
+                    w.validate_upload(args, datetime(2026, 11, 2, 10, tzinfo=w.JST))
+
+    def test_unknown_cup_opponent_does_not_stop_the_week(self):
+        nights = copy.deepcopy(self.nights)
+        game = nights[0]['games'][0]
+        own = {p['side'] for p in game['players']}
+        self.assertEqual(len(own), 1)
+        other = ({'home', 'away'}-own).pop()
+        game[other]['name_jp'] = 'Reus Unknown CF'
+        with self.assertRaisesRegex(ValueError, '英字'):
+            w.dialogue(w.aggregate(nights, '2026-11-02'))
+        game['league'], game['league_jp'] = 'CDR', 'コパ・デル・レイ'
+        data = w.aggregate(nights+nights, '2026-11-02')
+        doc = w.dialogue(data)
+        w.validate_document(doc)
+        public = str(doc['panels'])+' '.join(s['text'] for s in doc['segments'])+w.description(data)
+        self.assertIn(w.UNKNOWN_OPPONENT, public)
+        self.assertNotIn('Reus', public)
+        # 所属クラブが英字なら、カップ戦でも止める。
+        game[own.pop()]['name_jp'] = 'Mystery FC'
+        with self.assertRaisesRegex(ValueError, '英字'):
+            w.dialogue(w.aggregate(nights, '2026-11-02'))
 
     def test_card_fits_all_text_with_bundled_font(self):
         from PIL import Image, ImageDraw
