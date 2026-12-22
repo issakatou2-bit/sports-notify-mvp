@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow numpy google-api-python-client google-auth
+      - run: pip install pillow numpy scipy requests anthropic google-api-python-client google-auth
       - name: Update banner
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
