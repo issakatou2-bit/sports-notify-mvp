@@ -313,12 +313,19 @@ def crossfade(prev_bytes, im, k: int, fade_frames: int, size):
     動きのある画面(スコアボードが左から開く等)が濁る。
     """
     import motion
+    from PIL import Image
+    # 自分で動く画面（週まとめ）には共通の切り替えもフェードも重ねない。前の画面が四角く欠けたり、
+    # 字幕が半透明で二重に見えたりする（12/22 の見本）。
+    if im.info.get('own_motion'):
+        mask = im.info.get('still_visible')     # 章の帯がまだ通っていない所だけ、前の画面のまま
+        if prev_bytes and mask is not None:
+            return Image.composite(Image.frombytes('RGB', size, prev_bytes), im, mask).tobytes()
+        return im.tobytes()
     moved = motion.transition(prev_bytes, im, k, max(1, round(fade_frames / FADE_SECONDS)))
     if moved is not None:return moved
     raw = im.tobytes()
     if not prev_bytes or k >= fade_frames or fade_frames <= 0:
         return raw
-    from PIL import Image
     prev = Image.frombytes("RGB", size, prev_bytes)
     # 直線ではなく、後半で一気に切り替わる形にする。
     # 直線だと中間で両方が半分ずつ見えている時間が長く、

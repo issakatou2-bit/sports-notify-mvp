@@ -989,7 +989,8 @@ def main() -> int:
                     im = lr3.render_line(tk, seg, args.portrait_dir, topic, r["panel"], None, score,
                                          chapters=chapters, progress=(r["start"] + tk) / video_total,
                                          panel_t=r["panel_since"] + tk, chapter_t=r["chapter_since"] + tk,
-                                         dur=dur, record_layout=landscape_record)
+                                         dur=dur, record_layout=landscape_record,
+                                         clock=r["start"] + tk)
                     last_frame = video_common.crossfade(last, im, k, fade, (W, H))
                     timeline.write(proc.stdin, last_frame, im, overlap=last is not None and k < fade)
                     continue

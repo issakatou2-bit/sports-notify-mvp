@@ -348,6 +348,7 @@ def day_label(day):
     return f'{d.month}月{d.day}日'
 
 
+SPOKEN, FEW = 2, 9      # リーグ別の1枚で声で話す試合の数。全部でこの数までの週は全部話す
 LEAGUE_ORDER = ('PL', 'PD', 'BL1', 'SA', 'FL1', 'cups')
 LEAGUE_HEAD = dict(results.LEAGUE_NAMES, cups='カップ戦')
 
@@ -485,7 +486,7 @@ def reaction(heading, game, people, used):
     kind = 'rout' if diff >= 3 else 'win' if diff > 0 else 'heavy' if diff <= -3 else 'loss' if diff < 0 else 'draw'
     used.append(kind)
     ending = REACTIONS[kind][(used.count(kind)-1) % len(REACTIONS[kind])]
-    return f"{heading}は、{people[0]['name']}のいる{club_label(people[0]['club'])}{ending}"
+    return f"{heading}では、{people[0]['name']}のいる{club_label(people[0]['club'])}{ending}"
 
 
 def notable(game, people):
@@ -501,7 +502,7 @@ def goal_events(game, people):
     if not game.get('goals_complete'):
         return []
     names = {p['name'] for p in people}
-    return [dict(minute=goal['minute'], scorer=goal['scorer'] if goal['japanese_goal'] and goal['scorer'] in names else None,
+    return [dict(minute=goal['minute'], side=goal['side'], scorer=goal['scorer'] if goal['japanese_goal'] and goal['scorer'] in names else None,
                  helpers=list(goal.get('japanese_assists') or []), label=story.meaning(game, index, goal['side']),
                  club=club_label(game[goal['side']]['name_jp']))
             for index, goal in enumerate(game['goals'])]
@@ -586,6 +587,21 @@ def next_games(data):
     return sorted(games.values(), key=lambda g: (g['date'], g['clubs'][0]))
 
 
+def highlight(data):
+    """冒頭に置く、今週いちばんの得点。決勝点、引き分けに持ち込んだ同点弾、の順。負けた試合は選ばない。"""
+    found = []
+    for game in data['games']:
+        people = game_players(data, game)
+        for event in goal_events(game, people):
+            who = next((p for p in people if p['name'] == event['scorer']), None)
+            if not who or margin(game, who) < 0:
+                continue
+            minute = sum(map(int, event['minute'].split('+')))
+            level = 0 if event['label'] == '決勝点' else 1 if event['label'] == '同点弾' and margin(game, who) == 0 else 2
+            found.append(((level, -minute, who['name']), game, who, event, minute))
+    return min(found, key=lambda r: r[0])[1:] if found else None
+
+
 def opening_facts(data):
     """冒頭の大きな数字と、右に並べる名前。"""
     lead = headline(data)
@@ -604,12 +620,12 @@ def opening_facts(data):
                 return p['club']+f"　{p['goals']}得点"
             return p['club']+'　'+'・'.join(f"{e['minute']}分 {e['label']}" for e in events)
         late = sum(sum(map(int, e['minute'].split('+'))) >= 85 for events in found.values() for e in events)
-        return dict(big=len(scored), label='ゴールを決めた日本人選手', rows=[[p['name'], note(p)] for p in scored[:4]],
+        return dict(big=len(scored), label='ゴールを決めた日本人選手', rows=[[p['name'], note(p), p['club']] for p in scored[:4]],
                     late=late, goals=sum(p['goals'] for p in scored), played=len(played))
     starters = [p for p in played if any(m['status'] == 'starter' for m in p['matches'])]
     chosen = [p for p in played if p['assists']] or starters or played
     return dict(big=len(played), label='試合に出た日本人選手',
-                rows=[[p['name'], p['club']+'　'+(f"{p['assists']}アシスト" if p['assists'] else '先発' if p in starters else '途中出場')]
+                rows=[[p['name'], p['club']+'　'+(f"{p['assists']}アシスト" if p['assists'] else '先発' if p in starters else '途中出場'), p['club']]
                       for p in chosen[:4]], late=0, goals=0, played=len(played), starters=len(starters))
 
 
@@ -643,12 +659,29 @@ def dialogue(data):
     def chapter(ident, name):
         chapters.append(dict(id=ident, title=name))
 
-    # 冒頭：今週いちばんの出来事を、名前と人数で。
+    # 冒頭：今週いちばんの場面から始める（12/22 本人「見たくなるような、面白いもの」）。
     facts = opening_facts(data)
+    best_goal = highlight(data)
+    if best_goal:
+        from soccer_national import minute_words
+        game, hero, event, minute = best_goal
+        own, other = (hero['side'], 'away' if hero['side'] == 'home' else 'home')
+        names = {s: club_label(game[s]['name_jp']) for s in ('home', 'away')}
+        gf, ga = game['score'][own], game['score'][other]
+        day = day_label(results.utc(game['finished_utc']).astimezone(JST).date().isoformat())
+        score = f"{names['home']} {game['score']['home']}-{game['score']['away']} {names['away']}"
+        ref = card('lead', 'opening', f"{hero['name']}の{event['label']}", [f"{event['minute']}分 {hero['name']} {event['label']}", score],
+                   [hero['name'], *names.values()], layout='week_lead', meta=f"{day}　{game['league_jp']}", big=event['minute'],
+                   unit='分', label=event['label'], name=hero['name'], club=names[own], score=score)
+        say(3, ('試合終了まぎわに、' if minute >= 88 else '')+f"{hero['name']}が{event['label']}なのだ！", ref)
+        say(2, f"{minute_words(event['minute'])}に決めて、{names[own]}が{names[other]}"
+            + (f'に{gf}対{ga}で勝ったわ。' if gf > ga else f'と{gf}対{ga}で引き分けたの。'), ref)
     ref = card('opening', 'opening', '欧州サッカー 日本人選手の1週間',
-               [f"{facts['label']} {facts['big']}人"]+[f'{n} / {note}' for n, note in facts['rows']],
-               [n for n, _ in facts['rows']], layout='week_hook', lead='欧州サッカー　'+period(data),
-               big=facts['big'], unit='人', label=facts['label'], rows=facts['rows'])
+               [f"{facts['label']} {facts['big']}人"]+[f'{n} / {note}' for n, note, _ in facts['rows']],
+               [n for n, *_ in facts['rows']], layout='week_hook', rows=facts['rows'],
+               tiles=[dict(label='試合に出た選手', value=facts['played'], unit='人'),
+                      dict(label='ゴール', value=facts['goals'], unit='点') if facts['goals'] else
+                      dict(label='先発した選手', value=facts['starters'], unit='人')])
     if lead.endswith('がゴール'):
         say(3, '今週は、'+lead+'を決めたのだ！', ref)
     elif facts['goals']:
@@ -660,6 +693,17 @@ def dialogue(data):
             + (f"そのうち{facts['late']}つは、85分から後に決まったの。" if facts['late'] >= 2 else 'まずはその場面からよ。'), ref)
     else:
         say(2, f"{facts['played']}人が試合に出て、{facts['starters']}人が先発したわ。", ref)
+
+    # このあと分かることを、材料のある物だけ先に見せる。
+    shots, ranks, coming = shot_rows(data), club_ranks(data), next_games(data)
+    ahead = [row for row, ready in (
+        (('いちばんシュートを打った選手', 'シュートがいちばん多かった選手'), shots),
+        (('いま終わると降格するクラブ', 'いま終わると降格するクラブ'), len(ranks) >= 5 and any(r['rank'] >= DOWN[r['code']] for r in ranks)),
+        (('次に見たい日本人選手の試合', '次に見たい試合'), coming)) if ready]
+    if len(ahead) >= 2:
+        ref = card('ahead', 'opening', 'このあと分かること', [shown for shown, _ in ahead], [], layout='week_teaser',
+                   title='このあと分かること', rows=[shown for shown, _ in ahead])
+        say(2, '、'.join(spoken for _, spoken in ahead)+'も、このあと紹介するわ。', ref)
 
     def match(game):
         """どの画面でも使う、試合の名前・日付・文字版の行。"""
@@ -683,7 +727,7 @@ def dialogue(data):
             events = goal_events(game, people)
             if len(events) > 7:
                 events = [e for e in events if e['scorer'] or e['helpers']]
-            shown = [dict(minute=e['minute'], on=bool(e['scorer'] or e['helpers']),
+            shown = [dict(minute=e['minute'], side=e['side'], on=bool(e['scorer'] or e['helpers']),
                           who=e['scorer'] or (names_line(e['helpers'])+' アシスト' if e['helpers'] else e['club']+'の得点'),
                           label=e['label'] if e['scorer'] or e['helpers'] else '') for e in events]
             winners = {p['side'] for p in people if (p.get('goals') or p.get('assists')) and margin(game, p) >= 0}
@@ -695,24 +739,40 @@ def dialogue(data):
                 say(2, line, ref, event_id=game['id'])
 
     # 比べ：1週間のシュート数。
-    shots = shot_rows(data)
     if shots:
         chapter('shots', 'シュート')
         top = [r for r in shots if r['value'] == shots[0]['value']]
+        # 答えの前に候補を見せ、ずんだもんが外す。外す相手は、得点したのに1位でない選手から。
+        scored = {p['name'] for p in data['players'] if p['goals']}
+        rest = [r for r in shots[:5] if r not in top]
+        guess = min(rest, key=lambda r: (r['name'] not in scored, r['value'])) if rest and len(top) <= 3 else None
+        if guess:
+            options = sorted(shots[:5], key=lambda r: r['name'])
+            ref = card('quiz', 'shots', 'いちばんシュートを打ったのは誰？', [f"{r['name']} / {r['club']}" for r in options],
+                       [v for r in options for v in (r['name'], r['club'])], layout='week_quiz',
+                       title='いちばんシュートを打ったのは誰？', rows=[[r['name'], r['club']] for r in options])
+            say(2, 'ここで問題よ。今週いちばんシュートを打ったのは、誰だと思う？', ref)
+            say(3, ('ゴールを決めた' if guess['name'] in scored else '')+f"{guess['name']}だと思うのだ！", ref)
         ref = card('shots', 'shots', '1週間のシュート数',
                    [f"{r['name']} / {r['club']} / {r['value']}本（枠内{r['target']}本）" for r in shots[:5]],
                    [v for r in shots[:5] for v in (r['name'], r['club'])], layout='week_bars', title='1週間のシュート数', unit='本',
                    note='カップ戦を含む。対象は今週試合に出た日本人選手。',
                    rows=[dict(name=r['name'], value=r['value'], note=f"{r['club']}　{r['games']}試合　枠内{r['target']}本") for r in shots[:5]])
-        say(3, 'ゴール以外の数字も見てみたいのだ。いちばんシュートを打ったのは誰なのだ？', ref)
+        lead_in = '残念、' if guess else ''
+        if not guess:
+            say(3, 'ゴール以外の数字も見てみたいのだ。いちばんシュートを打ったのは誰なのだ？', ref)
         if len(top) == 1:
-            say(2, f"{top[0]['name']}の{top[0]['value']}本よ。"
+            say(2, f"{lead_in}{top[0]['name']}の{top[0]['value']}本よ。"
                 + (f"そのうち枠内は{top[0]['target']}本ね。" if top[0]['target'] else '枠内は無かったわ。'), ref)
         elif len(top) <= 3:
-            say(2, f"{names_line([r['name'] for r in top])}が、{top[0]['value']}本ずつ打ったわ。枠内は"
+            say(2, f"{lead_in}{'いちばんは' if guess else ''}{names_line([r['name'] for r in top])}"
+                + (f"よ。{top[0]['value']}本ずつ打ったわ。" if guess else f"が、{top[0]['value']}本ずつ打ったわ。")+'枠内は'
                 + '、'.join(f"{r['name']}が{r['target']}本" for r in top)+'ね。', ref)
         else:
             say(2, f"{top[0]['value']}本で、{len(top)}人が並んでいるわ。", ref)
+        if guess and guess['name'] in scored:
+            say(2, f"{guess['name']}は{guess['value']}本だったの。", ref)
+            say(3, 'それでも決めたのだから、すごいのだ！', ref)
 
     # リーグ別：1枚の一覧に、いま話している試合だけ明るく。
     leagues = [(s, head, games) for s, head, games in groups if s != 'results' and games]
@@ -742,20 +802,19 @@ def dialogue(data):
         mixed = len({head for head, *_ in page}) > 1
         title_text = '・'.join(dict.fromkeys(head for head, *_ in page))
         table = [table_row(game, people, match(game)[2]) for _, _, game, people in page]
-        for i, (heading, order, game, people) in enumerate(page):
-            if mixed:
-                table[i]['note'] += '　'+heading
+        if mixed:
+            for row, (heading, *_) in zip(table, page):
+                row['note'] += '　'+heading
+        # 試合の多い週に声で話すのは1枚につき2試合まで。残りは同じ画面の一覧で読める（全部読み上げると動画の4割になった）。
+        for i, (heading, order, game, people) in enumerate(page[:SPOKEN] if sum(map(len, pages)) > FEW else page):
             _, versus, _, rows, atomic = match(game)
             ref = card('game_'+str(game['id']), 'leagues', versus, rows, atomic, layout='week_games', title=title_text,
-                       games=table, focus=str(game['id']), enter=i == 0)
+                       games=table, focus=str(game['id']), before=str(page[i-1][2]['id']) if i else '')
             if order == 0:
                 say(3, reaction(heading, game, people, used), ref, event_id=game['id'])
-            elif order % 4 == 2:
-                say(3, f"{people[0]['name']}も試合に出ていたのだ！", ref, event_id=game['id'])
             say(2, result_line(game, people), ref, event_id=game['id'])
 
     # 順位：上と下を並べ、いま終わると降格する順位も。
-    ranks = club_ranks(data)
     if len(ranks) >= 5:
         chapter('ranks', '順位')
         size = min(4, len(ranks)//2)
@@ -781,7 +840,6 @@ def dialogue(data):
                 + '、いま終わると降格する順位なの。', ref)
 
     # 次の試合：日本人選手のいるクラブ同士の対戦と、今週得点した選手の試合。
-    coming = next_games(data)
     if coming:
         chapter('next', '次の試合')
         derby = [g for g in coming if len(g['sides']) == 2]
@@ -794,7 +852,7 @@ def dialogue(data):
                    [v for g in shown for v in [*g['clubs'], *g['people']]], layout='week_fixtures', title='次の試合（日本時間）',
                    note='日本人選手のいるクラブを先に書いています。予定は変わることがあります。',
                    rows=[dict(date=f"{date.fromisoformat(g['date']).month}/{date.fromisoformat(g['date']).day}",
-                              match=g['clubs'][0]+' と '+g['clubs'][1], people='・'.join(g['people']),
+                              match=g['clubs'][0]+' と '+g['clubs'][1], clubs=g['clubs'], people='・'.join(g['people']),
                               tag='日本人対決' if g in derby else '今週活躍' if g['hot'] else '', on=g in picked) for g in shown])
         say(3, '次はどの試合を見ればいいのだ？', ref)
         for g in picked:
@@ -828,9 +886,11 @@ def dialogue(data):
             say(2, '今週出場の無かった選手は、この画面のとおりよ。', ref)
 
     closing = card('closing', last, '日本人選手の1週間', ['対象 '+period(data), '毎週月曜の夜に公開'], layout='week_hook',
-                   lead='欧州サッカー　'+period(data), big=facts['played'], unit='人', label='今週試合に出た日本人選手',
-                   rows=[['日本人選手の1週間', '毎週月曜の夜に公開'], ['ゴール速報と試合の見どころ', '毎日のショートで公開']])
-    say(3, '来週は誰が決めてくれるのか、楽しみなのだ！', closing)
+                   tiles=[dict(label='今週試合に出た選手', value=facts['played'], unit='人')]
+                   + ([dict(label='今週のゴール', value=facts['goals'], unit='点')] if facts['goals'] else []),
+                   rows=[['日本人選手の1週間', '毎週月曜の夜に公開', ''], ['ゴール速報', '日本人選手が決めたらショートで公開', ''],
+                         ['試合の見どころ', '毎日のショートで公開', '']])
+    say(3, '来週は誰が決めてくれるのか、楽しみなのだ！今週いちばんの場面は、コメントで教えてほしいのだ！', closing)
     say(2, review_render_v3.INSEASON_OUTRO_TEXT, closing)
     public = title(data)+' '.join(s['text'] for s in segments)+' '.join(p['heading']+' '+' '.join(p['rows']) for p in panels.values())
     check_public_names(public)
@@ -838,7 +898,7 @@ def dialogue(data):
                 title=title(data), cover=cover(data), chapters=chapters, panels=panels,
                 sanity_materials=[dict(source='soccer_weekly_material', sport='soccer', date_jst=data['key'],
                                        games=data['games'], players=data['players'], source_url=results.SOURCE)],
-                segments=call('intro', 'opening')+segments+call('outro', 'closing'), soccer_weekly_material=data)
+                segments=call('intro', segments[0]['panel'])+segments+call('outro', 'closing'), soccer_weekly_material=data)
 
 
 def validate_document(doc):
