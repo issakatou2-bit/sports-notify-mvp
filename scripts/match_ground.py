@@ -41,7 +41,7 @@ def sink_source(im):
     im.paste((8, 13, 32), box[:2], back.filter(ImageFilter.GaussianBlur(14)))
 
 
-DESK = 1475          # 二人の胸上の下端（soccer_national_topics_render.club_cast と同じ）
+DESK = 1475          # 二人の胸上の下端（characters.desk_busts と同じ）
 
 
 def desk(im, tone):
@@ -53,6 +53,9 @@ def desk(im, tone):
     ImageDraw.Draw(im).rectangle((0, DESK, w, DESK+7), fill=tone)
 
 
+STORY = {}          # 画面にクラブの札を出さない回（得点王）の、服の色に使うクラブ
+
+
 def short_on():
     return os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast' and bool(shots('tall'))
 
@@ -60,15 +63,29 @@ def short_on():
 NATIONAL = {'日本': (0, 46, 122)}
 
 
-def kits_of(clubs):
-    """クラブの表（name → primary・secondary）の頭の2つの服の色。色が分からない時は白と紺。"""
-    from PIL import ImageColor
-    found = []
+def lead(clubs, *names):
+    """この回の主役と相手を表の先頭に置く。服の色は先頭の2クラブから決まる（全クラブの表をそのまま渡すと無関係な服になる）。"""
+    first = {n: clubs[n] for n in names if n in clubs}
+    return {**first, **{n: c for n, c in clubs.items() if n not in first}}
+
+
+def fixture(clubs):
+    """表の頭の、別々の2クラブ。和名と英語名の両方で入っているので、同じクラブは1つに数える。"""
+    found = {}
     for name, club in clubs.items():
-        pair = [NATIONAL[name]] if name in NATIONAL else [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club.get(k)]
-        if pair:
-            found.append(pair)
-    hero = found[0][0] if found else (240, 242, 246)
+        found.setdefault(club.get('team_en') or name, (name, club))
+        if len(found) == 2:
+            break
+    return found
+
+
+def kits_of(clubs):
+    """主役と相手の服の色。主役の色が分からない時は白、相手と見分けにくい時は相手の2色目。"""
+    from PIL import ImageColor
+    found = [[NATIONAL[name]] if name in NATIONAL else
+             [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club.get(k)]
+             for name, club in fixture(clubs).values()]
+    hero = found[0][0] if found and found[0] else (240, 242, 246)
     others = [c for pair in found[1:] for c in pair]+[(240, 242, 246), (28, 38, 78)]
     return hero, next(c for c in others if sum(abs(a-b) for a, b in zip(hero, c)) >= 150)
 

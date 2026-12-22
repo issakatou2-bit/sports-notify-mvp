@@ -1,6 +1,7 @@
 """既存の欧州予告・順位争い・週末を、同じ材料からv4に描く。"""
 
 import short_common
+import match_ground
 import motion
 from datetime import datetime, timedelta, timezone
 import os
@@ -88,6 +89,7 @@ def preview_program(data):
             people[str(g['game_id'])][side] = names
     jp=people[str(lead['game_id'])];who=next((n for s in ('home','away') for n in jp[s]),'日本人選手')
     at=kickoff(lead,data['generated_at']);club=lead['home_team_name'] if jp['home'] else lead['away_team_name']
+    clubs=match_ground.lead(clubs,club,lead['away_team_name'] if jp['home'] else lead['home_team_name'])
     head=f"{who}の{ne.club_name_jp(club)}が{ne.club_name_jp(lead['away_team_name'] if jp['home'] else lead['home_team_name'])}と対戦"
     segs=[segment('cover',f'{who}の所属クラブの注目試合です。',dict(kicker='欧州サッカー　予告',name=who,club=club,big=at.strftime('%H:%M'),unit='日本時間',context=f'{at.month}月{at.day}日（{"月火水木金土日"[at.weekday()]}）',chips=[]))]
     for g in games:
@@ -132,7 +134,16 @@ def race_program(data):
                 pair='と'.join(f"{r['position']}位の{clubs[r['team']]['name_jp']}" for r in boundary if r)
                 focus_key=None;gap='';text=f"{comp['name_jp']}の{line['label']}の境目です。{pair}の勝点差は{line['diff']}。"
             segs.append(segment('standings',text,dict(title=comp['name_jp']+'　'+line['label'],rows=rows,shown=[(r['position'],r['position']) for r in rows],lines=[(line['at'],line['label'])],focus=focus_key,highlights=[r['team'] for r in rows if clubs[r['team']]['name_jp'] in highlights],gap=gap)))
-    return package('race',data,segs,list(names),race.title_of(data),clubs)
+    return package('race',data,segs,list(names),race.title_of(data),match_ground.lead(clubs,*race_pair(got,comp)))
+
+
+def race_pair(got,comp):
+    """順位争いの服：主役のクラブと、同じ境目でいちばん近い順位のクラブ。主役がいない時は境目の2クラブ。"""
+    line=next((x for x in comp['lines'] if got and x['at']==got[1]['line']),comp['lines'][0])
+    rows=line['inside']+line['outside'];at=got[0]['position'] if got else line['at']
+    near=sorted(rows,key=lambda r:(abs(r['position']-at),abs(r['position']-line['at']-.5)))
+    own=[got[0]['club_jp']] if got else []
+    return own+[r['team_en'] for r in near if not got or r['position']!=at]
 
 
 def week_program(data):
@@ -147,7 +158,7 @@ def week_program(data):
             people.append(dict(name=person['name'],club=row['club'],row=row,stats=stats,out=person.get('out',False)))
     active=[p for p in people if p['stats'] is not None and p['stats'].get('minutes',0)>0 or p['stats'] is None and not p['out']]
     if not active:return package('week',data,[],[], '')
-    lead=max(active,key=lambda p:((p['stats'] or {}).get('goals',0),(p['stats'] or {}).get('assists',0),p['row']['gf']>p['row']['ga']))
+    lead=star=max(active,key=lambda p:((p['stats'] or {}).get('goals',0),(p['stats'] or {}).get('assists',0),p['row']['gf']>p['row']['ga']))
     p=lead;st=p['stats'];row=p['row']
     head=f"{p['name']}が{st['goals']}得点" if st and st.get('goals') else f"{p['name']}が{st['assists']}アシスト" if st and st.get('assists') else f"{p['name']}の{p['club']}は{row['gf']}-{row['ga']}の{row['result']}"
     segs=[]
@@ -167,7 +178,7 @@ def week_program(data):
         chips=[(st[k],units[k]) for k in units if st.get(k) is not None and k!=key] if st else [(row['gf'],'クラブ得点'),(row['ga'],'失点')]
         spoken=week._one(dict(stats=st,out=p['out'])) if st else f"所属クラブは{row['gf']}対{row['ga']}の{row['result']}。本人の個人成績は未確認です"
         segs.append(segment('jp_player',p['name']+'。'+spoken+'。',dict(kicker=row['league_jp']+'　週末の結果',name=p['name'],club=p['club'],big=str(st[key]) if key else None,unit=units.get(key,''),chips=chips,notes=['所属クラブの結果：'+row['result']] if st else ['本人の出場・個人成績は未確認'])))
-    return package('week',data,segs,list(names),head,clubs)
+    return package('week',data,segs,list(names),head,match_ground.lead(clubs,star['row']['club'],star['row']['opp']))
 
 
 def package(mode,data,segs,names,head,clubs=None):
@@ -261,6 +272,7 @@ def race_details(plan):
 
 @motion.slot('soccer')
 def frame(t,seg,plan):
+    match_ground.STORY.clear();match_ground.STORY.update(plan.get('ground_clubs') or {})
     if seg.get('meta',{}).get('opening_hook'):
         import short_renewal
         return short_renewal.hook_frame(t,seg['meta']['opening_hook'],plan['clubs'],seg['meta'])

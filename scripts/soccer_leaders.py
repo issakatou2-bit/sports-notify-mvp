@@ -492,6 +492,10 @@ def v4_program(data: dict) -> dict:
     package = slots.package("race", data, segs, [], info["title"], {})
     package["narration"]["opening_check"] = short_renewal.opening_check(hook)
     package["narration"]["short_content_version"] = "1108"
+    # 画面にクラブの札は出さないので、後ろの試合の服の色だけを別に渡す（主役と、別のクラブの1人）。
+    own = (japanese or leader).get("team") or ""
+    rival = next((r["team"] for r in top if r.get("team") and r["team"] != own), None)
+    package["ground_clubs"] = slots.clubs_for([n for n in (own, rival) if n])
     return package
 
 

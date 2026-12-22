@@ -228,7 +228,7 @@ class Screen:
         self.im.info['short_cast'] = True
         if self.im.info.get('v5_ground'):
             # 予告・分析と同じ、実況席の大きめの胸上（12/22 本人「ずんだもんは1.2倍。めたんは1.3倍」）。
-            from soccer_national_topics_render import club_cast as usual
+            usual = characters.desk_busts
         else:
             usual = characters.corner_busts
         paint_cast = spec.get('paint_cast', usual)

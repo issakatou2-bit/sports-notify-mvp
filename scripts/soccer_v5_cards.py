@@ -259,14 +259,25 @@ def _background(tints=()):
     return im
 
 
+@lru_cache(maxsize=64)
+def _coloured(name,team,primary,secondary,league):
+    """色が空のクラブ（ゴール速報・クラブ話題・残留争い）は、登録済みの色の表から名前の一致で引く。国の代表は引かない。"""
+    club=dict(team_en=team,primary=primary,secondary=secondary)
+    if primary or league=='親善試合':return club
+    from soccer_slots_v4 import clubs_for
+    return next((c for n in (team,name) for c in clubs_for([n]).values() if c.get('primary')),club)
+
+
 def match_ground(t,clubs):
     """この回のクラブの服の、ぼかした試合の地の指定（12/22 本人「コレスポ全体をこのデザインに」）。使わない時は None。"""
     import match_ground as ground
+    clubs=clubs or ground.STORY
     if not STYLE_V2 or not clubs or not ground.short_on():return None
     import review_render_v3 as r3
-    kits=ground.kits_of(clubs)
+    pair=ground.fixture(clubs)
+    kits=ground.kits_of({name:_coloured(name,club.get('team_en') or name,club.get('primary'),club.get('secondary'),club.get('league')) for name,club in pair.values()})
     clock=r3._PROGRAM_CLOCK[0] if r3._PROGRAM_CLOCK[0] is not None else t
-    return (*kits,round(float(clock),3),sum(map(ord,''.join(clubs))))
+    return (*kits,round(float(clock),3),sum(map(ord,''.join(sorted(pair)))))
 
 
 @lru_cache(maxsize=3)

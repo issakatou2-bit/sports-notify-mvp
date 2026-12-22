@@ -161,6 +161,33 @@ def corner_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
     im.info.update(duo_portraits=portraits, duo_layer=layers)
 
 
+# 12/22 本人「小さすぎるかな？ずんだもんは１．２倍。めたんは１．３倍」。元は2人とも420。
+DESK_HEIGHTS = dict(zundamon=504, metan=546)
+
+
+def desk_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
+    """既存の内向き素材の胸上を、字幕と出典の下で左右に置く。"""
+    layers, portraits = [], []
+    for who, (side, _, _, face_ratio) in CORNERS.items():
+        active, height = who == speaker, DESK_HEIGHTS[who]
+        face = expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
+        dy = speaking_offset(elapsed, active and bool(line) and 0 <= elapsed < duration)
+        art = bust(who, face, height, side=side)
+        x = r3.LEFT if side == 'left' else r3.SAFE_RIGHT - art.width
+        y = 1475 - art.height + dy
+        im.paste(art, (x, y), art)
+        a, b, c, d = art.getbbox()
+        ink = [x+a, y+b, x+c, y+d]
+        left, top, right, bottom = face_ratio
+        face_box = [x+round(art.width*left), y+round(height*top),
+                    x+round(art.width*right), y+round(height*bottom)]
+        r3.record_box(im, 'face', face_box)
+        portraits.append(dict(who=who, box=ink, face=face_box, ink=ink, active=active))
+        layers.append(dict(who=who, face=face, height=height, dim=False, side=side, at=[x,y],
+                           cut=art.height, active=active, dy=dy, facing=inward_facing(who, side)))
+    im.info.update(duo_portraits=portraits, duo_layer=layers)
+
+
 def redraw(im, layer):
     """place_busts が記録した立ち絵を描き直す（札の演出で消えた分を戻す）。"""
     for r in layer or ():

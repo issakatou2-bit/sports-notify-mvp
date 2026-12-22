@@ -112,6 +112,25 @@ class Shorts(unittest.TestCase):
 
 
 class Kits(unittest.TestCase):
+    def test_kits_come_from_the_story_not_the_whole_table(self):
+        """12/23 全クラブの表をそのまま渡し、フライブルク対シュツットガルトの後ろがマンCの水色になった。"""
+        import soccer_results_render as results
+        import soccer_slots_v4 as slots
+        import soccer_v5_cards as cards
+        side = lambda en, jp: dict(name_en=en, name_jp=jp, abbr='X')
+        game = dict(id='1', league='BL1', home=side('SC Freiburg', 'フライブルク'), away=side('VfB Stuttgart', 'シュツットガルト'))
+        star = dict(name='選手', status='starter', goals=1, assists=0, event_id='1', side='away')
+        clubs = results.resolve_clubs(dict(games=[game], players=[star]))
+        self.assertEqual([c['team_en'] for _, c in ground.fixture(clubs).values()], ['VfB Stuttgart', 'SC Freiburg'])
+        self.assertEqual(ground.kits_of(clubs), ((252, 252, 252), (253, 0, 0)))
+        rows = [dict(position=n, team_en=t, points=30-n) for n, t in ((3, 'A'), (4, 'B'), (5, 'C'), (6, 'D'))]
+        comp = dict(lines=[dict(at=4, inside=rows[:2], outside=rows[2:])])
+        self.assertEqual(slots.race_pair(({'position': 5, 'club_jp': 'C'}, {'line': 4}, ''), comp)[:2], ['C', 'B'])
+        self.assertEqual(set(slots.race_pair(None, comp)[:2]), {'B', 'C'})
+        # 色が空の回（ゴール速報・クラブ話題）は表から引く。国の代表は引かない。
+        self.assertEqual(cards._coloured('フライブルク', 'Freiburg', None, None, 'ブンデスリーガ')['primary'], '#FD0000')
+        self.assertIsNone(cards._coloured('日本', '日本', None, None, '親善試合')['primary'])
+
     def test_similar_shirts_are_told_apart(self):
         for one, two in (('リバプール', 'アーセナル'), ('フライブルク', None), ('フライブルク', ''), ('レアル・マドリード', 'トッテナム')):
             a, b = week.kit_colors(one, two)
