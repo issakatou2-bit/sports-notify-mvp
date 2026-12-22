@@ -31,10 +31,79 @@ def shots(shape):
     return sorted(p.stem for p in HOME.glob(f'{shape}_*.mp4'))
 
 
-def used(doc):
+def sink_source(im):
+    """ショートの二人の間の、出典の字の後ろを柔らかく沈める（白い服が重なると読めないため）。"""
+    from PIL import ImageDraw, ImageFilter
+    import short_cast
+    box = (short_cast.SOURCE_X-26, short_cast.SOURCE_TOP-36, short_cast.SOURCE_RIGHT+26, short_cast.SOURCE_TOP+136)
+    back = Image.new('L', (box[2]-box[0], box[3]-box[1]))
+    ImageDraw.Draw(back).rounded_rectangle((22, 26, back.width-22, back.height-26), 30, fill=135)
+    im.paste((8, 13, 32), box[:2], back.filter(ImageFilter.GaussianBlur(14)))
+
+
+DESK = 1475          # 二人の胸上の下端（characters.desk_busts と同じ）
+
+
+def desk(im, tone):
+    """ショートの二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。"""
+    from PIL import ImageDraw
+    w, h = im.size
+    shade = Image.new('RGBA', (w, h-DESK), (8, 13, 32, 135))
+    im.paste(shade, (0, DESK), shade)
+    ImageDraw.Draw(im).rectangle((0, DESK, w, DESK+7), fill=tone)
+
+
+STORY = {}          # 画面にクラブの札を出さない回（得点王）の、服の色に使うクラブ
+
+
+def short_on():
+    return os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast' and bool(shots('tall'))
+
+
+NATIONAL = {'日本': (0, 46, 122)}
+
+
+def lead(clubs, *names):
+    """この回の主役と相手を表の先頭に置く。服の色は先頭の2クラブから決まる（全クラブの表をそのまま渡すと無関係な服になる）。"""
+    first = {n: clubs[n] for n in names if n in clubs}
+    return {**first, **{n: c for n, c in clubs.items() if n not in first}}
+
+
+def fixture(clubs):
+    """表の頭の、別々の2クラブ。和名と英語名の両方で入っているので、同じクラブは1つに数える。"""
+    found = {}
+    for name, club in clubs.items():
+        found.setdefault(club.get('team_en') or name, (name, club))
+        if len(found) == 2:
+            break
+    return found
+
+
+def kits_of(clubs):
+    """主役と相手の服の色。主役の色が分からない時は白、相手と見分けにくい時は相手の2色目。"""
+    from PIL import ImageColor
+    found = [[NATIONAL[name]] if name in NATIONAL else
+             [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club.get(k)]
+             for name, club in fixture(clubs).values()]
+    hero = found[0][0] if found and found[0] else (240, 242, 246)
+    others = [c for pair in found[1:] for c in pair]+[(240, 242, 246), (28, 38, 78)]
+    return hero, next(c for c in others if sum(abs(a-b) for a, b in zip(hero, c)) >= 150)
+
+
+OTHER_LOOK = ('mlb_market_topic', 'mlb_season_insight', 'long_highlight')     # サッカーの置き場から出すが、下地の違う回
+
+
+def soccer_short(kind, sport):
+    """投稿の種類が、サッカーの共通の下地（soccer_v5_cards.canvas）で描くショートか。"""
+    return kind == 'daily' and sport == 'soccer' or kind in (
+        'soccer_race', 'soccer_leaders', 'soccer_week', 'soccer_results', 'soccer_voices', 'soccer_national',
+        'soccer_national_topic', 'soccer_analysis_topic', 'soccer_club_topic', 'soccer_stake')
+
+
+def used(doc, soccer_short=False):
     """この台本の動画にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
-    if doc.get('program') in SHORTS:
-        return os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast' and bool(shots('tall'))
+    if doc.get('program') in SHORTS or (soccer_short and doc.get('program') not in OTHER_LOOK):
+        return short_on()
     panels = doc.get('panels')
     grounds = isinstance(panels, dict) and any(p.get('ground') for p in panels.values() if isinstance(p, dict))
     return bool(grounds and os.environ.get('COLLESPO_LONG_GROUND', 'match') == 'match' and shots('wide'))

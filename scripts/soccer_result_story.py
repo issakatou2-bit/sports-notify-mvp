@@ -20,7 +20,7 @@ def clubs_for(data):
     # 保存当時の日本語名も同じ試合の英語名に結び、別名表更新後も再制作できる。
     import soccer_results_render
     resolved.update(soccer_results_render.resolve_clubs(data))
-    return resolved
+    return soccer_results_render.lead_first(resolved,data)
 
 
 

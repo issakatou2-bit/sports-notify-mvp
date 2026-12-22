@@ -2586,7 +2586,7 @@ def main():
     # BGM が Gemini（Lyria）製なら表記を足す（11/20、Morning_Tea を全部の既定に）。
     body["snippet"]["description"] = __import__('sound_mix').with_bgm_credit(body["snippet"]["description"])
     import match_ground
-    synthetic = match_ground.used(_json_or_empty(args.narration))
+    synthetic = match_ground.used(_json_or_empty(args.narration), match_ground.soccer_short(args.kind, args.sport))
     if synthetic:
         body["snippet"]["description"] = body["snippet"]["description"].rstrip()[:4900] + '\n' + match_ground.NOTE
     # publishAt は privacyStatus が private のときだけ有効。

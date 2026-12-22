@@ -259,9 +259,46 @@ def _background(tints=()):
     return im
 
 
+@lru_cache(maxsize=64)
+def _coloured(name,team,primary,secondary,league):
+    """色が空のクラブ（ゴール速報・クラブ話題・残留争い）は、登録済みの色の表から名前の一致で引く。国の代表は引かない。"""
+    club=dict(team_en=team,primary=primary,secondary=secondary)
+    if primary or league=='親善試合':return club
+    from soccer_slots_v4 import clubs_for
+    return next((c for n in (team,name) for c in clubs_for([n]).values() if c.get('primary')),club)
+
+
+def match_ground(t,clubs):
+    """この回のクラブの服の、ぼかした試合の地の指定（12/22 本人「コレスポ全体をこのデザインに」）。使わない時は None。"""
+    import match_ground as ground
+    clubs=clubs or ground.STORY
+    if not STYLE_V2 or not clubs or not ground.short_on():return None
+    import review_render_v3 as r3
+    pair=ground.fixture(clubs)
+    kits=ground.kits_of({name:_coloured(name,club.get('team_en') or name,club.get('primary'),club.get('secondary'),club.get('league')) for name,club in pair.values()})
+    clock=r3._PROGRAM_CLOCK[0] if r3._PROGRAM_CLOCK[0] is not None else t
+    return (*kits,round(float(clock),3),sum(map(ord,''.join(sorted(pair)))))
+
+
+@lru_cache(maxsize=3)
+def _plate(one,two,clock,shot):
+    import match_ground as ground
+    im=ground.plate(clock,one,two,(1080,1920),shot,.10)
+    ground.sink_source(im)
+    ground.desk(im,one)
+    return im
+
+
+def backdrop(info):
+    """その画面に実際に敷いた地。札を詰める・横に入れる処理が、札と地を見分けるために使う。"""
+    if info.get('v5_ground'):return _plate(*info['v5_ground'])
+    return _background(tuple(info.get('v5_tints',())))
+
+
 def canvas(t,clubs,label='欧州サッカー',tints=()):
-    im=motion.background(_background(tuple(tints)).copy(),t)
-    im.info=dict(soccer_v5=True,v3_layout=[],soccer_club_names=tuple(sorted({n for n,c in clubs.items() if n in (c.get('name_jp'),c['team_en']) and len(n)>=2},key=len,reverse=True)),v5_elapsed=t)
+    spec=match_ground(t,clubs)
+    im=_plate(*spec).copy() if spec else motion.background(_background(tuple(tints)).copy(),t)
+    im.info=dict(soccer_v5=True,v3_layout=[],soccer_club_names=tuple(sorted({n for n,c in clubs.items() if n in (c.get('name_jp'),c['team_en']) and len(n)>=2},key=len,reverse=True)),v5_elapsed=t,v5_ground=spec)
     d=ImageDraw.Draw(im)
     if STYLE_V2:
         # 上の札は文字だけ＋細い線（差し色の四角を置かない）

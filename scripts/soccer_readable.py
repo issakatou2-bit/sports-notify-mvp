@@ -222,11 +222,16 @@ class Screen:
         import characters
         import short_cast
         ctx = r3._CAPTION
-        short_cast.compact_body(self.im, lambda: c._background(tuple(self.im.info.get('v5_tints', ()))),
+        short_cast.compact_body(self.im, lambda: c.backdrop(self.im.info),
                                 reserve_bottom=BODY_BOTTOM if spec.get('progressive_rows') else 0)
         body_only = self.im.copy()
         self.im.info['short_cast'] = True
-        paint_cast = spec.get('paint_cast', characters.corner_busts)
+        if self.im.info.get('v5_ground'):
+            # 予告・分析と同じ、実況席の大きめの胸上（12/22 本人「ずんだもんは1.2倍。めたんは1.3倍」）。
+            usual = characters.desk_busts
+        else:
+            usual = characters.corner_busts
+        paint_cast = spec.get('paint_cast', usual)
         paint_cast(self.im, speaker, line, elapsed, clock, ctx['duration'], caption=ctx)
         alpha = max(0., min(1., float(spec.get('caption_alpha', 1.))))
         visible = short_cast.caption(self.im, speaker, elapsed, alpha)
@@ -274,8 +279,13 @@ class Screen:
         # 後から重ねたキャラ・字幕・出典の画素は動かさない（描く前との差がある所）
         overlay = ImageChops.difference(final.convert('RGB'), body_only.convert('RGB')).convert('L').point(lambda v: 255 if v else 0)
         frame = final.copy().convert('RGBA')
-        ground = c._background(tuple(info.get('v5_tints', ()))).convert('RGBA').crop((0, top, R, bottom))
-        moving = style_v2.shifted(body_only.convert('RGBA').crop((0, top, R, bottom)), dx, alpha)
+        ground = c.backdrop(info).convert('RGBA').crop((0, top, R, bottom))
+        body = body_only.convert('RGBA').crop((0, top, R, bottom))
+        if info.get('v5_ground'):
+            # 後ろの試合は動かさず、札だけを入れる。
+            r, g, b = ImageChops.difference(body.convert('RGB'), ground.convert('RGB')).split()
+            body.putalpha(ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v > 1 else 0))
+        moving = style_v2.shifted(body, dx, alpha)
         if moving is not None:
             ground.alpha_composite(moving)
         frame.paste(ground, (0, top))

@@ -102,33 +102,9 @@ def topic_transition_cues(segments, frame_counts, hook_end):
     return short_common.transition_cues(screens, lengths, core_only=True)
 
 
-# 12/22 本人「小さすぎるかな？ずんだもんは１．２倍。めたんは１．３倍」。元は2人とも420。
-CAST_HEIGHT = dict(zundamon=504, metan=546)
-
-
-def club_cast(im, speaker, line, elapsed, clock, duration, *, caption=None):
-    """既存の内向き素材の胸上を、字幕と出典の下で左右に置く。"""
+def club_cast(*args, **kwargs):
     import characters
-    import review_render_v3 as r3
-    layers, portraits = [], []
-    for who, (side, _, _, face_ratio) in characters.CORNERS.items():
-        active, height = who == speaker, CAST_HEIGHT[who]
-        face = characters.expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
-        dy = characters.speaking_offset(elapsed, active and bool(line) and 0 <= elapsed < duration)
-        art = characters.bust(who, face, height, side=side)
-        x = r3.LEFT if side == 'left' else r3.SAFE_RIGHT - art.width
-        y = 1475 - art.height + dy
-        im.paste(art, (x, y), art)
-        a, b, c, d = art.getbbox()
-        ink = [x+a, y+b, x+c, y+d]
-        left, top, right, bottom = face_ratio
-        face_box = [x+round(art.width*left), y+round(height*top),
-                    x+round(art.width*right), y+round(height*bottom)]
-        r3.record_box(im, 'face', face_box)
-        portraits.append(dict(who=who, box=ink, face=face_box, ink=ink, active=active))
-        layers.append(dict(who=who, face=face, height=height, dim=False, side=side, at=[x,y],
-                           cut=art.height, active=active, dy=dy, facing=characters.inward_facing(who, side)))
-    im.info.update(duo_portraits=portraits, duo_layer=layers)
+    return characters.desk_busts(*args, **kwargs)
 
 
 def club_outro(t, doc, looks=None):

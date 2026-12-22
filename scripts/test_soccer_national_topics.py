@@ -354,6 +354,9 @@ first = 2 * render.FPS
 end = render.opening_frames(segments, first)
 hook = segments[0]['meta']['hook']
 opening = []
+# 見るのは札が止まっているか。後ろのぼかした試合は動くので、ここだけ外す（12/23）。
+import os
+os.environ['COLLESPO_SHORT_GROUND'] = 'off'
 for k in (0, first, end - 1, end):
     i = int(k >= first)
     start = first / render.FPS if i else 0

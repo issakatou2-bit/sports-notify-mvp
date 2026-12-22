@@ -40,7 +40,16 @@ def resolve_clubs(data):
             else:
                 club={'team_en':team['name_en'],'name_jp':jp,'abbr':team['abbr'],'primary':None,'secondary':None,'league':game['league'],'sources':[]}
             clubs[jp]=club;clubs[team['name_en']]=club
-    return clubs
+    return lead_first(clubs,data)
+
+
+def lead_first(clubs,data):
+    """いちばん活躍した日本人選手のクラブと相手を先頭に（後ろの試合の服の色になる）。"""
+    if not data['games']:return clubs
+    star=min(data.get('players') or [],key=results.rank_key,default={})
+    game=next((g for g in data['games'] if str(g.get('id'))==str(star.get('event_id'))),data['games'][0])
+    side=star.get('side') if star.get('side') in ('home','away') else 'home'
+    return __import__('match_ground').lead(clubs,game[side]['name_jp'],game['away' if side=='home' else 'home']['name_jp'])
 
 
 def spoken_minute(minute):
