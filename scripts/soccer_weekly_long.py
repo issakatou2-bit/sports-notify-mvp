@@ -646,6 +646,36 @@ def opening_facts(data):
                       for p in chosen[:4]], late=0, goals=0, played=len(played), starters=len(starters))
 
 
+def ground_clubs(v2):
+    """札に出てくるクラブを、主役から順に2つまで。"""
+    import longform_v2_week as week
+    found = [v2.get('club')]+[(v2.get(side) or {}).get('name') for side in ('home', 'away')]
+    for row in v2.get('rows') or []:
+        if isinstance(row, dict):
+            found += [row.get('club')]+[(row.get(side) or {}).get('name') for side in ('home', 'away')]+list(row.get('clubs') or [])
+        else:
+            found += [x for x in row if isinstance(x, str)]
+    return [n for n in dict.fromkeys(found) if n and week.flag_club(n)][:2]
+
+
+def set_grounds(panels, segments):
+    """章ごとに、試合の地の服の色と場面を決める。クラブの出ない章は前の章のまま。
+
+    クイズの問いも前の章のまま（答えのクラブの色が背景に出るとヒントになる）。"""
+    chapters, last = [], []
+    for s in segments:
+        if s['chapter'] not in chapters:
+            chapters.append(s['chapter'])
+    for i, name in enumerate(chapters):
+        refs = list(dict.fromkeys(s['panel'] for s in segments if s['chapter'] == name))
+        clubs = next((c for c in (ground_clubs(panels[r]['v2']) for r in refs) if c), last)
+        for r in refs:
+            shown = last if panels[r]['v2'].get('layout') == 'week_quiz' else clubs
+            if shown:
+                panels[r].setdefault('ground', dict(clubs=shown, shot=i))
+        last = clubs
+
+
 def dialogue(data):
     if not data['can_make']:
         return dict(segments=[], panels={}, soccer_weekly_material=data)
@@ -927,6 +957,7 @@ def dialogue(data):
                    aside=note('制作メモ', '1試合ずつの記録を足して作っています。数が合わない時は、その話を出しません。'))
     say(3, '来週は誰が決めてくれるのか、楽しみなのだ！今週いちばんの場面は、コメントで教えてほしいのだ！', closing)
     say(2, review_render_v3.INSEASON_OUTRO_TEXT, closing)
+    set_grounds(panels, segments)
     public = title(data)+' '.join(s['text'] for s in segments)+' '.join(p['heading']+' '+' '.join(p['rows']) for p in panels.values())
     check_public_names(public)
     segments = cast_looks.dress(call('intro', segments[0]['panel'])+segments+call('outro', 'closing'))

@@ -1,0 +1,124 @@
+"""架空の試合の映像をぼかした地。服の色だけを、その回に出るクラブのユニフォームに塗り替える（12/22 本人）。
+
+映像は自作の注文文から動画モデル（Google Flow の Veo 3.1 Lite、12/22）で作った物で、実際の中継・選手・クラブの映像は使わない。
+素材は assets/match_ground/*.mp4。1コマに［服を抜いた景色｜主役の服の明るさ｜相手の服の明るさ］が横に並んでいて、
+「景色 ＋ 主役の色×明るさ ＋ 相手の色×明るさ」で色が付く。ぼかした後でも足し算なので、縁に元の色が残らない。
+素材の作り方は scripts/build_match_ground.py。
+"""
+from functools import lru_cache
+from pathlib import Path
+import math
+import os
+import shutil
+import subprocess
+
+from PIL import Image
+
+import numpy as np
+
+HOME = Path(__file__).resolve().parent.parent/'assets/match_ground'
+SIZES = dict(tall=(360, 640), wide=(640, 360))
+FPS = 24
+SPEED = .55                          # 中継の再生のようにゆっくり
+JOIN = 1.4                           # 終わりと頭を重ねてつなぐ長さ（画面の秒）
+SHORTS = ('soccer_preview_story', 'soccer_shots_story')      # この地を使うショートの台本
+NOTE = '背景の試合の映像はAIで作った架空のものです。'
+NAVY = dict(tall=np.array((8, 13, 32), np.float32), wide=np.array((12, 22, 62), np.float32))      # 横は今までの長編の青みを残す
+
+
+def shots(shape):
+    """その向きの素材の名前。無ければ空（呼ぶ側は描いた地に戻す）。"""
+    return sorted(p.stem for p in HOME.glob(f'{shape}_*.mp4'))
+
+
+def used(doc):
+    """この台本の動画にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
+    if doc.get('program') in SHORTS:
+        return os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast' and bool(shots('tall'))
+    panels = doc.get('panels')
+    grounds = isinstance(panels, dict) and any(p.get('ground') for p in panels.values() if isinstance(p, dict))
+    return bool(grounds and os.environ.get('COLLESPO_LONG_GROUND', 'match') == 'match' and shots('wide'))
+
+
+def _ffmpeg():
+    found = shutil.which('ffmpeg')
+    if found:
+        return found
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+@lru_cache(maxsize=3)
+def _load(name):
+    w, h = SIZES[name.split('_')[0]]
+    raw = subprocess.run([_ffmpeg(), '-v', 'error', '-i', str(HOME/f'{name}.mp4'), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                         stdin=subprocess.DEVNULL, capture_output=True, check=True).stdout
+    frames = np.frombuffer(raw, np.uint8).reshape(-1, h, w*3, 3)
+    if len(frames) < 24:
+        raise ValueError(f'試合の地の素材が短すぎます: {name}')
+    return frames[:, :, :w].copy(), frames[:, :, w:2*w, 1].copy(), frames[:, :, 2*w:, 1].copy()
+
+
+def _at(part, place):
+    i = int(place)
+    u = place-i
+    a = part[min(i, len(part)-1)].astype(np.float32)
+    return a if u < .02 else a+(part[min(i+1, len(part)-1)].astype(np.float32)-a)*u
+
+
+def _mix(name, seconds):
+    """seconds の時点の3枚。終わりの JOIN 秒は頭と重ねて、切れ目なく回す。"""
+    parts = _load(name)
+    span = (len(parts[0])-1)/FPS/SPEED
+    turn = span-JOIN
+    t = seconds % turn
+    now = [_at(p, (t+JOIN)*FPS*SPEED) for p in parts]
+    if t > turn-JOIN:
+        u = (t-turn+JOIN)/JOIN
+        u = u*u*(3-2*u)
+        head = [_at(p, (t-turn+JOIN)*FPS*SPEED) for p in parts]
+        now = [a+(b-a)*u for a, b in zip(now, head)]
+    return now
+
+
+def kit(color):
+    """真っ黒・真っ白の服は、照明の下の布らしく少しだけ寄せる。"""
+    c = np.array(color, np.float32)
+    return np.clip(c*.92+14, 0, 244)
+
+
+def frame(name, seconds, one, two):
+    """色を付けた1コマ（素材の大きさ、0〜255 の実数）。"""
+    scene, a, b = _mix(name, seconds)
+    return np.clip(scene+(a[..., None]*kit(one)+b[..., None]*kit(two))/160, 0, 255)
+
+
+@lru_cache(maxsize=8)
+def _veil(shape, w, h):
+    """文字の後ろを濃紺で沈める割合。人物の後ろは少し明るく残す。"""
+    y = np.linspace(0, 1, h, dtype=np.float32)[:, None]
+    x = np.linspace(0, 1, w, dtype=np.float32)[None]
+    if shape == 'tall':
+        keys = ((0, .70), (.10, .62), (.34, .52), (.52, .50), (.62, .40), (.80, .34), (1, .70))
+        v = np.interp(y[:, 0], *zip(*keys))[:, None]+.10*(2*x-1)**2
+    else:
+        keys = ((0, .74), (.18, .70), (.40, .62), (.80, .64), (1, .74))
+        v = np.interp(y[:, 0], *zip(*keys))[:, None]+.08*(2*x-1)**2
+    return np.clip(v, 0, .94).astype(np.float32)[..., None]
+
+
+def plate(clock, one, two, size, shot=0, veil=0.0):
+    """画面の大きさの1コマ。one が主役、two が相手の服の色。shot で場面を替える。素材が無ければ None。"""
+    shape = 'tall' if size[1] > size[0] else 'wide'
+    names = shots(shape)
+    if not names:
+        return None
+    im = frame(names[shot % len(names)], clock, one, two)
+    dark = np.clip(_veil(shape, im.shape[1], im.shape[0])+veil, 0, .96)
+    im = Image.fromarray((im*(1-dark)+NAVY[shape]*dark).astype(np.uint8))
+    # 一辺の余りを切ってから拡大する（素材と画面の縦横比はほぼ同じ）。
+    w, h = im.size
+    want = min(w, round(h*size[0]/size[1]))
+    tall = min(h, math.ceil(want*size[1]/size[0]))
+    left, top = (w-want)//2, (h-tall)//2
+    return im.crop((left, top, left+want, top+tall)).resize(size, Image.BICUBIC)

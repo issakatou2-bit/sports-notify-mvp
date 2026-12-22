@@ -275,11 +275,17 @@ def _light(one, two):
     return small_.resize((W, H), Image.BICUBIC)
 
 
-def ground(im, scene, clock=0.0):
+def ground(im, scene, clock=0.0, shot=0):
+    """問いごとに場面（shot）を替え、斜めの帯と一緒に中継のカメラが切り替わったように見せる。"""
     tones = colors(scene)
     if os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast':
         import broadcast_ground
-        light = broadcast_ground.plate(clock, tones[scene['hero']], tones[rival(scene)], (W, H)).convert('RGBA')
+        import match_ground
+        kits = week.kit_colors(*(scene['teams'].get(side) for side in (scene['hero'], rival(scene))))
+        light = match_ground.plate(clock, *kits, (W, H), shot)
+        if light is None:                                    # 映像の素材が無い時は、描いた中継の地
+            light = broadcast_ground.plate(clock, tones[scene['hero']], tones[rival(scene)], (W, H))
+        light = light.convert('RGBA')
     else:
         light = _light(tones[scene['hero']], tones[rival(scene)])
     head = im.crop((0, 0, W, TOP))
@@ -291,7 +297,12 @@ DESK = 1475          # 二人の胸上の下端（club_cast と同じ）
 
 
 def desk(im, tone):
-    """二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。"""
+    """二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。二人の間の出典の後ろも沈める。"""
+    import short_cast
+    box = (short_cast.SOURCE_X-26, short_cast.SOURCE_TOP-36, short_cast.SOURCE_RIGHT+26, short_cast.SOURCE_TOP+136)
+    back = Image.new('L', (box[2]-box[0], box[3]-box[1]))
+    ImageDraw.Draw(back).rounded_rectangle((22, 26, back.width-22, back.height-26), 30, fill=135)
+    im.paste((8, 13, 32), box[:2], back.filter(ImageFilter.GaussianBlur(14)))
     shade = Image.new('RGBA', (W, H-DESK), (8, 13, 32, 135))
     im.paste(shade, (0, DESK), shade)
     ImageDraw.Draw(im).rectangle((0, DESK, W, DESK+7), fill=tone)
@@ -351,12 +362,12 @@ def frame(t, seg, doc, clubs, *, cast, source):
     im = cards.canvas(t, clubs, doc['screen_title'])
     plain = im.copy() if asking and seg['meta']['panel'] and t < WIPE else None
     clock = r3._PROGRAM_CLOCK[0] if r3._PROGRAM_CLOCK[0] is not None else t
-    ground(im, scene, clock)
+    ground(im, scene, clock, seg['meta']['panel'])
     flags(im, scene)
     body(im, scene, t, asking, .16 if seg['meta']['panel'] else 0)
     if plain is not None:
         before = next(s['meta']['scene'] for s in doc['segments'] if s['meta'].get('panel') == seg['meta']['panel']-1)
-        ground(plain, before, clock)
+        ground(plain, before, clock, seg['meta']['panel']-1)
         flags(plain, before)
         body(plain, before, 1e9, False)
         wipe(plain, im, t, colors(scene)[scene['hero']])
@@ -370,7 +381,7 @@ def frame(t, seg, doc, clubs, *, cast, source):
     cast(im, speaker, line, t, clock, ctx['duration'], caption=dict(ctx, looks=seg['meta'].get('looks')))
     desk(im, colors(scene)[scene['hero']])
     short_cast.caption(im, speaker, t)
-    short_cast.source(im, source.removeprefix('音声: ').replace('　出典: ', ' / ')+'　立ち絵: 坂本アヒル', cards.MUTED)
+    short_cast.source(im, source.removeprefix('音声: ').replace('　出典: ', ' / ')+'　立ち絵: 坂本アヒル', SOFT)
     im.info['readable_zones'] = dict(body=[L, TOP, R, short_cast.BODY_BOTTOM], caption=short_cast.CAPTION,
                                      portrait=[0, short_cast.CAPTION[3], W, H])
     im.info['timeline_scene'] = scene['kind']
