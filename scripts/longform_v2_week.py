@@ -20,6 +20,7 @@ RADIUS = 26
 GLASS, GLASS_ON, EDGE = (255, 255, 255, 16), (255, 255, 255, 34), (255, 255, 255, 46)
 SOFT = (176, 188, 212)
 WIPE = 1.15          # 章の切り替えの長さ
+FADE = .2            # 章の途中で画面が替わる時、前の画面が消えるまで
 WIPE_HOLD = .62      # 章の頭の札は、この後に動き出す
 NEUTRAL = (74, 92, 138)
 
@@ -288,7 +289,7 @@ def goal(st, v):
         for side, x in (('home', mid-104), ('away', mid+104)):
             value = sum(e['side'] == side and at <= now for e, at in zip(v['events'], times)) if whole and u < 1 else final[side]
             won = final[side] > final['away' if side == 'home' else 'home']
-            d.text((x, cy-6), str(value), font=s2.num(150), fill=s2.ACCENT if won and u >= 1 else s2.WHITE, anchor='mm')
+            d.text((x, cy-6), str(value), font=s2.num(150), fill=(s2.ACCENT if won and u >= 1 else s2.WHITE)+(round(255*s2.clamp(now/.3)),), anchor='mm')
     st.live(0, sum(GOAL_SWEEP)+.05, score)
 
     events = v['events']
@@ -557,9 +558,19 @@ def still_visible(t):
     mask = Image.new('L', (W, H), 0)
     d = ImageDraw.Draw(mask)
     d.polygon(((edge, H), (edge+SLANT, 0), (W+SLANT*2, 0), (W+SLANT*2, H)), fill=255)
+    return keep_new_bars(mask)
+
+
+def keep_new_bars(mask):
+    d = ImageDraw.Draw(mask)
     d.rectangle((0, 0, W, 74), fill=0)
     d.rectangle((0, v2.CAP[1], v2.CAP[2], H), fill=0)
     return mask
+
+
+def fading_out(t):
+    """章の途中で画面が替わる時は、前の画面を短く消す（空の画面に急に切り替わらない）。"""
+    return keep_new_bars(Image.new('L', (W, H), round(255*(1-s2.clamp((t+1/30)/FADE))))) if t < FADE else None
 
 
 def chapter_wipe(im, t, number, name):
@@ -616,4 +627,6 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     im.info['own_motion'] = True
     if index and chapter_t < WIPE:
         im.info['still_visible'] = still_visible(chapter_t)
+    elif abs(clock-panel_t) >= .001:
+        im.info['still_visible'] = fading_out(panel_t)
     return im
