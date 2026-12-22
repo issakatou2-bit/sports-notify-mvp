@@ -1,171 +1,597 @@
-"""週まとめの長尺の画面（longform_v2 の見た目で、得点の経過・比べ・リーグ別・順位・次の試合）。
+"""週まとめの長尺の画面。動きのある札（12/22 本人「トレンド的な動き」「もっとおしゃれな感じ」）。
 
-12/22 本人「登録者を増やすために刷新」。それまでは小さい字の一覧を読み上げるだけだった。
-どの関数も (d, v) を受け、AREA の中だけに描く。入らなければ省略せず止める（longform_v2.fit と同じ）。
+札は「部品」の集まりで、部品ごとに出る時刻と出方が決まっている。出そろったら止まり、説明の間は動かない。
+- up：下から少し上がりながら現れる。mask：行の中から字がせり上がる。wipe：左から開く。fade：その場で現れる。
+- live：線・棒・数字など、時間で中身が変わる部品。
+回転・めくり・弾みは使わない。字が入らなければ省略せず止める（longform_v2.fit と同じ）。
 """
+from functools import lru_cache
+import json
+import math
+
+from PIL import Image, ImageChops, ImageDraw
+
 import longform_v2 as v2
 import style_v2 as s2
 
 X0, Y0, X1, Y1 = v2.AREA
+W, H = v2.W, v2.H
+RADIUS = 26
+GLASS, GLASS_ON, EDGE = (255, 255, 255, 16), (255, 255, 255, 34), (255, 255, 255, 46)
+SOFT = (176, 188, 212)
+WIPE = 1.15          # 章の切り替えの長さ
+WIPE_HOLD = .62      # 章の頭の札は、この後に動き出す
+NEUTRAL = (74, 92, 138)
 
 
-def _text(d, xy, text, size, width, color=s2.WHITE, weight='Bold', anchor='lm', minimum=22):
-    f, size = v2.fit(d, text, size, width, weight, minimum)
-    d.text(xy, text, font=f, fill=color, anchor=anchor)
-    return d.textlength(str(text), font=f)
+# ---------------------------------------------------------------- 部品の入れ物
+class Stage:
+    def __init__(self):
+        self.items = []
+        self.end = 0
+        self.flat = self.part = None
+
+    def layer(self, at=0, effect='up', dur=.5):
+        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        self.items.append(dict(lay=lay, at=at, dur=dur, effect=effect))
+        self.end = max(self.end, at+dur)
+        return ImageDraw.Draw(lay)
+
+    def live(self, at, dur, draw):
+        """draw(d, u)。u は 0〜1（1 が止まった形）。"""
+        self.items.append(dict(draw=draw, at=at, dur=dur, effect='live'))
+        self.end = max(self.end, at+dur)
+        draw(ImageDraw.Draw(Image.new('RGBA', (W, H))), 1)     # 字が入るかを最初に確かめる
+
+    def seal(self):
+        for item in self.items:
+            if 'lay' in item:
+                item['box'] = item['lay'].getbbox()
+                item['lay'] = item['lay'].crop(item['box']) if item['box'] else None
+        return self
+
+    def at(self, t):
+        if t >= self.end and self.flat is not None:
+            return self.flat
+        out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        for item in self.items:
+            u = s2.clamp((t-item['at'])/item['dur']) if item['dur'] else float(t >= item['at'])
+            if t < item['at']:
+                continue
+            if item['effect'] == 'live':
+                lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+                item['draw'](ImageDraw.Draw(lay), u)
+                out.alpha_composite(lay)
+                continue
+            if item['lay'] is None:
+                continue
+            x, y, right, bottom = item['box']
+            lay, e = item['lay'], s2.ease_sharp(u)
+            if item['effect'] == 'up':
+                y += round((1-e)*54)
+                lay = faded(lay, s2.clamp(u*2.2))
+            elif item['effect'] == 'fade':
+                lay = faded(lay, u)
+            elif item['effect'] == 'wipe':
+                lay = lay.crop((0, 0, max(1, round(lay.width*e)), lay.height))
+            elif item['effect'] == 'mask':
+                shift = round((1-e)*lay.height)
+                if shift >= lay.height:
+                    continue
+                lay = lay.crop((0, 0, lay.width, lay.height-shift))
+                y += shift
+            out.alpha_composite(lay, (x, min(y, H-1)))
+        if t >= self.end:
+            self.flat = out
+        return out
+
+    def paste(self, im, t):
+        """動きの途中は毎コマ重ね、止まったら切り抜いた1枚を使い回す。"""
+        if t >= self.end and self.part is not None:
+            part, box = self.part
+        else:
+            lay = self.at(t)
+            box = lay.getbbox()
+            if not box:
+                return
+            part = lay.crop(box)
+            if t >= self.end:
+                self.part = part, box
+        im.paste(part, box[:2], part)
 
 
-def _rows(top, bottom, count, gap, limit):
-    height = min(limit, (bottom - top - gap * (count - 1)) // max(1, count))
-    return [(top + i * (height + gap), height) for i in range(count)]
+def faded(lay, alpha):
+    if alpha >= 1:
+        return lay
+    lay = lay.copy()
+    lay.putalpha(lay.getchannel('A').point(lambda v: round(v*alpha)))
+    return lay
 
 
-def hook(d, v):
-    """冒頭と締め：左に大きな数字、右に名前と内容。"""
-    v2.card(d, v2.AREA)
-    d.text((X0 + 60, Y0 + 50), v['lead'], font=s2.jp(36, 'Bold'), fill=s2.GREY)
-    base = Y0 + 430
-    v2.number_with_unit(d, X0 + 52, base, v['big'], v['unit'], 320, s2.ACCENT, 84)
-    _text(d, (X0 + 64, base + 64), v['label'], 46, 520)
-    col = X0 + 640
-    d.line((col - 40, Y0 + 60, col - 40, Y1 - 60), fill=v2.CARD_LINE, width=2)
+# ---------------------------------------------------------------- 色と字
+@lru_cache(maxsize=1)
+def _clubs():
+    import soccer_v4_cards
+    return soccer_v4_cards.load_clubs()
+
+
+@lru_cache(maxsize=256)
+def club_color(name):
+    """ユニフォームの1色目。白や黒に近い色は2色目、表に無いクラブは中立の青。"""
+    import club_display_names as names
+    from PIL import ImageColor
+    row = names.lookup(name) or {}
+    club = _clubs().get(row.get('id')) or _clubs().get(name) or {}
+    for key in ('primary', 'secondary'):
+        if club.get(key):
+            color = ImageColor.getrgb(club[key])
+            light = .3*color[0]+.59*color[1]+.11*color[2]
+            if 34 < light < 214:
+                return color
+    return NEUTRAL
+
+
+def text(d, xy, value, size, width, color=s2.WHITE, weight='Bold', anchor='lm', minimum=22):
+    f, _ = v2.fit(d, value, size, width, weight, minimum)
+    d.text(xy, value, font=f, fill=color, anchor=anchor)
+    return d.textlength(str(value), font=f)
+
+
+def places(top, bottom, count, gap, limit):
+    height = min(limit, (bottom-top-gap*(count-1))//max(1, count))
+    return [(top+i*(height+gap), height) for i in range(count)]
+
+
+def glass(d, box, on=False, radius=RADIUS):
+    d.rounded_rectangle(box, radius, fill=GLASS_ON if on else GLASS, outline=s2.ACCENT+(235,) if on else EDGE,
+                        width=3 if on else 2)
+
+
+def tint(d, box, color, side='left', strength=.72, radius=RADIUS):
+    """クラブの色が、端から中央へ溶けていく板。"""
+    x0, y0, x1, y1 = map(round, box)
+    w, h = x1-x0, y1-y0
+    ramp = Image.linear_gradient('L').rotate(90 if side == 'right' else 270).resize((w, h))
+    ramp = ramp.point(lambda v: round((v/255)**1.35*255*strength))
+    shape = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(shape).rounded_rectangle((0, 0, w-1, h-1), radius, fill=255)
+    lay = Image.new('RGBA', (w, h), color+(0,))
+    lay.putalpha(ImageChops.multiply(ramp, shape))
+    d._image.alpha_composite(lay, (x0, y0))
+
+
+def chip(d, x, y, club, h=52, w=10):
+    d.rounded_rectangle((x, y-h//2, x+w, y+h//2), w//2, fill=club_color(club))
+
+
+def pill(d, x, y, value, size, anchor='l', on=True):
+    f = s2.jp(size, 'Black')
+    w, h = d.textlength(value, font=f)+size*1.1, round(size*1.62)
+    x0 = x if anchor == 'l' else x-w if anchor == 'r' else x-w/2
+    d.rounded_rectangle((x0, y-h/2, x0+w, y+h/2), h/2, fill=s2.ACCENT if on else (255, 255, 255, 40))
+    d.text((x0+w/2, y), value, font=f, fill=v2.NAVY if on else s2.WHITE, anchor='mm')
+    return w
+
+
+def heading(st, value, at=0.0):
+    d = st.layer(at, 'mask', .45)
+    f, _ = v2.fit(d, value, 56, X1-X0)
+    d.text((X0, Y0+34), value, font=f, fill=s2.WHITE, anchor='lm')
+    end = X0+d.textlength(value, font=f)
+    st.live(at+.1, .5, lambda d, u: d.rounded_rectangle((X0, Y0+76, X0+max(8, (end-X0)*s2.ease_sharp(u)), Y0+83), 3, fill=s2.ACCENT))
+
+
+# ---------------------------------------------------------------- 札
+def lead(st, v):
+    """冒頭：今週いちばんの場面を、時刻と意味で大きく。"""
+    d = st.layer(0, 'fade', .3)
+    glass(d, v2.AREA)
+    tint(d, v2.AREA, club_color(v['club']), 'left', .8)
+    text(st.layer(.1, 'mask', .45), (X0+64, Y0+74), v['meta'], 38, 1100, SOFT)
+    d = st.layer(.15, 'mask', .55)
+    value = v['big']
+    size = 330 if len(value) <= 3 else 280
+    d.text((X0+54, Y0+430), value, font=s2.num(size), fill=s2.ACCENT, anchor='ls')
+    x = X0+54+d.textlength(value, font=s2.num(size))+18
+    d.text((x, Y0+430), v['unit'], font=s2.jp(84), fill=s2.WHITE, anchor='ls')
+    d = st.layer(.42, 'mask', .5)
+    width = X1-x-150
+    f, _ = v2.fit(d, v['label'], 150, width)
+    d.text((X1-60, Y0+426), v['label'], font=f, fill=s2.WHITE, anchor='rs')
+    text(st.layer(.6, 'mask', .5), (X0+60, Y0+548), v['name'], 124, X1-X0-120, weight='Black')
+    d = st.layer(.8, 'up', .45)
+    d.line((X0+64, Y0+638, X1-60, Y0+638), fill=EDGE, width=2)
+    text(d, (X0+64, Y0+690), v['score'], 44, X1-X0-130, s2.WHITE)
+
+
+def _number(st, at, x, base, value, unit, size, unit_size, color=s2.ACCENT):
+    """0から数えて止まる数字。桁の幅は止まった形で決める。"""
+    def draw(d, u):
+        shown = str(round(int(value)*s2.ease_out(u)))
+        full = d.textlength(str(value), font=s2.num(size))
+        d.text((x+full, base), shown, font=s2.num(size), fill=color, anchor='rs')
+        if unit:
+            d.text((x+full+14, base), unit, font=s2.jp(unit_size), fill=s2.WHITE, anchor='ls')
+    st.live(at, .7, draw)
+
+
+def hook(st, v):
+    """数と名前。左に数字の板、右に名前の板。"""
+    tiles, rows = v['tiles'], v['rows']
+    left = 500
+    for i, ((y, h), tile) in enumerate(zip(places(Y0, Y1, len(tiles), 20, 750), tiles)):
+        d = st.layer(.08*i, 'up')
+        glass(d, (X0, y, X0+left, y+h), on=False)
+        text(d, (X0+44, y+h-54), tile['label'], 38, left-80, SOFT)
+        size = min(240, round(h*.55))
+        _number(st, .15+.08*i, X0+40, y+h-104, tile['value'], tile['unit'], size, round(size*.34),
+                s2.ACCENT if i == len(tiles)-1 else s2.WHITE)
+    x = X0+left+20
+    for i, ((y, h), (name, note, club)) in enumerate(zip(places(Y0, Y1, len(rows), 20, 750), rows)):
+        d = st.layer(.2+.1*i, 'up')
+        glass(d, (x, y, X1, y+h))
+        if club:
+            tint(d, (x, y, X1, y+h), club_color(club), 'left', .62)
+        size = min(72, h//2-14)
+        text(d, (x+48, y+h*.36), name, size, X1-x-90, weight='Black')
+        text(d, (x+50, y+h*.70), note, min(38, round(size*.6)), X1-x-90, (224, 230, 242), 'Medium')
+
+
+def teaser(st, v):
+    """このあと分かること。"""
+    heading(st, v['title'])
+    for i, ((y, h), value) in enumerate(zip(places(Y0+116, Y1-20, len(v['rows']), 24, 190), v['rows'])):
+        d = st.layer(.2+.16*i, 'up')
+        glass(d, (X0, y, X1, y+h))
+        d.text((X0+50, y+h//2), str(i+1), font=s2.num(110), fill=s2.ACCENT, anchor='lm')
+        text(d, (X0+160, y+h//2), value, 58, X1-X0-220, weight='Black')
+
+
+GOAL_SWEEP = (.9, 2.6)      # 時間軸が走り出す秒と、走り切るまでの長さ
+
+
+def minute_value(value):
+    return sum(map(int, str(value).split('+')))
+
+
+def goal_times(v):
+    """得点ごとの、時間軸が通る秒。"""
+    last = max([90]+[minute_value(e['minute']) for e in v['events']])+2
+    return [GOAL_SWEEP[0]+GOAL_SWEEP[1]*minute_value(e['minute'])/last for e in v['events']], last
+
+
+def goal(st, v):
+    """上に得点、下に時間軸。線が得点の時刻を通ると、点と得点が入る。"""
+    heading(st, v['title'])
+    box = (X0, Y0+108, X1, Y0+318)
+    d = st.layer(.1, 'up')
+    glass(d, box)
+    tint(d, (X0, box[1], (X0+X1)//2, box[3]), club_color(v['home']['name']), 'left', .85)
+    one, two = club_color(v['home']['name']), club_color(v['away']['name'])
+    if sum(abs(a-b) for a, b in zip(one, two)) < 120:       # 同じ色どうしは見分けがつかないので、片方を中立の色に
+        two = NEUTRAL
+    tint(d, ((X0+X1)//2, box[1], X1, box[3]), two, 'right', .85)
+    mid, cy = (X0+X1)//2, (box[1]+box[3])//2
+    text(d, (mid-190, cy), v['home']['name'], 56, 440, weight='Black', anchor='rm')
+    text(d, (mid+190, cy), v['away']['name'], 56, 440, weight='Black', anchor='lm')
+    d.text((mid, cy-4), '-', font=s2.num(110), fill=SOFT, anchor='mm')
+    times, last = goal_times(v)
+    if not v['events']:
+        times = []
+    final = dict(home=v['home']['score'], away=v['away']['score'])
+    # 得点の行が全部そろっている試合だけ、線に合わせて得点を進める。
+    whole = all(sum(e['side'] == s for e in v['events']) == final[s] for s in final)
+
+    def score(d, u):
+        now = u*(sum(GOAL_SWEEP)+.05)
+        for side, x in (('home', mid-104), ('away', mid+104)):
+            value = sum(e['side'] == side and at <= now for e, at in zip(v['events'], times)) if whole and u < 1 else final[side]
+            won = final[side] > final['away' if side == 'home' else 'home']
+            d.text((x, cy-6), str(value), font=s2.num(150), fill=s2.ACCENT if won and u >= 1 else s2.WHITE, anchor='mm')
+    st.live(0, sum(GOAL_SWEEP)+.05, score)
+
+    events = v['events']
+    if not events:
+        for (y, h), row in zip(places(box[3]+30, Y1, len(v['people']), 16, 120), v['people']):
+            d = st.layer(.5, 'up')
+            glass(d, (X0, y, X1, y+h))
+            text(d, (X0+44, y+h//2), row, 46, X1-X0-90)
+        return
+    sides = {e['side'] for e in events}
+    axis, left, right = Y0+(536 if len(sides) == 2 else 600 if 'home' in sides else 430), X0+60, X1-60
+
+    def at_x(minute):
+        return left+(right-left)*minute/last
+
+    def line(d, u):
+        end = left+(right-left)*s2.clamp((u*GOAL_SWEEP[1])/GOAL_SWEEP[1])
+        d.line((left, axis, right, axis), fill=(255, 255, 255, 46), width=6)
+        d.line((left, axis, end, axis), fill=(255, 255, 255, 220), width=6)
+        if 0 < u < 1:
+            d.ellipse((end-9, axis-9, end+9, axis+9), fill=s2.WHITE)
+    st.live(GOAL_SWEEP[0], GOAL_SWEEP[1], line)
+    d = st.layer(.6, 'fade', .3)
+    for minute, name in ((0, '開始'), (45, '45分'), (90, '90分')):
+        d.line((at_x(minute), axis-12, at_x(minute), axis+12), fill=(255, 255, 255, 120), width=3)
+        d.text((at_x(minute), axis+(-30 if sides == {'away'} else 30)), name, font=s2.jp(22, 'Medium'), fill=SOFT, anchor='mm')
+    # 上がホーム、下がアウェー。時刻が近い得点は、重ならない所まで横へずらして線で結ぶ。
+    for side, sign in (('home', -1), ('away', 1)):
+        rows = [(e, t) for e, t in zip(events, times) if e['side'] == side]
+        if not rows:
+            continue
+        gap = 16
+        width = min(400, ((X1-X0)-gap*(len(rows)-1))//len(rows))
+        xs = [min(max(at_x(minute_value(e['minute']))-width/2, X0), X1-width) for e, _ in rows]
+        for i in range(1, len(xs)):
+            xs[i] = max(xs[i], xs[i-1]+width+gap)
+        xs[-1] = min(xs[-1], X1-width)
+        for i in range(len(xs)-2, -1, -1):
+            xs[i] = min(xs[i], xs[i+1]-width-gap)
+        for (e, t), x in zip(rows, xs):
+            on = e['on']
+            y0, y1 = (axis-196, axis-44) if sign < 0 else (axis+44, axis+196)
+            px = at_x(minute_value(e['minute']))
+            d = st.layer(t, 'fade', .18)
+            near = y1 if sign < 0 else y0
+            d.line((px, axis, min(max(px, x+30), x+width-30), near), fill=s2.ACCENT if on else SOFT, width=4)
+            r = 17 if on else 12
+            d.ellipse((px-r, axis-r, px+r, axis+r), fill=s2.ACCENT if on else SOFT, outline=v2.NAVY, width=4)
+            d = st.layer(t, 'up', .45)
+            glass(d, (x, y0, x+width, y1), on, 20)
+            size = 60
+            d.text((x+24, y0+46), e['minute'], font=s2.num(size), fill=s2.ACCENT if on else s2.WHITE, anchor='lm')
+            mx = x+24+d.textlength(e['minute'], font=s2.num(size))+6
+            d.text((mx, y0+56), '分', font=s2.jp(28, 'Bold'), fill=SOFT, anchor='lm')
+            if e.get('label'):
+                f, _ = v2.fit(d, e['label'], 36, x+width-22-mx-40, minimum=20)
+                d.text((x+width-22, y0+50), e['label'], font=f, fill=s2.ACCENT, anchor='rm')
+            text(d, (x+24, y0+112), e['who'], 44 if on else 34, width-46, s2.WHITE if on else SOFT, 'Black' if on else 'Bold', minimum=18)
+
+
+def quiz(st, v):
+    """答えを見せる前に、候補の名前だけを出す。"""
+    heading(st, v['title'])
     rows = v['rows']
-    for (y, h), (name, note) in zip(_rows(Y0 + 60, Y1 - 60, len(rows), 16, 190), rows):
-        size = min(60, h // 2 - 8)
-        _text(d, (col, y + h * .32), name, size, X1 - col - 50, weight='Black')
-        _text(d, (col, y + h * .74), note, round(size * .62), X1 - col - 50, s2.GREY, 'Medium')
+    for i, ((y, h), (name, club)) in enumerate(zip(places(Y0+116, Y1, len(rows), 18, 140), rows)):
+        d = st.layer(.15+.09*i, 'up')
+        glass(d, (X0, y, X1, y+h))
+        tint(d, (X0, y, X1, y+h), club_color(club), 'left', .55)
+        used = text(d, (X0+44, y+h//2), name, 56, 560, weight='Black')
+        text(d, (X0+44+used+34, y+h//2+6), club, 30, 460, SOFT, 'Medium')
+        d.text((X1-50, y+h//2), '?', font=s2.num(84), fill=s2.ACCENT, anchor='rm')
 
 
-def _score(d, y, h, v, size, name_size):
-    """ホーム 数字 - 数字 アウェー。日本人選手のクラブが勝った側だけ黄。"""
-    mid = (X0 + X1) // 2
-    number = s2.num(size)
-    d.text((mid, y + h // 2), '-', font=number, fill=s2.GREY, anchor='mm')
-    for sign, side in ((-1, 'home'), (1, 'away')):
-        row = v[side]
-        d.text((mid + sign * size * .72, y + h // 2), str(row['score']), font=number,
-               fill=s2.ACCENT if row.get('on') else s2.WHITE, anchor='mm')
-        edge = mid + sign * size * 1.2
-        _text(d, (edge, y + h // 2), row['name'], name_size, abs(edge - (X0 if sign < 0 else X1)) - 40,
-              weight='Black', anchor='rm' if sign < 0 else 'lm')
-
-
-def goal(d, v):
-    """得点の経過。日本人選手の得点・アシストの行だけ明るい。"""
-    v2.heading(d, v['title'], False)
-    box = (X0, Y0 + 72, X1, Y0 + 262)
-    v2.card(d, box)
-    _score(d, box[1], box[3] - box[1], v, 130, 50)
-    rows = v['events']
-    for (y, h), row in zip(_rows(Y0 + 284, Y1, len(rows), 12, 140), rows):
-        on = row['on']
-        d.rectangle((X0, y, X1, y + h), fill=v2.FOCUS if on else v2.CARD)
-        if on:
-            d.rectangle((X0, y, X0 + 8, y + h), fill=s2.ACCENT)
-        size = min(66, h - 18)
-        d.text((X0 + 230, y + h // 2), row['minute'], font=s2.num(size), fill=s2.ACCENT if on else v2.LABEL, anchor='rm')
-        d.text((X0 + 238, y + h // 2 + size * .12), '分', font=s2.jp(round(size * .5), 'Bold'), fill=v2.LABEL, anchor='lm')
-        width = _text(d, (X0 + 310, y + h // 2), row['who'], round(size * .86) if on else round(size * .66), 640,
-                      s2.WHITE if on else v2.LABEL, 'Black' if on else 'Medium', minimum=20)
-        if row.get('label'):
-            _text(d, (X1 - 40, y + h // 2), row['label'], round(size * .78), X1 - X0 - 400 - width,
-                  s2.ACCENT, 'Black', 'rm')
-
-
-def games(d, v):
-    """リーグの試合の一覧。いま話している試合だけ明るい。"""
-    v2.heading(d, v['title'], False)
-    rows = v['games']
-    for (y, h), row in zip(_rows(Y0 + 72, Y1, len(rows), 14, 190), rows):
-        on = row['id'] == v['focus']
-        d.rectangle((X0, y, X1, y + h), fill=v2.FOCUS if on else v2.CARD)
-        if on:
-            d.rectangle((X0, y, X0 + 8, y + h), fill=s2.ACCENT)
-        color = s2.WHITE if on else v2.LABEL
-        size = min(66, h // 2 - 4)
-        top = y + h * .32
-        mid = X0 + 470
-        score = f"{row['home']['score']} - {row['away']['score']}"
-        d.text((mid, top), score, font=s2.num(size), fill=s2.ACCENT if on else color, anchor='mm')
-        half = d.textlength(score, font=s2.num(size)) / 2 + 24
-        _text(d, (mid - half, top), row['home']['name'], 36, 470 - half - 30, color, anchor='rm', minimum=20)
-        _text(d, (mid + half, top), row['away']['name'], 36, 470 - half - 30, color, anchor='lm', minimum=20)
-        _text(d, (X1 - 36, top), row['note'], 28, 370, s2.GREY, 'Medium', 'rm', minimum=18)
-        _text(d, (X0 + 40, y + h * .76), row['people'], min(36, h // 3), X1 - X0 - 80, color, 'Bold', minimum=20)
-
-
-def bars(d, v):
-    """選手ごとの比べ。棒の長さは数に比例。"""
-    v2.heading(d, v['title'], False)
+def bars(st, v):
+    """選手ごとの比べ。棒が伸びて、数字が止まる。"""
+    heading(st, v['title'])
     rows = v['rows']
     top = max(r['value'] for r in rows)
-    left, full = X0 + 400, X1 - X0 - 400 - 190
-    for (y, h), row in zip(_rows(Y0 + 82, Y1 - 50, len(rows), 20, 118), rows):
-        on = row['value'] == top
-        _text(d, (X0 + 370, y + h * .34), row['name'], 44, 350, s2.WHITE if on else v2.LABEL, 'Black', 'rm')
-        _text(d, (X0 + 370, y + h * .78), row['note'], 26, 350, s2.GREY, 'Medium', 'rm', minimum=18)
-        d.rectangle((left, y + 14, left + full, y + h - 14), fill=v2.CARD)
-        end = left + round(full * row['value'] / top)
-        d.rectangle((left, y + 14, end, y + h - 14), fill=s2.ACCENT if on else s2.BAR_OFF)
-        v2.number_with_unit(d, end + 22, y + h // 2 + 28, row['value'], v['unit'], 72, s2.ACCENT if on else s2.WHITE, 30)
-    d.text((X0, Y1 - 14), v['note'], font=s2.jp(24, 'Medium'), fill=s2.GREY, anchor='ls')
+    left, full = X0+440, X1-X0-440-200
+    for i, ((y, h), row) in enumerate(zip(places(Y0+116, Y1-54, len(rows), 18, 118), rows)):
+        on, at = row['value'] == top, .15+.09*(len(rows)-1-i)
+        d = st.layer(at, 'up')
+        text(d, (X0+400, y+h*.34), row['name'], 48, 390, s2.WHITE if on else v2.LABEL, 'Black', 'rm')
+        text(d, (X0+400, y+h*.79), row['note'], 26, 390, SOFT, 'Medium', 'rm', minimum=18)
+        pad, long = round(h*.2), round(full*row['value']/top)
+
+        def bar(d, u, y=y, h=h, on=on, pad=pad, long=long, row=row):
+            e = s2.ease_out(u)
+            d.rounded_rectangle((left, y+pad, left+full, y+h-pad), 14, fill=GLASS)
+            end = left+max(28, long*e)
+            d.rounded_rectangle((left, y+pad, end, y+h-pad), 14, fill=s2.ACCENT if on else (108, 122, 156))
+            shown = str(round(row['value']*e))
+            d.text((end+22, y+h//2), shown, font=s2.num(78), fill=s2.ACCENT if on else s2.WHITE, anchor='lm')
+            d.text((end+30+d.textlength(shown, font=s2.num(78)), y+h//2+22), v['unit'], font=s2.jp(30), fill=SOFT, anchor='ls')
+        st.live(at+.1, .8, bar)
+    text(st.layer(.5, 'fade', .3), (X0, Y1-18), v['note'], 25, X1-X0, SOFT, 'Medium')
 
 
-def ranks(d, v):
+def games(st, v):
+    """リーグの試合の一覧。話している試合へ、枠が移る。"""
+    rows = v['games']
+    spots = places(Y0+116, Y1, len(rows), 18, 200)
+    settled = -9 if v.get('before') else 0      # 同じ一覧の2試合目は、枠だけが移る
+    heading(st, v['title'], settled)
+    where = {row['id']: spot for row, spot in zip(rows, spots)}
+    for i, ((y, h), row) in enumerate(zip(spots, rows)):
+        d = st.layer(settled+.12+.1*i, 'up')
+        on = row['id'] == v['focus']
+        glass(d, (X0, y, X1, y+h))
+        mid = X0+500
+        tint(d, (X0, y, mid, y+h), club_color(row['home']['name']), 'left', .62)
+        color = s2.WHITE if on or not v['focus'] else v2.LABEL
+        size, cy = min(76, h//2+4), y+h*.35
+        score = f"{row['home']['score']} - {row['away']['score']}"
+        d.text((mid, cy), score, font=s2.num(size), fill=s2.ACCENT if on else color, anchor='mm')
+        half = d.textlength(score, font=s2.num(size))/2+26
+        text(d, (mid-half, cy), row['home']['name'], 40, 500-half-36, color, 'Black', 'rm', 20)
+        text(d, (mid+half, cy), row['away']['name'], 40, 500-half-36, color, 'Black', 'lm', 20)
+        text(d, (X1-34, cy), row['note'], 28, 330, SOFT, 'Medium', 'rm', 18)
+        text(d, (X0+40, y+h*.77), row['people'], min(36, h//3), X1-X0-80, color, 'Bold', minimum=20)
+    if v['focus'] in where:
+        new, old = where[v['focus']], where.get(v.get('before'))
+        start = 0 if old else .12+.1*len(rows)
+
+        def frame(d, u):
+            e = s2.ease_sharp(u)
+            y, h = (old[0]+(new[0]-old[0])*e, old[1]) if old else new
+            d.rounded_rectangle((X0, y, X1, y+h), RADIUS, outline=s2.ACCENT+(round(255*(1 if old else e)),), width=5)
+        st.live(start, .35, frame)
+
+
+def ranks(st, v):
     """日本人選手のいるクラブの順位。左が上位、右が下位。"""
-    v2.heading(d, v['title'], False)
-    width = (X1 - X0 - 28) // 2
+    heading(st, v['title'])
+    width = (X1-X0-28)//2
     for column, (head, rows) in enumerate(v['columns']):
-        x = X0 + column * (width + 28)
-        d.text((x + 4, Y0 + 104), head, font=s2.jp(34, 'Bold'), fill=s2.GREY, anchor='lm')
-        for (y, h), row in zip(_rows(Y0 + 140, Y1, len(rows), 14, 170), rows):
+        x = X0+column*(width+28)
+        text(st.layer(.1, 'fade', .3), (x+4, Y0+122), head, 34, width, SOFT)
+        for i, ((y, h), row) in enumerate(zip(places(Y0+154, Y1, len(rows), 16, 170), rows)):
+            d = st.layer(.15+.09*i+.12*column, 'up')
             on = row.get('on')
-            d.rectangle((x, y, x + width, y + h), fill=v2.FOCUS if on else v2.CARD)
-            if on:
-                d.rectangle((x, y, x + 8, y + h), fill=s2.ACCENT)
-            v2.number_with_unit(d, x + 34, y + h // 2 + 32, row['rank'], '位', 84, s2.ACCENT if on else s2.WHITE, 30)
-            _text(d, (x + 200, y + h * .27), row['club'], 40, width - 220, weight='Black')
-            _text(d, (x + 200, y + h * .55), row['league'], 25, width - 220, s2.GREY, 'Medium', minimum=18)
-            _text(d, (x + 200, y + h * .80), row['people'], 27, width - 220, v2.LABEL, 'Bold', minimum=18)
+            glass(d, (x, y, x+width, y+h), on)
+            tint(d, (x+3, y+3, x+width-3, y+h-3), club_color(row['club']), 'left', .6, RADIUS-3)
+            v2.number_with_unit(d, x+34, y+h//2+32, row['rank'], '位', 88, s2.ACCENT if on else s2.WHITE, 30)
+            text(d, (x+205, y+h*.27), row['club'], 42, width-230, weight='Black')
+            text(d, (x+205, y+h*.55), row['league'], 25, width-230, SOFT, 'Medium', minimum=18)
+            text(d, (x+205, y+h*.80), row['people'], 28, width-230, s2.WHITE, 'Bold', minimum=18)
 
 
-def fixtures(d, v):
+def fixtures(st, v):
     """次の試合。日付・対戦・日本人選手。"""
-    v2.heading(d, v['title'], False)
+    heading(st, v['title'])
     rows = v['rows']
-    for (y, h), row in zip(_rows(Y0 + 82, Y1 - 44, len(rows), 14, 150), rows):
+    for i, ((y, h), row) in enumerate(zip(places(Y0+116, Y1-48, len(rows), 16, 150), rows)):
+        d = st.layer(.15+.09*i, 'up')
         on = row.get('on')
-        d.rectangle((X0, y, X1, y + h), fill=v2.FOCUS if on else v2.CARD)
-        if on:
-            d.rectangle((X0, y, X0 + 8, y + h), fill=s2.ACCENT)
-        d.text((X0 + 40, y + h // 2), row['date'], font=s2.num(min(66, h - 30)), fill=s2.ACCENT, anchor='lm')
-        _text(d, (X0 + 260, y + h * .33), row['match'], 42, 800, weight='Black')
-        _text(d, (X0 + 260, y + h * .74), row['people'], 30, 800, v2.LABEL, 'Medium')
+        glass(d, (X0, y, X1, y+h), on)
+        tint(d, (X0+3, y+3, X1-3, y+h-3), club_color(row['clubs'][0]), 'left', .5, RADIUS-3)
+        d.text((X0+44, y+h//2), row['date'], font=s2.num(min(74, h-30)), fill=s2.ACCENT if on else s2.WHITE, anchor='lm')
+        text(d, (X0+270, y+h*.34), row['match'], 44, 760, weight='Black')
+        text(d, (X0+270, y+h*.75), row['people'], 30, 760, (224, 230, 242), 'Medium')
         if row.get('tag'):
-            _text(d, (X1 - 36, y + h // 2), row['tag'], 32, 250, s2.ACCENT, 'Black', 'rm')
-    d.text((X0, Y1 - 8), v['note'], font=s2.jp(24, 'Medium'), fill=s2.GREY, anchor='ls')
+            pill(d, X1-36, y+h//2, row['tag'], 30, 'r')
+    text(st.layer(.5, 'fade', .3), (X0, Y1-14), v['note'], 25, X1-X0, SOFT, 'Medium')
 
 
-def people(d, v):
+def people(st, v):
     """出場の無かった選手。名前とクラブ、分かっている事情。"""
-    v2.heading(d, v['title'], False)
+    heading(st, v['title'])
     rows = v['rows']
     cols = 1 if len(rows) <= 5 else 2
-    lines = -(-len(rows) // cols)
-    width = (X1 - X0 - 20 * (cols - 1)) // cols
-    places = _rows(Y0 + 82, Y1, lines, 14, 130)
+    lines = -(-len(rows)//cols)
+    width = (X1-X0-20*(cols-1))//cols
+    spots = places(Y0+116, Y1, lines, 16, 130)
     for i, row in enumerate(rows):
-        x, (y, h) = X0 + (i // lines) * (width + 20), places[i % lines]
-        d.rectangle((x, y, x + width, y + h), fill=v2.CARD)
-        room = width - 60
+        x, (y, h) = X0+(i//lines)*(width+20), spots[i % lines]
+        d = st.layer(.12+.06*(i % lines), 'up')
+        glass(d, (x, y, x+width, y+h))
+        tint(d, (x, y, x+width, y+h), club_color(row['club']), 'left', .5)
+        color = s2.ACCENT if row['on'] else v2.LABEL
         if cols == 1:
-            _text(d, (x + 36, y + h * .35), row['name'], 42, 560, weight='Black')
-            _text(d, (x + 36, y + h * .76), row['club'], 27, 560, s2.GREY, 'Medium')
-            _text(d, (x + width - 36, y + h // 2), row['note'], 34, 640, s2.ACCENT if row['on'] else v2.LABEL, anchor='rm')
+            text(d, (x+40, y+h*.36), row['name'], 46, 560, weight='Black')
+            text(d, (x+40, y+h*.77), row['club'], 28, 560, SOFT, 'Medium')
+            text(d, (x+width-40, y+h//2), row['note'], 36, 640, color, anchor='rm')
         else:
-            _text(d, (x + 30, y + h * .32), f"{row['name']}　{row['club']}", 34, room, minimum=18)
-            _text(d, (x + 30, y + h * .74), row['note'], 26, room, s2.ACCENT if row['on'] else s2.GREY, 'Medium', minimum=18)
+            text(d, (x+34, y+h*.33), f"{row['name']}　{row['club']}", 34, width-60, minimum=18)
+            text(d, (x+34, y+h*.74), row['note'], 26, width-60, color, 'Medium', minimum=18)
 
 
-LAYOUTS = dict(week_hook=hook, week_goal=goal, week_games=games, week_bars=bars,
-               week_ranks=ranks, week_fixtures=fixtures, week_people=people)
+LAYOUTS = dict(week_lead=lead, week_hook=hook, week_teaser=teaser, week_goal=goal, week_quiz=quiz, week_bars=bars,
+               week_games=games, week_ranks=ranks, week_fixtures=fixtures, week_people=people)
+
+
+@lru_cache(maxsize=4)
+def _stage(key):
+    v = json.loads(key)
+    st = Stage()
+    LAYOUTS[v['layout']](st, v)
+    return st.seal()
+
+
+def stage(v):
+    return _stage(json.dumps(v, ensure_ascii=False, sort_keys=True))
+
+
+def cues(v):
+    """部品の動きに合わせた小さな効果音 [(秒, 種類, 案, 追加の音量dB)]。"""
+    if v['layout'] == 'week_goal' and v['events']:
+        return [(at, 'pop', 'a', -4 if e['on'] else -12) for e, at in zip(v['events'], goal_times(v)[0])]
+    if v['layout'] == 'week_bars':
+        return [(.25, 'rise', 'a', -8), (1.35, 'stop', 'a', -4)]
+    return [(.15, 'impact', 'a', -9)] if v['layout'] == 'week_lead' else []
+
+
+def sounds(v, panel_since, chapter_start):
+    """この画面で鳴らす音。同じ札が続く間は、もう鳴った音を返さない。"""
+    out = []
+    if panel_since == 0:
+        out.append((0.0, 'pop', 'b', -10) if v.get('before') else (0.0, 'transition', 'a' if chapter_start else 'b', -6 if chapter_start else -10))
+    held = WIPE_HOLD if chapter_start and panel_since == 0 else 0
+    out += [(round(at+held-panel_since, 3), kind, variant, db) for at, kind, variant, db in cues(v) if at+held >= panel_since]
+    return sorted(out)
+
+
+# ---------------------------------------------------------------- 地と章の切り替え
+@lru_cache(maxsize=1)
+def _mesh():
+    """濃紺の中に、青と紫と青緑の光がにじむ地。少し大きく作り、ゆっくり動かす。"""
+    import numpy as np
+    w, h = W+160, H+90
+    y, x = np.mgrid[0:h:4, 0:w:4].astype(np.float32)
+    rgb = np.zeros(x.shape+(3,), np.float32)+np.array((8, 13, 32), np.float32)
+    for cx, cy, r, color in ((.10, .05, .62, (30, 62, 150)), (.92, .30, .52, (74, 44, 140)), (.70, 1.05, .55, (10, 92, 104)),
+                             (.25, .95, .45, (22, 34, 92))):
+        fall = np.exp(-(((x/w-cx)*w/h)**2+(y/h-cy)**2)/(2*(r*.55)**2))[..., None]
+        rgb += np.array(color, np.float32)*fall*.62
+    im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+    noise = np.random.default_rng(7).integers(-3, 4, (h, w, 1))
+    im = Image.fromarray(np.clip(np.asarray(im, dtype=np.int16)+noise, 0, 255).astype(np.uint8))
+    # ピッチの線（センターサークルとハーフライン）を、人物の後ろに薄く。
+    lines = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lines)
+    cx, cy = 1760, 620
+    for r in (330, 14):
+        d.ellipse((cx-r, cy-r, cx+r, cy+r), outline=(255, 255, 255, 34), width=5)
+    d.line((cx, 0, cx, h), fill=(255, 255, 255, 34), width=5)
+    im = im.convert('RGBA')
+    im.alpha_composite(lines)
+    return im.convert('RGB')
+
+
+def background(clock):
+    im = _mesh()
+    dx, dy = 80+70*math.sin(clock*math.tau/46), 45+40*math.cos(clock*math.tau/38)
+    return im.crop((round(dx), round(dy), round(dx)+W, round(dy)+H))
+
+
+def chapter_wipe(im, t, number, name):
+    """章の頭：斜めの帯が左から入り、章の名前を見せて右へ抜ける。"""
+    if t >= WIPE:
+        return im
+    slant = 300
+
+    def band(d, start, end, color):
+        a, b = start*(W+slant*2)-slant, end*(W+slant*2)-slant
+        if b > a:
+            d.polygon(((a, H), (a+slant, 0), (b+slant, 0), (b, H)), fill=color)
+    enter, leave = s2.ease_out(t/.32), s2.ease_out((t-.72)/(WIPE-.72)) if t > .72 else 0
+    late, gone = s2.ease_out((t-.06)/.32), s2.ease_out((t-.66)/(WIPE-.72)) if t > .66 else 0
+    d = ImageDraw.Draw(im, 'RGBA')
+    band(d, leave, enter, s2.ACCENT)
+    band(d, min(gone, 1), late, (12, 20, 48))
+    u = s2.clamp((t-.14)/.3)
+    if u > 0 and gone < .5:
+        lay = Image.new('RGBA', (W, 300), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.text((200, 160), str(number), font=s2.num(230), fill=s2.ACCENT, anchor='lm')
+        x = 200+ld.textlength(str(number), font=s2.num(230))+60
+        text(ld, (x, 164), name, 150, W-x-200, weight='Black')
+        shift = round((1-s2.ease_sharp(u))*300)
+        lay = faded(lay.crop((0, 0, W, 300-shift)) if shift else lay, 1-s2.clamp(gone*2))
+        im.paste(lay, (0, 390+shift), lay)
+    return im
+
+
+def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, clock):
+    import generate_longform as gl
+    import longform_render_v3 as v3
+    v, who = panel['v2'], gl._speaker(seg)
+    index = v3.chapter_index(seg, chapters)
+    opening = index and abs(chapter_t-panel_t) < .001
+    held = WIPE_HOLD if opening else 0
+    im = background(clock)
+    is_card = seg.get('kind') in ('intro', 'outro')
+    v2.portraits(im, who['name'], is_card, seg.get('text', ''), t, clock)
+    stage(v).paste(im, panel_t-held)
+    d = ImageDraw.Draw(im, 'RGBA')
+    v2.header(d, topic, chapters, index, progress)
+    if index and chapter_t < WIPE:
+        name = chapters[index]['title'] if isinstance(chapters[index], dict) else chapters[index]
+        im = chapter_wipe(im, chapter_t, index+1, name)
+        d = ImageDraw.Draw(im, 'RGBA')
+    if not is_card:
+        v2.caption(d, seg, who['name'], radius=20)
+    d.text((v2.CAP[0], 1062), v3.CREDIT, font=s2.jp(18, 'Medium'), fill=SOFT, anchor='lm')
+    im.info['longform_v2'] = dict(layout=v['layout'], entering=panel_t-held < stage(v).end)
+    return im

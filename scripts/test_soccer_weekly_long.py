@@ -94,7 +94,9 @@ class WeeklyTests(unittest.TestCase):
         self.assertEqual(sorted(w.scorers(self.data)), sorted(p['name'] for p in chosen))
         self.assertTrue(w.headline(self.data).endswith('がゴール'))
         self.assertEqual(w.cover(self.data)['head'][0], '日本人3人が')
-        self.assertTrue(w.dialogue(self.data)['segments'][2]['text'].endswith('がゴールを決めたのだ！'))
+        doc = w.dialogue(self.data)
+        opening = [s['text'] for s in doc['segments'] if s['panel'] == 'opening']
+        self.assertTrue(any(t.endswith('がゴールを決めたのだ！') and all(p['name'] in t for p in chosen) for t in opening))
 
     def test_late_entry_does_not_say_minutes(self):
         self.assertEqual(w.appearance(dict(status='substitute', minutes=3, minutes_approx=True, goals=1)), '終盤に途中出場、1得点')
@@ -168,17 +170,54 @@ class WeeklyTests(unittest.TestCase):
 
     def test_every_new_screen_draws_and_long_text_stops(self):
         import longform_v2 as v2
+        import longform_v2_week
         import render_soccer_weekly as render
         docs = [w.dialogue(self.rich()[0]), w.dialogue(self.data)]
         for doc in docs:
             render.preflight(doc)
-            self.assertTrue(all(p['v2']['layout'] in v2.LAYOUTS for p in doc['panels'].values()))
+            self.assertTrue(all(p['v2']['layout'] in longform_v2_week.LAYOUTS for p in doc['panels'].values()))
         self.assertEqual({p['v2']['layout'] for p in docs[0]['panels'].values()},
-                         {'week_hook', 'week_goal', 'week_games', 'week_bars', 'week_ranks', 'week_fixtures', 'week_people'})
+                         {'week_lead', 'week_teaser', 'week_quiz', 'week_hook', 'week_goal', 'week_games', 'week_bars', 'week_ranks', 'week_fixtures', 'week_people'})
         bad = copy.deepcopy(docs[1]['panels']['opening'])
         bad['v2']['rows'][0][0] *= 12
         with self.assertRaises(ValueError):
             v2.content(bad)
+
+    def test_opening_starts_from_the_biggest_goal(self):
+        doc = w.dialogue(self.data)
+        game, hero, event, _ = w.highlight(self.data)
+        first = [s for s in doc['segments'] if s['kind'] == 'talk'][:2]
+        self.assertEqual([s['panel'] for s in first], ['lead', 'lead'])
+        self.assertIn(hero['name']+'が'+event['label'], first[0]['text'])
+        self.assertGreaterEqual(w.margin(game, hero), 0)
+        # 得点の記録がそろわない週は、場面を作らずに人数から始める。
+        for g in self.data['games']:
+            g['goals_complete'] = False
+        self.assertIsNone(w.highlight(self.data))
+        self.assertNotIn('lead', w.dialogue(self.data)['panels'])
+
+    def test_quiz_guess_is_wrong_and_does_not_show_the_answer(self):
+        doc = w.dialogue(self.data)
+        shots = w.shot_rows(self.data)
+        best = {r['name'] for r in shots if r['value'] == shots[0]['value']}
+        guess = next(s['text'] for s in doc['segments'] if s['panel'] == 'quiz' and s['speaker'] == 3)
+        self.assertFalse(any(name in guess for name in best))
+        self.assertTrue(any(r['name'] in guess for r in shots[:5]))
+        self.assertFalse(any(ch.isdigit() for ch in str(doc['panels']['quiz']['v2'])))
+
+    def test_busy_week_speaks_two_matches_per_page_and_shows_the_rest(self):
+        with patch.object(w, 'FEW', 0):
+            doc = w.dialogue(self.data)
+        pages = {}
+        for key, panel in doc['panels'].items():
+            if panel['v2']['layout'] == 'week_games':
+                pages.setdefault(tuple(g['id'] for g in panel['v2']['games']), []).append(panel['v2'])
+        self.assertTrue(all(len(p) <= w.SPOKEN for p in pages.values()))
+        shown = {i for page in pages for i in page} | {k[5:] for k, p in doc['panels'].items() if p['v2']['layout'] == 'week_goal'}
+        played = {str(g['id']) for g in self.data['games'] if any(p['status'] != 'none' for p in g['players'])}
+        self.assertEqual(shown, played)
+        for page in pages.values():
+            self.assertEqual([p['before'] for p in page], ['']+[p['focus'] for p in page[:-1]])
 
     def test_goal_story_follows_the_score(self):
         goals = [('home', '16', '日本太郎'), ('away', '48', None), ('home', '90+4', '日本次郎')]

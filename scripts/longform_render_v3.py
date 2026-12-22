@@ -906,7 +906,7 @@ def standing(who, dim=False):
     """立ち絵。余白を落として等比で縮める。"""
     import characters
     h = PORTRAIT_PLACE[who][0]
-    art = characters.figure(WHO_KEY[who], "base", h * 2)
+    art = characters.figure(WHO_KEY[who], "base", h * 2, side="right")   # 右に立つので左を向く
     art = art.crop(art.getbbox())
     art = art.resize((max(1, round(art.width * h / art.height)), h), Image.LANCZOS)
     return art
@@ -1099,7 +1099,7 @@ def _gold_runs(line):
 # ---------------------------------------------------------------------------
 def render_line(t, seg, portrait_dir="", topic="", panel=None, state=None, score=None, *,
                 chapters=None, progress=None, panel_t=None, chapter_t=None, dur=None,
-                team_id=None, record_layout=False):
+                team_id=None, record_layout=False, clock=None):
     """台詞1つぶんの画面（1920×1080、RGB）。
 
     t: その台詞（paginate で分けたときはそのページ）が出てからの秒。
@@ -1111,13 +1111,14 @@ def render_line(t, seg, portrait_dir="", topic="", panel=None, state=None, score
     panel_t: いまの札が出てからの秒（札が前の台詞から続いているときは t より大きい）。既定は t。
     chapter_t: いまの章が始まってからの秒。既定は t。
     dur: この画面の尺（秒）。字幕を尺のうちに出し切るのに使う。
+    clock: 動画の頭からの秒。口の動きとまばたきに使う。既定は t。
     team_id: 球団（分かっていれば）。無ければ札・試合の球団名から探す。
     """
     import longform_v2
     if longform_v2.enabled(panel):
         # 新しい見た目（COLLESPO_STYLE=v2）で、札に数字の形の中身がある回だけ。
         return longform_v2.render_line(t, seg, topic, panel, chapters=chapters, progress=progress,
-                                       panel_t=panel_t, dur=dur)
+                                       panel_t=panel_t, dur=dur, chapter_t=chapter_t, clock=clock)
     seg = seg or {}
     pt = t if panel_t is None else panel_t
     ct = t if chapter_t is None else chapter_t
@@ -1191,6 +1192,11 @@ def cues(seg, panel=None, topic="", *, panel_since=0.0, chapter_start=False, cha
     chapter_start: この画面で章が変わったか（章の札が明るくなるときに切り替えの音）。
     """
     out = []
+    import longform_v2
+    if longform_v2.enabled(panel) and panel["v2"]["layout"].startswith("week_"):
+        import longform_v2_week
+        first = chapter_start and chapter_index(seg or {}, chapters) is not None
+        return longform_v2_week.sounds(panel["v2"], panel_since, first)
     if panel_since == 0 or (chapter_start and chapter_index(seg or {}, chapters) is not None):
         out.append((0.0, "transition", "b", -10))
     kind, panel_ = panel_kind(panel, topic)

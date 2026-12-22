@@ -28,7 +28,8 @@ FOCUS = (30, 41, 66)
 NAVY = (15, 23, 42)
 SPEAKER_LINE = {'ずんだもん': (120, 200, 120), '四国めたん': (230, 130, 180)}
 # 立ち絵：(全身の高さ, 横の中心, 上端)。胸から下は画面の外。めたんを手前に（Argon：x1450〜1900）。
-PORTRAITS = {'ずんだもん': (620, 1580, 600), '四国めたん': (760, 1790, 530)}
+WHO = {'ずんだもん': 'zundamon', '四国めたん': 'metan'}
+PORTRAITS = {'ずんだもん': (640, 1572, 610), '四国めたん': (720, 1776, 560)}
 PORTRAIT_ORDER = ('ずんだもん', '四国めたん')
 NUM_RE = re.compile(r'[0-9][0-9.,:/%]*')
 
@@ -329,9 +330,9 @@ def content(panel):
     """情報の札の層（透明、1920x1080）。"""
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     v = panel['v2']
-    if v['layout'] not in LAYOUTS:
+    if v['layout'].startswith('week_'):
         import longform_v2_week
-        LAYOUTS.update(longform_v2_week.LAYOUTS)
+        return longform_v2_week.stage(v).at(99)
     LAYOUTS[v['layout']](ImageDraw.Draw(lay), v)
     return lay
 
@@ -386,14 +387,18 @@ def caption_lines(d, text, width):
     raise ValueError('長編の字幕が帯に入りません。文節でページを分けてください')
 
 
-def caption(d, seg, who_name):
+def caption(d, seg, who_name, radius=0):
     """暗い真っ直ぐな帯。話者は左の細い線の色だけ（名前の札は出さない）。数字は黄。"""
     import longform_render_v3 as v3
     x0, _, x1, y1 = CAP
     size, lh, lines = caption_lines(d, v3.subtitle_text(seg), x1 - x0 - 80)
     y0 = y1 - len(lines) * lh - 28
-    d.rectangle((x0, y0, x1, y1), fill=BAR_BG + (236,))
-    d.rectangle((x0, y0, x0 + 5, y1), fill=SPEAKER_LINE.get(who_name, s2.ACCENT))
+    d.rounded_rectangle((x0, y0, x1, y1), radius, fill=BAR_BG + (236,))
+    line = SPEAKER_LINE.get(who_name, s2.ACCENT)
+    if radius:
+        d.rounded_rectangle((x0 + 16, y0 + 16, x0 + 23, y1 - 16), 3, fill=line)
+    else:
+        d.rectangle((x0, y0, x0 + 5, y1), fill=line)
     y = y0 + 14 + (lh - size) // 2
     for line in lines:
         rich(d, x0 + 40, y, line, size)
@@ -401,42 +406,47 @@ def caption(d, seg, who_name):
     return y0
 
 
-@lru_cache(maxsize=8)
-def figure(who, dim):
-    """話していない方は Argon の指示どおり 65% ほどの明るさに。"""
-    import longform_render_v3 as v3
-    art = v3.standing(who, False)
-    h = PORTRAITS[who][0]
-    art = art.resize((max(1, round(art.width * h / art.height)), h), Image.LANCZOS)
-    if dim:
+@lru_cache(maxsize=96)
+def figure(who, face, dim):
+    """右下に立つので、2人とも画面の中央（左）を向かせる（12/22 本人「向きがおかしい」）。"""
+    import characters
+    art = characters.bust(WHO[who], face, PORTRAITS[who][0], side='right', full=True)
+    if dim:                                          # 聞き手は少しだけ暗く。灰色にはしない。
         alpha = art.getchannel('A')
-        gray = art.convert('L').convert('RGB')
-        rgb = Image.blend(gray, art.convert('RGB'), 0.75).point(lambda v: round(v * 0.58))
-        rgb = Image.blend(rgb, Image.new('RGB', rgb.size, NAVY), 0.25)
-        art = rgb.convert('RGBA')
+        art = art.convert('RGB').point(lambda v: round(v * .9)).convert('RGBA')
         art.putalpha(alpha)
     return art
 
 
-def portraits(im, talking, both):
+def portraits(im, talking, both, line='', t=0.0, clock=0.0):
+    """口は読み上げの音、まばたき・表情はショートと同じ部品。体の位置は変えない。"""
+    import characters
+    speaker = WHO.get(talking, 'metan')
     for who in PORTRAIT_ORDER:
-        on = both or who == talking
-        art = figure(who, not on)
+        key, on = WHO[who], both or who == talking
+        face = characters.expression(key, key if both else speaker, line, t, clock, volume=True, short=True)
+        art = figure(who, face, not on)
         _, cx, top = PORTRAITS[who]
-        im.paste(art, (cx - art.width // 2, top), art)
+        im.paste(art, (cx - art.width // 2, top - characters.speaking_offset(t, on and not both)), art)
 
 
-def render_line(t, seg, topic, panel, *, chapters=None, progress=None, panel_t=None, dur=None):
+def render_line(t, seg, topic, panel, *, chapters=None, progress=None, panel_t=None, dur=None,
+                chapter_t=None, clock=None):
     import generate_longform as gl
     import longform_render_v3 as v3
     seg = seg or {}
     pt = t if panel_t is None else panel_t
+    clock = t if clock is None else clock
+    if panel['v2']['layout'].startswith('week_'):
+        import longform_v2_week
+        return longform_v2_week.render(t, seg, topic, panel, chapters=chapters, progress=progress, panel_t=pt,
+                                       chapter_t=t if chapter_t is None else chapter_t, clock=clock)
     im = s2.background(t, W, H).convert('RGB')
     d = ImageDraw.Draw(im, 'RGBA')
     header(d, topic, chapters, v3.chapter_index(seg, chapters), progress)
     is_card = seg.get('kind') in ('intro', 'outro')
     who = gl._speaker(seg)
-    portraits(im, who['name'], is_card)
+    portraits(im, who['name'], is_card, seg.get('text', ''), t, clock)
     layer = content(panel)
     if pt < s2.TR and panel['v2'].get('enter', True):
         u = s2.ease_sharp(pt / s2.TR)
