@@ -251,7 +251,8 @@ def cues(scene, asking):
     """部品の動きに合わせた小さな効果音 [(区間の頭からの秒, 種類, 案, 追加の音量dB)]。"""
     if asking:
         return [(.2, 'rise', 'a', -9), (1.5, 'stop', 'a', -5)] if scene['kind'] in ('table', 'rate') else []
-    return CUES.get(scene['kind'], [])
+    found = CUES.get(scene['kind'], [])
+    return found(scene) if callable(found) else found
 
 
 CUES = dict(gap=[(.1, 'rise', 'a', -10), (1.95, 'stop', 'a', -4)],
@@ -285,6 +286,8 @@ def ground(im, scene, clock=0.0, shot=0):
         light = match_ground.plate(clock, *kits, (W, H), shot)
         if light is None:                                    # 映像の素材が無い時は、描いた中継の地
             light = broadcast_ground.plate(clock, tones[scene['hero']], tones[rival(scene)], (W, H))
+        else:
+            match_ground.LAST.update(one=kits[0], two=kits[1], shot=shot, sport='soccer', tone=tones[scene['hero']])
         light = light.convert('RGBA')
     else:
         light = _light(tones[scene['hero']], tones[rival(scene)])

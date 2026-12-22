@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 VIDEO = 'collespo_short.mp4'
 
 
-def commands(narration, out, sanity, hold):
+def commands(narration, out, sanity, hold, kind='daily_soccer', video=VIDEO):
     return [
-        ['sanity.py', '--strict', '--narration', str(narration), '--out', str(sanity), '--hold-record', str(hold), '--kind', 'daily_soccer'],
+        ['sanity.py', '--strict', '--narration', str(narration), '--out', str(sanity), '--hold-record', str(hold), '--kind', kind],
         ['synthesize_narration.py', '--narration', str(narration), '--out-dir', str(out/'audio')],
-        ['soccer_national_topics_render.py', '--out', str(out), '--video-name', VIDEO]]
+        ['soccer_national_topics_render.py', '--out', str(out), '--video-name', video]]
 
 
 def aside(path):

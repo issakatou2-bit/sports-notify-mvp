@@ -112,22 +112,32 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:50021/version
+      # 昨夜の日本人選手をまとめる掛け合い（12/23）。作れた朝は、下の今までの作り方を飛ばす。
+      # 止めたい時は変数 SOCCER_RESULTS_STORY を off にする。
+      - name: Make the last-night story
+        id: story
+        if: steps.gate.outputs.count != '0' && vars.SOCCER_RESULTS_STORY != 'off'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: python scripts/soccer_results_short.py --github-output "$GITHUB_OUTPUT"
       - name: Create narration
-        if: steps.gate.outputs.count != '0'
+        if: steps.story.outputs.made != 'true' && (steps.gate.outputs.count != '0')
         run: python scripts/soccer_results_render.py --data data/soccer_results.json --narration-out build/soccer_results/narration.json
       - name: Synthesize narration
-        if: steps.gate.outputs.count != '0'
+        if: steps.story.outputs.made != 'true' && (steps.gate.outputs.count != '0')
         run: python scripts/synthesize_narration.py --narration build/soccer_results/narration.json --out-dir build/soccer_results/audio
       - name: Fit the story to measured audio
-        if: steps.gate.outputs.count != '0'
+        if: steps.story.outputs.made != 'true' && (steps.gate.outputs.count != '0')
         run: python scripts/soccer_result_story.py --narration build/soccer_results/narration.json --audio-dir build/soccer_results/audio
       - name: Fill short narration from unused facts
         id: length
-        if: steps.gate.outputs.count != '0'
+        if: steps.story.outputs.made != 'true' && (steps.gate.outputs.count != '0')
         run: python scripts/soccer_minimum.py --mode results --data data/soccer_results.json --narration build/soccer_results/narration.json --audio-dir build/soccer_results/audio
 
       - name: Render and measure 60 seconds
-        if: steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0')
+        if: steps.story.outputs.made != 'true' && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0'))
         run: python scripts/soccer_results_render.py --data data/soccer_results.json --audio-dir build/soccer_results/audio --out build/soccer_results
       - name: Capture visual contact sheets (non-blocking)
         if: steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0')
@@ -147,7 +157,7 @@ jobs:
           if-no-files-found: ignore
       - name: Sanity gate (soccer_results)
         id: sanity
-        if: steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0')
+        if: steps.story.outputs.made != 'true' && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0'))
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}

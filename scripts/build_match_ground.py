@@ -1,6 +1,7 @@
 """動画モデルで作った架空の試合（服は赤紫と水色の単色）から、色を塗り替えられる地の素材を作る。手元で1回だけ動かす。
 
   py -3 -X utf8 scripts/build_match_ground.py 元.mp4 tall_throw [--blur 5] [--start 0] [--end 5]
+野球は名前を mlb/tall_pitch のように書く。
 出力は assets/match_ground/<名前>.mp4（［服を抜いた景色｜主役の服の明るさ｜相手の服の明るさ］を横に並べた1本、音なし）。
 """
 import argparse
@@ -91,7 +92,7 @@ def main():
     p.add_argument('--end', type=float, default=0)
     p.add_argument('--erase', default='', help='消す場所 左,上,右,下（素材の2倍の大きさ＝1280x720 での位置）')
     a = p.parse_args()
-    w, h = ground.SIZES[a.name.split('_')[0]]
+    w, h = ground.SIZES[ground.shape_of(a.name)]
     frames = read(a.source, w, h, a.start, a.end)
     if a.erase:
         box = [int(v) for v in a.erase.split(',')]
@@ -102,8 +103,8 @@ def main():
         found = np.concatenate(found) if found else np.array([])
         level.append(float(np.median(found)) if len(found) > 200 else 200.0)
         print('服', i, '画素', len(found), '明るさの中央', round(level[-1]))
-    ground.HOME.mkdir(parents=True, exist_ok=True)
     out = ground.HOME/f'{a.name}.mp4'
+    out.parent.mkdir(parents=True, exist_ok=True)
     pipe = subprocess.Popen([ground._ffmpeg(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w*3}x{h}',
                              '-r', str(ground.FPS), '-i', '-', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow',
                              '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE)

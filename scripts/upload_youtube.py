@@ -1522,6 +1522,8 @@ def build_metadata(games_path: str, date_label: str, kind: str = "daily",
                             'defaultAudioLanguage': 'ja'}}
     if kind == 'daily' and sport == 'soccer' and _json_or_empty(narration_path).get('program') == 'soccer_preview_story':
         return __import__('soccer_preview_story').metadata(_json_or_empty(narration_path))
+    if kind == 'soccer_results' and _json_or_empty(narration_path).get('program') == 'soccer_results_story':
+        return __import__('soccer_results_story').metadata(_json_or_empty(narration_path))
     try:
         data = json.loads(pathlib.Path(games_path).read_text(encoding="utf-8"))
         games = [g for g in data.get("games", []) if g.get("is_notable")][:3]

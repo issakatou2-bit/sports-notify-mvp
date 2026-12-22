@@ -272,20 +272,22 @@ def match_ground(t,clubs):
     """この回のクラブの服の、ぼかした試合の地の指定（12/22 本人「コレスポ全体をこのデザインに」）。使わない時は None。"""
     import match_ground as ground
     clubs=clubs or ground.STORY
-    if not STYLE_V2 or not clubs or not ground.short_on():return None
+    sport=next((c.get('sport') for c in clubs.values()),None) or 'soccer'
+    if not STYLE_V2 or not clubs or not ground.short_on(sport):return None
     import review_render_v3 as r3
     pair=ground.fixture(clubs)
     kits=ground.kits_of({name:_coloured(name,club.get('team_en') or name,club.get('primary'),club.get('secondary'),club.get('league')) for name,club in pair.values()})
     clock=r3._PROGRAM_CLOCK[0] if r3._PROGRAM_CLOCK[0] is not None else t
-    return (*kits,round(float(clock),3),sum(map(ord,''.join(sorted(pair)))))
+    return (*kits,round(float(clock),3),sum(map(ord,''.join(sorted(pair)))),sport)
 
 
 @lru_cache(maxsize=3)
-def _plate(one,two,clock,shot):
+def _plate(one,two,clock,shot,sport='soccer'):
     import match_ground as ground
-    im=ground.plate(clock,one,two,(1080,1920),shot,.10)
+    im=ground.plate(clock,one,two,(1080,1920),shot,.10,sport)
     ground.sink_source(im)
     ground.desk(im,one)
+    ground.LAST.update(one=one,two=two,shot=shot,sport=sport,tone=one)
     return im
 
 
@@ -601,6 +603,10 @@ def standings(t,spec,clubs):
 
 
 def outro(t,spec,exclude,credit,tagline):
+    import match_ground as ground
+    if ground.LAST:
+        import review_render_v3 as r3
+        return r3.outro(t,None,exclude,credit,tagline)
     im = canvas(t, {}, '欧州サッカー')
     im.info['v3_outro'] = True
     text(im, L+20, 440, 'コレスポ', 100, CHALK, width=R-L-40, weight=900)

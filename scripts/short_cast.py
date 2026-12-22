@@ -150,3 +150,23 @@ def finish_mlb(im, t, footer):
         caption(im, speaker, elapsed)
     r3.progress(ImageDraw.Draw(im))
     return im
+
+
+def closing(draw, looks=None):
+    """締めの画面を描き、二人の胸上と出典を本編と同じ所に置く。draw は r3.outro を呼ぶだけの関数。"""
+    import characters
+    import cast_looks
+    import review_render_v3 as r3
+    footer = {}
+    token = DEFERRED.set(footer)
+    try:
+        im = draw()
+    finally:
+        DEFERRED.reset(token)
+    speaker, elapsed, line, clock = footer['presenter']
+    characters.desk_busts(im, speaker, line, elapsed, clock, r3._CAPTION['duration'],
+                          caption=dict(r3._CAPTION, looks=looks or cast_looks.OUTRO))
+    text, color = footer['source']
+    text = text.removeprefix('音声: ').replace('　出典: ', ' / ')
+    source(im, text+'　立ち絵: 坂本アヒル', color)
+    return im
