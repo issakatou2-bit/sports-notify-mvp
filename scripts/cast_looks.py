@@ -72,6 +72,8 @@ def feeling(speaker, text):
         return 'call'
     if speaker == M and text.startswith('残念'):
         return 'wrong'
+    if speaker == M and '紹介する' in text:
+        return 'next'
     if SAD.search(text):
         return 'sad'
     if speaker == Z and 'だと思うのだ' in text:
@@ -82,7 +84,7 @@ def feeling(speaker, text):
         return 'wow'
     if speaker == M and text.startswith(('それがね', 'じつは', '実は')):
         return 'secret'
-    if speaker == M and re.search('紹介する|対戦する|当たるわ|教えてね|コメント', text):
+    if speaker == M and re.search('対戦する|当たるわ|教えてね|コメント', text):
         return 'next'
     return 'joy' if '！' in text else 'plain'
 

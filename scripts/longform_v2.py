@@ -418,13 +418,14 @@ def figure(who, face, dim):
     return art
 
 
-def portraits(im, talking, both, line='', t=0.0, clock=0.0):
+def portraits(im, talking, both, line='', t=0.0, clock=0.0, looks=None):
     """口は読み上げの音、まばたき・表情はショートと同じ部品。体の位置は変えない。"""
     import characters
     speaker = WHO.get(talking, 'metan')
     for who in PORTRAIT_ORDER:
         key, on = WHO[who], both or who == talking
-        face = characters.expression(key, key if both else speaker, line, t, clock, volume=True, short=True)
+        face = characters.expression(key, key if both else speaker, line, t, clock, volume=True, short=True,
+                                     caption=dict(text=line, looks=looks) if looks else None)
         art = figure(who, face, not on)
         _, cx, top = PORTRAITS[who]
         im.paste(art, (cx - art.width // 2, top - characters.speaking_offset(t, on and not both)), art)
