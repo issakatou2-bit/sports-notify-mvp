@@ -11,6 +11,7 @@ PROGRAM = 'soccer_shots_story'
 TOPIC = 'shots-story'
 OUTRO_CTA = '日本人選手の数字を登録で受け取る'
 LEAST = 20          # この本数以上打った選手の中で比べる
+GAMES = 6           # 1試合あたりで比べる時は、この試合数以上に出た選手の中で
 SOURCE = 'ESPN'
 
 
@@ -51,11 +52,58 @@ def material(league, players, shots, name, club, day, japanese):
                 points=shots, inside=sum(s['inside'] for s in shots), inside_goals=sum(s['inside'] and s['goal'] for s in shots))
 
 
+def target_material(league, players, shots, name, club, day, japanese):
+    """枠内シュートの回の材料。枠に飛んだ割合はリーグ全体と、1試合あたりの本数は GAMES 試合以上の選手と比べる。"""
+    rows = [dict(name=p['name'], club=label(p['club']), **{k: int(p[k]) for k in ('games', 'shots', 'on_target', 'goals')}) for p in players]
+    if any(not p['goals'] <= p['on_target'] <= p['shots'] for p in rows):
+        raise shared.Unavailable('得点・枠内・シュートの本数の大小が合いません')
+    mine = next(p for p in rows if japanese.get(p['name']) == name)
+    if (mine['shots'], mine['on_target'], mine['goals']) != (len(shots), sum(s['on'] for s in shots), sum(s['goal'] for s in shots)):
+        raise shared.Unavailable('選手の合計とシュート1本ずつの記録が合いません')
+    many = sorted((p for p in rows if p['games'] >= GAMES), key=lambda p: -p['on_target']/p['games'])
+    each = mine['on_target']/mine['games']
+    top = [dict(name=japanese.get(p['name']), club=p['club'], each=round(p['on_target']/p['games'], 2)) for p in many[:5]]
+    if not all(p['name'] for p in top):
+        raise shared.Unavailable('比べる選手の日本語名が未確認です')
+    rate, average = percent(mine['on_target'], mine['shots']), percent(sum(p['on_target'] for p in rows), sum(p['shots'] for p in rows))
+    return dict(kind='target', league=league, club=club, name=name, day=day, source=SOURCE, least=GAMES, among=len(many),
+                rank=1+sum(p['on_target']/p['games'] > each for p in many), games=mine['games'], each=round(each, 2),
+                shots=mine['shots'], on_target=mine['on_target'], goals=mine['goals'], rate=rate, average=average, times=round(rate/average, 1),
+                top=top, points=shots, inside=sum(s['inside'] for s in shots), heads=sum(s['head'] for s in shots))
+
+
 def panel(question, answer, kind, m, **scene):
     return question, answer, kind, [], dict(scene=dict(kind=kind, teams=dict(home=m['club'], away=''), hero='home', **scene))
 
 
+def target_build(m):
+    top = [p['name'] for p in m['top']]
+    if 2*m['on_target'] != m['shots'] or not 30 <= m['average'] <= 37 or not 2 <= m['rank'] <= 5 or top[m['rank']-1] != m['name'] or m['goals'] < 1:
+        raise shared.Unavailable('この台本は、枠内がちょうど半分・リーグ平均が3本に1本ほど・1試合あたりの枠内が2〜5位の時だけです')
+    who, best = m['name'], m['top'][0]
+    saved = m['on_target']-m['goals']
+    panels = [
+        panel(f'{who}、枠に飛ばすのがうまいのだ！',
+              f"今季のリーグ戦でシュート{m['shots']}本のうち、{m['on_target']}本が枠内。2本に1本よ。",
+              'half', m, name=who, rate=m['rate'], shots=m['shots'], on_target=m['on_target']),
+        panel('みんなは、そんなに飛ばないのだ？',
+              f"リーグ全体の平均は{m['average']}%。3本に1本くらいなの。",
+              'average', m, name=who, rate=m['rate'], average=m['average'], times=m['times']),
+        panel('どんなシュートなのだ？',
+              f"{m['shots']}本中{m['inside']}本が、ペナルティエリアの中。頭で合わせたシュートも{m['heads']}本あるわ。",
+              'pitch', m, points=m['points'], shots=m['shots'], goals=m['goals'], on_target=m['on_target'], inside=m['inside']),
+        panel('リーグの中ではどうなのだ？',
+              f"1試合あたりの枠内シュートは{m['each']:.2f}本で、リーグ{m['rank']}位。1位の{best['name'].split('・')[-1]}は{best['each']:.2f}本よ。",
+              'each', m, name=who, top=m['top'], least=m['least'])]
+    ends = panel('あとは決めるだけなのだ？',
+                 f"枠内の{m['on_target']}本のうち、{saved}本はキーパーに止められたの。得点は{m['goals']}よ。今季は何点取るか、コメントで教えてね。",
+                 'more', m, name=who, goals=m['goals'])
+    return f"{who}のシュートは2本に1本が枠内 1試合あたりの枠内シュートは{m['league']}{m['rank']}位", panels, ends
+
+
 def build(m):
+    if m.get('kind') == 'target':
+        return target_build(m)
     if m['rank'] != 1 or m['inside_goals'] != m['goals'] or 2*m['shots'] >= m['scorer']['shots']:
         raise shared.Unavailable('この台本は、決定率1位・得点は全部エリアの中・本数が得点1位の半分未満の時だけです')
     who = m['name']
@@ -93,7 +141,7 @@ def narration(m, topic=TOPIC, data=None):
         credit=f"音声: VOICEVOX:ずんだもん・四国めたん　出典: {m['source']}",
         duration_budget=dict(limit=shared.LIMIT, grace=0),
         sanity_materials=[dict(source=m['source'], sport='soccer', facts=m,
-                               note='リーグ戦の全試合の記録を選手ごとに足した値。決定率は得点÷シュート。順位は同じ条件の選手だけで数えた。')]))
+                               note='リーグ戦の全試合の記録を選手ごとに足した値。'+('rate は枠内÷シュート、each は枠内÷出場試合。' if m.get('kind') == 'target' else '決定率は得点÷シュート。')+'順位は同じ条件の選手だけで数えた。')]))
     if shared.estimate(doc) > shared.LIMIT:
         raise shared.Unavailable(f'原稿が制限時間を超えます: {shared.estimate(doc):.1f}秒')
     return shared.tone_gate(doc)
@@ -122,7 +170,10 @@ def metadata(doc):
     said = '\n'.join(s['text'] for s in doc['segments'] if s['speaker'] == shared.METAN and s['kind'] != 'outro')
     year, month, date = map(int, m['day'].split('-'))
     note = f"{m['league']}の{year}年{month}月{date}日までの全試合の記録を集計。決定率は、得点をシュート数で割った割合です。順位は{m['least']}本以上打った{m['among']}人の中で比べました。"
+    if m.get('kind') == 'target':
+        note = (f"{m['league']}の{year}年{month}月{date}日までの全試合の記録を集計。枠内シュートは、ゴールの枠の中に飛んだシュートです。"
+                f"1試合あたりの順位は、{m['least']}試合以上に出た{m['among']}人の中で比べました。")
     body = '\n\n'.join([said, note, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん',
                         ' '.join('#'+tag for tag in (m['name'], m['league'], 'サッカー', 'Shorts'))])
-    return dict(snippet=dict(title=doc['title'], description=body, tags=[m['name'], m['club'], m['league'], '決定率', '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
+    return dict(snippet=dict(title=doc['title'], description=body, tags=[m['name'], m['club'], m['league'], '枠内シュート' if m.get('kind') == 'target' else '決定率', '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
                              categoryId='17', defaultLanguage='ja', defaultAudioLanguage='ja'))

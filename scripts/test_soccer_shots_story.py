@@ -15,6 +15,7 @@ import soccer_shots_motion as motion
 import soccer_shots_story as story
 
 TOPIC = 'analysis-suzuki-yuito-shots-2026'
+TARGET = 'analysis-ueda-ayase-on-target-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -28,9 +29,10 @@ def summary(shots, goals, plays):
 
 class Data(unittest.TestCase):
     def test_counts_shots_once_and_skips_own_goals(self):
-        plays = [play('1', 'goal'), play('1', 'goal'), play('2', 'shot-blocked', x=70, text='from outside the box'), play('3', 'own-goal'), play('4', 'foul')]
+        plays = [play('1', 'goal'), play('1', 'goal'), play('2', 'shot-blocked', x=70, text='from outside the box'), play('3', 'own-goal'), play('4', 'foul'),
+                 play('5', 'shot-off-target', text='Foul by A (B).')]
         players, shots = data.totals([summary(2, 1, plays)])
-        self.assertEqual(players, [dict(name='A', shots=2, on_target=1, goals=1, club='B')])
+        self.assertEqual(players, [dict(name='A', games=1, shots=2, on_target=1, goals=1, club='B')])
         self.assertEqual([(s['goal'], s['inside']) for s in shots], [(True, True), (False, False)])
 
     def test_stops_when_the_official_count_differs(self):
@@ -79,6 +81,40 @@ class Story(unittest.TestCase):
             self.assertIn(word, body['description'])
 
 
+class Target(unittest.TestCase):
+    """枠内シュートの回（上田綺世。12/22 に ESPN のリーグ・アン全126試合から集計）。"""
+    def setUp(self):
+        self.doc = shared.analysis_narration(TARGET)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_upload(self):
+        self.assertEqual(shared.check(self.doc), [])
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        for seg in self.doc['segments']:
+            if seg['speaker'] == shared.ZUNDA:
+                self.assertIsNone(re.search(r'\d', seg['text']), seg['text'])
+        body = shared.metadata(self.doc)['snippet']['description']
+        for word in ('枠内シュートは、', '6試合以上', '出典: ESPN'):
+            self.assertIn(word, body)
+        self.doc['segments'][1]['text'] = self.doc['segments'][1]['text'].replace('22', '23')
+        self.assertTrue(story.check(self.doc))
+
+    def test_story_needs_its_facts(self):
+        for change in (dict(on_target=12), dict(rank=6), dict(rank=1), dict(average=45.0), dict(goals=0)):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_material_must_match_each_shot(self):
+        players = [dict(name=n, club='Lille', games=8, shots=2, on_target=on, goals=0) for n, on in zip('ABCDE', (1, 2, 0, 0, 0))]
+        shots = [dict(x=90, y=50, goal=False, inside=True, on=on, head=False) for on in (True, False)]
+        args = ('A選手', 'リール', '2026-12-14', {n: n+'選手' for n in 'ABCDE'})
+        m = story.target_material('リーグ・アン', players, shots, *args)
+        self.assertEqual((m['rank'], m['rate'], m['among'], m['average']), (2, 50.0, 5, 30.0))
+        shots[1]['on'] = True
+        with self.assertRaises(shared.Unavailable):
+            story.target_material('リーグ・アン', players, shots, *args)
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -88,13 +124,14 @@ class Screen(unittest.TestCase):
         self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
 
     def test_every_scene_passes_the_frame_check(self):
-        doc = shared.analysis_narration(TOPIC)
-        clubs = render.clubs_for(doc)
-        self.assertIn('ESPN', render.credit(doc))
-        for i, seg in enumerate(doc['segments'][:-1]):
-            for t in (0, 1.5, 7):
-                im = render.frame(t, seg, doc, clubs, i, len(doc['segments']))
-                self.assertEqual(render.validate_frame(im, clubs, doc), [], (i, t))
+        for topic in (TOPIC, TARGET):
+            doc = shared.analysis_narration(topic)
+            clubs = render.clubs_for(doc)
+            self.assertIn('ESPN', render.credit(doc))
+            for i, seg in enumerate(doc['segments'][:-1]):
+                for t in (0, 1.5, 7):
+                    im = render.frame(t, seg, doc, clubs, i, len(doc['segments']))
+                    self.assertEqual(render.validate_frame(im, clubs, doc), [], (topic, i, t))
 
 
 if __name__ == '__main__':

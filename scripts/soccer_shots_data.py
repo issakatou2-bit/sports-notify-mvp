@@ -1,6 +1,7 @@
 """リーグの今季の全試合から、選手ごとのシュート・得点と、主役のシュート1本ずつの位置を集める。
 
-使い方: python scripts/soccer_shots_data.py --league ger.1 --player "Yuito Suzuki" --key suzuki-yuito-shots-2026
+使い方: python scripts/soccer_shots_data.py --league ger.1 --player "Yuito Suzuki" --club フライブルク --key suzuki-yuito-shots-2026
+--kind target は、枠内シュートの回（決定率ではなく、枠に飛んだ割合と1試合あたりの本数）。
 集めた物は data/soccer_analysis_topics.json に入り、soccer_national_topics.yml の topic=analysis-<key> で作れる。
 """
 import argparse
@@ -48,12 +49,13 @@ def japanese_names(root=ROOT):
 
 
 def shot(play):
-    """シュートなら1本分の記録。オウンゴールは数えない。"""
+    """シュートなら1本分の記録。オウンゴールと、シュートの印が付いたファウルの行（401876375 の43分）は数えない。"""
     kind = (play.get('type') or {}).get('type') or ''
-    if not play.get('participants') or 'own' in kind or not ('shot' in kind or kind.startswith(('goal', 'penalty'))):
+    if not play.get('participants') or 'own' in kind or (play.get('text') or '').startswith('Foul') or not ('shot' in kind or kind.startswith(('goal', 'penalty'))):
         return None
     return dict(id=play['id'], who=play['participants'][0]['athlete']['displayName'], x=play.get('fieldPositionX'), y=play.get('fieldPositionY'),
-                goal=kind.startswith('goal') or 'scored' in kind, inside='outside the box' not in (play.get('text') or ''))
+                goal=kind.startswith('goal') or 'scored' in kind, on=kind.startswith('goal') or kind in ('shot-on-target', 'penalty---scored', 'penalty---saved'),
+                head='header' in (play.get('text') or ''), inside='outside the box' not in (play.get('text') or ''))
 
 
 def totals(summaries):
@@ -71,8 +73,9 @@ def totals(summaries):
                 stats = {s['name']: s.get('value') or 0 for s in row.get('stats', [])}
                 if not stats.get('appearances'):
                     continue
-                one = players.setdefault(row['athlete']['id'], dict(name=row['athlete']['displayName'], shots=0, on_target=0, goals=0))
+                one = players.setdefault(row['athlete']['id'], dict(name=row['athlete']['displayName'], games=0, shots=0, on_target=0, goals=0))
                 one['club'] = team['team']['displayName']      # 今のクラブ（最後に出た試合）
+                one['games'] += 1
                 one['shots'] += int(stats.get('totalShots', 0))
                 one['on_target'] += int(stats.get('shotsOnTarget', 0))
                 one['goals'] += int(stats.get('totalGoals', 0))
@@ -100,14 +103,16 @@ def main(argv=None):
     ap.add_argument('--player', required=True, help='ESPN の英語名')
     ap.add_argument('--club', required=True, help='クラブの日本語名')
     ap.add_argument('--key', required=True)
+    ap.add_argument('--kind', choices=('rate', 'target'), default='rate')
     ap.add_argument('--topics', type=Path, default=ROOT/'data/soccer_analysis_topics.json')
     args = ap.parse_args(argv)
     import soccer_shots_story as story
     today = datetime.now(JST).date()
     last, players, shots = collect(args.league, today)
     names = japanese_names()
-    mine = [{k: s[k] for k in ('x', 'y', 'goal', 'inside')} for s in shots if s['who'] == args.player]
-    m = story.material(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
+    keys = ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
+    mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
+    m = (story.target_material if args.kind == 'target' else story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
     data = json.loads(args.topics.read_text(encoding='utf8'))
     data['events'][args.key] = dict(checked_on=today.isoformat(), league=m['league'], shots=m)
     doc = story.narration(m, f'analysis-{args.key}', data['events'][args.key])

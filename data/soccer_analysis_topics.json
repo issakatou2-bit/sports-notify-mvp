@@ -837,6 +837,236 @@
         "inside": 19,
         "inside_goals": 7
       }
+    },
+    "ueda-ayase-on-target-2026": {
+      "checked_on": "2026-12-22",
+      "league": "リーグ・アン",
+      "shots": {
+        "kind": "target",
+        "league": "リーグ・アン",
+        "club": "リール",
+        "name": "上田綺世",
+        "day": "2026-12-14",
+        "source": "ESPN",
+        "least": 6,
+        "among": 333,
+        "rank": 5,
+        "games": 8,
+        "each": 1.38,
+        "shots": 22,
+        "on_target": 11,
+        "goals": 4,
+        "rate": 50.0,
+        "average": 35.1,
+        "times": 1.4,
+        "top": [
+          {
+            "name": "エステバン・ルポール",
+            "club": "レンヌ",
+            "each": 2.09
+          },
+          {
+            "name": "ラシーヌ・シナヨコ",
+            "club": "パリFC",
+            "each": 1.62
+          },
+          {
+            "name": "エリー・ワヒ",
+            "club": "ニース",
+            "each": 1.46
+          },
+          {
+            "name": "アミン・グイリ",
+            "club": "マルセイユ",
+            "each": 1.43
+          },
+          {
+            "name": "上田綺世",
+            "club": "リール",
+            "each": 1.38
+          }
+        ],
+        "points": [
+          {
+            "x": 92.6,
+            "y": 51.9,
+            "goal": false,
+            "inside": true,
+            "on": true,
+            "head": false
+          },
+          {
+            "x": 96.6,
+            "y": 54.9,
+            "goal": true,
+            "inside": true,
+            "on": true,
+            "head": true
+          },
+          {
+            "x": 91.4,
+            "y": 53.2,
+            "goal": false,
+            "inside": true,
+            "on": false,
+            "head": true
+          },
+          {
+            "x": 88.4,
+            "y": 26.6,
+            "goal": false,
+            "inside": true,
+            "on": false,
+            "head": false
+          },
+          {
+            "x": 86.4,
+            "y": 37.1,
+            "goal": false,
+            "inside": true,
+            "on": true,
+            "head": false
+          },
+          {
+            "x": 95.5,
+            "y": 55.8,
+            "goal": false,
+            "inside": true,
+            "on": true,
+            "head": false
+          },
+          {
+            "x": 92.6,
+            "y": 43.9,
+            "goal": false,
+            "inside": true,
+            "on": true,
+            "head": true
+          },
+          {
+            "x": 93.3,
+            "y": 65.6,
+            "goal": true,
+            "inside": true,
+            "on": true,
+            "head": false
+          },
+          {
+            "x": 90.2,
+            "y": 56.4,
+            "goal": false,
+            "inside": true,
+            "on": true,
+            "head": true
+          },
+          {
+            "x": 71.3,
+            "y": 42.0,
+            "goal": false,
+            "inside": false,
+            "on": false,
+            "head": false
+          },
+          {
+            "x": 85.9,
+            "y": 46.7,
+            "goal": false,
+            "inside": true,
+            "on": true,
+            "head": false
+          },
+          {
+            "x": 92.8,
+            "y": 41.3,
+            "goal": false,
+            "inside": true,
+            "on": false,
+            "head": true
+          },
+          {
+            "x": 80.0,
+            "y": 70.5,
+            "goal": false,
+            "inside": false,
+            "on": false,
+            "head": false
+          },
+          {
+            "x": 91.1,
+            "y": 51.2,
+            "goal": true,
+            "inside": true,
+            "on": true,
+            "head": true
+          },
+          {
+            "x": 87.0,
+            "y": 56.8,
+            "goal": false,
+            "inside": true,
+            "on": false,
+            "head": true
+          },
+          {
+            "x": 88.7,
+            "y": 34.6,
+            "goal": false,
+            "inside": true,
+            "on": false,
+            "head": false
+          },
+          {
+            "x": 72.9,
+            "y": 49.9,
+            "goal": false,
+            "inside": false,
+            "on": false,
+            "head": false
+          },
+          {
+            "x": 93.0,
+            "y": 55.0,
+            "goal": false,
+            "inside": true,
+            "on": false,
+            "head": false
+          },
+          {
+            "x": 86.5,
+            "y": 51.3,
+            "goal": false,
+            "inside": true,
+            "on": false,
+            "head": false
+          },
+          {
+            "x": 88.5,
+            "y": 50.0,
+            "goal": true,
+            "inside": true,
+            "on": true,
+            "head": false
+          },
+          {
+            "x": 87.4,
+            "y": 53.8,
+            "goal": false,
+            "inside": true,
+            "on": true,
+            "head": false
+          },
+          {
+            "x": 91.9,
+            "y": 71.5,
+            "goal": false,
+            "inside": true,
+            "on": false,
+            "head": false
+          }
+        ],
+        "inside": 19,
+        "heads": 7
+      }
     }
   }
 }
