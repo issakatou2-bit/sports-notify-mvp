@@ -898,7 +898,7 @@ def dialogue(data):
                 title=title(data), cover=cover(data), chapters=chapters, panels=panels,
                 sanity_materials=[dict(source='soccer_weekly_material', sport='soccer', date_jst=data['key'],
                                        games=data['games'], players=data['players'], source_url=results.SOURCE)],
-                segments=call('intro', 'opening')+segments+call('outro', 'closing'), soccer_weekly_material=data)
+                segments=call('intro', segments[0]['panel'])+segments+call('outro', 'closing'), soccer_weekly_material=data)
 
 
 def validate_document(doc):

@@ -45,6 +45,22 @@ class WeekScreenTests(unittest.TestCase):
         self.assertEqual([round(at-week.WIPE_HOLD, 3) for at, kind, *_ in first if kind == 'pop'], [round(t, 3) for t in times])
         self.assertEqual(week.sounds(GOAL, 30, False), [])
 
+    def test_first_frame_is_not_empty_and_shared_wipe_is_not_added(self):
+        from unittest.mock import patch
+        import motion
+        import video_common
+        panel = dict(v2=GOAL)
+
+        def frame(t, clock):
+            return week.render(t, dict(kind='talk', speaker=2, text='ええ。'), '日本人選手の1週間', panel, chapters=None,
+                               progress=.1, panel_t=t, chapter_t=t+9, clock=clock)
+        self.assertFalse(same(frame(0, 0), frame(0, 40)))
+        before = Image.new('RGB', (week.W, week.H), 'white').tobytes()
+        with patch.object(motion, 'enabled', return_value=True):
+            mixed = Image.frombytes('RGB', (week.W, week.H), video_common.crossfade(before, frame(.1, 40), 6, 7, (week.W, week.H)))
+        # 前の画面（白）が、四角い範囲だけに残らない。
+        self.assertLess(abs(mixed.getpixel((1130, 160))[0]-mixed.getpixel((1140, 160))[0]), 12)
+
     def test_long_text_stops_in_the_new_cards(self):
         bad = copy.deepcopy(GOAL)
         bad['events'][0]['who'] *= 12

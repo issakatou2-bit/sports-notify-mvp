@@ -452,8 +452,8 @@ class WeeklyTests(unittest.TestCase):
     def test_existing_v3_calls_and_closing(self):
         import review_render_v3
         doc = w.dialogue(self.data)
-        # 番組名の間も、冒頭は今週の人数、締めは次の案内を見せる。
-        for pair, key in ((doc['segments'][:2], 'opening'), (doc['segments'][-2:], 'closing')):
+        # 番組名の間も、冒頭は今週いちばんの場面、締めは次の案内を見せる。
+        for pair, key in ((doc['segments'][:2], 'lead'), (doc['segments'][-2:], 'closing')):
             self.assertEqual([s['speaker'] for s in pair], [3, 2])
             self.assertEqual([s['text'] for s in pair], ['コレスポ', 'コレスポ'])
             self.assertTrue(all(s['panel'] == key for s in pair))

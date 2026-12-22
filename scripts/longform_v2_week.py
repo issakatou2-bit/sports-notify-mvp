@@ -583,7 +583,9 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     im = background(clock)
     is_card = seg.get('kind') in ('intro', 'outro')
     v2.portraits(im, who['name'], is_card, seg.get('text', ''), t, clock)
-    stage(v).paste(im, panel_t-held)
+    # 動画の1コマ目を空の画面にしない。
+    early = .35 if abs(clock-panel_t) < .001 else 0
+    stage(v).paste(im, panel_t-held+early)
     d = ImageDraw.Draw(im, 'RGBA')
     v2.header(d, topic, chapters, index, progress)
     if index and chapter_t < WIPE:
@@ -594,4 +596,5 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
         v2.caption(d, seg, who['name'], radius=20)
     d.text((v2.CAP[0], 1062), v3.CREDIT, font=s2.jp(18, 'Medium'), fill=SOFT, anchor='lm')
     im.info['longform_v2'] = dict(layout=v['layout'], entering=panel_t-held < stage(v).end)
+    im.info['own_motion'] = True
     return im
