@@ -22,7 +22,7 @@ SIZES = dict(tall=(360, 640), wide=(640, 360))
 FPS = 24
 SPEED = .55                          # 中継の再生のようにゆっくり
 JOIN = 1.4                           # 終わりと頭を重ねてつなぐ長さ（画面の秒）
-SHORTS = ('soccer_preview_story', 'soccer_shots_story', 'soccer_results_story')      # この地を使うショートの台本
+SHORTS = ('soccer_preview_story', 'soccer_shots_story', 'soccer_results_story', 'soccer_race_story')      # この地を使うショートの台本
 NOTE = '背景の試合の映像はAIで作った架空のものです。'
 NAVY = dict(tall=np.array((8, 13, 32), np.float32), wide=np.array((12, 22, 62), np.float32))      # 横は今までの長編の青みを残す
 

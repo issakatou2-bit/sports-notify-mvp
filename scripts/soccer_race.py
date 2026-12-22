@@ -179,13 +179,47 @@ def season_over(comp: dict, today: date = None) -> bool:
     return (today or date.today()) > end
 
 
-def due(preview: dict, state: dict = None) -> list:
+# 同じ大会の順位争いを、次に出すまで空ける日数。
+#
+# 延期分の消化で節が続けて閉じ、12/21と12/22に同じ題（ラ・リーガ・久保建英の
+# EL圏内まで勝点4）が2日続けて出た。週に1回の節では必ず空く長さにする。
+MIN_DAYS = 6
+
+
+def day_key(key: str) -> str:
+    """出した日を覚えるときの鍵。節の記録（key）と同じファイルに置く。"""
+    return key + ":day"
+
+
+def too_soon(state: dict, key: str, today: date = None) -> bool:
+    """同じ大会を最近出したか。日付が無い・読めない時は止めない。"""
+    try:
+        last = date.fromisoformat(str(state.get(day_key(key)))[:10])
+    except (ValueError, TypeError):
+        return False
+    now = today or datetime.now(timezone(timedelta(hours=9))).date()
+    return 0 <= (now - last).days < MIN_DAYS
+
+
+def remember(path: str, key: str, round_: int, today: date = None) -> dict:
+    """投稿した節と日を記録する。"""
+    state = load_state(path)
+    state[key] = int(round_)
+    state[day_key(key)] = (today or datetime.now(
+        timezone(timedelta(hours=9))).date()).isoformat()
+    pathlib.Path(path).write_text(
+        json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    return state
+
+
+def due(preview: dict, state: dict = None, today: date = None) -> list:
     """いま出すべき大会。**節が終わった大会だけ。**
 
     条件は3つ。
       ・その節を全クラブが終えている（順延中は待つ）
       ::最低節数を満たしている（国内リーグ5節、CL3節）
       ・前に出した節より進んでいる
+      ・同じ大会を最近（MIN_DAYS 日以内に）出していない
 
     返すのは [{"code": "CL", "round": 1, "name_jp": ...}, ...]。
     日本人選手がいる大会を先に並べる。
@@ -204,7 +238,7 @@ def due(preview: dict, state: dict = None) -> list:
         rows = c.get("table") or []
         if not rows:
             continue
-        if season_over(c):
+        if season_over(c, today):
             continue
         st = round_state(rows)
         # **「全クラブが同じ試合数」は求めない。**
@@ -222,6 +256,8 @@ def due(preview: dict, state: dict = None) -> list:
         if st["round"] < min_round(code):
             continue
         if st["round"] <= int(state.get(state_key(c)) or 0):
+            continue
+        if too_soon(state, state_key(c), today):
             continue
         out.append({"code": code, "round": st["round"],
                     "key": state_key(c),
@@ -651,9 +687,15 @@ def main() -> int:
                     help="この大会だけを使う（PL / CL など）")
     ap.add_argument("--due", action="store_true",
                     help="いま節が終わった大会を1行ずつ出して終わる")
+    ap.add_argument("--remember", nargs=2, metavar=("KEY", "ROUND"),
+                    help="投稿した節と日を記録して終わる")
     ap.add_argument("--state", default="data/soccer_race_state.json",
                     help="大会ごとに最後に出した節の記録")
     args = ap.parse_args()
+
+    if args.remember:
+        print("記録しました:", remember(args.state, *args.remember))
+        return 0
 
     src = pathlib.Path(args.preview)
     preview = json.loads(src.read_text(encoding="utf-8"))

@@ -40,7 +40,7 @@ def information(document, material=None):
         return importlib.import_module('soccer_club_topics').information(document)
     if document.get('program') == 'soccer_goal_story':
         return importlib.import_module('soccer_goal_story').information(document)
-    if document.get('program') in ('soccer_preview_story', 'soccer_shots_story', 'soccer_results_story'):
+    if document.get('program') in ('soccer_preview_story', 'soccer_shots_story', 'soccer_results_story', 'soccer_race_story'):
         return importlib.import_module(document['program']).information(document)
     if document.get('program') == 'soccer_stake':
         return importlib.import_module('soccer_stake').information(document)

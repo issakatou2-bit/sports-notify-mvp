@@ -24,8 +24,8 @@ VIDEO = topics.VIDEO
 CREDIT = '音声: VOICEVOX:ずんだもん・四国めたん　出典: ESPN'
 CTA = '高評価・チャンネル登録で応援を'
 MOTION = dict(soccer_preview_story='soccer_preview_motion', soccer_shots_story='soccer_shots_motion',
-              soccer_results_story='soccer_results_motion')     # 自分で動く画面を持つ回
-CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story', 'soccer_shots_story', 'soccer_results_story')  # 胸上の二人を下の左右に置く回
+              soccer_results_story='soccer_results_motion', soccer_race_story='soccer_race_motion')     # 自分で動く画面を持つ回
+CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story', 'soccer_shots_story', 'soccer_results_story', 'soccer_race_story')  # 胸上の二人を下の左右に置く回
 
 
 def credit(doc, panel=None):

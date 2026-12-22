@@ -1,0 +1,222 @@
+"""順位争いの掛け合い（12/23）。2026/12/22 の実際の順位表と試合結果で確かめる。"""
+import copy
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import date, datetime, timezone
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+os.environ.update(COLLESPO_SOLO_HOST='metan', COLLESPO_HOST_SPLIT='off', COLLESPO_DUO='off', COLLESPO_STYLE='v2',
+                  COLLESPO_SOCCER_LOOK='v6', COLLESPO_SOCCER_FOCUS='on', COLLESPO_SHORT_LOOK='v4')
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT/'scripts')]
+import short_content
+import soccer_national_topics as shared
+import soccer_national_topics_render as render
+import soccer_preview
+import soccer_race as race
+import soccer_race_motion as motion
+import soccer_race_short as short
+import soccer_race_story as story
+
+SAVED = json.loads((ROOT/'scripts/fixtures/soccer-race/tables_20261222.json').read_text(encoding='utf8'))
+WORKFLOW = (ROOT/'.github/workflows/soccer_race.yml').read_text(encoding='utf8')
+CODES = ('PD', 'PL', 'BL1', 'FL1')
+DAY = date(2026, 12, 23)
+
+
+def setUpModule():
+    # 移籍で名簿が変わっても、この日の名簿で確かめる。
+    patch = mock.patch.object(race, '_jp_by_league', lambda: SAVED['players'])
+    patch.start()
+    unittest.addModuleCleanup(patch.stop)
+
+
+def source(code, games=True):
+    """日付を固定した材料。games=True は「次の試合」を足す（組み合わせは試験用に作った物）。"""
+    preview = copy.deepcopy(SAVED['preview'])
+    comp = next(c for c in preview['competitions'] if c['code'] == code)
+    if games:
+        teams = [r['team'] for r in comp['table']]
+        comp['next'] = [dict(utc='2027-01-03T17:30:00Z', home=teams[i], away=teams[-1-i]) for i in range(len(teams)//2)]
+    data = race.build(preview, None, only=code)
+    data.update(date_jst='2026-12-23', updated_at='2026-12-23T10:30:00+00:00')
+    return preview, data
+
+
+def material(code, **more):
+    return story.material(*source(code, **more))
+
+
+class Story(unittest.TestCase):
+    def test_titles_keep_the_form_that_was_watched(self):
+        self.assertEqual({c: story.narration(material(c))['title'] for c in CODES}, dict(
+            PD='ラ・リーガ 順位争い｜久保建英のレアル・ソシエダはEL圏内まで勝点4 #Shorts',
+            PL='プレミアリーグ 順位争い｜田中碧のリーズはCL圏内まで勝点2 #Shorts',
+            BL1='ブンデスリーガ 順位争い｜堂安律のフランクフルトはEL圏内まで勝点1 #Shorts',
+            FL1='リーグ・アン 順位争い｜南野拓実のモナコはEL圏内だが、すぐ下と勝点で並んでいる #Shorts'))
+
+    def test_month_end_positions(self):
+        self.assertEqual({c: [(p['month'], p['rank']) for p in material(c)['path']] for c in CODES}, dict(
+            PD=[(9, 8), (10, 5), (11, 6), (None, 8)], PL=[(9, 5), (11, 7), (None, 5)],
+            BL1=[(10, 15), (11, 7), (None, 8)], FL1=[(9, 1), (10, 4), (11, 8), (None, 5)]))
+
+    def test_path_is_dropped_when_results_do_not_make_the_table(self):
+        preview, data = source('PD')
+        comp = next(c for c in preview['competitions'] if c['code'] == 'PD')
+        comp['preview_angle_context']['finished']['payload']['matches'].pop()
+        made = story.material(preview, data)
+        self.assertIsNone(made['path'])
+        self.assertNotIn('path', [s['meta'].get('head') for s in story.narration(made)['segments']])
+
+    def test_talk_rules(self):
+        for code in CODES:
+            for games in (True, False):
+                doc = story.narration(material(code, games=games))
+                self.assertEqual(story.check(doc), [])
+                self.assertLessEqual(shared.estimate(doc), shared.LIMIT)
+                for seg in doc['segments']:
+                    if seg['speaker'] == shared.ZUNDA:
+                        self.assertIsNone(re.search(r'\d', seg['text']), seg['text'])
+                self.assertGreaterEqual(len(short_content.information(doc)), 3)
+                self.assertEqual(any('次は' in s['text'] for s in doc['segments']), games)
+
+    def test_words_follow_the_gap(self):
+        m = material('PL')
+        said = lambda **more: story.opening(dict(m, **more))[1]
+        self.assertIn('すぐに追いつける差', said(diff=3))
+        self.assertIn('1試合勝っても、まだ届かない差', said(diff=4))
+        self.assertIn('勝点で並んでいて', said(diff=0))
+        self.assertIn('位との差は2しかない', said(side='inside', diff=2))
+        self.assertIn('位と勝点で並んでいるの', said(side='inside', diff=0))
+
+    def test_match_before_the_upload_is_not_called_next(self):
+        comp = dict(table=[dict(team='A', position=1, points=9), dict(team='Leeds United FC', position=2, points=8)],
+                    next=[dict(utc='2026-12-23T11:00:00Z', home='A', away='Leeds United FC')])
+        now = datetime(2026, 12, 23, 19, 30, tzinfo=story.results.JST)
+        self.assertIsNone(story.upcoming(comp, 'A', now))
+        comp['next'][0]['utc'] = '2026-12-23T12:30:00Z'
+        self.assertEqual(story.upcoming(comp, 'A', now)['day'], 23)
+
+    def test_absent_players_are_not_told_as_the_hero(self):
+        m = material('PL')
+        self.assertEqual(m['name'], '田中碧')
+        told = next(s['text'] for s in story.narration(m)['segments'] if s['text'].startswith('鈴木彩艶'))
+        for o in m['others']:
+            if o['out']:
+                self.assertNotIn(o['club'], told)
+
+    def test_changed_number_is_caught(self):
+        doc = story.narration(material('PD'))
+        doc['segments'][1]['text'] = doc['segments'][1]['text'].replace('8位', '7位')
+        self.assertTrue(story.check(doc))
+
+    def test_upload_words(self):
+        import upload_youtube
+        preview, data = source('BL1')
+        doc = story.narration(story.material(preview, data))
+        with tempfile.TemporaryDirectory() as folder:
+            path, src = Path(folder)/'narration.json', Path(folder)/'race.json'
+            path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf8')
+            src.write_text(json.dumps(data, ensure_ascii=False), encoding='utf8')
+            body = upload_youtube.build_metadata(str(src), '', 'soccer_race', sport='soccer', narration_path=str(path))['snippet']
+        self.assertEqual(body['title'], doc['title'])
+        self.assertIn('8位 フランクフルト（堂安律）勝点20', body['description'])
+        self.assertIn('VOICEVOX:ずんだもん・四国めたん', body['description'])
+
+
+class Again(unittest.TestCase):
+    def test_same_league_waits_six_days(self):
+        preview = SAVED['preview']
+        codes = lambda state, today=DAY: [d['code'] for d in race.due(preview, state, today)]
+        self.assertIn('PD', codes({'PD:2026': 16}))
+        self.assertNotIn('PD', codes({'PD:2026': 16, 'PD:2026:day': '2026-12-22'}))
+        self.assertIn('PD', codes({'PD:2026': 16, 'PD:2026:day': '2026-12-17'}))
+        self.assertIn('PD', codes({'PD:2026': 16, 'PD:2026:day': 'x'}))
+
+    def test_round_and_day_are_remembered(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'state.json'
+            path.write_text('{"PL:2026": 11}', encoding='utf8')
+            race.remember(str(path), 'PD:2026', '17', DAY)
+            self.assertEqual(json.loads(path.read_text(encoding='utf8')),
+                             {'PL:2026': 11, 'PD:2026': 17, 'PD:2026:day': '2026-12-23'})
+        self.assertIn('soccer_race.py --remember', WORKFLOW)
+
+
+class Screen(unittest.TestCase):
+    def test_every_scene_passes_the_frame_check(self):
+        for code in CODES:
+            doc = story.narration(material(code))
+            clubs = render.clubs_for(doc)
+            for i, seg in enumerate(doc['segments']):
+                for t in (0, .3, 4):
+                    im = render.frame(t, seg, doc, clubs, i, len(doc['segments']))
+                    self.assertEqual(render.validate_frame(im, clubs, doc), [], (code, i, t))
+
+    def test_far_line_hides_the_middle(self):
+        m = material('PD')
+        names = [r['club'] for r in m['rows']]
+        rows = [dict(club=n, position=p, points=30-p) for n, p in zip(names, (4, 9, 10, 11, 12))]
+        for hero, edge, line in ((4, 0, 4), (0, 4, 11)):
+            motion.base.stages(dict(kind='ladder', teams=dict(home=rows[hero]['club'], away=rows[edge]['club']), hero='home', name='久保建英',
+                                    club=rows[hero]['club'], label='CL圏内', line=line, side='outside', diff=5, rows=rows, skipped=4,
+                                    day='12月23日時点', border=rows[edge]['club'], position=rows[hero]['position']))
+
+    def test_sounds_follow_the_clock(self):
+        doc = story.narration(material('PD'))
+        self.assertTrue(motion.track_cues(doc['segments'], [5.0]*len(doc['segments'])))
+
+
+class Making(unittest.TestCase):
+    def args(self, folder, code='PD', **change):
+        folder = Path(folder)
+        preview, data = source(code)
+        for name, value in (('preview', preview), ('race', dict(data, **change))):
+            (folder/f'{name}.json').write_text(json.dumps(value, ensure_ascii=False), encoding='utf8')
+        return SimpleNamespace(preview=folder/'preview.json', race=folder/'race.json', narration=folder/'build/race_narration.json',
+                               out=folder/'race', sanity=folder/'sanity.json', hold=folder/'hold.json')
+
+    def test_success(self):
+        with tempfile.TemporaryDirectory() as folder:
+            args, ran = self.args(folder), []
+
+            def run(command, env):
+                self.assertEqual(env['COLLESPO_SHORT_LOOK'], 'v4')
+                ran.append(command[1:])
+                if command[1].endswith('render.py'):
+                    (args.out/short.VIDEO).write_bytes(b'x')
+            self.assertTrue(short.make(args, run))
+            self.assertEqual(ran[0][-1], 'soccer_race')
+            self.assertEqual(json.loads(args.narration.read_text(encoding='utf8'))['program'], story.PROGRAM)
+
+    def test_failure_leaves_nothing_for_the_old_video(self):
+        with tempfile.TemporaryDirectory() as folder:
+            args = self.args(folder)
+
+            def run(command, env):
+                args.sanity.write_text('{}', encoding='utf8')
+                raise subprocess.CalledProcessError(1, command)
+            self.assertFalse(short.make(args, run))
+            self.assertFalse(args.out.exists() or args.sanity.exists() or args.narration.exists())
+
+    def test_no_hero_keeps_the_old_video(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertFalse(short.make(self.args(folder, picked=[]), lambda *a: self.fail('作り始めました')))
+
+    def test_workflow_uses_one_way_or_the_other(self):
+        self.assertIn('id: story', WORKFLOW)
+        for name in ('Write the script', 'Synthesize narration', 'Fill short narration from unused facts', 'Sanity check', 'Build the video'):
+            block = WORKFLOW.split(f'- name: {name}\n')[1].split('run:')[0]
+            self.assertIn("steps.story.outputs.made != 'true'", block, name)
+        self.assertEqual(WORKFLOW.count("(steps.story.outputs.made == 'true' || steps.sanity.outcome == 'success')"), 2)
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[__file__])
