@@ -8,6 +8,7 @@
 from functools import lru_cache
 import json
 import math
+import os
 import re
 
 from PIL import Image, ImageChops, ImageDraw
@@ -134,6 +135,21 @@ def club_color(name):
             if 34 < light < 214:
                 return color
     return NEUTRAL
+
+
+@lru_cache(maxsize=64)
+def kit_colors(one, two=None):
+    """試合の地に出る2クラブのシャツの色（白や黒もそのまま）。似た色なら相手を2色目か白・紺に替える。"""
+    from PIL import ImageColor
+
+    def pair(name):
+        club = flag_club(name) if name else None
+        return [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club and club.get(k)]
+    hero = (pair(one) or [NEUTRAL])[0]
+    for color in pair(two)+[(240, 242, 246), (28, 38, 78)]:
+        if sum(abs(a-b) for a, b in zip(hero, color)) >= 150:
+            return hero, color
+    return hero, NEUTRAL
 
 
 @lru_cache(maxsize=256)
@@ -628,6 +644,15 @@ def background(clock):
     return im.crop((round(dx), round(dy), round(dx)+W, round(dy)+H))
 
 
+def match(panel, clock):
+    """章に出てくるクラブの服の、うっすらした試合の地。素材が無い時と切った時は今までの地。"""
+    if os.environ.get('COLLESPO_LONG_GROUND', 'match') != 'match' or not panel.get('ground'):
+        return background(clock)
+    import match_ground
+    im = match_ground.plate(clock, *kit_colors(*panel['ground']['clubs']), (W, H), panel['ground']['shot'])
+    return im if im is not None else background(clock)
+
+
 SLANT = 300
 
 
@@ -689,7 +714,7 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     index = v3.chapter_index(seg, chapters)
     opening = index and abs(chapter_t-panel_t) < .001
     held = WIPE_HOLD if opening else 0
-    im = background(clock)
+    im = match(panel, clock)
     is_card = seg.get('kind') in ('intro', 'outro')
     v2.portraits(im, who['name'], is_card, seg.get('text', ''), t, clock, (seg.get('meta') or {}).get('looks'))
     # 動画の1コマ目を空の画面にしない。

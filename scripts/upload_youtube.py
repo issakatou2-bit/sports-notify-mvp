@@ -2585,6 +2585,10 @@ def main():
     body["snippet"]["description"] = __import__('channel_follow').with_subscribe(body["snippet"]["description"])
     # BGM が Gemini（Lyria）製なら表記を足す（11/20、Morning_Tea を全部の既定に）。
     body["snippet"]["description"] = __import__('sound_mix').with_bgm_credit(body["snippet"]["description"])
+    import match_ground
+    synthetic = match_ground.used(_json_or_empty(args.narration))
+    if synthetic:
+        body["snippet"]["description"] = body["snippet"]["description"].rstrip()[:4900] + '\n' + match_ground.NOTE
     # publishAt は privacyStatus が private のときだけ有効。
     # public のまま渡すと予約は無視され、その場で公開される。
     source_topics = None
@@ -2612,9 +2616,9 @@ def main():
         # 「AIの使用」の申告。ここで問われているのは、実在の人物が実際には
         # していない発言・行動をしているように見せたり、実際の映像を改変したり
         # といった「誤解を招く合成コンテンツ」かどうか。
-        # この動画はテキストと図形をプログラムで描いた情報グラフィックであり、
-        # そうした改変は一切していないため false とする。
-        "containsSyntheticMedia": False,
+        # 多くの回はテキストと図形をプログラムで描いた情報グラフィックなので false。
+        # 背景に架空の試合の写実的な映像（match_ground）を使う回だけ true（12/22）。
+        "containsSyntheticMedia": synthetic,
     }
     if args.kind in ('soccer_cup_long', 'mlb_market_long', 'long_highlight') and not publish_at:
         raise ValueError('未来の予約時刻を確認できません')
