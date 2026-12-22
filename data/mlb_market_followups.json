@@ -1853,6 +1853,147 @@
           ]
         }
       ]
+    },
+    "wallner-hanshin": {
+      "checked_on": "2026-12-23",
+      "title": "阪神がウォルナー獲得を発表 メジャー通算55本塁打 三振率は33%",
+      "readings": {
+        "ウォルナー": "ウォルナー",
+        "佐藤輝明": "サトウテルアキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlbtraderumors.com/2026/12/matt-wallner-twins-signs-npb-japan-hanshin-tigers.html"
+      ],
+      "hook": {
+        "score": "ウォルナー",
+        "result": "阪神と契約",
+        "subject": "メジャー通算の本塁打",
+        "big": "55",
+        "unit": "本",
+        "note": "ツインズで307試合"
+      },
+      "opening": "ツインズのウォルナーが、阪神に来るのだ！",
+      "ending": [
+        "振り回す打者が、日本でどう打つか楽しみなのだ！",
+        "ええ。長打は本物、課題は三振よ。2027年、佐藤輝明が抜けた左の大砲の枠を埋められるかね。"
+      ],
+      "items": [
+        {
+          "ask": "ツインズのウォルナーが、阪神に来るのだ！",
+          "text": "阪神が12月22日に、2027年の契約を発表したわ。メジャー通算55本塁打の左打者よ。",
+          "head": "阪神と契約（12月22日発表）",
+          "rows": [
+            [
+              "前の球団",
+              "ツインズ"
+            ],
+            [
+              "背番号",
+              "24"
+            ],
+            [
+              "年俸（報道）",
+              "150万ドル"
+            ]
+          ],
+          "big": {
+            "label": "メジャー通算本塁打",
+            "value": "55",
+            "unit": "本"
+          },
+          "source_names": "デイリースポーツ・スポーツ報知・MLBTR・MLB公式",
+          "sources": [
+            "https://www.daily.co.jp/tigers/2026/12/23/0021163368.shtml",
+            "https://news.yahoo.co.jp/articles/8ef85ba4bd57c12c660f4b2dfc17e6894eab5c8e",
+            "https://www.mlbtraderumors.com/2026/12/matt-wallner-twins-signs-npb-japan-hanshin-tigers.html",
+            "https://statsapi.mlb.com/api/v1/people/670242/stats?stats=yearByYear,career&group=hitting&sportId=1"
+          ]
+        },
+        {
+          "ask": "それほど打つのに日本へ来るのは、意外なのだ…",
+          "text": "課題は三振よ。メジャー通算1107打席で367三振、三振率は33.2%。2026年は打率1割6分7厘で、5月にマイナーへ落とされたの。",
+          "head": "メジャーでの三振",
+          "rows": [
+            [
+              "通算",
+              "1107打席で367三振"
+            ],
+            [
+              "2026年",
+              "135打席で53三振"
+            ],
+            [
+              "2026年の打率",
+              "1割6分7厘"
+            ]
+          ],
+          "big": {
+            "label": "メジャー通算の三振率",
+            "value": "33.2",
+            "unit": "%"
+          },
+          "source_names": "MLB公式・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/670242/stats?stats=yearByYear,career&group=hitting&sportId=1",
+            "https://www.mlbtraderumors.com/2026/12/matt-wallner-twins-signs-npb-japan-hanshin-tigers.html"
+          ]
+        },
+        {
+          "ask": "長打の力は、まだあるはずなのだ！",
+          "text": "2026年は3Aで413打席、25本塁打。それでもメジャーには戻されなかったわ。",
+          "head": "2026年の3A（セントポール）",
+          "rows": [
+            [
+              "打席",
+              "413"
+            ],
+            [
+              "本塁打",
+              "25"
+            ],
+            [
+              "打率",
+              "2割5分4厘"
+            ]
+          ],
+          "big": {
+            "label": "2026年の3Aの本塁打",
+            "value": "25",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/670242/stats?stats=yearByYear&group=hitting&sportId=11",
+            "https://www.mlbtraderumors.com/2026/12/matt-wallner-twins-signs-npb-japan-hanshin-tigers.html"
+          ]
+        },
+        {
+          "ask": "佐藤輝明と比べると、三振はどうなのだ？",
+          "text": "佐藤輝明の2026年は26.7%。ウォルナーのメジャー通算33.2%は、それより高いの。",
+          "head": "三振率の比べ",
+          "rows": [
+            [
+              "佐藤輝明（2026年 NPB）",
+              "26.7%"
+            ],
+            [
+              "ウォルナー（メジャー通算）",
+              "33.2%"
+            ]
+          ],
+          "big": {
+            "label": "佐藤輝明の2026年の三振率",
+            "value": "26.7",
+            "unit": "%"
+          },
+          "source_names": "NPB公式・MLB公式",
+          "sources": [
+            "https://npb.jp/bis/2026/stats/bat_c.html",
+            "https://statsapi.mlb.com/api/v1/people/670242/stats?stats=yearByYear,career&group=hitting&sportId=1"
+          ]
+        }
+      ]
     }
   }
 }
