@@ -249,11 +249,14 @@ def stages(scene):
 def cues(scene, asking):
     """部品の動きに合わせた小さな効果音 [(区間の頭からの秒, 種類, 案, 追加の音量dB)]。"""
     if asking:
-        return [(.2, 'rise', 'a', -9), (1.5, 'stop', 'a', -5)] if scene['kind'] == 'table' else []
-    return dict(gap=[(.1, 'rise', 'a', -10), (1.95, 'stop', 'a', -4)],
+        return [(.2, 'rise', 'a', -9), (1.5, 'stop', 'a', -5)] if scene['kind'] in ('table', 'rate') else []
+    return CUES.get(scene['kind'], [])
+
+
+CUES = dict(gap=[(.1, 'rise', 'a', -10), (1.95, 'stop', 'a', -4)],
                 form=[(.15+i*1.1+k*.17, 'pop', 'a', -12) for i in range(2) for k in range(5)],
                 h2h=[(.45, 'pop', 'a', -8), (.75, 'pop', 'a', -5)],
-                player=[(.75, 'pop', 'a', -7)], kickoff=[(.45, 'impact', 'a', -10)]).get(scene['kind'], [])
+                player=[(.75, 'pop', 'a', -7)], kickoff=[(.45, 'impact', 'a', -10)])
 
 
 # ---------------------------------------------------------------- 地と切り替え
