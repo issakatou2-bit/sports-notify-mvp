@@ -545,11 +545,27 @@ def background(clock):
     return im.crop((round(dx), round(dy), round(dx)+W, round(dy)+H))
 
 
+SLANT = 300
+
+
+def still_visible(t):
+    """章の帯がまだ通っていない右側（前の画面を残す所）。帯が渡り切ったら None。上の帯と字幕は新しい画面のまま。"""
+    if t >= .32:
+        return None
+    edge = s2.ease_out(t/.32)*(W+SLANT*2)-SLANT
+    mask = Image.new('L', (W, H), 0)
+    d = ImageDraw.Draw(mask)
+    d.polygon(((edge, H), (edge+SLANT, 0), (W+SLANT*2, 0), (W+SLANT*2, H)), fill=255)
+    d.rectangle((0, 0, W, 74), fill=0)
+    d.rectangle((0, v2.CAP[1], v2.CAP[2], H), fill=0)
+    return mask
+
+
 def chapter_wipe(im, t, number, name):
     """章の頭：斜めの帯が左から入り、章の名前を見せて右へ抜ける。"""
     if t >= WIPE:
         return im
-    slant = 300
+    slant = SLANT
 
     def band(d, start, end, color):
         a, b = start*(W+slant*2)-slant, end*(W+slant*2)-slant
@@ -597,4 +613,6 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     d.text((v2.CAP[0], 1062), v3.CREDIT, font=s2.jp(18, 'Medium'), fill=SOFT, anchor='lm')
     im.info['longform_v2'] = dict(layout=v['layout'], entering=panel_t-held < stage(v).end)
     im.info['own_motion'] = True
+    if index and chapter_t < WIPE:
+        im.info['still_visible'] = still_visible(chapter_t)
     return im
