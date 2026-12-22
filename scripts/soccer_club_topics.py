@@ -18,6 +18,9 @@ from video_visibility import exclusion_reason
 ROOT = Path(__file__).resolve().parents[1]
 POOL = ROOT / 'data/soccer_club_topic_candidates.json'
 LEDGER = ROOT / 'data/soccer_club_topics_published.json'
+FLASH = ROOT / 'data/soccer_flash_receipts.json'
+# 得点者の話はゴール速報がすでに伝えている（12/22 後藤のゴールで3本出て、登録は増えなかった）。
+AFTER_FLASH = ('keeper', 'early-goals', 'opponent-star', 'team-numbers')
 PUBLICATIONS = ROOT / 'data/published_videos.json'
 PROGRAM = 'soccer_club_topic'
 LEAGUES = frozenset((*results.LEAGUES, 'CL', 'EL', 'UECL'))
@@ -27,8 +30,16 @@ DAY_LIMIT = 4
 MATCH_LIMIT = 2
 
 
+def with_flashed(pool, receipts):
+    """ゴール速報を出した試合の番号を材料に添える（同じゴールを2本目で繰り返さないため）。"""
+    done = sorted(k for k, row in receipts.items() if row.get('kind') == 'soccer_goal_short')
+    return dict(pool, flashed=done) if pool else pool
+
+
 def read_pool(path=POOL):
-    return national.read(path) if Path(path).exists() else {}
+    if not Path(path).exists():
+        return {}
+    return with_flashed(national.read(path), national.read(FLASH) if FLASH.exists() else {})
 
 
 def goal_events(summary, game):
@@ -56,6 +67,13 @@ def goal_events(summary, game):
     return sorted(goals, key=lambda g: tuple(map(int, g['minute'].split('+'))))
 
 
+def display_name(team):
+    if not re.search(r'[a-z]{3,}', team['name_jp'], re.I):
+        return team['name_jp']
+    import club_display_names
+    return club_display_names.display(team['name_en'])
+
+
 def other_side(side):
     return 'away' if side == 'home' else 'home'
 
@@ -79,6 +97,8 @@ def collect(data, summaries, previous=None):
     for game in data['games']:
         if game['league'] not in LEAGUES:
             continue
+        # 欧州の大会の相手は取得時の名前が英字のまま残る。辞書にある名前へ直す（12/22 伊藤洋輝・久保の回が作れなかった）。
+        game = dict(game, **{s: dict(game[s], name_jp=display_name(game[s])) for s in ('home', 'away')})
         players = [p for p in game['players'] if p['status'] in ('starter', 'substitute')]
         if not players or any(re.search(r'[a-z]{3,}', game[s]['name_jp'], re.I) for s in ('home', 'away')):
             continue
@@ -487,6 +507,8 @@ def candidates(pool, ledger, now, replaces=''):
         for topic in TOPICS:
             key = game['id'] + ':' + topic
             if key in active or key in made:
+                continue
+            if game['id'] in pool.get('flashed', ()) and topic not in AFTER_FLASH:
                 continue
             if replaces and ledger.get(key, {}).get('video_id') != replaces:
                 continue

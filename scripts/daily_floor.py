@@ -143,8 +143,10 @@ def main(argv=None):
                 return json.loads(result.stdout)
             return (club.read_pool if optional else club.national.read)(path)
 
-        return (read('data/published_videos.json'), read('data/soccer_club_topic_candidates.json', optional=True),
-                read('data/soccer_club_topics_published.json'))
+        pool = read('data/soccer_club_topic_candidates.json', optional=True)
+        if refresh:
+            pool = club.with_flashed(pool, read('data/soccer_flash_receipts.json'))
+        return read('data/published_videos.json'), pool, read('data/soccer_club_topics_published.json')
 
     actions = None
     if enabled and publishing:
