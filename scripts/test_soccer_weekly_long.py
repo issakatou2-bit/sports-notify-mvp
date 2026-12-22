@@ -94,7 +94,7 @@ class WeeklyTests(unittest.TestCase):
         self.assertEqual(sorted(w.scorers(self.data)), sorted(p['name'] for p in chosen))
         self.assertTrue(w.headline(self.data).endswith('がゴール'))
         self.assertEqual(w.cover(self.data)['head'][0], '日本人3人が')
-        self.assertTrue(w.dialogue(self.data)['segments'][2]['text'].endswith('がゴールを決めたのだ。'))
+        self.assertTrue(w.dialogue(self.data)['segments'][2]['text'].endswith('がゴールを決めたのだ！'))
 
     def test_late_entry_does_not_say_minutes(self):
         self.assertEqual(w.appearance(dict(status='substitute', minutes=3, minutes_approx=True, goals=1)), '終盤に途中出場、1得点')
@@ -126,11 +126,82 @@ class WeeklyTests(unittest.TestCase):
         self.assertEqual(data['players'][0]['next']['date'], '2026-11-08')
         doc = w.dialogue(data)
         w.validate_document(doc)
-        # 順位と次戦はその試合の中で1文。最後の羅列にしない。「A 対 B」でホーム・アウェーを示唆しない。
-        notes = [s['text'] for s in doc['segments'] if 'いまプレミアリーグ7位' in s['text']]
-        self.assertEqual(len(notes), 1)
-        self.assertIn('リバプールと対戦するわ', notes[0])
-        self.assertFalse(any('の予定です' in s['text'] for s in doc['segments']))
+        # 次戦は1枚にまとめる。「A 対 B」でホーム・アウェーを示唆しない。順位は比べるクラブが少ない日は出さない。
+        notes = [s['text'] for s in doc['segments'] if s['panel'] == 'next' and s['speaker'] == 2]
+        self.assertEqual(notes, ['11月8日に、コベントリーとリバプールが当たるわ。坂元達裕と遠藤航のクラブ同士なの。'])
+        context['upcoming'][0]['away'] = 'Chelsea'
+        chelsea = w.dialogue(w.aggregate(self.nights, '2026-11-02', context))
+        self.assertIn('今週活躍した坂元達裕は、11月8日にチェルシーと対戦するわ。', [s['text'] for s in chelsea['segments']])
+        self.assertEqual(doc['panels']['next']['v2']['rows'][0]['match'], 'コベントリー と リバプール')
+        self.assertNotIn('ranks', doc['panels'])
+
+    def rich(self):
+        """順位と次の試合を、出場した全クラブに付けた週。"""
+        clubs = {}
+        for g in self.data['games']:
+            if g['league'] in w.results.LEAGUES:
+                for p in g['players']:
+                    clubs.setdefault(p['club'], g['league'])
+        tables = {w.identity(club): dict(rank=2+i*2, competition=code, as_of='2026-11-02T00:00:00Z')
+                  for i, (club, code) in enumerate(sorted(clubs.items()))}
+        names = sorted(clubs)
+        upcoming = [dict(home=a, away=b, start_utc='2026-11-07T15:00:00Z', source='football-data.org')
+                    for a, b in zip(names[::2], names[1::2])]
+        return w.aggregate(self.nights, '2026-11-02', dict(tables=tables, upcoming=upcoming)), tables
+
+    def test_ranks_and_next_match_between_japanese_clubs(self):
+        data, tables = self.rich()
+        doc = w.dialogue(data)
+        w.validate_document(doc)
+        columns = dict(doc['panels']['ranks']['v2']['columns'])
+        ranks = sorted(t['rank'] for t in tables.values())
+        self.assertEqual([r['rank'] for r in columns['上位']], ranks[:4])
+        self.assertEqual([r['rank'] for r in columns['下位']], ranks[::-1][:4])
+        for r in w.club_ranks(data):
+            low = r['rank'] >= (18 if r['code'] in ('PL', 'PD', 'SA') else 17)
+            shown = [c for c in columns['下位'] if c['club'] == r['club']]
+            self.assertTrue(not shown or shown[0]['on'] == low)
+        self.assertTrue(any('いま終わると降格する順位' in s['text'] for s in doc['segments']))
+        rows = doc['panels']['next']['v2']['rows']
+        self.assertTrue(rows and all(r['tag'] == '日本人対決' for r in rows))
+        self.assertTrue(any('のクラブ同士なの' in s['text'] for s in doc['segments']))
+
+    def test_every_new_screen_draws_and_long_text_stops(self):
+        import longform_v2 as v2
+        import render_soccer_weekly as render
+        docs = [w.dialogue(self.rich()[0]), w.dialogue(self.data)]
+        for doc in docs:
+            render.preflight(doc)
+            self.assertTrue(all(p['v2']['layout'] in v2.LAYOUTS for p in doc['panels'].values()))
+        self.assertEqual({p['v2']['layout'] for p in docs[0]['panels'].values()},
+                         {'week_hook', 'week_goal', 'week_games', 'week_bars', 'week_ranks', 'week_fixtures', 'week_people'})
+        bad = copy.deepcopy(docs[1]['panels']['opening'])
+        bad['v2']['rows'][0][0] *= 12
+        with self.assertRaises(ValueError):
+            v2.content(bad)
+
+    def test_goal_story_follows_the_score(self):
+        goals = [('home', '16', '日本太郎'), ('away', '48', None), ('home', '90+4', '日本次郎')]
+        def game(score, complete=True):
+            return dict(id='1', league='BL1', league_jp='ブンデスリーガ', finished_utc='2026-11-01T18:00:00Z', goals_complete=complete,
+                        home=dict(name_jp='フライブルク'), away=dict(name_jp='シュツットガルト'), score=score,
+                        goals=[dict(side=s, minute=m, scorer=n or 'X', japanese_goal=bool(n), japanese_assists=[], own_goal=False) for s, m, n in goals])
+        people = [dict(name=n, club='フライブルク', side='home', goals=1, assists=0, status=st, minutes=mi)
+                  for n, st, mi in (('日本太郎', 'starter', 90), ('日本次郎', 'substitute', 6))]
+        cheer, lines = w.goal_story(game(dict(home=2, away=1)), people)
+        self.assertEqual(cheer, '日本太郎と日本次郎が、同じ試合で決めたのだ！')
+        self.assertIn('16分に日本太郎が先制点、後半追加時間4分に日本次郎が決勝点。フライブルクが2対1で勝ったわ。', lines[1])
+        self.assertIn('日本次郎は、終盤に途中から出たばかり', lines[2])
+        # 得点の記録がそろわない試合は、意味（決勝点など）を言わない。
+        cheer, lines = w.goal_story(game(dict(home=2, away=1), False), people)
+        self.assertNotIn('決勝点', cheer+''.join(lines))
+        self.assertIn('日本太郎が1得点、日本次郎が1得点', lines[1])
+
+    def test_shots_are_compared_only_when_everyone_has_them(self):
+        self.assertIn('shots', w.dialogue(self.data)['panels'])
+        person = next(p for p in self.data['players'] if any(m['status'] != 'none' for m in p['matches']))
+        next(m for m in person['matches'] if m['status'] != 'none')['shots'] = None
+        self.assertEqual(w.shot_rows(self.data), [])
 
     def test_cup_table_does_not_replace_domestic_rank(self):
         import soccer_result_context
@@ -241,12 +312,19 @@ class WeeklyTests(unittest.TestCase):
                              ('401884752', ['堂安律', '小杉啓太']),
                              ('401878763', ['守田英正', '前田大然'])):
             rows = [s for s in doc['segments'] if s.get('event_id') == ident]
-            self.assertEqual(len(rows), 2+len(names))
-            self.assertEqual(sum('対' in s['text'] and s['speaker'] == 3 for s in rows[:2]), 1)
+            self.assertEqual(sum('対' in s['text'] for s in rows), 1)
+            game = next(g for g in self.data['games'] if g['id'] == ident)
+            for p in game['players']:
+                self.assertEqual(sum(p['name'] in s['text'] and s['speaker'] == 2 for s in rows), int(p['status'] != 'none'))
             for name in names:
                 self.assertIn(name, str(doc['panels']['game_'+ident]))
-        headings = [s['panel'] for s in doc['segments'] if str(s.get('panel')).startswith('league_')]
-        self.assertEqual(headings, ['league_results', 'league_PL', 'league_PD', 'league_BL1', 'league_SA', 'league_FL1', 'league_cups'])
+        self.assertEqual([c['id'] for c in doc['chapters']], ['opening', 'results', 'shots', 'leagues'])
+        # 1試合だけのリーグは1枚にまとめ、行にリーグ名を出す。
+        mixed = [p['v2'] for p in doc['panels'].values() if p['v2'].get('title') == 'ラ・リーガ・セリエA・リーグ・アン']
+        self.assertEqual(len(mixed), 3)
+        self.assertTrue(all('　' in g['note'] for g in mixed[0]['games']))
+        said = [s['text'] for s in doc['segments'] if s['speaker'] == 3]
+        self.assertFalse(any(ch.isdigit() for s in said for ch in s))
         intros = [s['text'] for s in doc['segments'] if s.get('event_id') and s['speaker'] == 3]
         self.assertFalse(any('試合を確認するのだ' in t for t in intros))
         self.assertEqual(doc, w.dialogue(self.data))
@@ -325,9 +403,9 @@ class WeeklyTests(unittest.TestCase):
             w.save(path, dict(video_sha256=sha256(video), source_lines=sources, lines=rows))
             chapters = w.rendered_chapters(doc, path)
             self.assertEqual(chapters[0], '0:00 冒頭')
-            index = next(i for i, s in enumerate(doc['segments'], 1) if s.get('chapter') == 'PD')
+            index = next(i for i, s in enumerate(doc['segments'], 1) if s.get('chapter') == 'leagues')
             seconds = int(index*11.25)
-            self.assertIn(f'{seconds//60}:{seconds%60:02d} ラ・リーガ', chapters)
+            self.assertIn(f'{seconds//60}:{seconds%60:02d} リーグ別', chapters)
             video.write_bytes(b'different video')
             with self.assertRaises(ValueError):
                 w.rendered_chapters(doc, path)
@@ -335,10 +413,11 @@ class WeeklyTests(unittest.TestCase):
     def test_existing_v3_calls_and_closing(self):
         import review_render_v3
         doc = w.dialogue(self.data)
-        for pair in (doc['segments'][:2], doc['segments'][-2:]):
+        # 番組名の間も、冒頭は今週の人数、締めは次の案内を見せる。
+        for pair, key in ((doc['segments'][:2], 'opening'), (doc['segments'][-2:], 'closing')):
             self.assertEqual([s['speaker'] for s in pair], [3, 2])
             self.assertEqual([s['text'] for s in pair], ['コレスポ', 'コレスポ'])
-            self.assertTrue(all(s['panel'] is None for s in pair))
+            self.assertTrue(all(s['panel'] == key for s in pair))
         self.assertEqual(doc['segments'][-3]['text'], review_render_v3.INSEASON_OUTRO_TEXT)
 
     def test_names_and_return_phrase_are_not_broken_on_cards(self):

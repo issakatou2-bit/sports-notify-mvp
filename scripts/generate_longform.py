@@ -889,7 +889,7 @@ def main() -> int:
             print(f"[info] {label}の音を重ねられませんでした。出しません")
             continue
         dur = max(float(s.get("duration") or 0) for s in pair)
-        card = {"kind": kind, "text": "", "speaker": 3, "panel": None,
+        card = {"kind": kind, "text": "", "speaker": 3, "panel": pair[0].get("panel"),
                 "file": str(mixed), "duration": dur}
         card['_source_line_ids'] = [n for s in pair for n in s['_source_line_ids']]
         if where == 0:

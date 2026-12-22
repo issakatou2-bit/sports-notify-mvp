@@ -329,6 +329,9 @@ def content(panel):
     """情報の札の層（透明、1920x1080）。"""
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     v = panel['v2']
+    if v['layout'] not in LAYOUTS:
+        import longform_v2_week
+        LAYOUTS.update(longform_v2_week.LAYOUTS)
     LAYOUTS[v['layout']](ImageDraw.Draw(lay), v)
     return lay
 
