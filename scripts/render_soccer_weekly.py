@@ -85,6 +85,10 @@ def preflight(doc):
     for panel in doc['panels'].values():
         image = Image.new('RGBA', (v3.CARD_W, v3.CARD_BOTTOM-v3.CARD_Y))
         draw_panel(image, ImageDraw.Draw(image), panel, 8, {})
+        if 'v2' in panel:
+            # 本番と同じ部品で描く。字が入らない札は、ここで止まる。
+            import longform_v2
+            longform_v2.content(panel)
 
 
 def document_rules(doc):
@@ -103,6 +107,8 @@ def frames(doc, directory):
     candidates += [k for k, p in doc['panels'].items() if k.startswith('game_') and len(p['rows']) > 3][:1]
     candidates += ['league_PD', 'absent']
     candidates += [k for k in doc['panels'] if k.startswith('ranks_')][:1]
+    if any('v2' in p for p in doc['panels'].values()):
+        candidates = list(doc['panels'])
     for key in candidates:
         if key not in doc['panels']:
             continue
