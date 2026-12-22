@@ -60,7 +60,24 @@ class WeekScreenTests(unittest.TestCase):
         with patch.object(motion, 'enabled', return_value=True):
             mixed = Image.frombytes('RGB', (week.W, week.H), video_common.crossfade(before, frame(.1, 40), 6, 7, (week.W, week.H)))
         # 前の画面が四角く残ったり、半透明で字幕に重なったりしない。
-        self.assertEqual(mixed.tobytes(), frame(.1, 40).tobytes())
+        self.assertEqual(mixed.getpixel((200, 1000)), frame(.1, 40).getpixel((200, 1000)))
+        self.assertLess(abs(mixed.getpixel((1130, 160))[0]-mixed.getpixel((1140, 160))[0]), 12)
+
+    def test_previous_screen_fades_out_inside_a_chapter(self):
+        import video_common
+        seg = dict(kind='talk', speaker=2, text='ええ。')
+        white = Image.new('RGB', (week.W, week.H), 'white').tobytes()
+
+        def cut(t, clock=40):
+            im = week.render(t, seg, '日本人選手の1週間', dict(v2=GOAL), chapters=None, progress=.1, panel_t=t, chapter_t=t+9, clock=clock)
+            return im, Image.frombytes('RGB', (week.W, week.H), video_common.crossfade(white, im, round(t*30), 8, (week.W, week.H)))
+        levels = [sum(cut(t)[1].getpixel((700, 700))) for t in (0, .1, .3)]
+        self.assertGreater(levels[0], levels[1])
+        self.assertGreater(levels[1], levels[2])
+        made, mixed = cut(.05)
+        self.assertEqual(made.getpixel((100, 1040)), mixed.getpixel((100, 1040)))     # 字幕は重ねない
+        made, mixed = cut(.3)
+        self.assertEqual(made.tobytes(), mixed.tobytes())
 
     def test_previous_screen_stays_ahead_of_the_chapter_band(self):
         import video_common
