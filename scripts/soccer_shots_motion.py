@@ -1,0 +1,178 @@
+"""シュートの分析の縦の画面。部品・切り替え・光は予告（soccer_preview_motion）と同じ物を使う。"""
+from PIL import Image, ImageDraw
+
+import longform_v2_week as week
+import soccer_preview_motion as base
+import style_v2 as s2
+from soccer_preview_motion import H, L, R, SOFT, W, number, put, small
+
+DIM = (150, 162, 188)
+FAINT = (255, 255, 255, 64)
+
+
+def ruler():
+    return ImageDraw.Draw(Image.new('RGBA', (W, H)))
+
+
+def rate(ask, tell, v):
+    """決定率の大きな数字と、上位3人の棒。"""
+    put(ask, ask.layer(0, 'fade', 0), (L, 306), v['name'], 120, 560)
+    small(ask, ask.layer(0, 'fade', 0), (R, 292), '決定率', 56, 300, s2.WHITE, 'rm')
+    small(ask, ask.layer(0, 'fade', 0), (R, 346), '得点÷シュート', 34, 300, SOFT, 'rm')
+    size = s2.num(270)
+    final = f"{v['rate']:.1f}"
+
+    def draw(d, u):
+        # 1コマ目から数字を見せる（0から始めると、何の回か分からない）。
+        value = v['rate']*(.4+.6*s2.ease_out(u))
+        wide = d.textlength(final, font=size)
+        d.text((L-6+wide, 640), f'{value:.1f}' if u < 1 else final, font=size, fill=s2.ACCENT if u >= 1 else s2.WHITE, anchor='rs')
+        d.text((L+wide+14, 638), '%', font=s2.num(130), fill=s2.WHITE, anchor='ls')
+    ask.live(0, 1.4, draw)
+    ask.note(ruler(), (L-6, 640), final, size, 'ls', 'national_fact')
+    d = tell.layer(.2, 'mask', .45)
+    put(tell, d, (R, 500), f"{v['shots']}本", 72, 260, anchor='rm')
+    d = tell.layer(1.2, 'mask', .45)
+    put(tell, d, (R, 594), f"{v['goals']}得点", 72, 260, s2.ACCENT, anchor='rm')
+    top = max(p['rate'] for p in v['top'])
+    for i, row in enumerate(v['top']):
+        y, mine = 708+i*78, row['name'] == v['name']
+        start = 2.4+.25*i
+        d = tell.layer(start, 'fade', .25)
+        put(tell, d, (L, y), str(i+1), 52, 60, s2.ACCENT if mine else SOFT)
+        week.flag(d, L+50, y-24, row['club'], 48)
+        put(tell, d, (L+156, y), row['name'].split('・')[-1], 50, 230, s2.WHITE if mine else SOFT)
+
+        def bar(d, u, y=y, row=row, mine=mine):
+            end = 470+max(24, 330*row['rate']/top*s2.ease_out(u))
+            d.rounded_rectangle((470, y-26, end, y+26), 12, fill=s2.ACCENT if mine else DIM)
+        tell.live(start, .7, bar)
+        number(tell, tell.layer(start+.4, 'fade', .3), (R, y+24), f"{row['rate']:.1f}", 58, s2.ACCENT if mine else s2.WHITE, 'rs')
+    small(tell, tell.layer(2.4, 'fade', .3), (L, 948), f"シュート{v['least']}本以上の{v['among']}人で比較", 34)
+
+
+def average(ask, tell, v):
+    """リーグ平均との差。2本の棒の長さが、そのまま倍率に見える。"""
+    full = R-L
+    for i, (name, value, mine) in enumerate(((v['name'], v['rate'], True), ('リーグ平均', v['average'], False))):
+        y = 290+i*220
+        put(ask, ask.layer(.05+.1*i, 'mask', .45), (L, y), name, 70, 560)
+        d = ask.layer(.15+.1*i, 'wipe', .4)
+        d.rounded_rectangle((L, y+56, R, y+136), 16, fill=(255, 255, 255, 26))
+
+        def bar(d, u, y=y, value=value, mine=mine):
+            e = s2.ease_out(u)
+            d.rounded_rectangle((L, y+56, L+max(32, full*value/v['rate']*e), y+136), 16, fill=s2.ACCENT if mine else DIM)
+            d.text((R, y+38), f'{value*e:.1f}%', font=s2.num(88), fill=s2.WHITE, anchor='rs')
+        tell.live(.9 if mine else .1, .9, bar)
+        tell.note(ruler(), (R, y+38), f'{value:.1f}%', s2.num(88), 'rs', 'national_fact')
+    ask.layer(.35, 'fade', .3).line((L, 690, R, 690), fill=(255, 255, 255, 56), width=2)
+    put(tell, tell.layer(2.3, 'mask', .45), (L, 850), '平均のおよそ', 66, 420)
+    d = tell.layer(2.4, 'mask', .5)
+    put(tell, d, (R, 912), '倍', 80, 90, anchor='rs')
+    number(tell, d, (R-96, 940), f"{v['times']:.1f}", 240, s2.ACCENT, 'rs')
+
+
+# ピッチの図。上がゴール。1m を同じ長さで縦横に使う（105m×68m）。
+SCALE, GOAL_Y = 19.0, 296
+CENTER = (L+R)/2
+
+
+# ESPN の目盛りと、ゴールラインからの距離(m)。目盛りは場所で縮尺が違い、エリアの線は83.0
+# （日本人選手の219本で、「エリアの外」は82.9まで、「中」は83.1から。PKは88.5。12/22 に照合）。
+DEPTH = ((100, 0), (94.2, 5.5), (88.5, 11), (83, 16.5), (50, 52.5))
+BOX = 83
+
+
+def spot(shot):
+    """攻める向きを上にした図の位置。ESPN の y は、攻める側から見て右が小さい。"""
+    x = max(50, min(100, shot['x']))
+    (a, near), (b, far) = next(pair for pair in zip(DEPTH, DEPTH[1:]) if pair[1][0] <= x)
+    deep = near+(far-near)*(a-x)/(a-b)
+    return CENTER-(shot['y']-50)*20.16/28.9*SCALE, GOAL_Y+deep*SCALE
+
+
+def pitch(ask, tell, v):
+    line = (255, 255, 255, 120)
+    d = ask.layer(0, 'fade', .2)
+    d.rectangle((L, GOAL_Y, R, 912), fill=(255, 255, 255, 14))
+    d = ask.layer(.05, 'wipe', .6)
+    d.line((L, GOAL_Y, R, GOAL_Y), fill=line, width=4)
+    for half, deep in ((20.16, 16.5), (9.16, 5.5)):
+        d.line([(CENTER-half*SCALE, GOAL_Y), (CENTER-half*SCALE, GOAL_Y+deep*SCALE), (CENTER+half*SCALE, GOAL_Y+deep*SCALE), (CENTER+half*SCALE, GOAL_Y)],
+               fill=line, width=4)
+    d.rectangle((CENTER-3.66*SCALE, GOAL_Y-34, CENTER+3.66*SCALE, GOAL_Y), outline=s2.WHITE, width=6)
+    d.arc((CENTER-9.15*SCALE, GOAL_Y+(11-9.15)*SCALE, CENTER+9.15*SCALE, GOAL_Y+(11+9.15)*SCALE), 37, 143, fill=line, width=4)
+    d.ellipse((CENTER-5, GOAL_Y+11*SCALE-5, CENTER+5, GOAL_Y+11*SCALE+5), fill=line)
+    small(ask, ask.layer(.2, 'fade', .3), (L, 262), 'ゴール前を上から見た図', 34, 340)
+    order = [s for s in v['points'] if not s['goal']]+[s for s in v['points'] if s['goal']]
+    misses = sum(not s['goal'] for s in order)
+    for i, shot in enumerate(order):
+        x, y = spot(shot)
+        at = .1+i*.09 if not shot['goal'] else 3.3+(i-misses)*.2
+
+        def dot(d, u, x=x, y=y, goal=shot['goal']):
+            if goal:
+                r = 15+22*(1-s2.ease_out(u))
+                d.ellipse((x-r-9, y-r-9, x+r+9, y+r+9), fill=s2.ACCENT+(70,))
+                d.ellipse((x-r, y-r, x+r, y+r), fill=s2.ACCENT, outline=(12, 20, 48), width=3)
+            else:
+                d.ellipse((x-13, y-13, x+13, y+13), fill=(255, 255, 255, round(70*u)), outline=(255, 255, 255, round(230*u)), width=3)
+        tell.live(at, .3, dot)
+    d = tell.layer(.1, 'fade', .3)
+    d.ellipse((L+4, 932, L+30, 958), fill=(255, 255, 255, 70), outline=s2.WHITE, width=3)
+    put(tell, d, (L+46, 945), f"シュート {v['shots']}本", 44, 330)
+    d = tell.layer(3.3, 'fade', .3)
+    d.ellipse((L+444, 930, L+474, 960), fill=s2.ACCENT)
+    put(tell, d, (L+490, 945), f"うち得点 {v['goals']}本", 44, 360, s2.ACCENT)
+
+
+def dots(ask, tell, v):
+    """シュート1本を1つの丸で並べ、得点になった分だけ光らせる。"""
+    small(ask, ask.layer(0, 'fade', .2), (L, 272), '丸1つがシュート1本', 38)
+    d = ask.layer(0, 'fade', .2)
+    for x, name, fill in ((452, '得点', s2.ACCENT), (590, '枠内', s2.WHITE), (728, '枠の外', FAINT)):
+        d.ellipse((x, 257, x+30, 287), fill=fill)
+        small(ask, d, (x+40, 272), name, 38, 150)
+    step, size, across = 48, 38, 18
+    for i, row in enumerate(v['rows']):
+        y = 356+i*344
+        d = ask.layer(.05+.1*i, 'mask', .45)
+        week.flag(d, L, y-32, row['club'], 64)
+        put(ask, d, (L+142, y), row['name'], 72, 290)
+        start = 2.6 if i == 0 else 5.2
+        d = tell.layer(start, 'mask', .45)
+        put(tell, d, (R, y), f"{row['shots']}本で{row['goals']}得点", 60, 480, s2.ACCENT if i else s2.WHITE, anchor='rm')
+
+        def field(d, u, y=y, row=row, start=start):
+            shown = s2.clamp(u/.6)*row['shots']
+            lit = s2.clamp((u-.6)/.4)*row['on_target']      # 得点 → 枠内 の順に色が付く
+            for k in range(row['shots']):
+                if k >= shown:
+                    break
+                x, top = L+(k % across)*step, y+62+(k//across)*step
+                d.ellipse((x, top, x+size, top+size), fill=FAINT if k >= lit else s2.ACCENT if k < row['goals'] else s2.WHITE)
+        tell.live(start, 1.3, field)
+    d = tell.layer(.3, 'mask', .45)
+    small(tell, d, (L, 936), f"{v['rows'][1]['name']}のシュートの本数は、リーグ{v['shots_rank']}番目", 42, R-L, s2.WHITE)
+
+
+def more(ask, tell, v):
+    put(ask, ask.layer(0, 'mask', .45), (L, 306), v['name'], 120, R-L)
+    small(ask, ask.layer(.1, 'fade', .3), (L, 408), '今季のリーグ戦', 48, R-L, s2.WHITE)
+    d = ask.layer(.15, 'mask', .5)
+    wide = number(ask, d, (L-6, 830), v['goals'], 440, s2.ACCENT)
+    put(ask, d, (L+wide+24, 780), '得点', 110, 400)
+    d = tell.layer(3.2, 'up', .4)
+    d.rounded_rectangle((L, 880, R, 958), 38, fill=s2.WHITE)
+    put(tell, d, ((L+R)/2, 919), '今季は何点取る？　コメントで', 48, R-L-60, (12, 20, 48), anchor='mm')
+
+
+SCENES = dict(rate=rate, average=average, pitch=pitch, dots=dots, more=more)
+CUES = dict(rate=[(2.4+.25*i, 'pop', 'a', -10) for i in range(3)], average=[(.1, 'rise', 'a', -10), (2.4, 'stop', 'a', -4)],
+            pitch=[(3.3+.2*i, 'pop', 'a', -9) for i in range(4)], dots=[(2.6, 'rise', 'a', -11), (5.2, 'rise', 'a', -9)],
+            more=[(3.2, 'pop', 'a', -8)])
+base.SCENES.update(SCENES)
+base.CUES.update(CUES)
+frame = base.frame
+track_cues = base.track_cues

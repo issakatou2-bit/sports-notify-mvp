@@ -1,0 +1,101 @@
+"""シュートの分析の回（12/22）。確認済みの材料（鈴木唯人）と、小さな偽の試合で確かめる。"""
+import copy
+import os
+import re
+import unittest
+from datetime import date
+
+os.environ.update(COLLESPO_SOLO_HOST='metan', COLLESPO_HOST_SPLIT='off', COLLESPO_DUO='off', COLLESPO_STYLE='v2',
+                  COLLESPO_SOCCER_LOOK='v6', COLLESPO_SOCCER_FOCUS='on', COLLESPO_SHORT_LOOK='v4')
+import short_content
+import soccer_national_topics as shared
+import soccer_national_topics_render as render
+import soccer_shots_data as data
+import soccer_shots_motion as motion
+import soccer_shots_story as story
+
+TOPIC = 'analysis-suzuki-yuito-shots-2026'
+
+
+def play(ident, kind, who='A', x=90, text='from the centre of the box'):
+    return dict(play=dict(id=ident, type=dict(type=kind), text=text, fieldPositionX=x, fieldPositionY=50, participants=[dict(athlete=dict(displayName=who))]))
+
+
+def summary(shots, goals, plays):
+    stats = [dict(name='appearances', value=1), dict(name='totalShots', value=shots), dict(name='shotsOnTarget', value=goals), dict(name='totalGoals', value=goals)]
+    return dict(header=dict(id='1'), commentary=plays, rosters=[dict(team=dict(displayName='B'), roster=[dict(athlete=dict(id='7', displayName='A'), stats=stats)])])
+
+
+class Data(unittest.TestCase):
+    def test_counts_shots_once_and_skips_own_goals(self):
+        plays = [play('1', 'goal'), play('1', 'goal'), play('2', 'shot-blocked', x=70, text='from outside the box'), play('3', 'own-goal'), play('4', 'foul')]
+        players, shots = data.totals([summary(2, 1, plays)])
+        self.assertEqual(players, [dict(name='A', shots=2, on_target=1, goals=1, club='B')])
+        self.assertEqual([(s['goal'], s['inside']) for s in shots], [(True, True), (False, False)])
+
+    def test_stops_when_the_official_count_differs(self):
+        with self.assertRaises(ValueError):
+            data.totals([summary(3, 1, [play('1', 'goal')])])
+
+    def test_months_of_the_season(self):
+        self.assertEqual(list(data.months(date(2026, 12, 22)))[::5], ['202607', '202612'])
+        self.assertEqual(list(data.months(date(2027, 2, 1)))[-2:], ['202701', '202702'])
+
+
+class Story(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(TOPIC)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual(shared.check(self.doc), [])
+        self.assertEqual(story.check(self.doc), [])
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        for seg in self.doc['segments']:
+            if seg['speaker'] == shared.ZUNDA:
+                self.assertIsNone(re.search(r'\d', seg['text']), seg['text'])
+        self.assertGreaterEqual(len(short_content.information(self.doc)), 3)
+
+    def test_changed_number_is_caught(self):
+        self.doc['segments'][1]['text'] = self.doc['segments'][1]['text'].replace('23', '22')
+        self.assertTrue(story.check(self.doc))
+        self.assertTrue(shared.check(self.doc))
+
+    def test_numbers_agree_with_each_other(self):
+        m = self.m
+        self.assertEqual(len(m['points']), m['shots'])
+        self.assertEqual(sum(p['goal'] for p in m['points']), m['goals'])
+        self.assertEqual(m['rate'], round(100*m['goals']/m['shots'], 1))
+
+    def test_story_needs_its_facts(self):
+        for change in (dict(rank=2), dict(inside_goals=self.m['goals']-1), dict(scorer=dict(name='A', shots=30, goals=9))):
+            with self.assertRaises(shared.Unavailable):
+                story.build(dict(copy.deepcopy(self.m), **change))
+
+    def test_upload_words(self):
+        body = shared.metadata(self.doc)['snippet']
+        self.assertEqual(body['title'], self.doc['title'])
+        for word in ('VOICEVOX:ずんだもん・四国めたん', '出典: ESPN', '20本以上'):
+            self.assertIn(word, body['description'])
+
+
+class Screen(unittest.TestCase):
+    def test_dots_sit_on_the_right_side_of_the_line(self):
+        line = motion.GOAL_Y+16.5*motion.SCALE
+        for shot in shared.analysis_narration(TOPIC)['topic_summary']['points']:
+            self.assertEqual(motion.spot(shot)[1] <= line, shot['inside'], shot)
+        self.assertAlmostEqual(motion.spot(dict(x=88.5, y=50))[1], motion.GOAL_Y+11*motion.SCALE)
+        self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
+
+    def test_every_scene_passes_the_frame_check(self):
+        doc = shared.analysis_narration(TOPIC)
+        clubs = render.clubs_for(doc)
+        self.assertIn('ESPN', render.credit(doc))
+        for i, seg in enumerate(doc['segments'][:-1]):
+            for t in (0, 1.5, 7):
+                im = render.frame(t, seg, doc, clubs, i, len(doc['segments']))
+                self.assertEqual(render.validate_frame(im, clubs, doc), [], (i, t))
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[__file__])

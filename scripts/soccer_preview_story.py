@@ -5,6 +5,7 @@
 「相手は」「最近は」「でも前回は」と話をつなぐ。使うのは試合の材料に保存した順位・試合結果・個人の記録だけで、
 節ごとの順位は試合結果から計算し、今の順位・勝点と一致したときだけ使う。
 """
+import cast_looks
 import re
 import zlib
 
@@ -257,7 +258,7 @@ def narration(m):
     at, _ = clock(m)
     # 尺が足りる範囲で見せる。先に落とすのは直近5試合（前回の対戦は話の山なので残す）。
     for keep in (panels, [p for p in panels if p[2] != 'form'], panels[:2]):
-        segments = shared.dialogue_segments(TOPIC, [*keep, ends], None, reactions=())
+        segments = cast_looks.dress(shared.dialogue_segments(TOPIC, [*keep, ends], None, reactions=()))
         doc = short_common.prepare(dict(
             program=PROGRAM, date_jst=at.date().isoformat(), topic=TOPIC, event_id=m['id'], title=f'{title} #Shorts',
             segments=segments, topic_summary=m, clubs=names, screen_title=m['league'], outro_cta=OUTRO_CTA,

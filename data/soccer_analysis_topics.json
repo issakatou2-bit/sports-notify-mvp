@@ -650,6 +650,193 @@
       "reactions": [
         "そっか、残念なのだ…"
       ]
+    },
+    "suzuki-yuito-shots-2026": {
+      "checked_on": "2026-12-22",
+      "league": "ブンデスリーガ",
+      "shots": {
+        "league": "ブンデスリーガ",
+        "club": "フライブルク",
+        "name": "鈴木唯人",
+        "day": "2026-12-21",
+        "source": "ESPN",
+        "least": 20,
+        "among": 64,
+        "rank": 1,
+        "shots": 23,
+        "on_target": 12,
+        "goals": 7,
+        "rate": 30.4,
+        "average": 10.9,
+        "times": 2.8,
+        "shots_rank": 37,
+        "top": [
+          {
+            "name": "鈴木唯人",
+            "club": "フライブルク",
+            "rate": 30.4
+          },
+          {
+            "name": "クリストファー・エンクンク",
+            "club": "ライプツィヒ",
+            "rate": 29.6
+          },
+          {
+            "name": "パトリック・シック",
+            "club": "レバークーゼン",
+            "rate": 26.9
+          }
+        ],
+        "scorer": {
+          "name": "パトリック・シック",
+          "club": "レバークーゼン",
+          "shots": 52,
+          "on_target": 24,
+          "goals": 14
+        },
+        "points": [
+          {
+            "x": 97.5,
+            "y": 52.5,
+            "goal": true,
+            "inside": true
+          },
+          {
+            "x": 93.7,
+            "y": 48.0,
+            "goal": true,
+            "inside": true
+          },
+          {
+            "x": 93.5,
+            "y": 51.4,
+            "goal": true,
+            "inside": true
+          },
+          {
+            "x": 88.1,
+            "y": 42.6,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 78.0,
+            "y": 51.5,
+            "goal": false,
+            "inside": false
+          },
+          {
+            "x": 92.1,
+            "y": 63.1,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 91.9,
+            "y": 43.1,
+            "goal": true,
+            "inside": true
+          },
+          {
+            "x": 85.0,
+            "y": 50.8,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 69.2,
+            "y": 39.3,
+            "goal": false,
+            "inside": false
+          },
+          {
+            "x": 92.5,
+            "y": 45.0,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 83.8,
+            "y": 38.5,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 88.4,
+            "y": 65.7,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 92.3,
+            "y": 36.0,
+            "goal": true,
+            "inside": true
+          },
+          {
+            "x": 81.5,
+            "y": 59.7,
+            "goal": false,
+            "inside": false
+          },
+          {
+            "x": 85.9,
+            "y": 42.7,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 85.8,
+            "y": 53.2,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 90.4,
+            "y": 43.5,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 91.7,
+            "y": 44.5,
+            "goal": true,
+            "inside": true
+          },
+          {
+            "x": 96.3,
+            "y": 43.3,
+            "goal": true,
+            "inside": true
+          },
+          {
+            "x": 75.6,
+            "y": 35.1,
+            "goal": false,
+            "inside": false
+          },
+          {
+            "x": 88.4,
+            "y": 45.4,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 85.5,
+            "y": 40.7,
+            "goal": false,
+            "inside": true
+          },
+          {
+            "x": 87.5,
+            "y": 60.9,
+            "goal": false,
+            "inside": true
+          }
+        ],
+        "inside": 19,
+        "inside_goals": 7
+      }
     }
   }
 }

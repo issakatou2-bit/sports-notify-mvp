@@ -23,11 +23,14 @@ FPS = 30
 VIDEO = topics.VIDEO
 CREDIT = '音声: VOICEVOX:ずんだもん・四国めたん　出典: ESPN'
 CTA = '高評価・チャンネル登録で応援を'
-CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story')  # 胸上の二人を下の左右に置く回
+MOTION = dict(soccer_preview_story='soccer_preview_motion', soccer_shots_story='soccer_shots_motion')     # 自分で動く画面を持つ回
+CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story', 'soccer_shots_story')  # 胸上の二人を下の左右に置く回
 
 
 def credit(doc, panel=None):
     """画面の出典。試合後の声は記事の媒体を先に出す（ESPN は試合結果だけ）。"""
+    if doc.get('program') in MOTION:
+        return doc['credit']      # 自分で動く画面を持つ回は、台本が出典を持つ
     if doc.get('analysis_material'):
         voice = '音声: VOICEVOX:ずんだもん・四国めたん'
         return voice if panel is None else voice + '　出典: ' + doc['analysis_material']['items'][panel]['source_names']
@@ -99,14 +102,17 @@ def topic_transition_cues(segments, frame_counts, hook_end):
     return short_common.transition_cues(screens, lengths, core_only=True)
 
 
+# 12/22 本人「小さすぎるかな？ずんだもんは１．２倍。めたんは１．３倍」。元は2人とも420。
+CAST_HEIGHT = dict(zundamon=504, metan=546)
+
+
 def club_cast(im, speaker, line, elapsed, clock, duration, *, caption=None):
     """既存の内向き素材の胸上を、字幕と出典の下で左右に置く。"""
     import characters
     import review_render_v3 as r3
-    height = 420
     layers, portraits = [], []
     for who, (side, _, _, face_ratio) in characters.CORNERS.items():
-        active = who == speaker
+        active, height = who == speaker, CAST_HEIGHT[who]
         face = characters.expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
         dy = characters.speaking_offset(elapsed, active and bool(line) and 0 <= elapsed < duration)
         art = characters.bust(who, face, height, side=side)
@@ -125,7 +131,7 @@ def club_cast(im, speaker, line, elapsed, clock, duration, *, caption=None):
     im.info.update(duo_portraits=portraits, duo_layer=layers)
 
 
-def club_outro(t, doc):
+def club_outro(t, doc, looks=None):
     import review_render_v3 as r3
     import short_cast
     footer = {}
@@ -135,7 +141,7 @@ def club_outro(t, doc):
     finally:
         short_cast.DEFERRED.reset(token)
     speaker, elapsed, line, clock = footer['presenter']
-    club_cast(im, speaker, line, elapsed, clock, r3._CAPTION['duration'], caption=r3._CAPTION)
+    club_cast(im, speaker, line, elapsed, clock, r3._CAPTION['duration'], caption=dict(r3._CAPTION, looks=looks))
     text, color = footer['source']
     text = text.removeprefix('音声: ').replace('　出典: ', ' / ')
     short_cast.source(im, text+'　立ち絵: 坂本アヒル', color)
@@ -147,12 +153,11 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
     club_topic = doc.get('program') in CLUB_PROGRAMS
     if seg['kind'] == 'outro':
         if club_topic:
-            return club_outro(t, doc)
+            return club_outro(t, doc, __import__('cast_looks').OUTRO)
         import review_render_v3 as r3
         return r3.outro(t, credit=credit(doc), cta=CTA)
-    if doc.get('program') == 'soccer_preview_story':
-        import soccer_preview_motion
-        return soccer_preview_motion.frame(t, seg, doc, clubs, cast=club_cast, source=credit(doc))
+    if doc.get('program') in MOTION:
+        return __import__(MOTION[doc['program']]).frame(t, seg, doc, clubs, cast=club_cast, source=credit(doc))
     import soccer_readable as readable
     import soccer_v5_cards as cards
 
@@ -661,8 +666,8 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
         from soccer_club_topics import check as check_topics
     elif narr.get('program') == 'soccer_goal_story':
         from soccer_goal_story import check as check_topics
-    elif narr.get('program') == 'soccer_preview_story':
-        from soccer_preview_story import check as check_topics
+    elif narr.get('program') in MOTION:
+        check_topics = __import__(narr['program']).check
     elif narr.get('program') in ('mlb_season_insight', 'long_highlight'):
         from phase2_shorts import check as check_topics
     else:
@@ -686,9 +691,8 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
         raise ValueError('実音声なし')
     hook_end = opening_frames(segments, frame_counts[0])
     cues = topic_transition_cues(segments, frame_counts, hook_end)
-    if narr.get('program') == 'soccer_preview_story':
-        import soccer_preview_motion
-        cues = soccer_preview_motion.track_cues(segments, times)
+    if narr.get('program') in MOTION:
+        cues = __import__(MOTION[narr['program']]).track_cues(segments, times)
     track = short_common.add_audio(track, audio, times, out, cues=cues)
     clubs = clubs_for(narr); video = out / video_name; clock = 0; layouts = []
     timeline = render_timeline.Recorder(FPS, audio, narr)

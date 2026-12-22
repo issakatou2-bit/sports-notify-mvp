@@ -213,6 +213,11 @@ def expression(who, speaker, line, elapsed, clock, *, volume=False, short=False,
         elif mood == "listen" and selected in ("zundamon_surprise", "metan_surprise", "surprise_eyes"):
             mood = "surprise_eyes"
     blink = (clock + (0.5 if who == "metan" else 1.1)) % 3.9 < .13
+    looks = (caption or {}).get("looks") or {}
+    if who in looks:                         # 台本が二人の顔を決めている回（cast_looks）
+        import cast_looks
+        name = looks[who]
+        return f"{name}:mouth{level}" + (":blink" if blink and name in cast_looks.BLINKS else "")
     return f"{mood}:mouth{level}" + (":blink" if blink and mood not in SHORT_FACES else "")
 
 

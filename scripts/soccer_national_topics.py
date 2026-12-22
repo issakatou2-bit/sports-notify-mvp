@@ -21,6 +21,7 @@ FOLLOWUPS = ROOT / 'data/soccer_national_followups.json'
 PROGRAM = 'soccer_national_topic'
 MLB_PROGRAM = 'mlb_market_topic'
 ANALYSIS_PROGRAM = 'soccer_analysis_topic'
+SHOTS_PROGRAM = 'soccer_shots_story'      # 分析の回のうち、シュートの位置と決定率を動く画面で見せる形
 ANALYSIS = ROOT / 'data/soccer_analysis_topics.json'
 ANALYSIS_LEDGER = ROOT / 'data/soccer_analysis_topics_published.json'
 ANALYSIS_FLAG = 'COLLESPO_SOCCER_ANALYSIS_PUBLISH'
@@ -662,6 +663,8 @@ def analysis_narration(topic):
     data = analysis_material(topic)
     if not data:
         raise Unavailable('欧州サッカーの分析材料がありません')
+    if data.get('shots'):
+        return __import__('soccer_shots_story').narration(data['shots'], topic, data)
     import topic_dialogue
     _, _, hook = followup_panels(data, mlb=True)
     if hook['score'] not in (data.get('readings') or {}):
@@ -695,6 +698,8 @@ def available(summary, names=None, meetings=None):
 
 
 def check(doc):
+    if doc.get('program') == SHOTS_PROGRAM:
+        return [] if doc_as_json(analysis_narration(doc['topic'])) == doc_as_json(doc) else ['シュートの分析の原稿が確認済みの材料と一致しません']
     if doc.get('program') not in PROGRAMS:return []
     if doc.get('analysis_material'):
         try:
@@ -801,6 +806,8 @@ GLOSSARY={'枠内シュート':'枠内シュート：ゴールの枠の中に向
 
 def metadata(doc):
     if check(doc):raise ValueError('原稿が不一致')
+    if doc.get('program') == SHOTS_PROGRAM:
+        return __import__('soccer_shots_story').metadata(doc)
     said='\n'.join(s['text'] for s in doc['segments'] if s['speaker']==METAN and s['kind']!='outro')
     if 'news_material' in doc:
         return __import__('news_fast_topic').metadata(doc)
@@ -854,7 +861,7 @@ def validate_upload(args, now=None):
     if doc.get('analysis_material') and not analysis:raise ValueError('分析の原稿は soccer_analysis_topic で公開してください')
     material_key = ('analysis_material' if analysis else 'news_material' if news
                     else 'followup_material' if mlb else 'topic_summary')
-    if doc.get('program')!=(PROGRAM if analysis else kind) or check(doc) or doc[material_key]!=national.read(args.games):
+    if doc.get('program')!=(kind if not analysis else SHOTS_PROGRAM if doc.get('program')==SHOTS_PROGRAM else PROGRAM) or check(doc) or doc[material_key]!=national.read(args.games):
         raise ValueError('原稿と材料が不一致')
     if mlb and args.sport!='mlb':raise ValueError('MLB移籍の公開には --sport mlb が必要です')
     if analysis and args.sport!='soccer':raise ValueError('欧州サッカーの分析公開には --sport soccer が必要です')
