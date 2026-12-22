@@ -90,6 +90,7 @@ class Screen(unittest.TestCase):
     def test_every_scene_passes_the_frame_check(self):
         doc = shared.analysis_narration(TOPIC)
         clubs = render.clubs_for(doc)
+        self.assertIn('ESPN', render.credit(doc))
         for i, seg in enumerate(doc['segments'][:-1]):
             for t in (0, 1.5, 7):
                 im = render.frame(t, seg, doc, clubs, i, len(doc['segments']))

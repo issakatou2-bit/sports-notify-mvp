@@ -29,6 +29,8 @@ CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story
 
 def credit(doc, panel=None):
     """画面の出典。試合後の声は記事の媒体を先に出す（ESPN は試合結果だけ）。"""
+    if doc.get('program') in MOTION:
+        return doc['credit']      # 自分で動く画面を持つ回は、台本が出典を持つ
     if doc.get('analysis_material'):
         voice = '音声: VOICEVOX:ずんだもん・四国めたん'
         return voice if panel is None else voice + '　出典: ' + doc['analysis_material']['items'][panel]['source_names']
