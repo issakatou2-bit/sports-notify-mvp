@@ -133,6 +133,36 @@ def club_color(name):
     return NEUTRAL
 
 
+@lru_cache(maxsize=256)
+def flag_club(name):
+    """旗に使うクラブの行（色と3文字の略称）。表に無いクラブは None。"""
+    import club_display_names as names
+    row = names.lookup(name) or {}
+    club = _clubs().get(row.get('id')) or _clubs().get(name)
+    return club if club and club.get('abbr') else None
+
+
+def flag(d, x, y, name, h=48):
+    """クラブの旗：1色目の地、竿の側に2色目の帯、3文字の略称。公式の紋章は使わない。描いた枠を返す。"""
+    from PIL import ImageColor
+    club = flag_club(name)
+    if not club:
+        return None
+    w, band = round(h*1.9), round(h*.3)
+    base = ImageColor.getrgb(club['primary'])
+    second = ImageColor.getrgb(club['secondary']) if club.get('secondary') else s2.WHITE
+    light = .3*base[0]+.59*base[1]+.11*base[2]
+    d.rounded_rectangle((x, y, x+w, y+h), 7, fill=base)
+    d.rounded_rectangle((x, y, x+band, y+h), 7, fill=second)
+    d.rectangle((x+band-8, y, x+band, y+h), fill=second)
+    d.rounded_rectangle((x, y, x+w, y+h), 7, outline=(255, 255, 255, 150), width=2)
+    f = s2.num(round(h*.72))
+    while d.textlength(club['abbr'], font=f) > w-band-12:
+        f = s2.num(f.size-2)
+    d.text((x+band+(w-band)/2, y+h/2+1), club['abbr'], font=f, fill=v2.NAVY if light > 150 else s2.WHITE, anchor='mm')
+    return x, y, x+w, y+h
+
+
 def text(d, xy, value, size, width, color=s2.WHITE, weight='Bold', anchor='lm', minimum=22):
     f, _ = v2.fit(d, value, size, width, weight, minimum)
     d.text(xy, value, font=f, fill=color, anchor=anchor)

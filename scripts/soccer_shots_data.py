@@ -71,8 +71,10 @@ def totals(summaries):
                 stats = {s['name']: s.get('value') or 0 for s in row.get('stats', [])}
                 if not stats.get('appearances'):
                     continue
-                one = players.setdefault(row['athlete']['id'], dict(name=row['athlete']['displayName'], shots=0, goals=0))
+                one = players.setdefault(row['athlete']['id'], dict(name=row['athlete']['displayName'], shots=0, on_target=0, goals=0))
+                one['club'] = team['team']['displayName']      # 今のクラブ（最後に出た試合）
                 one['shots'] += int(stats.get('totalShots', 0))
+                one['on_target'] += int(stats.get('shotsOnTarget', 0))
                 one['goals'] += int(stats.get('totalGoals', 0))
                 official += int(stats.get('totalShots', 0))
         if official != len(here):

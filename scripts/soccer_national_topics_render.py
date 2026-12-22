@@ -102,14 +102,17 @@ def topic_transition_cues(segments, frame_counts, hook_end):
     return short_common.transition_cues(screens, lengths, core_only=True)
 
 
+# 12/22 本人「小さすぎるかな？ずんだもんは１．２倍。めたんは１．３倍」。元は2人とも420。
+CAST_HEIGHT = dict(zundamon=504, metan=546)
+
+
 def club_cast(im, speaker, line, elapsed, clock, duration, *, caption=None):
     """既存の内向き素材の胸上を、字幕と出典の下で左右に置く。"""
     import characters
     import review_render_v3 as r3
-    height = 420
     layers, portraits = [], []
     for who, (side, _, _, face_ratio) in characters.CORNERS.items():
-        active = who == speaker
+        active, height = who == speaker, CAST_HEIGHT[who]
         face = characters.expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
         dy = characters.speaking_offset(elapsed, active and bool(line) and 0 <= elapsed < duration)
         art = characters.bust(who, face, height, side=side)
@@ -128,7 +131,7 @@ def club_cast(im, speaker, line, elapsed, clock, duration, *, caption=None):
     im.info.update(duo_portraits=portraits, duo_layer=layers)
 
 
-def club_outro(t, doc):
+def club_outro(t, doc, looks=None):
     import review_render_v3 as r3
     import short_cast
     footer = {}
@@ -138,7 +141,7 @@ def club_outro(t, doc):
     finally:
         short_cast.DEFERRED.reset(token)
     speaker, elapsed, line, clock = footer['presenter']
-    club_cast(im, speaker, line, elapsed, clock, r3._CAPTION['duration'], caption=r3._CAPTION)
+    club_cast(im, speaker, line, elapsed, clock, r3._CAPTION['duration'], caption=dict(r3._CAPTION, looks=looks))
     text, color = footer['source']
     text = text.removeprefix('音声: ').replace('　出典: ', ' / ')
     short_cast.source(im, text+'　立ち絵: 坂本アヒル', color)
@@ -150,7 +153,7 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
     club_topic = doc.get('program') in CLUB_PROGRAMS
     if seg['kind'] == 'outro':
         if club_topic:
-            return club_outro(t, doc)
+            return club_outro(t, doc, __import__('cast_looks').OUTRO)
         import review_render_v3 as r3
         return r3.outro(t, credit=credit(doc), cta=CTA)
     if doc.get('program') in MOTION:

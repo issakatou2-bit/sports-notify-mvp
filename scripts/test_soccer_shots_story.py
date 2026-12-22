@@ -22,15 +22,15 @@ def play(ident, kind, who='A', x=90, text='from the centre of the box'):
 
 
 def summary(shots, goals, plays):
-    stats = [dict(name='appearances', value=1), dict(name='totalShots', value=shots), dict(name='totalGoals', value=goals)]
-    return dict(header=dict(id='1'), commentary=plays, rosters=[dict(roster=[dict(athlete=dict(id='7', displayName='A'), stats=stats)])])
+    stats = [dict(name='appearances', value=1), dict(name='totalShots', value=shots), dict(name='shotsOnTarget', value=goals), dict(name='totalGoals', value=goals)]
+    return dict(header=dict(id='1'), commentary=plays, rosters=[dict(team=dict(displayName='B'), roster=[dict(athlete=dict(id='7', displayName='A'), stats=stats)])])
 
 
 class Data(unittest.TestCase):
     def test_counts_shots_once_and_skips_own_goals(self):
         plays = [play('1', 'goal'), play('1', 'goal'), play('2', 'shot-blocked', x=70, text='from outside the box'), play('3', 'own-goal'), play('4', 'foul')]
         players, shots = data.totals([summary(2, 1, plays)])
-        self.assertEqual(players, [dict(name='A', shots=2, goals=1)])
+        self.assertEqual(players, [dict(name='A', shots=2, on_target=1, goals=1, club='B')])
         self.assertEqual([(s['goal'], s['inside']) for s in shots], [(True, True), (False, False)])
 
     def test_stops_when_the_official_count_differs(self):

@@ -1,11 +1,13 @@
 """シュートの分析の縦の画面。部品・切り替え・光は予告（soccer_preview_motion）と同じ物を使う。"""
 from PIL import Image, ImageDraw
 
+import longform_v2_week as week
 import soccer_preview_motion as base
 import style_v2 as s2
 from soccer_preview_motion import H, L, R, SOFT, W, number, put, small
 
 DIM = (150, 162, 188)
+FAINT = (255, 255, 255, 64)
 
 
 def ruler():
@@ -38,11 +40,12 @@ def rate(ask, tell, v):
         start = 2.4+.25*i
         d = tell.layer(start, 'fade', .25)
         put(tell, d, (L, y), str(i+1), 52, 60, s2.ACCENT if mine else SOFT)
-        put(tell, d, (L+56, y), row['name'].split('・')[-1], 50, 270, s2.WHITE if mine else SOFT)
+        week.flag(d, L+50, y-24, row['club'], 48)
+        put(tell, d, (L+156, y), row['name'].split('・')[-1], 50, 230, s2.WHITE if mine else SOFT)
 
         def bar(d, u, y=y, row=row, mine=mine):
-            end = 400+max(24, 400*row['rate']/top*s2.ease_out(u))
-            d.rounded_rectangle((400, y-26, end, y+26), 12, fill=s2.ACCENT if mine else DIM)
+            end = 470+max(24, 330*row['rate']/top*s2.ease_out(u))
+            d.rounded_rectangle((470, y-26, end, y+26), 12, fill=s2.ACCENT if mine else DIM)
         tell.live(start, .7, bar)
         number(tell, tell.layer(start+.4, 'fade', .3), (R, y+24), f"{row['rate']:.1f}", 58, s2.ACCENT if mine else s2.WHITE, 'rs')
     small(tell, tell.layer(2.4, 'fade', .3), (L, 948), f"シュート{v['least']}本以上の{v['among']}人で比較", 34)
@@ -126,24 +129,29 @@ def pitch(ask, tell, v):
 
 def dots(ask, tell, v):
     """シュート1本を1つの丸で並べ、得点になった分だけ光らせる。"""
-    small(ask, ask.layer(0, 'fade', .2), (L, 272), '丸1つがシュート1本　光った丸が得点', 38)
+    small(ask, ask.layer(0, 'fade', .2), (L, 272), '丸1つがシュート1本', 38)
+    d = ask.layer(0, 'fade', .2)
+    for x, name, fill in ((452, '得点', s2.ACCENT), (590, '枠内', s2.WHITE), (728, '枠の外', FAINT)):
+        d.ellipse((x, 257, x+30, 287), fill=fill)
+        small(ask, d, (x+40, 272), name, 38, 150)
     step, size, across = 48, 38, 18
     for i, row in enumerate(v['rows']):
         y = 356+i*344
         d = ask.layer(.05+.1*i, 'mask', .45)
-        put(ask, d, (L, y), row['name'], 72, 360)
+        week.flag(d, L, y-32, row['club'], 64)
+        put(ask, d, (L+142, y), row['name'], 72, 290)
         start = 2.6 if i == 0 else 5.2
         d = tell.layer(start, 'mask', .45)
         put(tell, d, (R, y), f"{row['shots']}本で{row['goals']}得点", 60, 480, s2.ACCENT if i else s2.WHITE, anchor='rm')
 
         def field(d, u, y=y, row=row, start=start):
             shown = s2.clamp(u/.6)*row['shots']
-            lit = s2.clamp((u-.6)/.4)*row['goals']
+            lit = s2.clamp((u-.6)/.4)*row['on_target']      # 得点 → 枠内 の順に色が付く
             for k in range(row['shots']):
                 if k >= shown:
                     break
                 x, top = L+(k % across)*step, y+62+(k//across)*step
-                d.ellipse((x, top, x+size, top+size), fill=s2.ACCENT if k < lit else (255, 255, 255, 56))
+                d.ellipse((x, top, x+size, top+size), fill=FAINT if k >= lit else s2.ACCENT if k < row['goals'] else s2.WHITE)
         tell.live(start, 1.3, field)
     d = tell.layer(.3, 'mask', .45)
     small(tell, d, (L, 936), f"{v['rows'][1]['name']}のシュートの本数は、リーグ{v['shots_rank']}番目", 42, R-L, s2.WHITE)

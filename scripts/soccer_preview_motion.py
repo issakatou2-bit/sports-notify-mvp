@@ -5,6 +5,7 @@
 """
 from functools import lru_cache
 import json
+import os
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
@@ -274,12 +275,44 @@ def _light(one, two):
     return small_.resize((W, H), Image.BICUBIC)
 
 
-def ground(im, scene):
+def ground(im, scene, clock=0.0):
     tones = colors(scene)
-    light = _light(tones[scene['hero']], tones[rival(scene)])
+    if os.environ.get('COLLESPO_SHORT_GROUND', 'broadcast') == 'broadcast':
+        import broadcast_ground
+        light = broadcast_ground.plate(clock, tones[scene['hero']], tones[rival(scene)], (W, H)).convert('RGBA')
+    else:
+        light = _light(tones[scene['hero']], tones[rival(scene)])
     head = im.crop((0, 0, W, TOP))
     im.paste(light, (0, 0), light)
     im.paste(head, (0, 0), head.convert('L').point(lambda p: max(0, min(255, (p-70)*3))))     # 上の札の白い字を色で染めない
+
+
+DESK = 1475          # 二人の胸上の下端（club_cast と同じ）
+
+
+def desk(im, tone):
+    """二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。"""
+    shade = Image.new('RGBA', (W, H-DESK), (8, 13, 32, 135))
+    im.paste(shade, (0, DESK), shade)
+    ImageDraw.Draw(im).rectangle((0, DESK, W, DESK+7), fill=tone)
+
+
+def flags(im, scene):
+    """上の札の右に、出てくるクラブの旗。主役が左。"""
+    names = [scene['teams'][side] for side in (scene['hero'], rival(scene)) if scene['teams'].get(side)]
+    names = [name for name in names if week.flag_club(name)]
+    d = ImageDraw.Draw(im, 'RGBA')
+    for i, name in enumerate(names):
+        box = week.flag(d, R-(len(names)-i)*FLAG_W-(len(names)-1-i)*14, 162, name, FLAG_H)
+        r3_box(im, box, week.flag_club(name)['abbr'])
+
+
+FLAG_H, FLAG_W = 54, 103
+
+
+def r3_box(im, box, value):
+    import review_render_v3 as r3
+    r3.record_box(im, 'decoration', [round(v) for v in box], value)
 
 
 def body(im, scene, t, asking, delay=0):
@@ -317,11 +350,14 @@ def frame(t, seg, doc, clubs, *, cast, source):
     asking = seg['speaker'] == ZUNDA
     im = cards.canvas(t, clubs, doc['screen_title'])
     plain = im.copy() if asking and seg['meta']['panel'] and t < WIPE else None
-    ground(im, scene)
+    clock = r3._PROGRAM_CLOCK[0] if r3._PROGRAM_CLOCK[0] is not None else t
+    ground(im, scene, clock)
+    flags(im, scene)
     body(im, scene, t, asking, .16 if seg['meta']['panel'] else 0)
     if plain is not None:
         before = next(s['meta']['scene'] for s in doc['segments'] if s['meta'].get('panel') == seg['meta']['panel']-1)
-        ground(plain, before)
+        ground(plain, before, clock)
+        flags(plain, before)
         body(plain, before, 1e9, False)
         wipe(plain, im, t, colors(scene)[scene['hero']])
         im.info['v2_slide'] = dict(phase='enter')
@@ -329,10 +365,10 @@ def frame(t, seg, doc, clubs, *, cast, source):
     im.info.update(soccer_readable=True, semantic_items=[], short_cast=True, readable_motion='問いで枠、答えで数字。斜めの帯0.42秒で切り替え')
     im.info['v3_layout'] += [dict(row) for row in ask.texts+([] if asking else tell.texts)]
     ctx = r3._CAPTION
-    clock = r3._PROGRAM_CLOCK[0] if r3._PROGRAM_CLOCK[0] is not None else t
     line = r3.current_sentence(t, ctx['text'], ctx['duration']) if ctx['text'] else ''
     speaker = 'zundamon' if asking else 'metan'
-    cast(im, speaker, line, t, clock, ctx['duration'], caption=ctx)
+    cast(im, speaker, line, t, clock, ctx['duration'], caption=dict(ctx, looks=seg['meta'].get('looks')))
+    desk(im, colors(scene)[scene['hero']])
     short_cast.caption(im, speaker, t)
     short_cast.source(im, source.removeprefix('音声: ').replace('　出典: ', ' / ')+'　立ち絵: 坂本アヒル', cards.MUTED)
     im.info['readable_zones'] = dict(body=[L, TOP, R, short_cast.BODY_BOTTOM], caption=short_cast.CAPTION,

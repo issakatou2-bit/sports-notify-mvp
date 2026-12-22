@@ -664,6 +664,7 @@
         "among": 64,
         "rank": 1,
         "shots": 23,
+        "on_target": 12,
         "goals": 7,
         "rate": 30.4,
         "average": 10.9,
@@ -672,20 +673,25 @@
         "top": [
           {
             "name": "鈴木唯人",
+            "club": "フライブルク",
             "rate": 30.4
           },
           {
             "name": "クリストファー・エンクンク",
+            "club": "ライプツィヒ",
             "rate": 29.6
           },
           {
             "name": "パトリック・シック",
+            "club": "レバークーゼン",
             "rate": 26.9
           }
         ],
         "scorer": {
           "name": "パトリック・シック",
+          "club": "レバークーゼン",
           "shots": 52,
+          "on_target": 24,
           "goals": 14
         },
         "points": [

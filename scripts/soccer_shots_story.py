@@ -3,6 +3,7 @@
 1本で1つの問いに答える。数字は ESPN の試合ごとの記録を全試合ぶん足した物だけで、
 選手のシュート数が位置つきの記録の本数と合わない時は作らない。
 """
+import cast_looks
 import short_common
 import soccer_national_topics as shared
 
@@ -17,9 +18,18 @@ def percent(goals, shots):
     return round(100*goals/shots, 1)
 
 
+def label(club):
+    """クラブの短い日本語名（旗を引く名前）。"""
+    import club_display_names
+    row = club_display_names.lookup(club)
+    return row['short'] if row else club
+
+
 def material(league, players, shots, name, club, day, japanese):
     """リーグ全員の合計と、主役のシュート1本ずつ。japanese は画面に出す選手の {英語名: 日本語名}。"""
-    rows = [dict(name=p['name'], shots=int(p['shots']), goals=int(p['goals'])) for p in players]
+    rows = [dict(name=p['name'], club=label(p['club']), shots=int(p['shots']), on_target=int(p['on_target']), goals=int(p['goals'])) for p in players]
+    if any(not p['goals'] <= p['on_target'] <= p['shots'] for p in rows):
+        raise shared.Unavailable('得点・枠内・シュートの本数の大小が合いません')
     mine = next(p for p in rows if japanese.get(p['name']) == name)
     if mine['shots'] != len(shots) or mine['goals'] != sum(s['goal'] for s in shots):
         raise shared.Unavailable('選手の合計とシュート1本ずつの記録が合いません')
@@ -29,15 +39,15 @@ def material(league, players, shots, name, club, day, japanese):
     many = sorted((p for p in rows if p['shots'] >= LEAST), key=lambda p: -p['goals']/p['shots'])
     rate = mine['goals']/mine['shots']
     scorer = max(rows, key=lambda p: (p['goals'], -p['shots']))
-    top = [dict(name=japanese.get(p['name']), rate=percent(p['goals'], p['shots'])) for p in many[:3]]
+    top = [dict(name=japanese.get(p['name']), club=p['club'], rate=percent(p['goals'], p['shots'])) for p in many[:3]]
     if not all(p['name'] for p in top) or not japanese.get(scorer['name']):
         raise shared.Unavailable('比べる選手の日本語名が未確認です')
     total = percent(sum(p['goals'] for p in rows), sum(p['shots'] for p in rows))
     return dict(league=league, club=club, name=name, day=day, source=SOURCE, least=LEAST, among=len(many),
-                rank=1+sum(p['goals']/p['shots'] > rate for p in many), shots=mine['shots'], goals=mine['goals'],
+                rank=1+sum(p['goals']/p['shots'] > rate for p in many), shots=mine['shots'], on_target=mine['on_target'], goals=mine['goals'],
                 rate=percent(mine['goals'], mine['shots']), average=total, times=round(percent(mine['goals'], mine['shots'])/total, 1),
                 shots_rank=1+sum(p['shots'] > mine['shots'] for p in rows), top=top,
-                scorer=dict(name=japanese[scorer['name']], shots=scorer['shots'], goals=scorer['goals']),
+                scorer=dict(name=japanese[scorer['name']], club=scorer['club'], shots=scorer['shots'], on_target=scorer['on_target'], goals=scorer['goals']),
                 points=shots, inside=sum(s['inside'] for s in shots), inside_goals=sum(s['inside'] and s['goal'] for s in shots))
 
 
@@ -63,7 +73,8 @@ def build(m):
               'pitch', m, points=m['points'], shots=m['shots'], goals=m['goals'], inside=m['inside']),
         panel('たくさん打っているからなのだ？',
               f"それがね、本数はリーグで{m['shots_rank']}番目なの。得点1位の{small}は{s['shots']}本で{s['goals']}得点。{who}は、その半分以下の本数よ。",
-              'dots', m, rows=[dict(name=small, shots=s['shots'], goals=s['goals']), dict(name=who, shots=m['shots'], goals=m['goals'])],
+              'dots', m, rows=[dict(name=small, **{k: s[k] for k in ('club', 'shots', 'on_target', 'goals')}),
+                               dict(name=who, **{k: m[k] for k in ('club', 'shots', 'on_target', 'goals')})],
               shots_rank=m['shots_rank'])]
     ends = panel('もっと打ったら、もっと入るのだ？',
                  f"{m['shots']}本はまだ少ないから、率は変わりやすいの。今季は何点取るか、コメントで教えてね。",
@@ -75,7 +86,7 @@ def narration(m, topic=TOPIC, data=None):
     """topic と data は、分析の回（analysis-<名前>）として投稿する時に渡す。"""
     title, panels, ends = build(m)
     names = {m['club']: dict(team_en=m['club'], name_jp=m['club'], abbr='', primary=None, secondary=None, league=m['league'])}
-    segments = shared.dialogue_segments(topic, [*panels, ends], None, reactions=())
+    segments = cast_looks.dress(shared.dialogue_segments(topic, [*panels, ends], None, reactions=()))
     doc = short_common.prepare(dict(
         program=PROGRAM, date_jst=m['day'], topic=topic, topic_key=topic, **(dict(analysis_material=data) if data else {}), event_id=f"shots-{m['name']}-{m['day']}", title=f'{title} #Shorts',
         segments=segments, topic_summary=m, clubs=names, screen_title=m['league'], outro_cta=OUTRO_CTA,
