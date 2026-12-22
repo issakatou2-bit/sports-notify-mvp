@@ -20633,6 +20633,51 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-22": {
+      "video_id": "toCKI2BusM8",
+      "url": "https://youtu.be/toCKI2BusM8",
+      "title": "ラ・リーガ 順位争い｜久保建英のレアル・ソシエダはEL圏内まで勝点4【欧州サッカー】#Shorts",
+      "published_at": "2026-12-22T10:06:26.327259+00:00",
+      "publish_at": "2026-12-22T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-22",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-23",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月23日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/23 19:30の欧州サッカー"
+      },
+      "duration_seconds": 22.97,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-22",
+        "kind": "soccer_race",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 50,
+        "weekday": 1
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-22T19:03:49.340604+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_week": {

@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-21T10:04:54.623979+00:00",
-  "date_jst": "2026-12-21",
-  "source_at": "2026-12-21T06:08:58.744662+00:00",
+  "updated_at": "2026-12-22T10:03:06.747575+00:00",
+  "date_jst": "2026-12-22",
+  "source_at": "2026-12-22T06:08:13.714116+00:00",
   "competitions": [
     {
       "code": "PL",
-      "round": 15,
-      "round_complete": false,
+      "round": 16,
+      "round_complete": true,
       "name_jp": "プレミアリーグ",
       "played": 16,
       "clubs": 20,
@@ -91,16 +91,42 @@
           ]
         },
         {
+          "name": "鈴木彩艶",
+          "club_jp": "アストンヴィラ",
+          "position": 7,
+          "points": 25,
+          "out": false,
+          "out_note": "",
+          "lines": [
+            {
+              "line": 5,
+              "position": 7,
+              "side": "outside",
+              "diff": 2,
+              "label": "EL圏内",
+              "text": "EL圏内まで勝点2"
+            },
+            {
+              "line": 4,
+              "position": 7,
+              "side": "outside",
+              "diff": 4,
+              "label": "CL圏内",
+              "text": "CL圏内まで勝点4"
+            }
+          ]
+        },
+        {
           "name": "守田英正",
           "club_jp": "ハル・シティ",
-          "position": 8,
+          "position": 9,
           "points": 24,
           "out": true,
           "out_note": "Groin injury - Unknown return date",
           "lines": [
             {
               "line": 5,
-              "position": 8,
+              "position": 9,
               "side": "outside",
               "diff": 3,
               "label": "EL圏内",
@@ -108,29 +134,11 @@
             },
             {
               "line": 4,
-              "position": 8,
+              "position": 9,
               "side": "outside",
               "diff": 5,
               "label": "CL圏内",
               "text": "CL圏内まで勝点5"
-            }
-          ]
-        },
-        {
-          "name": "鈴木彩艶",
-          "club_jp": "アストンヴィラ",
-          "position": 11,
-          "points": 22,
-          "out": false,
-          "out_note": "",
-          "lines": [
-            {
-              "line": 5,
-              "position": 11,
-              "side": "outside",
-              "diff": 5,
-              "label": "EL圏内",
-              "text": "EL圏内まで勝点5"
             }
           ]
         },
@@ -288,13 +296,15 @@
             },
             {
               "position": 7,
-              "team": "ニューカッスル",
-              "team_en": "Newcastle United FC",
+              "team": "アストンヴィラ",
+              "team_en": "Aston Villa FC",
               "played": 16,
               "points": 25,
-              "gf": 25,
-              "ga": 21,
-              "jp": []
+              "gf": 29,
+              "ga": 23,
+              "jp": [
+                "鈴木彩艶"
+              ]
             }
           ],
           "diff": 2,
@@ -305,14 +315,15 @@
           },
           "jp": [
             "田中碧",
-            "遠藤航"
+            "遠藤航",
+            "鈴木彩艶"
           ]
         }
       ]
     },
     {
       "code": "PD",
-      "round": 16,
+      "round": 17,
       "round_complete": false,
       "name_jp": "ラ・リーガ",
       "played": 18,
@@ -322,14 +333,14 @@
         {
           "name": "久保建英",
           "club_jp": "レアル・ソシエダ",
-          "position": 7,
+          "position": 8,
           "points": 25,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 5,
-              "position": 7,
+              "position": 8,
               "side": "outside",
               "diff": 4,
               "label": "EL圏内",
@@ -337,7 +348,7 @@
             },
             {
               "line": 4,
-              "position": 7,
+              "position": 8,
               "side": "outside",
               "diff": 6,
               "label": "CL圏内",
@@ -374,10 +385,10 @@
               "position": 4,
               "team": "レアル・ベティス",
               "team_en": "Real Betis Balompié",
-              "played": 16,
+              "played": 17,
               "points": 31,
-              "gf": 28,
-              "ga": 23,
+              "gf": 29,
+              "ga": 25,
               "jp": []
             }
           ],
@@ -394,12 +405,12 @@
             },
             {
               "position": 6,
-              "team": "ビジャレアル",
-              "team_en": "Villarreal CF",
+              "team": "アスレティック・ビルバオ",
+              "team_en": "Athletic Club",
               "played": 17,
               "points": 27,
-              "gf": 29,
-              "ga": 21,
+              "gf": 28,
+              "ga": 18,
               "jp": []
             }
           ],
@@ -419,10 +430,10 @@
               "position": 4,
               "team": "レアル・ベティス",
               "team_en": "Real Betis Balompié",
-              "played": 16,
+              "played": 17,
               "points": 31,
-              "gf": 28,
-              "ga": 23,
+              "gf": 29,
+              "ga": 25,
               "jp": []
             },
             {
@@ -439,6 +450,16 @@
           "outside": [
             {
               "position": 6,
+              "team": "アスレティック・ビルバオ",
+              "team_en": "Athletic Club",
+              "played": 17,
+              "points": 27,
+              "gf": 28,
+              "ga": 18,
+              "jp": []
+            },
+            {
+              "position": 7,
               "team": "ビジャレアル",
               "team_en": "Villarreal CF",
               "played": 17,
@@ -446,18 +467,6 @@
               "gf": 29,
               "ga": 21,
               "jp": []
-            },
-            {
-              "position": 7,
-              "team": "レアル・ソシエダ",
-              "team_en": "Real Sociedad de Fútbol",
-              "played": 18,
-              "points": 25,
-              "gf": 28,
-              "ga": 37,
-              "jp": [
-                "久保建英"
-              ]
             }
           ],
           "diff": 2,
@@ -466,9 +475,7 @@
             "in": [],
             "out": []
           },
-          "jp": [
-            "久保建英"
-          ]
+          "jp": []
         }
       ]
     },
