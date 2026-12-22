@@ -45,6 +45,14 @@ class Story(unittest.TestCase):
         looks = cast_looks.plan([('metan', '直近5試合は、マンチェスターUが1勝4敗。')])[0]
         self.assertFalse(set(looks.values()) & {'z_nod', 'z_cheer', 'm_calm', 'm_happy', 'm_fun'}, looks)
 
+    def test_no_big_smile_right_after_bad_news(self):
+        import cast_looks
+        for who, text in (('zundamon', '来週は誰が決めてくれるのか、楽しみなのだ！'), ('zundamon', 'これは相手が勝ちそうなのだ…'),
+                          ('metan', '次は12月27日にチェルシーと対戦するわ。'), ('metan', '16分に先制点を決めたわ！')):
+            for turn in range(3):       # 顔は順に回るので、何度目でも同じか見る
+                rows = [('metan', 'けがで離脱中ね。'), (who, text)] * (turn+1)
+                self.assertFalse(set(cast_looks.plan(rows)[-1].values()) & cast_looks.BRIGHT, text)
+
     def test_picks_the_most_surprising_match(self):
         m = story.choose(DATA)
         self.assertEqual(m['id'], '560699')

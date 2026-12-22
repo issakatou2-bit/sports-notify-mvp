@@ -65,6 +65,8 @@ HEAR = {
             joy=('m_fun', 'm_hear'), plain=('m_hear', 'm_fun')),
 }
 WIDE = {'z_shock', 'z_oh'}                 # 見開いた目。1本に2回まで
+# けが・負けの台詞の次の1行では出さない顔（APSC の mood_flow1217。「けがで離脱中」の直後に満面の笑みが出ていた）
+BRIGHT = {'z_cheer', 'z_nod', 'z_sure', 'm_happy', 'm_fun', 'm_grin'}
 
 
 def losing(text):
@@ -97,11 +99,13 @@ def feeling(speaker, text):
 
 def plan(rows):
     """[(話し手, 台詞)] → [{zundamon: 顔, metan: 顔}]。乱数は使わず、同じ台本なら同じ顔になる。"""
-    out, last, turn, wide = [], {Z: '', M: ''}, {}, 0
+    out, last, turn, wide, before = [], {Z: '', M: ''}, {}, 0, ''
 
     def pick(table, who, mood):
         nonlocal wide
         names = table[who].get(mood) or table[who]['plain']
+        if before == 'sad':
+            names = tuple(n for n in names if n not in BRIGHT) or names
         start = turn.get((who, names), 0)
         for k in range(len(names)):
             name = names[(start+k) % len(names)]
@@ -118,6 +122,7 @@ def plan(rows):
         mood = feeling(speaker, str(text or '').strip())
         other = M if speaker == Z else Z
         out.append({speaker: pick(SPEAK, speaker, mood), other: pick(HEAR, other, mood) if mood != 'call' else pick(SPEAK, other, mood)})
+        before = mood
     return out
 
 
