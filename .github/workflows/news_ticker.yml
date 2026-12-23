@@ -5,6 +5,7 @@ name: 速報の見張りを15分ごとに起こす
 # 間引かれるのは「起動」なので、1度起きたら約5時間45分居座り、その中で15分ごとに
 # 2つの見張りを workflow_dispatch で起こす。1日に数回起きられれば、ほぼ全時間を見張れる。
 # 終わる時に次の回を自分で起こすので、定時は「途切れた時の拾い直し」になる。
+# 5分ごとに ticker_due.py も呼び、朝の結果・1日3本の見張りなど、予定の時刻に始まっていない回を起こす（12/23）。
 # 公開リポジトリなので実行時間はかからない。見張り側の concurrency が重なりを順番待ちにする。
 on:
   schedule:
@@ -24,10 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - uses: actions/checkout@v4
       - name: Wake the news watches every 15 minutes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          SOCCER_RESULTS_PUBLISH: ${{ vars.SOCCER_RESULTS_PUBLISH }}
         run: |
           start=$(date +%s)
           while [ $(( $(date +%s) - start )) -lt $(( 340 * 60 )) ]; do
@@ -44,7 +47,10 @@ jobs:
                 echo "$(TZ=Asia/Tokyo date +%H:%M) まだ動いているので見送り: $wf"
               fi
             done
-            sleep 900
+            for _ in 1 2 3; do
+              python3 scripts/ticker_due.py || echo "予定の回を確かめられませんでした"
+              sleep 300
+            done
           done
       - name: Hand over to the next shift
         # 手で取り消した時は止まる（つながない）。
