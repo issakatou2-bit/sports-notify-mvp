@@ -35,6 +35,13 @@ def plan(now):
     return rows
 
 
+def done_tonight(actions, now):
+    """この晩の試し通しがもう済んだか。GitHub の定時は6時間ほど遅れて2回目として来る（12/24 4:37）。"""
+    rows = actions.request('/workflows/rehearsal.yml/runs?status=completed&per_page=10')['workflow_runs']
+    return any(row['conclusion'] in ('success', 'failure')
+               and now-datetime.fromisoformat(row['created_at'].replace('Z', '+00:00')) < timedelta(hours=12) for row in rows)
+
+
 def findings(log):
     """実行の記録から、読む価値のある行だけ（時刻と、書いた命令そのものの写しは除く）。"""
     out = []
@@ -97,7 +104,11 @@ def main():
     ap.add_argument('--ref', required=True)
     args = ap.parse_args()
     actions = Actions(os.environ['GITHUB_REPOSITORY'], args.ref, os.environ['GH_TOKEN'])
-    ok, lines = run(plan(datetime.now(JST)), actions, time.monotonic()+100*60)
+    now = datetime.now(JST)
+    if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and done_tonight(actions, now):
+        print('この晩の試し通しは済んでいるので、遅れて来た定時の回は飛ばします')
+        return 0
+    ok, lines = run(plan(now), actions, time.monotonic()+100*60)
     text = '\n'.join(['## 前の晩の試し通し', *lines])
     print(text)
     if os.environ.get('GITHUB_STEP_SUMMARY'):

@@ -56,6 +56,15 @@ class RehearsalTest(unittest.TestCase):
             self.assertEqual(ok, passed)
             self.assertTrue(lines[0].startswith('- '+word), lines)
 
+    def test_a_late_schedule_does_not_repeat_the_night(self):
+        from types import SimpleNamespace
+        now = datetime(2026, 12, 24, 4, 37, tzinfo=r.JST)
+        past = lambda at, how='success': SimpleNamespace(request=lambda path: dict(workflow_runs=[dict(created_at=at, conclusion=how)]))
+        self.assertTrue(r.done_tonight(past('2026-12-23T13:22:00Z'), now))
+        self.assertTrue(r.done_tonight(past('2026-12-23T13:22:00Z', 'failure'), now))
+        self.assertFalse(r.done_tonight(past('2026-12-23T13:22:00Z', 'cancelled'), now))
+        self.assertFalse(r.done_tonight(past('2026-12-22T13:22:00Z'), now))
+
     def test_the_finishing_steps_exist(self):
         for flow, name in r.FINISHED.items():
             doc = yaml.safe_load((ROOT/'.github/workflows'/flow).read_text(encoding='utf-8'))

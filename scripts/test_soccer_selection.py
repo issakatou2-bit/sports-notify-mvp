@@ -113,6 +113,20 @@ class Tests(unittest.TestCase):
         self.assertNotIn('phase',extra.parse({'events':[ev('second-round')]},bl1)[0])
         self.assertNotIn('phase',extra.parse({'events':[ev('2026-27')]},dfb)[0])
 
+    def test_a_dropped_connection_is_tried_again_but_not_forever(self):
+        # 12/24 4:40 CL の1日分が時間切れになり、試合の無い日が「材料不足」になった。
+        from urllib.error import URLError
+        lost,board=URLError('handshake timed out'),{'events':[]}
+        with patch.object(extra.time,'sleep') as sleep,patch.object(extra,'spare',[3]):
+            with patch.object(extra.results,'fetch_json',side_effect=[lost,TimeoutError(),board]):self.assertEqual(extra.fetch_day('u'),board)
+            self.assertEqual([c.args[0] for c in sleep.call_args_list],[2,6])
+            with patch.object(extra.results,'fetch_json',side_effect=lost) as fetch:
+                with self.assertRaises(URLError):extra.fetch_day('u')
+                self.assertEqual(fetch.call_count,2)      # 上限の残り1回だけ
+            with patch.object(extra,'spare',[3]),patch.object(extra.results,'fetch_json',side_effect=HTTPError('u',400,'Bad',None,None)) as fetch:
+                with self.assertRaises(HTTPError):extra.fetch_day('u')
+                self.assertEqual(fetch.call_count,1)
+
     def test_single_day_fetch_deduplicates_and_never_masks_partial_failure(self):
         comp=next(c for c in select.competitions() if c['code']=='PL')
         event={'id':'42'}
