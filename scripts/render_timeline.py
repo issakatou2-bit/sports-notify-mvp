@@ -29,6 +29,8 @@ def _append(rows, signature, frame, fields):
 
 class Recorder:
     def __init__(self, fps, segments, narration=None, *, landscape=False):
+        import match_ground
+        match_ground.episode(narration or dict(segments=segments))      # 背景の試合の場面の並びを、動画1本ごとに決める
         self.fps = fps
         self.segments = segments
         original = (narration or {}).get('segments', [])
