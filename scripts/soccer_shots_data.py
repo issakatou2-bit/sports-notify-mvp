@@ -2,6 +2,7 @@
 
 使い方: python scripts/soccer_shots_data.py --league ger.1 --player "Yuito Suzuki" --club フライブルク --key suzuki-yuito-shots-2026
 --kind target は、枠内シュートの回（決定率ではなく、枠に飛んだ割合と1試合あたりの本数）。
+--kind fouled は、受けたファウルの回（1試合あたりの回数・受けた場所・チームの中での多さ）。--until と --next を付けると、足りない日の作り置きになる。
 集めた物は data/soccer_analysis_topics.json に入り、soccer_national_topics.yml の topic=analysis-<key> で作れる。
 """
 import argparse
@@ -18,7 +19,8 @@ API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
 JST = timezone(timedelta(hours=9))
 LEAGUES = {'eng.1': 'プレミアリーグ', 'ger.1': 'ブンデスリーガ', 'esp.1': 'ラ・リーガ', 'ita.1': 'セリエA', 'fra.1': 'リーグ・アン'}
 # 画面に出す海外の選手の日本語名（一覧に無い物だけ）。
-NAMES = {'Christopher Nkunku': 'クリストファー・エンクンク'}
+NAMES = {'Christopher Nkunku': 'クリストファー・エンクンク', 'Nicolás Capaldo': 'ニコラス・カパルド', 'Maurice Krattenmacher': 'モーリス・クラッテンマッハー',
+         'Hennes Behrens': 'ヘネス・ベーレンス', 'Ezequiel Fernández': 'エセキエル・フェルナンデス'}
 
 
 def get(url):
@@ -58,6 +60,32 @@ def shot(play):
                 head='header' in (play.get('text') or ''), inside='outside the box' not in (play.get('text') or ''))
 
 
+def fouled(summaries):
+    """選手ごとの受けたファウルの合計と、1回ずつの位置。位置は受けた側から見た向き（100が相手のゴール）に直す。
+
+    ESPN の位置はファウルをした側から見た向き（1部の全試合で「自陣で受けた」の行は x が50より大きい）。
+    """
+    players, spots = {}, []
+    for summary in summaries:
+        here = {}
+        for row in summary['commentary']:
+            play = row.get('play') or {}
+            who = play.get('participants') or []
+            if (play.get('type') or {}).get('type') == 'foul' and len(who) > 1:
+                here[play['id']] = dict(who=who[1]['athlete']['displayName'], x=round(100-play['fieldPositionX'], 1), y=round(100-play['fieldPositionY'], 1))
+        spots += here.values()
+        for team in summary['rosters']:
+            for row in team.get('roster', []):
+                stats = {s['name']: s.get('value') or 0 for s in row.get('stats', [])}
+                if not stats.get('appearances'):
+                    continue
+                one = players.setdefault(row['athlete']['id'], dict(name=row['athlete']['displayName'], games=0, fouled=0))
+                one['club'] = team['team']['displayName']
+                one['games'] += 1
+                one['fouled'] += int(stats.get('foulsSuffered', 0))
+    return list(players.values()), spots
+
+
 def totals(summaries):
     """選手ごとの合計と、位置つきのシュート。試合ごとの公式の合計と本数が違えば止める。"""
     players, shots = {}, []
@@ -86,7 +114,7 @@ def totals(summaries):
     return list(players.values()), shots
 
 
-def collect(league, day):
+def collect(league, day, count=totals):
     ids, last = {}, ''
     for month in months(day):
         for event in get(f'{API}{league}/scoreboard?dates={month}&limit=400').get('events', []):
@@ -94,7 +122,7 @@ def collect(league, day):
                 ids[event['id']] = 1
                 last = max(last, datetime.fromisoformat(event['date'].replace('Z', '+00:00')).astimezone(JST).date().isoformat())
     with ThreadPoolExecutor(4) as pool:
-        return last, *totals(pool.map(lambda i: get(f'{API}{league}/summary?event={i}'), ids))
+        return last, *count(pool.map(lambda i: get(f'{API}{league}/summary?event={i}'), ids))
 
 
 def main(argv=None):
@@ -103,18 +131,23 @@ def main(argv=None):
     ap.add_argument('--player', required=True, help='ESPN の英語名')
     ap.add_argument('--club', required=True, help='クラブの日本語名')
     ap.add_argument('--key', required=True)
-    ap.add_argument('--kind', choices=('rate', 'target'), default='rate')
+    ap.add_argument('--kind', choices=('rate', 'target', 'fouled'), default='rate')
+    ap.add_argument('--until', help='作り置きにする時、数字が古くならない最後の日 YYYY-MM-DD（次の試合の前の日）')
+    ap.add_argument('--next', help='次の試合（fouled の時）。日本時間の日と相手：YYYY-MM-DD:シャルケ')
     ap.add_argument('--topics', type=Path, default=ROOT/'data/soccer_analysis_topics.json')
     args = ap.parse_args(argv)
     import soccer_shots_story as story
     today = datetime.now(JST).date()
-    last, players, shots = collect(args.league, today)
+    last, players, shots = collect(args.league, today, fouled if args.kind == 'fouled' else totals)
     names = japanese_names()
-    keys = ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
+    keys = ('x', 'y') if args.kind == 'fouled' else ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
     mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
-    m = (story.target_material if args.kind == 'target' else story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
+    m = dict(target=story.target_material, fouled=story.fouled_material).get(args.kind, story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
+    if args.kind == 'fouled':
+        day, rival = args.next.split(':')
+        m['next'] = dict(day=day, rival=rival)
     data = json.loads(args.topics.read_text(encoding='utf8'))
-    data['events'][args.key] = dict(checked_on=today.isoformat(), league=m['league'], shots=m)
+    data['events'][args.key] = dict(checked_on=today.isoformat(), league=m['league'], **(dict(stock_until=args.until) if args.until else {}), shots=m)
     doc = story.narration(m, f'analysis-{args.key}', data['events'][args.key])
     args.topics.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
     print(doc['title'])
