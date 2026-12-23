@@ -17,6 +17,7 @@ import soccer_shots_story as story
 TOPIC = 'analysis-suzuki-yuito-shots-2026'
 TARGET = 'analysis-ueda-ayase-on-target-2026'
 FOULED = 'analysis-doan-ritsu-fouled-2026'
+UNBEATEN = 'analysis-suzuki-zion-unbeaten-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -156,6 +157,51 @@ class Fouled(unittest.TestCase):
         self.assertEqual(spots, [dict(who='A', x=70, y=80)])
 
 
+class Unbeaten(unittest.TestCase):
+    """負けていないのに順位が上がらない理由の回（鈴木彩艶。12/23 に ESPN のプレミアリーグ全160試合から集計）。"""
+    def setUp(self):
+        self.doc = shared.analysis_narration(UNBEATEN)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_upload(self):
+        self.assertEqual(shared.check(self.doc), [])
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        for seg in self.doc['segments']:
+            if seg['speaker'] == shared.ZUNDA:
+                self.assertIsNone(re.search(r'\d', seg['text']), seg['text'])
+        body = shared.metadata(self.doc)['snippet']['description']
+        for word in ('セーブ率は、', '出典: ESPN'):
+            self.assertIn(word, body)
+        self.assertNotIn('決定率', body)
+        self.doc['segments'][1]['text'] = self.doc['segments'][1]['text'].replace('12', '13')
+        self.assertTrue(story.check(self.doc))
+
+    def test_numbers_agree_with_each_other(self):
+        m = self.m
+        self.assertNotIn('L', m['marks'][-m['run']:])
+        self.assertEqual(m['marks'][-m['run']-1], 'L')
+        self.assertEqual([m['marks'].count(k) for k in 'WDL'], [m['me'][k] for k in ('win', 'draw', 'loss')])
+        self.assertEqual((len(m['draws']), sum(d['place'] > 15 for d in m['draws'])), (m['me']['draw'], m['low']))
+        self.assertEqual(m['rate'], round(100*m['saves']/(m['saves']+m['conceded'])))
+
+    def test_story_needs_its_facts(self):
+        for change in (dict(run=5), dict(low=3), dict(average=75), dict(same=self.m['same'] | dict(draw=7)), dict(next=self.m['next'] | dict(points=28))):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_material_from_results(self):
+        def game(day, home, a, b, away, keeper=None):
+            return dict(day=day, start=day, sides=[dict(club=home, goals=a), dict(club=away, goals=b)], keeper=keeper)
+        kept = dict(starter=True, saves=3, conceded=1)
+        games = [game('1', 'A', 0, 1, 'B'), game('2', 'C', 1, 0, 'B'), game('3', 'B', 1, 1, 'A', kept), game('4', 'A', 2, 1, 'C', kept)]
+        m = story.unbeaten_material('L', games, dict(saves=1, conceded=1), 'X', 'A', 'd')
+        self.assertEqual((m['run'], m['lost'], m['marks'], m['rate'], m['average']), (2, '1', ['L', 'D', 'W'], 75, 50))
+        self.assertEqual((m['me']['points'], m['draws'][0]['club']), (4, 'B'))
+        games[-1]['keeper'] = None          # 負けていない間に出ていない試合があれば、主役にしない
+        with self.assertRaises(shared.Unavailable):
+            story.unbeaten_material('L', games, dict(saves=1, conceded=1), 'X', 'A', 'd')
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -165,7 +211,7 @@ class Screen(unittest.TestCase):
         self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))

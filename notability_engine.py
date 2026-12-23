@@ -1729,8 +1729,9 @@ JP_PLAYERS_SOCCER = [
      "team_jp": "ブライトン", "league": "PL", "match": "brighton"},
     {"name_en": "Daichi Kamada", "name_jp": "鎌田大地", "kana": "カマダ・ダイチ", "team_en": "Crystal Palace",
      "team_jp": "クリスタル・パレス", "league": "PL", "match": "crystalpalace"},
-    {"name_en": "Kota Takai", "name_jp": "高井幸大", "kana": "タカイ・コウタ", "team_en": "Tottenham",
-     "team_jp": "トッテナム", "league": "PL", "match": "tottenham"},
+    # 9/1 からシント＝トロイデンへ期限付き移籍（stvv.jp 9/1 の発表）。12/23 までトッテナムのままだった。
+    {"name_en": "Kota Takai", "name_jp": "高井幸大", "kana": "タカイ・コウタ", "team_en": "Sint-Truiden",
+     "team_jp": "シント＝トロイデン", "league": "BJL", "match": "sinttruiden"},
     {"name_en": "Ao Tanaka", "name_jp": "田中碧", "kana": "タナカ・アオ", "team_en": "Leeds United",
      "team_jp": "リーズ", "league": "PL", "match": "leeds"},
     # 坂元達裕・前田大然・守田英正のクラブ（コベントリー・イプスウィッチ・ハル・シティ）は
@@ -2142,6 +2143,7 @@ SOCCER_LEAGUE_NAME_JP = {
     "BL1": "ブンデスリーガ",
     "BL2": "ブンデスリーガ2部",
     "FL1": "リーグ・アン",
+    "BJL": "ベルギー1部",
     "CL": "チャンピオンズリーグ",
 }
 

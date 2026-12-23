@@ -86,6 +86,29 @@ def fouled(summaries):
     return list(players.values()), spots
 
 
+def results(summaries, keeper, club):
+    """1部の全試合の結果と、キーパーの記録。keeper は英語名、club は画面に出す短い日本語名。"""
+    import soccer_shots_story as story
+    games, saves, conceded, own = [], 0, 0, 0
+    for summary in summaries:
+        one = summary['header']['competitions'][0]
+        sides = {t['team']['id']: dict(club=story.label(t['team']['displayName']), goals=int(t['score'])) for t in one['competitors']}
+        when = datetime.fromisoformat(one['date'].replace('Z', '+00:00'))
+        game = dict(day=when.astimezone(JST).date().isoformat(), start=when.isoformat(), sides=list(sides.values()), keeper=None)
+        for team in summary['rosters']:
+            for row in team.get('roster', []):
+                stats = {s['name']: s.get('value') or 0 for s in row.get('stats', [])}
+                own += int(stats.get('ownGoals', 0))
+                if (row.get('position') or {}).get('abbreviation') != 'G' or not stats.get('appearances'):
+                    continue
+                saves, conceded = saves+int(stats['saves']), conceded+int(stats['goalsConceded'])
+                if row['athlete']['displayName'] == keeper and sides[team['team']['id']]['club'] == club:
+                    theirs = sum(int(s.get('value') or 0) for r in team['roster'] for s in r.get('stats', []) if s['name'] == 'ownGoals')
+                    game['keeper'] = dict(starter=bool(row.get('starter')), saves=int(stats['saves']), conceded=int(stats['goalsConceded'])-theirs)
+        games.append(game)
+    return sorted(games, key=lambda g: g['start']), dict(saves=saves, conceded=conceded-own)
+
+
 def totals(summaries):
     """選手ごとの合計と、位置つきのシュート。試合ごとの公式の合計と本数が違えば止める。"""
     players, shots = {}, []
@@ -131,21 +154,26 @@ def main(argv=None):
     ap.add_argument('--player', required=True, help='ESPN の英語名')
     ap.add_argument('--club', required=True, help='クラブの日本語名')
     ap.add_argument('--key', required=True)
-    ap.add_argument('--kind', choices=('rate', 'target', 'fouled'), default='rate')
+    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten'), default='rate')
     ap.add_argument('--until', help='作り置きにする時、数字が古くならない最後の日 YYYY-MM-DD（次の試合の前の日）')
-    ap.add_argument('--next', help='次の試合（fouled の時）。日本時間の日と相手：YYYY-MM-DD:シャルケ')
+    ap.add_argument('--next', help='次の試合（fouled・unbeaten の時）。日本時間の日と相手：YYYY-MM-DD:シャルケ')
     ap.add_argument('--topics', type=Path, default=ROOT/'data/soccer_analysis_topics.json')
     args = ap.parse_args(argv)
     import soccer_shots_story as story
     today = datetime.now(JST).date()
-    last, players, shots = collect(args.league, today, fouled if args.kind == 'fouled' else totals)
     names = japanese_names()
+    how = dict(fouled=fouled, unbeaten=lambda rows: results(rows, args.player, args.club)).get(args.kind, totals)
+    last, players, shots = collect(args.league, today, how)
     keys = ('x', 'y') if args.kind == 'fouled' else ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
-    mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
-    m = dict(target=story.target_material, fouled=story.fouled_material).get(args.kind, story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
-    if args.kind == 'fouled':
+    if args.kind == 'unbeaten':
+        m = story.unbeaten_material(LEAGUES[args.league], players, shots, names[args.player], args.club, last)
+    else:
+        mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
+        m = dict(target=story.target_material, fouled=story.fouled_material).get(args.kind, story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
+    if args.kind in ('fouled', 'unbeaten'):
         day, rival = args.next.split(':')
-        m['next'] = dict(day=day, rival=rival)
+        m['next'] = dict(day=day, rival=rival, **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind == 'unbeaten' else {}))
+        m.pop('table', None)
     data = json.loads(args.topics.read_text(encoding='utf8'))
     data['events'][args.key] = dict(checked_on=today.isoformat(), league=m['league'], **(dict(stock_until=args.until) if args.until else {}), shots=m)
     doc = story.narration(m, f'analysis-{args.key}', data['events'][args.key])

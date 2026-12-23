@@ -491,7 +491,9 @@ class Screen:
         if head and c.measure(head,52)[1]>R-L and '対' in head:
             left,_,right=head.partition('対')
             head=left+'対\n'+right
-        title_bottom=self.lines(L,260,head,52,R-L,role='supplement') if head else 0
+        # 選手名の入った長い題で、最後の1文字だけが次の行に残らない字の大きさにする。
+        fits=[z for z in (52,48,44,40) if len(rows:=[r['text'] for r in c.lines(head,z,R-L)])<3 and all(len(r)>2 for r in rows)] if head else []
+        title_bottom=self.lines(L,260,head,fits[0] if fits else 40,R-L,role='supplement') if head else 0
         if not head:self.title('今日の注目カード' if len(specs)==1 else f'注目{len(specs)}試合')
         body_top=max(BODY_TOP,title_bottom+16)
         chips=self.focus_lines(hero)

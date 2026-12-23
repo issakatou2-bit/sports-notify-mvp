@@ -1225,6 +1225,109 @@
           "rival": "シャルケ"
         }
       }
+    },
+    "suzuki-zion-unbeaten-2026": {
+      "checked_on": "2026-12-23",
+      "league": "プレミアリーグ",
+      "stock_until": "2026-12-25",
+      "shots": {
+        "kind": "unbeaten",
+        "league": "プレミアリーグ",
+        "club": "アストンヴィラ",
+        "name": "鈴木彩艶",
+        "day": "2026-12-22",
+        "source": "ESPN",
+        "teams": 20,
+        "run": 12,
+        "lost": "2026-09-12",
+        "marks": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "W",
+          "D",
+          "W",
+          "W",
+          "D",
+          "D",
+          "D",
+          "D",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "me": {
+          "win": 6,
+          "draw": 7,
+          "loss": 3,
+          "scored": 29,
+          "against": 23,
+          "points": 25,
+          "place": 7
+        },
+        "same": {
+          "club": "マンC",
+          "win": 9,
+          "draw": 4,
+          "loss": 3,
+          "scored": 32,
+          "against": 21,
+          "points": 31,
+          "place": 2
+        },
+        "draws": [
+          {
+            "club": "ハル",
+            "place": 9,
+            "score": "0-0"
+          },
+          {
+            "club": "ブレントフォード",
+            "place": 6,
+            "score": "2-2"
+          },
+          {
+            "club": "フラム",
+            "place": 17,
+            "score": "1-1"
+          },
+          {
+            "club": "マンU",
+            "place": 20,
+            "score": "4-4"
+          },
+          {
+            "club": "サンダーランド",
+            "place": 16,
+            "score": "0-0"
+          },
+          {
+            "club": "イプスウィッチ",
+            "place": 19,
+            "score": "2-2"
+          },
+          {
+            "club": "パレス",
+            "place": 18,
+            "score": "3-3"
+          }
+        ],
+        "low": 5,
+        "games": 15,
+        "clean": 5,
+        "saves": 46,
+        "conceded": 18,
+        "rate": 72,
+        "average": 69,
+        "next": {
+          "day": "2026-12-26",
+          "rival": "リーズ",
+          "place": 5,
+          "points": 27
+        }
+      }
     }
   }
 }
