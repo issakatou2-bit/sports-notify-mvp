@@ -7,6 +7,7 @@
 import re
 import zlib
 
+import cast_looks
 import short_common
 import soccer_club_topics as club
 import soccer_national as national
@@ -22,9 +23,10 @@ LATIN = re.compile('[A-Za-z]')
 QUICK = 15  # 途中出場からこの分数以内なら、冒頭の数字にする。
 
 
-def panel(question, answer, heading, big, *rows):
-    """要の数字1つを大きく見せる画面。big は（ラベル、値、単位）。"""
-    return question, answer, heading, list(rows), dict(big=dict(zip(('label', 'value', 'unit'), big)))
+def panel(game, side, question, answer, kind, **scene):
+    """1つの画面（soccer_goal_motion）。hero は主役のクラブの側。"""
+    teams = {s: game[s]['name_jp'] for s in ('home', 'away')}
+    return question, answer, kind, [], dict(scene=dict(kind=kind, teams=teams, hero=side, **scene))
 
 
 def shot(event):
@@ -79,6 +81,15 @@ def season_record(summary, player, fetch=results.fetch_json):
     return dict(games=games, total={k: sum(g[k] for g in games) for k in keys})
 
 
+def shirt(summary, ident):
+    """その試合の背番号。背景の後ろ姿に重ねる。キーパーはクラブの色の服を着ないので使わない。"""
+    for team in summary.get('rosters', []):
+        for row in team.get('roster', []):
+            if str((row.get('athlete') or {}).get('id')) == str(ident):
+                return '' if (row.get('position') or {}).get('abbreviation') == 'G' else str(row.get('jersey') or '')
+    return ''
+
+
 def material(data, summary, fetch=results.fetch_json):
     """ゴールの試合1つ分の材料。照合できない項目は入れない。"""
     summary = summary.get('summary', summary)
@@ -106,6 +117,7 @@ def material(data, summary, fetch=results.fetch_json):
                     and str((e.get('team') or {}).get('id')) in sides]
     made['season'] = {}
     lead = main_player(made)
+    made['number'] = shirt(summary, lead['athlete_id'])
     try:
         record = season_record(summary, lead, fetch)
         if record:
@@ -183,7 +195,6 @@ def season_panel(game, player, role):
     else:
         ask = pick(game, player, 'season', '今季は調子がいいのだ？', '今季はどれくらい決めているのだ？' if role == 'scorer' else '今季は調子がいいのだ？')
         said = f'今季のリーグ戦は{apps}試合に出て、これが{nth}よ。'
-    big = ('今季のリーグ戦で', str(count), unit)
     run = streak(record, key)
     before = [g for g in games[:-1] if g[key]]
     if run >= 2:
@@ -195,8 +206,9 @@ def season_panel(game, player, role):
         days = (results.datetime.fromisoformat(games[-1]['date_jst']) - results.datetime.fromisoformat(before[-1]['date_jst'])).days
         if days >= 28 and not LATIN.search(other):
             said += f'{other}戦以来、{days}日ぶりね。'
-            rows.append((f'{other}戦から', f'{days}日ぶり'))
-    return panel(ask, said, f"{player['name']}の今季", big, *rows[-3:])
+            rows.append(('得点は' if role == 'scorer' else 'アシストは', f'{days}日ぶり'))
+    return panel(game, player['side'], ask, said, 'season', name=player['name'], unit=unit, goal=role == 'scorer', rows=rows[-3:],
+                 games=[dict(minutes=g['minutes'], count=g[key]) for g in games])
 
 
 def teammate_panel(game, player, done):
@@ -209,14 +221,13 @@ def teammate_panel(game, player, done):
     first = min(rows, key=lambda r: r['index'])
     when, label = national.minute_words(first['minute']), first['label']
     entry = game['notes'].get(player['athlete_id'], {}).get('entry')
+    scene = dict(rows=[dict(name=mate['name'], done=f"{first['minute']}分に{label}"), dict(name=player['name'], done=done)])
     if entry and game['swaps'].get(player['athlete_id']) == mate['athlete_id']:
-        return panel('誰と代わって入ったのだ？',
-                          f"それが{mate['name']}なの。{when}に{label}を決めた{mate['name']}と代わって、{player['name']}も決めたのよ。",
-                          '交代した2人が得点', (f"{mate['name']}の{label}", first['minute'], '分'),
-                          ('交代', f'{entry}分'), (player['name'], done))
-    return panel('日本人選手のゴールは、ほかにもあったのだ？',
-                      f"ええ、{mate['name']}も{when}に{label}を決めたわ。", '日本人選手の得点',
-                      (f"{mate['name']}の{label}", first['minute'], '分'), (player['name'], done))
+        return panel(game, player['side'], '誰と代わって入ったのだ？',
+                     f"それが{mate['name']}なの。{when}に{label}を決めた{mate['name']}と代わって、{player['name']}も決めたのよ。",
+                     'pair', head='交代した2人が得点', swap=entry, **scene)
+    return panel(game, player['side'], '日本人選手のゴールは、ほかにもあったのだ？',
+                 f"ええ、{mate['name']}も{when}に{label}を決めたわ。", 'pair', head='日本人選手の得点', swap='', **scene)
 
 
 def shots_panel(game, player):
@@ -233,10 +244,25 @@ def shots_panel(game, player):
         said += f"{player['name']}は、打った1本を決めたの。"
     elif mine and mine <= team[0]:
         said += f"{player['name']}は{mine}本打っていたの。"
-    question, answer, head, rows = club.panel('試合の中身はどうだったのだ？', said, 'シュートの数',
-                                              ('シュート', f'{team[0]}本'), ('枠内', f'{target[0]}本'))
-    return question, answer, head, rows, dict(compare=dict(teams=[own, other], rows=[
-        ['シュート', f'{team[0]}本', f'{team[1]}本'], ['枠内', f'{target[0]}本', f'{target[1]}本']]))
+    sides = (side, club.other_side(side))
+    return panel(game, side, '試合の中身はどうだったのだ？', said, 'team_shots',
+                 shots=dict(zip(sides, team)), on_target=dict(zip(sides, target)))
+
+
+def known(game):
+    return {p['athlete_id'] for p in game['players']}
+
+
+def events(game, player):
+    """日本人選手の得点とアシスト。多い時は主役の分を先に残す。"""
+    names = {p['athlete_id']: p['name'] for p in game['players']}
+    found = []
+    for i, g in enumerate(game['goals']):
+        for who, tail in ((g['scorer'], ''), (g['assist'], 'をアシスト')):
+            if who in names:
+                found.append(dict(order=i, minute=g['minute'], name=names[who], label=meaning(game, i, g['side'])+tail))
+    keep = sorted(found, key=lambda e: (e['name'] != player['name'], e['order']))[:3]
+    return [{k: e[k] for k in ('minute', 'name', 'label')} for e in sorted(keep, key=lambda e: e['order'])]
 
 
 def build(game):
@@ -267,7 +293,7 @@ def build(game):
     if len(rows) >= 2:
         noun = '得点' if role == 'scorer' else 'アシスト'
         times = [r['minute'] for r in sorted(rows, key=lambda r: r['index'])]
-        hook = dict(subject=name, big=str(len(rows)), unit=noun, note='・'.join(t + '分' for t in times))
+        hook = dict(lead='', big=str(len(rows)), unit=('', noun))
         phrase = f'{len(rows)}{noun}'
         said = f"{'と'.join(national.minute_words(t) for t in times)}に決めて、{len(rows)}{noun}よ。"
         if role != 'scorer':
@@ -276,14 +302,13 @@ def build(game):
         cheers = (f'{name}が大活躍なのだ！', f'{name}が止まらないのだ！')
     elif role == 'scorer' and passes:
         first = passes[0]
-        hook = dict(subject=name, big=str(1 + len(passes)), unit='得点に関与', note=f'1得点 {len(passes)}アシスト')
+        hook = dict(lead='', big=str(1 + len(passes)), unit=('得点に', '関与'))
         phrase = f'1得点{len(passes)}アシスト'
         said = f"{when}に{how}決めて、{national.minute_words(first['minute'])}の{first['label']}もアシストしたわ。"
         facts = [('得点', minute + '分'), ('アシスト', '・'.join(r['minute'] + '分' for r in passes))]
         cheers = (f'{name}が大活躍なのだ！', f'{name}が決めて、お膳立てもしたのだ！')
     elif quick:
-        hook = dict(subject=f'{name} 途中出場から', big=str(gap), unit='分で' + top['label'] + ('' if role == 'scorer' else 'を演出'),
-                    note=f'{entry}分に出場　{minute}分に' + ('得点' if role == 'scorer' else 'アシスト'))
+        hook = dict(lead='途中出場から', big=str(gap), unit=('分で', top['label'] + ('' if role == 'scorer' else 'を演出')))
         phrase = f'途中出場から{gap}分で{label}'
         said = f'{national.minute_words(entry)}に出場して、{gap}分後の{when}に{done}'
         facts = [('出場', entry + '分'), ('得点' if role == 'scorer' else 'アシスト', minute + '分')]
@@ -291,14 +316,14 @@ def build(game):
     else:
         if run >= 2:
             noun = 'ゴール' if role == 'scorer' else 'アシスト'
-            hook = dict(subject=name, big=str(run), unit='試合連続' + noun, note=f'{minute}分に{label}')
+            hook = dict(lead='', big=str(run), unit=('試合連続', noun))
             phrase = f'{run}試合連続{noun}'
         elif count >= 3 and role == 'scorer' and top['label'] in ('ゴール', '追加点', '先制点'):
             # 勝敗を直接分けた得点でなければ、今季の数のほうが伝わる。
-            hook = dict(subject=f'{name} 今季リーグ戦', big=str(count), unit='点目のゴール', note=f'{minute}分に{label}')
+            hook = dict(lead='今季リーグ戦', big=str(count), unit=('点目の', 'ゴール'))
             phrase = f'今季{count}点目のゴール'
         else:
-            hook = dict(subject=name, big=minute, unit='分に' + top['label'] + ('' if role == 'scorer' else 'を演出'), note=f'{other}戦')
+            hook = dict(lead='', big=minute, unit=('分に', top['label'] + ('' if role == 'scorer' else 'を演出')))
             phrase = f'{minute}分に' + ('今季初ゴール' if count == 1 and role == 'scorer' else label)
         said = f'{when}に{done}'
         facts = [('得点' if role == 'scorer' else 'アシスト', minute + '分')]
@@ -307,59 +332,55 @@ def build(game):
     if top['shot'] and len(rows) == 1:
         facts.append(('決め方', top['shot']))
     done_row = f"{minute}分に{label}" if len(rows) == 1 else phrase
-    # 得点の時刻は大きな数字で見せるので、下の行には残りの事実だけを置く。
-    spare = [f for f in facts if f[1] != minute + '分'] or [('相手', other)]
-    panels = [panel(pick(game, player, 'cheer', *cheers), f'ええ、{own}と{other}の試合ね。{said}',
-                    name, (label, minute, '分'), *spare)]
+    before = club.score_until(game['goals'], top['index'], side)
+    after = (before[0] + 1, before[1])
+    # 冒頭の大きな数字が得点の時刻なら、下の行には残りの事実だけを置く。
+    facts = [f for f in facts if f[1] != hook['big'] + '分'] or [('スコアの動き', '-'.join(map(str, before)) + ' → ' + '-'.join(map(str, after)))]
+    panels = [panel(game, side, pick(game, player, 'cheer', *cheers), f'ええ、{own}と{other}の試合ね。{said}', 'moment',
+                    name=name, facts=facts[:3], **hook)]
 
     # 意味：前後のスコアと、相手の状況。
-    x, y = club.score_until(game['goals'], top['index'], side)
+    x, y = before
     result = '勝ったわ。' if a > b else '敗れたわ。' if a < b else '引き分けたわ。'
-    after = (x + 1, y)
     said = f'その前は{x}対{y}。' + ('このゴールで' if role == 'scorer' else 'このアシストで') + f'{after[0]}対{after[1]}にして、'
     said += ('そのまま' + result if after == (a, b) else f'最後は{a}対{b}で{result}')
-    rows2 = [('ゴールの前', f'{x}-{y}')] + ([] if after == (a, b) else [('最終結果', f'{a}-{b}')])
     red = next((r for r in game['reds'] if r['side'] != side and
                 0 <= club.minute_number(dict(minute=minute)) - club.minute_number(r) <= 20), None)
     if red:
         said += f"相手は{national.minute_words(red['minute'])}に退場者を出していたの。"
-        rows2.append(('相手の退場', red['minute'] + '分'))
     ask = {'決勝点': ('それが勝負を決めるゴールだったのだ？', 'しびれる場面だったのだ！'),
            '同点弾': ('追いつくゴールだったのだ？', '負けていたところからなのだ！')}.get(
                top['label'], ('試合の流れはどうだったのだ？', 'そのゴールで試合はどう動いたのだ？'))
-    panels.append(panel(pick(game, player, 'flow', *ask), said, 'スコアの動き',
-                        (f'{own}から見て', f'{after[0]}-{after[1]}', ''), *rows2))
+    panels.append(panel(game, side, pick(game, player, 'flow', *ask), said, 'goal_flow', score=game['score'], league=game['league_jp'],
+                        events=events(game, player), reds=[red] if red else [], goals=[
+                            dict(minute=g['minute'], side=g['side'], japanese=bool(known(game) & {g['scorer'], g['assist']})) for g in game['goals']]))
 
     extra = [p for p in (teammate_panel(game, player, done_row), season_panel(game, player, role)) if p] or [
         p for p in (shots_panel(game, player),) if p]
     cheer = ('次も楽しみなのだ！', '短い時間で決めきるのは、かっこいいのだ！') if quick and role == 'scorer' else (
         ('大事なところで決めてくれたのだ！', '頼もしいのだ！') if a >= b else ('悔しいけど、本人の結果は出たのだ！', '次は勝ってほしいのだ！'))
-    last = panel(pick(game, player, 'end', *cheer),
+    last = panel(game, side, pick(game, player, 'end', *cheer),
                       'そうね。日本人選手のゴールは、決まったらすぐここで伝えるわ。' if role == 'scorer'
                       else 'そうね。日本人選手のゴールもアシストも、決まったらすぐここで伝えるわ。',
-                      f'{own}の試合結果', (f'{own} 対 {other}', f'{a}-{b}', ''), (name, done_row))
-    return player, phrase, hook, panels, extra, last, top
+                      'final', name=name, done=done_row, score=game['score'])
+    return player, phrase, panels, extra, last
 
 
 def narration(game):
-    player, phrase, hook, panels, extra, last, top = build(game)
+    player, phrase, panels, extra, last = build(game)
     side = player['side']
-    own, other, a, b = club.pair(game, side)
-    hook.update(score=f"{game[side]['abbr']} {a}-{b} {game[club.other_side(side)]['abbr']}",
-                result='勝利' if a > b else '敗戦' if a < b else '引き分け')
     home, away = game['home']['name_jp'], game['away']['name_jp']
     clubs = {game[s]['name_jp']: dict(team_en=game[s]['name_en'], name_jp=game[s]['name_jp'], abbr=game[s]['abbr'],
                                     primary=None, secondary=None, league=game['league_jp'])
              for s in (side, club.other_side(side))}      # 主役のクラブが先頭。背景の服の色は先頭から決まる
     # 尺が足りる範囲で補足を残す。別の日本人選手とのつながり（前）を優先して残す。
     for keep in (extra, extra[:1], []):
-        segments = shared.dialogue_segments(TOPIC, [*panels, *keep, last], dict(hook), reactions=())
-        for segment in segments:
-            segment['meta']['sub'] = f'{home} 対 {away}'
+        segments = cast_looks.dress(shared.dialogue_segments(TOPIC, [*panels, *keep, last], None, reactions=()))
         doc = short_common.prepare(dict(
             program=PROGRAM, date_jst=game['date_jst'], topic=TOPIC, player_id=player['athlete_id'], event_id=game['id'],
             title=f"{player['name']} {phrase}｜{home} {game['score']['home']}-{game['score']['away']} {away} #Shorts",
             source_url=club.source(game['id']), segments=segments, topic_summary=game, clubs=clubs,
+            credit='音声: VOICEVOX:ずんだもん・四国めたん　出典: ESPN',
             screen_title=game['league_jp'], outro_cta=OUTRO_CTA, duration_budget=dict(limit=shared.LIMIT, grace=0),
             sanity_materials=[dict(source='ESPN 試合経過・選手の試合別記録', sport='soccer', facts=game,
                                    note='出場からの分は得点時刻と交代時刻の差。ぶりの日数は試合日（日本時間）の差。')]))
@@ -380,7 +401,7 @@ def check(doc):
 def information(doc):
     if check(doc):
         raise ValueError('原稿と材料が不一致です')
-    return [dict(subject=s['meta']['head'], fact='試合の数字と経過', value=s['meta']['rows'], source=doc['source_url'], segments=[i])
+    return [dict(subject=s['meta']['head'], fact='試合の数字と経過', value=s['meta']['scene'], source=doc['source_url'], segments=[i])
             for i, s in enumerate(doc['segments']) if s['speaker'] == shared.METAN and s['kind'] != 'outro']
 
 

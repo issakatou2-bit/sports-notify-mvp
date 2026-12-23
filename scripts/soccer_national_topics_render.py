@@ -24,7 +24,7 @@ VIDEO = topics.VIDEO
 CREDIT = '音声: VOICEVOX:ずんだもん・四国めたん　出典: ESPN'
 CTA = '高評価・チャンネル登録で応援を'
 MOTION = dict(soccer_preview_story='soccer_preview_motion', soccer_shots_story='soccer_shots_motion',
-              soccer_results_story='soccer_results_motion', soccer_race_story='soccer_race_motion')     # 自分で動く画面を持つ回
+              soccer_results_story='soccer_results_motion', soccer_race_story='soccer_race_motion', soccer_goal_story='soccer_goal_motion')     # 自分で動く画面を持つ回
 CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story', 'soccer_shots_story', 'soccer_results_story', 'soccer_race_story')  # 胸上の二人を下の左右に置く回
 
 
@@ -197,7 +197,7 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
         rows = [(label, chr(10).join(balanced_lines(value, size, readable.R - readable.L - 56))) for label, value in rows]
 
     limit = fact_body_limit(spec) if mlb else readable.BODY_BOTTOM
-    if (followup or doc.get('news_material') or doc.get('program') == 'soccer_goal_story') and meta.get('big'):
+    if (followup or doc.get('news_material')) and meta.get('big'):
         facts = [tuple(r) for r in meta['rows']]
         # MLB は出典の行を外すだけ。折り返しは big_fact_screen で1回（2回折ると改行を測って Linux の raqm が落ちる）。
         if mlb:
@@ -647,8 +647,6 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
     import voice_manifest
     if narr.get('program') == 'soccer_club_topic':
         from soccer_club_topics import check as check_topics
-    elif narr.get('program') == 'soccer_goal_story':
-        from soccer_goal_story import check as check_topics
     elif narr.get('program') in MOTION:
         check_topics = __import__(narr['program']).check
     elif narr.get('program') in ('mlb_season_insight', 'long_highlight'):

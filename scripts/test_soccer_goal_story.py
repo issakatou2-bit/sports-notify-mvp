@@ -11,12 +11,16 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 os.environ.pop('COLLESPO_UI_VOICE_STOCK', None)
+os.environ.update(COLLESPO_SOLO_HOST='metan', COLLESPO_HOST_SPLIT='off', COLLESPO_DUO='off', COLLESPO_STYLE='v2',
+                  COLLESPO_SOCCER_LOOK='v6', COLLESPO_SOCCER_FOCUS='on', COLLESPO_SHORT_LOOK='v4')
 import short_content
 import soccer_club_topics as club
 import soccer_goal_short as goal
 import soccer_goal_story as story
 import soccer_national_topics as shared
 import soccer_now as now
+import soccer_goal_motion as motion
+import soccer_national_topics_render as render
 
 FIXTURES = ROOT/'scripts/fixtures/soccer-results'
 
@@ -48,8 +52,8 @@ def late_winner():
 class GoalStoryTest(unittest.TestCase):
     def test_opening_says_what_made_this_goal_special(self):
         doc = story.narration(late_winner())
-        hook = doc['segments'][0]['meta']['hook']
-        self.assertEqual((hook['big'], hook['unit']), ('7', '分で決勝点'))
+        scene = doc['segments'][0]['meta']['scene']
+        self.assertEqual((scene['lead'], scene['big'], scene['unit']), ('途中出場から', '7', ('分で', '決勝点')))
         self.assertEqual(doc['title'], '後藤啓介 途中出場から7分で決勝点｜フライブルク 2-1 シュツットガルト #Shorts')
         said = ''.join(s['text'] for s in doc['segments'])
         self.assertIn('鈴木唯人と代わって', said)
@@ -120,6 +124,37 @@ class GoalStoryTest(unittest.TestCase):
             self.assertEqual(Path(run.call_args_list[1].args[0][1]).name, 'soccer_results_render.py')
             self.assertTrue((Path(tmp)/'b-story-failed/narration.json').is_file())
             self.assertFalse((Path(tmp)/'b/narration.json').exists())
+
+    def test_every_scene_passes_the_frame_check(self):
+        """描けない画面があると、本番では今までの形に戻ってしまう。全種類の画面を、名前と数字が長い場合で描く。"""
+        two = late_winner()
+        two['players'], two['swaps'], two['notes'] = [dict(two['players'][0], status='starter', goals=2)], {}, {'10': {}}
+        two['goals'] = [dict(g, scorer='10' if g['side'] == 'home' else '99') for g in two['goals']]
+        old = dict(two['season']['10']['games'][0], starts=1, minutes=90, totalGoals=0)
+        rows = [dict(old, date_jst=f'2026-{9+i//28:02d}-{i % 28+1:02d}', totalGoals=int(i == 3)) for i in range(33)]
+        rows.append(dict(old, date_jst='2026-12-21', totalGoals=2))
+        two['season'] = {'10': dict(games=rows, total=dict(appearances=34, starts=34, minutes=34*90, totalGoals=3, goalAssists=0))}
+        two['away'] = dict(two['away'], name_jp='マンチェスター・シティ')
+        helped = late_winner()
+        helped['players'], helped['swaps'], helped['season'] = [dict(helped['players'][0], goals=0, assists=1, status='starter')], {}, {}
+        helped['goals'] = [dict(g, scorer='9%d' % i, assist='10' if i == 2 else None, shot='左足') for i, g in enumerate(helped['goals'])]
+        helped['stats'] = dict(home=dict(totalShots='31', shotsOnTarget='14'), away=dict(totalShots='4', shotsOnTarget='0'))
+        seen = set()
+        for game in (late_winner(), two, helped):
+            doc = json.loads(json.dumps(story.narration(game), ensure_ascii=False))
+            clubs = render.clubs_for(doc)
+            for i, seg in enumerate(doc['segments']):
+                seen.add((seg['meta'].get('scene') or {}).get('kind'))
+                for t in (0, .3, 4):
+                    im = render.frame(t, seg, doc, clubs, i, len(doc['segments']))
+                    self.assertEqual(render.validate_frame(im, clubs, doc), [], (doc['title'], i, t))
+            self.assertTrue(motion.track_cues(doc['segments'], [5.0]*len(doc['segments'])))
+        self.assertLessEqual({'moment', 'goal_flow', 'pair', 'season', 'team_shots', 'final'}, seen)
+
+    def test_shirt_number_of_the_day(self):
+        row = lambda ident, number, place: dict(athlete=dict(id=ident), jersey=number, position=dict(abbreviation=place))
+        summary = dict(rosters=[dict(roster=[row('10', '42', 'SUB'), row('11', '1', 'G')])])
+        self.assertEqual([story.shirt(summary, i) for i in ('10', '11', '12')], ['42', '', ''])
 
     def test_away_player_leads(self):
         game = late_winner()
