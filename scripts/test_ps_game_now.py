@@ -118,7 +118,7 @@ bash() { echo "CALL:bash $1"; return 0; }
 sleep() { return 0; }
 '''
         with tempfile.TemporaryDirectory() as d:
-            env = {**os.environ, "UNTIL_UTC": "23:59", "RUN_ID": "1", "STATE": d.replace("\\", "/"),
+            env = {**os.environ, "UNTIL_UTC": "23:59 tomorrow", "RUN_ID": "1", "STATE": d.replace("\\", "/"),
                    "FAIL": "1" if build_fails else "0", "ROUNDS": str(watch_rounds + 1),
                    "GITHUB_STEP_SUMMARY": os.path.join(d, "summary").replace("\\", "/")}
             return subprocess.run([BASH, "--noprofile", "--norc"], input=fake + step["run"],

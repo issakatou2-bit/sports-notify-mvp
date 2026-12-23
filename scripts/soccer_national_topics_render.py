@@ -403,14 +403,15 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
     label_height = max(text_height(str(label), label_size) for label, _, _, _ in parsed)
     bar_top = 8 + label_height
     bar_height = min(72 if big_card else 80, row_height - bar_top - 6)
-    for size in BAR_SIZES:
+    # 右の余白。下敷きの端から字を離すが、入らない回だけ元の幅に戻す（12/23 桁の多い回が止まった）。
+    for inset, size in ((inset, size) for inset in (44, 20) for size in BAR_SIZES):
         advances = [cards.measure(number, size, True)[1] for _, number, _, _ in parsed]
-        if max(advances) + unit_adv <= readable.R - x0 - 44 and text_height('0', size, True) <= bar_height + 4:
+        if max(advances) + unit_adv <= readable.R - x0 - inset and text_height('0', size, True) <= bar_height + 4:
             break
     else:
         raise ValueError('棒の値が入りません')
     number_width = int(max(advances)) + 4
-    room = min((readable.R - 44 - advance - unit_adv - x0) / item[3]
+    room = min((readable.R - inset - advance - unit_adv - x0) / item[3]
                for item, advance in zip(parsed, advances))
     scale = min(bar_cap / maximum, room)
     if scale <= 0:
