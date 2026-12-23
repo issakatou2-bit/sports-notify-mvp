@@ -84,6 +84,21 @@ class OutroRotation(unittest.TestCase):
         with patch.dict(os.environ, {'GITHUB_ACTIONS': ''}):
             self.assertEqual(metan_tone.outro_index(), 0)
 
+    def test_a_run_over_midnight_keeps_its_first_day(self):
+        # 12/24 0:00 台本は23:53、点検は0:00。締めの文が変わって止まった。
+        import os
+        import tempfile
+        from datetime import date, datetime, timezone
+        from pathlib import Path
+        from unittest.mock import patch
+        before, after = (datetime(2026, 12, 23, h, m, tzinfo=timezone.utc) for h, m in ((14, 53), (15, 0)))
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, RUNNER_TEMP=folder):
+            self.assertEqual([metan_tone.run_day(before), metan_tone.run_day(after)], [date(2026, 12, 23)]*2)
+            (Path(folder)/'collespo_run_day.txt').write_text('', encoding='utf-8')
+            self.assertEqual(metan_tone.run_day(after), date(2026, 12, 24))
+        with patch.dict(os.environ, RUNNER_TEMP=''):
+            self.assertEqual(metan_tone.run_day(after), date(2026, 12, 24))
+
 
 class Liven(unittest.TestCase):
     def test_reaction_once_after_big_number_and_only_with_room(self):

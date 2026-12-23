@@ -22,13 +22,35 @@ OUTROS = (
 )
 
 
+def run_day(now=None):
+    """この実行の日付（日本時間）。最初に見た日を RUNNER_TEMP に残し、作る途中で0時をまたいでも変えない。
+
+    12/24 0:00、台本を23時台に作り、点検が0時を過ぎて、締めの文だけが食い違って止まった。
+    """
+    from datetime import date, datetime, timedelta, timezone
+    from pathlib import Path
+    today = (now or datetime.now(timezone.utc)).astimezone(timezone(timedelta(hours=9))).date()
+    folder = os.getenv('RUNNER_TEMP')
+    if not folder:
+        return today
+    kept = Path(folder)/'collespo_run_day.txt'
+    try:
+        with open(kept, 'x', encoding='utf-8') as f:
+            f.write(today.isoformat())
+    except OSError:
+        pass
+    try:
+        return date.fromisoformat(kept.read_text(encoding='utf-8').strip())
+    except (OSError, ValueError):
+        return today
+
+
 def outro_index(day=None):
     """本番（GitHub の流れ）だけ日替わり。手元と試験（COLLESPO_OUTRO_ROTATE=off）は最初の文。"""
     if day is None:
         if os.getenv('GITHUB_ACTIONS') != 'true' or os.getenv('COLLESPO_OUTRO_ROTATE', 'on') == 'off':
             return 0
-        from datetime import datetime, timedelta, timezone
-        day = datetime.now(timezone(timedelta(hours=9))).date()
+        day = run_day()
     return day.toordinal() % len(OUTROS)
 
 
