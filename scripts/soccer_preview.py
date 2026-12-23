@@ -148,6 +148,11 @@ def fetch_competition(code: str, api_key: str) -> dict:
         print(f"[warn] {code}: 日程を取得できませんでした ({e})")
         matches = []
 
+    # 順位争いの「次の試合」に使う。まだ始まっていない、近い試合だけ（12/23）。
+    soon = dt.datetime.now(dt.timezone.utc)+dt.timedelta(days=30)
+    out["next"] = [_match_row(m) for m in matches if m.get("status") in ("SCHEDULED", "TIMED")
+                   and m.get("utcDate", "") < soon.strftime("%Y-%m-%dT%H:%M:%SZ")]
+
     early = [
         m for m in matches
         if isinstance(m.get("matchday"), int) and m["matchday"] <= EARLY_MATCHDAYS

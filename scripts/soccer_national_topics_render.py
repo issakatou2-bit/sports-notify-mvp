@@ -23,8 +23,9 @@ FPS = 30
 VIDEO = topics.VIDEO
 CREDIT = '音声: VOICEVOX:ずんだもん・四国めたん　出典: ESPN'
 CTA = '高評価・チャンネル登録で応援を'
-MOTION = dict(soccer_preview_story='soccer_preview_motion', soccer_shots_story='soccer_shots_motion')     # 自分で動く画面を持つ回
-CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story', 'soccer_shots_story')  # 胸上の二人を下の左右に置く回
+MOTION = dict(soccer_preview_story='soccer_preview_motion', soccer_shots_story='soccer_shots_motion',
+              soccer_results_story='soccer_results_motion', soccer_race_story='soccer_race_motion')     # 自分で動く画面を持つ回
+CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story', 'soccer_shots_story', 'soccer_results_story', 'soccer_race_story')  # 胸上の二人を下の左右に置く回
 
 
 def credit(doc, panel=None):
@@ -110,18 +111,7 @@ def club_cast(*args, **kwargs):
 def club_outro(t, doc, looks=None):
     import review_render_v3 as r3
     import short_cast
-    footer = {}
-    token = short_cast.DEFERRED.set(footer)
-    try:
-        im = r3.outro(t, credit=credit(doc), cta=doc.get('outro_cta') or CTA)
-    finally:
-        short_cast.DEFERRED.reset(token)
-    speaker, elapsed, line, clock = footer['presenter']
-    club_cast(im, speaker, line, elapsed, clock, r3._CAPTION['duration'], caption=dict(r3._CAPTION, looks=looks))
-    text, color = footer['source']
-    text = text.removeprefix('音声: ').replace('　出典: ', ' / ')
-    short_cast.source(im, text+'　立ち絵: 坂本アヒル', color)
-    return im
+    return short_cast.closing(lambda: r3.outro(t, credit=credit(doc), cta=doc.get('outro_cta') or CTA), looks)
 
 
 def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
@@ -338,23 +328,28 @@ def label_extent(lines, size):
     return (len(lines) - 1) * (size + 12) + max(text_height(line, size) for line in lines)
 
 
+# 要の数字の札の余白（上・小見出しと数字の間・下）。入らない時だけ詰める（12/23 小見出しが札の上端に付いていた）。
+BIG_PADS = ((14, 12, 18), (4, 4, 4))
+
+
 def choose_big_card(big, limit, minimum_left=0):
     """要の数字の札を、今と同じ字級の段から選ぶ。入らなければ黙らず止める。"""
     import soccer_readable as readable
     import soccer_v5_cards as cards
     value, unit = str(big['value']), big['unit']
     numeral = value.isascii()
-    for size in BIG_SIZES:
-        _, advance, box = cards.measure(value, size, numeral)
-        if advance + 24 + (cards.measure(unit, 48)[1] if unit else 0) > 800:
-            continue
-        for label_size in LABEL_SIZES:
-            lines = cards.lines(str(big['label']), label_size, 800)
-            extent = label_extent(lines, label_size)
-            height = 12 + extent + box[3] - box[1]
-            if limit - readable.BODY_TOP - height - 6 >= minimum_left:
-                return dict(size=size, label_size=label_size, label_lines=lines,
-                            label_extent=extent, height=height)
+    for pads in BIG_PADS:
+        for size in BIG_SIZES:
+            _, advance, box = cards.measure(value, size, numeral)
+            if advance + 24 + (cards.measure(unit, 48)[1] if unit else 0) > 800:
+                continue
+            for label_size in LABEL_SIZES:
+                lines = cards.lines(str(big['label']), label_size, 800)
+                extent = label_extent(lines, label_size)
+                height = sum(pads) + extent + box[3] - box[1]
+                if limit - readable.BODY_TOP - height - 6 >= minimum_left:
+                    return dict(size=size, label_size=label_size, label_lines=lines,
+                                label_extent=extent, height=height, pads=pads)
     return None
 
 
@@ -363,10 +358,11 @@ def draw_big_card(s, big, config, top):
     value, unit = str(big['value']), big['unit']
     numeral = value.isascii()
     s.panel(top, top + config['height'])
+    above, between, _ = config['pads']
     for index, line in enumerate(config['label_lines']):
-        s.text(100, top + 4 + index * (config['label_size'] + 12), line, config['label_size'],
+        s.text(100, top + above + index * (config['label_size'] + 12), line, config['label_size'],
                800, cards.MUTED, role='supplement')
-    box = s.text(100, top + 8 + config['label_extent'], value, config['size'], 800,
+    box = s.text(100, top + above + between + config['label_extent'], value, config['size'], 800,
                  cards.LIME, numeral, role='national_fact')
     if unit:
         bounds = cards.measure(unit, 48)[2]
@@ -394,7 +390,10 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
                 if big is not None and item[1] == str(big['value'])]
     big_card = None
     if big is not None and not matching:
-        big_card = choose_big_card(big, limit, len(parsed) * 120 + (len(parsed) - 1) * gap)
+        # 棒の行に、見出しといちばん小さい段の数字が入る高さを先に取る（12/23 札の余白を広げて棒の数字が入らなくなった）。
+        need = max(120, 8 + max(text_height(str(label), 36) for label, _, _, _ in parsed) + 6
+                   + text_height('0', BAR_SIZES[-1], True) - 4)
+        big_card = choose_big_card(big, limit, len(parsed) * (need + gap) - 6)
         if big_card is None:
             raise ValueError('棒の画面に要の数字が入りません')
     available = limit - readable.BODY_TOP
@@ -407,14 +406,15 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
     label_height = max(text_height(str(label), label_size) for label, _, _, _ in parsed)
     bar_top = 8 + label_height
     bar_height = min(72 if big_card else 80, row_height - bar_top - 6)
-    for size in BAR_SIZES:
+    # 右の余白。下敷きの端から字を離すが、入らない回だけ元の幅に戻す。
+    for inset, size in ((inset, size) for inset in (44, 20) for size in BAR_SIZES):
         advances = [cards.measure(number, size, True)[1] for _, number, _, _ in parsed]
-        if max(advances) + unit_adv <= readable.R - x0 - 20 and text_height('0', size, True) <= bar_height + 4:
+        if max(advances) + unit_adv <= readable.R - x0 - inset and text_height('0', size, True) <= bar_height + 4:
             break
     else:
         raise ValueError('棒の値が入りません')
     number_width = int(max(advances)) + 4
-    room = min((readable.R - 20 - advance - unit_adv - x0) / item[3]
+    room = min((readable.R - inset - advance - unit_adv - x0) / item[3]
                for item, advance in zip(parsed, advances))
     scale = min(bar_cap / maximum, room)
     if scale <= 0:
@@ -426,6 +426,9 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
         draw_big_card(s, big, big_card, readable.BODY_TOP)
     y = readable.BODY_TOP + (big_card['height'] + gap if big_card else 0) + center
     highlight = max(matching) if matching else len(parsed) - 1
+    # 後ろの試合の選手に字と棒が重ならないよう、ほかの札と同じ下敷きを1枚敷く（12/23）。
+    top = max(readable.BODY_TOP, top - 14)
+    s.panel(max(top, y - 14), min(limit, y + total + 10))
     for index, (label, number, _, value) in enumerate(parsed):
         active = index == highlight
         cards.rec(s.im, 'card', (readable.L, y, readable.R, y + row_height))
@@ -499,6 +502,7 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
     """その後の話題の答え。要の数字1つを大きく、残りの行は小さく（Argon 11/15「字が均一で主役の数字が分からない」）。"""
     import soccer_readable as readable
     import soccer_v5_cards as cards
+    from PIL import ImageDraw
     s.title(head, sub)
     value, unit = str(big['value']), big['unit']
     numeral = value.isascii()
@@ -510,7 +514,8 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
                for label, v in rows]
     chosen = None
     # 行の札の余白（上・ラベルと値の間・下）。入らない時だけ詰める（11/27 佐藤の成績で字と札がくっついた）。
-    for pad_top, pad_mid, pad_bottom, gap in ((10, 8, 12, 10), (8, 6, 8, 8), (2, 4, 0, 6)):
+    for pad_top, pad_mid, pad_bottom, gap, big_pads in ((10, 8, 12, 10, BIG_PADS[0]), (8, 6, 8, 8, BIG_PADS[0]),
+                                                         (8, 6, 8, 8, BIG_PADS[1]), (2, 4, 0, 6, BIG_PADS[1])):
         for big_size in BIG_SIZES:
             _, advance, box = cards.measure(value, big_size, numeral)
             if advance + 24 + (cards.measure(unit, 48)[1] if unit else 0) > 800:
@@ -522,11 +527,11 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
                 extents = [label_extent(lines, label_size) for lines in labels]
                 heights = [pad_top + extent + pad_mid + value_extent(item[1], VALUE_SIZE) + pad_bottom
                            for extent, item in zip(extents, wrapped)]
-                big_height = 12 + big_extent + box[3] - box[1]
+                big_height = sum(big_pads) + big_extent + box[3] - box[1]
                 total = big_height + gap + sum(heights) + gap * (len(heights) - 1)
                 if total <= limit - readable.BODY_TOP:
                     chosen = (big_size, label_size, big_height, big_lines, big_extent,
-                              labels, extents, heights, total, pad_top, pad_mid, gap)
+                              labels, extents, heights, total, pad_top, pad_mid, gap, big_pads)
                     break
             if chosen:
                 break
@@ -535,10 +540,12 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
     if chosen is None:
         raise ValueError('要の数字の画面に行が入りません')
     (big_size, label_size, big_height, big_lines, big_extent, labels, extents, heights, total,
-     pad_top, pad_mid, gap) = chosen
+     pad_top, pad_mid, gap, big_pads) = chosen
     top = readable.BODY_TOP + (limit - readable.BODY_TOP - total) // 2
+    # 札のすき間から後ろの選手の服が細い線に見えないよう、暗い下地を敷く（12/23）。
+    ImageDraw.Draw(s.im).rectangle((readable.L, top + 14, readable.R, top + total - 14), fill=(8, 12, 28))
     draw_big_card(s, big, dict(size=big_size, label_size=label_size, label_lines=big_lines,
-                               label_extent=big_extent, height=big_height), top)
+                               label_extent=big_extent, height=big_height, pads=big_pads), top)
     y = top + big_height + gap
     for label_lines, item, label_ext, height in zip(labels, wrapped, extents, heights):
         values = item[1]
@@ -672,6 +679,10 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
     track = short_common.add_audio(track, audio, times, out, cues=cues)
     clubs = clubs_for(narr); video = out / video_name; clock = 0; layouts = []
     timeline = render_timeline.Recorder(FPS, audio, narr)
+    import match_ground
+    match_ground.STORY.clear(); match_ground.LAST.clear()
+    if narr.get('program') in match_ground.MLB_SHORTS:
+        match_ground.STORY.update(match_ground.mlb_story(narr))
     hook = segments[0]['meta'].get('hook')
     command = ['ffmpeg', '-y', '-f', 'rawvideo', '-vcodec', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-',
                '-i', str(track), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k',

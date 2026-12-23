@@ -1133,7 +1133,14 @@ def outro(t, spec=None, exclude="", credit="音声: VOICEVOX:四国めたん　�
             credit = credit.replace('MLB Stats API', '各行の出典資料')
     if LOOK == 'v4' and solo_host.selected() == 'ui':
         credit = credit.replace('VOICEVOX:四国めたん', solo_host.UI_CREDIT)
-    im = background(t, None)
+    import match_ground
+    im = match_ground.closing(_PROGRAM_CLOCK[0] if _PROGRAM_CLOCK[0] is not None else t) if LOOK == 'v4' else None
+    if im is None:
+        im = background(t, None)
+    else:
+        import short_cast
+        if short_cast.DEFERRED.get() is None:
+            return short_cast.closing(lambda: outro(t, spec, exclude, credit, tagline, cta))
     im.info['v3_outro'] = True
     im.info['short_visible_texts'] = [short_common.OUTRO_LINE]
     d = ImageDraw.Draw(im)

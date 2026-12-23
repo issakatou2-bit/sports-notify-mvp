@@ -134,7 +134,8 @@ def renderer_layout(frame, width=1080, height=1920):
     # characters.place_bustsが実際に描いた矩形。締めの下端を推測せず検査する。
     for i, portrait in enumerate(frame.get('duo_portraits', [])):
         x, y, right, bottom = portrait['box']
-        if frame.get('v3_outro') and not frame.get('duo_caption'):
+        # 実況席の後ろに置いた胸上（short_cast）は、机より下を描かないのが正しい形。
+        if frame.get('v3_outro') and not frame.get('duo_caption') and not frame.get('short_cast'):
             boxes.append({'id': f'character-{i}', 'role': 'character',
                           'rect': [x, y, right-x, min(height, bottom)-y],
                           'body_cut_y': bottom})

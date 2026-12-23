@@ -194,8 +194,19 @@ jobs:
             sleep 2
           done
 
+      # 日本人選手のクラブ1つを主役にする掛け合い（12/23）。作れた日は、下の今までの作り方を飛ばす。
+      # 止めたい時は変数 SOCCER_RACE_STORY を off にする。
+      - name: Make the race story
+        id: story
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && steps.gate.outputs.count != '0' && vars.SOCCER_RACE_STORY != 'off'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: python scripts/soccer_race_short.py --github-output "$GITHUB_OUTPUT"
+
       - name: Write the script
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0')
+        if: steps.story.outputs.made != 'true' && ((github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0'))
         run: |
           python scripts/generate_morning_short.py \
             --mode soccer_race --race data/soccer_race.json \
@@ -207,7 +218,7 @@ jobs:
       # 無いはずだが、**無いはず**で出すものではない。
       # ここで落ちたら公開だけ止める。
       - name: Synthesize narration
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0')
+        if: steps.story.outputs.made != 'true' && ((github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0'))
         run: |
           python scripts/synthesize_narration.py \
             --narration build/race_narration.json \
@@ -215,12 +226,12 @@ jobs:
 
       - name: Fill short narration from unused facts
         id: length
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0')
+        if: steps.story.outputs.made != 'true' && ((github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.gate.outputs.count != '0'))
         run: python scripts/soccer_minimum.py --mode race --data data/soccer_race.json --narration build/race_narration.json --audio-dir build/race_audio
 
       - name: Sanity check
         id: sanity
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0'))
+        if: steps.story.outputs.made != 'true' && ((github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0')))
         continue-on-error: true
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
@@ -229,7 +240,7 @@ jobs:
           python scripts/sanity.py --general --strict --narration build/race_narration.json --out data/sanity_race.json --hold-record build/sanity_hold_race.json --kind soccer_race
 
       - name: Build the video
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0'))
+        if: steps.story.outputs.made != 'true' && ((github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0')))
         run: |
           python scripts/generate_morning_short.py \
             --mode soccer_race --race data/soccer_race.json \
@@ -257,7 +268,7 @@ jobs:
       # 手で回したときだけ false にできる形にする。
       - name: 順位の表示と根拠を検査
         id: claims
-        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && steps.sanity.outcome == 'success'))
+        if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (steps.length.outputs.skip != 'true' && (steps.gate.outputs.count != '0' && (steps.story.outputs.made == 'true' || steps.sanity.outcome == 'success')))
         run: |
           python scripts/check_rendered_claims.py --kind soccer_race \
             --input data/soccer_race.json --out build/race_rendered_claims.json
@@ -271,7 +282,7 @@ jobs:
           (
           steps.length.outputs.skip != 'true' &&
           steps.gate.outputs.count != '0' &&
-          steps.sanity.outcome == 'success' &&
+          (steps.story.outputs.made == 'true' || steps.sanity.outcome == 'success') &&
           steps.claims.outcome == 'success' &&
           (github.event_name != 'workflow_dispatch' ||
            inputs.upload == 'true')
@@ -314,19 +325,7 @@ jobs:
           )
           )
         run: |
-          python - <<'PY'
-          import json, pathlib, os
-          p = pathlib.Path("data/soccer_race_state.json")
-          try:
-              state = json.loads(p.read_text(encoding="utf-8"))
-          except Exception:
-              state = {}
-          key = os.environ.get("RACE_KEY") or os.environ["RACE_CODE"]
-          state[key] = int(os.environ["RACE_ROUND"])
-          p.write_text(json.dumps(state, ensure_ascii=False, indent=2),
-                       encoding="utf-8")
-          print("記録しました:", state)
-          PY
+          python scripts/soccer_race.py --remember "${RACE_KEY:-$RACE_CODE}" "$RACE_ROUND"
         env:
           RACE_CODE: ${{ steps.gate.outputs.code }}
           RACE_ROUND: ${{ steps.gate.outputs.round }}

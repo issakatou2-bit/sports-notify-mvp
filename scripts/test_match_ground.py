@@ -12,13 +12,19 @@ import match_ground as ground
 import soccer_weekly_long as weekly
 
 
+def every():
+    return [name for sport in ('soccer', 'mlb') for shape in ('tall', 'wide') for name in ground.shots(shape, sport)]
+
+
 class Ground(unittest.TestCase):
     def test_material_for_both_shapes(self):
-        self.assertGreaterEqual(len(ground.shots('tall')), 2)
-        self.assertGreaterEqual(len(ground.shots('wide')), 2)
+        for sport in ('soccer', 'mlb'):
+            for shape in ('tall', 'wide'):
+                self.assertGreaterEqual(len(ground.shots(shape, sport)), 2, (sport, shape))
+        self.assertFalse(set(ground.shots('tall')) & set(ground.shots('tall', 'mlb')))
 
     def test_only_the_shirts_change(self):
-        for name in ground.shots('tall')+ground.shots('wide'):
+        for name in every():
             base = ground.frame(name, 3, (0, 0, 0), (0, 0, 0))
             red = ground.frame(name, 3, (220, 20, 30), (0, 0, 0))
             moved = np.abs(red-base).max(axis=2) > 40
@@ -29,7 +35,7 @@ class Ground(unittest.TestCase):
             self.assertLess(left, .004, name)                 # 元の服の色が残っていない
 
     def test_loop_has_no_jump(self):
-        for name in ground.shots('tall')+ground.shots('wide'):
+        for name in every():
             turn = (len(ground._load(name)[0])-1)/ground.FPS/ground.SPEED-ground.JOIN
             step = [np.abs(ground.frame(name, t+1/30, (200, 0, 0), (0, 0, 200))-ground.frame(name, t, (200, 0, 0), (0, 0, 200))).mean()
                     for t in (turn-1/60, 2.0, 5.0)]
@@ -38,9 +44,9 @@ class Ground(unittest.TestCase):
     def test_text_stays_readable(self):
         """地の明るさの上限。白い文字の後ろが明るくなりすぎない（縦の上半分と横の全体）。"""
         white = (245, 245, 245)
-        for shot in range(4):
-            tall = np.asarray(ground.plate(4, white, white, (1080, 1920), shot).convert('L'))
-            wide = np.asarray(ground.plate(4, white, white, (1920, 1080), shot).convert('L'))
+        for shot, sport in ((shot, sport) for shot in range(4) for sport in ('soccer', 'mlb')):
+            tall = np.asarray(ground.plate(4, white, white, (1080, 1920), shot, sport=sport).convert('L'))
+            wide = np.asarray(ground.plate(4, white, white, (1920, 1080), shot, sport=sport).convert('L'))
             self.assertLess(np.percentile(tall[200:1000], 99), 150)
             self.assertLess(np.percentile(wide, 99), 100)     # 白い字との明るさの比は約6倍
 
@@ -102,13 +108,39 @@ class Shorts(unittest.TestCase):
         self.assertTrue(ground.used({}, ground.soccer_short('soccer_race', 'soccer')))
         for kind, sport in (('daily', 'mlb'), ('soccer_national_long', 'soccer'), ('mlb_market_topic', 'soccer'), ('asset', 'soccer')):
             self.assertFalse(ground.used({}, ground.soccer_short(kind, sport)), kind)
-        self.assertFalse(ground.used(dict(program='mlb_market_topic'), True))
+        self.assertFalse(ground.used(dict(program='long_highlight'), True))
+        for program in ground.MLB_SHORTS:                 # 野球の話題も野球の試合を敷くので申告する（12/23）
+            self.assertTrue(ground.used(dict(program=program)), program)
 
     def test_kits_are_told_apart(self):
         red = dict(primary='#dc0000', secondary='#ffffff')
         self.assertEqual(ground.kits_of({'a': red, 'b': red}), ((220, 0, 0), (255, 255, 255)))
         self.assertEqual(ground.kits_of({'a': dict(primary=None)})[0], (240, 242, 246))
         self.assertEqual(ground.kits_of({'日本': {}, 'b': red}), ((0, 46, 122), (220, 0, 0)))
+
+
+class Baseball(unittest.TestCase):
+    def test_kits_follow_the_story(self):
+        doc = dict(title='ウォルナーが阪神へ', segments=[dict(text='ツインズで55本。', meta={})])
+        story = ground.mlb_story(doc)
+        self.assertEqual(list(story), ['阪神', 'ツインズ'])
+        self.assertTrue(all(v['sport'] == 'mlb' for v in story.values()))
+        self.assertEqual(ground.kits_of(story)[0], (255, 225, 0))
+        self.assertEqual(list(ground.mlb_story(dict(doc, team_id=119)))[0], 'ドジャース')
+        plain = ground.mlb_story(dict(title='新人王の記録'))              # 球団が出ない回は白の服
+        self.assertEqual(ground.kits_of(plain)[0], (240, 242, 246))
+
+    def test_closing_continues_the_same_match(self):
+        ground.LAST.clear()
+        self.assertIsNone(ground.closing(3))                              # 地を敷かない動画の締めは今までどおり
+        ground.LAST.update(one=(255, 225, 0), two=(0, 43, 92), shot=0, sport='mlb', tone=(255, 225, 0))
+        try:
+            end = ground.closing(3)
+            body = ground.plate(3, (255, 225, 0), (0, 43, 92), (1080, 1920), 0, sport='mlb')
+            self.assertEqual(end.size, (1080, 1920))
+            self.assertLess(np.asarray(end.convert('L')).mean(), np.asarray(body.convert('L')).mean())
+        finally:
+            ground.LAST.clear()
 
 
 class Kits(unittest.TestCase):

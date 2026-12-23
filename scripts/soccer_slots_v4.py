@@ -272,7 +272,7 @@ def race_details(plan):
 
 @motion.slot('soccer')
 def frame(t,seg,plan):
-    match_ground.STORY.clear();match_ground.STORY.update(plan.get('ground_clubs') or {})
+    match_ground.STORY.clear();match_ground.LAST.clear();match_ground.STORY.update(plan.get('ground_clubs') or {})
     if seg.get('meta',{}).get('opening_hook'):
         import short_renewal
         return short_renewal.hook_frame(t,seg['meta']['opening_hook'],plan['clubs'],seg['meta'])
