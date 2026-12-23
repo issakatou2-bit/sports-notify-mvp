@@ -21,6 +21,7 @@ UNBEATEN = 'analysis-suzuki-zion-unbeaten-2026'
 TOGETHER = 'analysis-lehavre-trio-2026'
 STARTER = 'analysis-machino-starts-2026'
 LOWER = 'analysis-freiburg-lower-2026'
+DUEL = 'analysis-tanaka-zion-duel-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -311,6 +312,38 @@ class Lower(unittest.TestCase):
         self.assertEqual({r['club']: r['dropped'] for r in m['top']}, dict(B=2, A=0, D=0, C=0))
 
 
+class Duel(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(DUEL)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        self.assertIn('場所の記録が無く、入れていません', story.metadata(self.doc)['snippet']['description'])
+
+    def test_the_parts_add_up(self):
+        m = self.m
+        self.assertEqual((len(m['points']), sum(p['inside'] for p in m['points']), sum(p['on'] for p in m['points'])), (m['shots'], m['inside'], m['on_target']))
+        for area in (m['outer'], m['inner']):
+            self.assertEqual(area['per'], round(area['shots']/area['goals']))
+
+    def test_story_needs_its_facts(self):
+        for change in (dict(goals=1), dict(rank=3), dict(keeper=self.m['keeper'] | dict(saved=10)), dict(keeper=self.m['keeper'] | dict(official=50)), dict(inside=9)):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_the_keeper_only_answers_for_his_own_games(self):
+        def game(ident, played):
+            row = lambda who, **s: dict(starter=True, athlete=dict(id=who, displayName=who), stats=[dict(name='appearances', value=1), *(dict(name=k, value=v) for k, v in s.items())])
+            keeper = row('Z', saves=1) if played else row('W', saves=1)
+            return dict(header=dict(id=ident, competitions=[dict(date='2026-12-01T12:30Z', competitors=[dict(team=dict(id='1', displayName='X'), score='1'), dict(team=dict(id='2', displayName='Y'), score='0')])]),
+                        commentary=[play(ident+'a', 'shot-on-target', 'T', text='from outside the box'), play(ident+'b', 'goal', 'T'), play(ident+'c', 'shot-on-target', keeper['athlete']['id'])],
+                        rosters=[dict(team=dict(id='1', displayName='X'), roster=[row('T', totalShots=2, totalGoals=1)]), dict(team=dict(id='2', displayName='Y'), roster=[keeper | dict(stats=keeper['stats']+[dict(name='totalShots', value=1)])])])
+        _, got = data.duel([game('1', True), game('2', False)], 'Z', ('X', 'Y'))
+        self.assertEqual((len(got['faced']), [s['who'] for s in got['faced'][0]], got['official']), (1, ['T', 'T'], 1))
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -320,7 +353,7 @@ class Screen(unittest.TestCase):
         self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))

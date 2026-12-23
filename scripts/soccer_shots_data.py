@@ -5,6 +5,7 @@
 --kind together は、同じクラブの日本人3人がそろって先発した試合と、ほかの試合の比べ。--player に英語名を「,」でつなぐ（1人目が背番号の主役）。
 --kind starter は、1人が先発した試合と、先発しなかった試合の比べ。--report に放出などの報道（YYYY-MM-DD:媒体の名前）を渡す。
 --kind lower は、上位にいるクラブが、順位表の下半分の相手から勝点を落としていない理由の回。主役の得点した試合も並べる。
+--kind duel は、まだ得点の無い選手と、次の試合の相手の日本人キーパーの回。--player に2人の英語名を「,」でつなぐ（打つ側、キーパー）。
 --kind fouled は、受けたファウルの回（1試合あたりの回数・受けた場所・チームの中での多さ）。--until と --next を付けると、足りない日の作り置きになる。
 集めた物は data/soccer_analysis_topics.json に入り、soccer_national_topics.yml の topic=analysis-<key> で作れる。
 """
@@ -148,6 +149,25 @@ def lower(summaries, player, club):
     return together(rows, [player], club)[0], goals
 
 
+def duel(summaries, keeper, clubs):
+    """1部の全試合の結果と、位置つきのシュート全部と、keeper が出た試合で相手が枠に飛ばしたシュート。clubs は（打つ側、キーパー側）の短い日本語名。"""
+    import soccer_shots_story as story
+    rows = list(summaries)
+    games, _ = together(rows, [keeper], clubs[1])
+    players, shots = totals(rows)
+    faced, official = [], 0
+    for summary in rows:
+        club = {r['athlete']['displayName']: story.label(t['team']['displayName']) for t in summary['rosters'] for r in t.get('roster', [])}
+        stats = next(({s['name']: int(s.get('value') or 0) for s in r.get('stats', [])} for t in summary['rosters'] for r in t.get('roster', [])
+                      if r['athlete']['displayName'] == keeper and club[keeper] == clubs[1]), {})
+        if not stats.get('appearances'):
+            continue
+        here = {m['id']: m for m in (shot(row.get('play') or {}) for row in summary['commentary']) if m and m['on'] and club[m['who']] != clubs[1]}
+        official += stats['saves']
+        faced.append(list(here.values()))
+    return games, dict(players=players, shots=shots, faced=faced, official=official)
+
+
 def totals(summaries):
     """選手ごとの合計と、位置つきのシュート。試合ごとの公式の合計と本数が違えば止める。"""
     players, shots = {}, []
@@ -204,7 +224,7 @@ def main(argv=None):
     ap.add_argument('--player', required=True, help='ESPN の英語名')
     ap.add_argument('--club', required=True, help='クラブの日本語名')
     ap.add_argument('--key', required=True)
-    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower'), default='rate')
+    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel'), default='rate')
     ap.add_argument('--until', help='作り置きにする時、数字が古くならない最後の日 YYYY-MM-DD（次の試合の前の日）')
     ap.add_argument('--next', help='次の試合（fouled・unbeaten・together の時）。日本時間の日と相手：YYYY-MM-DD:シャルケ')
     ap.add_argument('--report', help='starter の時。移籍を認めるという報道の日と媒体：YYYY-MM-DD:ビルト紙')
@@ -215,13 +235,16 @@ def main(argv=None):
     names = japanese_names()
     trio = args.player.split(',')
     number = jersey(args.league, trio[0])
-    how = dict(fouled=fouled, **dict.fromkeys(('together', 'starter'), lambda rows: together(rows, trio, args.club)), unbeaten=lambda rows: results(rows, args.player, args.club), lower=lambda rows: lower(rows, args.player, args.club)).get(args.kind, totals)
+    how = dict(fouled=fouled, **dict.fromkeys(('together', 'starter'), lambda rows: together(rows, trio, args.club)), unbeaten=lambda rows: results(rows, args.player, args.club), lower=lambda rows: lower(rows, args.player, args.club),
+               duel=lambda rows: duel(rows, trio[1], (args.club, args.next.split(':')[1]))).get(args.kind, totals)
     last, players, shots = collect(args.league, today, how)
     keys = ('x', 'y') if args.kind == 'fouled' else ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
     if args.kind == 'together':
         m = story.together_material(LEAGUES[args.league], players, shots, [names[p] for p in trio], trio, args.club, last)
     elif args.kind == 'starter':
         m = story.starter_material(LEAGUES[args.league], players, names[args.player], args.club, last, args.report.split(':'))
+    elif args.kind == 'duel':
+        m = story.duel_material(LEAGUES[args.league], players, shots, trio, [names[p] for p in trio], (args.club, args.next.split(':')[1]), last)
     elif args.kind == 'lower':
         m = story.lower_material(LEAGUES[args.league], players, shots, args.player, names[args.player], args.club, last)
     elif args.kind == 'unbeaten':
@@ -229,7 +252,7 @@ def main(argv=None):
     else:
         mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
         m = dict(target=story.target_material, fouled=story.fouled_material).get(args.kind, story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
-    if args.kind in ('fouled', 'unbeaten', 'together', 'starter', 'lower'):
+    if args.kind in ('fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel'):
         day, rival = args.next.split(':')
         m['next'] = dict(day=day, rival=rival, **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind != 'fouled' else {}))
         m.pop('table', None)
