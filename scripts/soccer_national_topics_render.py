@@ -390,7 +390,10 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
                 if big is not None and item[1] == str(big['value'])]
     big_card = None
     if big is not None and not matching:
-        big_card = choose_big_card(big, limit, len(parsed) * 120 + (len(parsed) - 1) * gap)
+        # 棒の行に、見出しといちばん小さい段の数字が入る高さを先に取る（12/23 札の余白を広げて棒の数字が入らなくなった）。
+        need = max(120, 8 + max(text_height(str(label), 36) for label, _, _, _ in parsed) + 6
+                   + text_height('0', BAR_SIZES[-1], True) - 4)
+        big_card = choose_big_card(big, limit, len(parsed) * (need + gap) - 6)
         if big_card is None:
             raise ValueError('棒の画面に要の数字が入りません')
     available = limit - readable.BODY_TOP
@@ -403,7 +406,7 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
     label_height = max(text_height(str(label), label_size) for label, _, _, _ in parsed)
     bar_top = 8 + label_height
     bar_height = min(72 if big_card else 80, row_height - bar_top - 6)
-    # 右の余白。下敷きの端から字を離すが、入らない回だけ元の幅に戻す（12/23 桁の多い回が止まった）。
+    # 右の余白。下敷きの端から字を離すが、入らない回だけ元の幅に戻す。
     for inset, size in ((inset, size) for inset in (44, 20) for size in BAR_SIZES):
         advances = [cards.measure(number, size, True)[1] for _, number, _, _ in parsed]
         if max(advances) + unit_adv <= readable.R - x0 - inset and text_height('0', size, True) <= bar_height + 4:
@@ -499,6 +502,7 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
     """その後の話題の答え。要の数字1つを大きく、残りの行は小さく（Argon 11/15「字が均一で主役の数字が分からない」）。"""
     import soccer_readable as readable
     import soccer_v5_cards as cards
+    from PIL import ImageDraw
     s.title(head, sub)
     value, unit = str(big['value']), big['unit']
     numeral = value.isascii()
@@ -538,6 +542,8 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
     (big_size, label_size, big_height, big_lines, big_extent, labels, extents, heights, total,
      pad_top, pad_mid, gap, big_pads) = chosen
     top = readable.BODY_TOP + (limit - readable.BODY_TOP - total) // 2
+    # 札のすき間から後ろの選手の服が細い線に見えないよう、暗い下地を敷く（12/23）。
+    ImageDraw.Draw(s.im).rectangle((readable.L, top + 14, readable.R, top + total - 14), fill=(8, 12, 28))
     draw_big_card(s, big, dict(size=big_size, label_size=label_size, label_lines=big_lines,
                                label_extent=big_extent, height=big_height, pads=big_pads), top)
     y = top + big_height + gap
