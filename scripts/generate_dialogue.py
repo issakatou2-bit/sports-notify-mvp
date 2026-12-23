@@ -112,8 +112,10 @@ except ImportError:
 # 指定しない素の呼び出し）はそのまま通る。**呼べなかったときだけ**
 # Sonnet 5 で1度やり直す（FALLBACK_MODEL）。新しいモデル名で
 # 長編が丸ごと止まるのを避けるため。
-MODEL = os.environ.get("COLLESPO_DIALOGUE_MODEL") or "claude-sonnet-5-5"
-FALLBACK_MODEL = "claude-sonnet-5"
+#
+# 2026-12-23: Sonnet 5.5 から 5.6 へ（本人 OK、単価は同じ）。呼べなかったときは 5.5 で1度やり直す。
+MODEL = os.environ.get("COLLESPO_DIALOGUE_MODEL") or "claude-sonnet-5-6"
+FALLBACK_MODEL = "claude-sonnet-5-5"
 # 考える深さ。Sonnet 5.5 は既定が high。台本は1日1本の文章書きで、
 # 事実の誤りは後段の機械の検査が止める。**medium で質が保てるか見る**
 # （本人「Sonnet5.5なら中でもいい感じの出来そう」10/4）。
@@ -122,7 +124,7 @@ EFFORT = os.environ.get("COLLESPO_DIALOGUE_EFFORT") or "medium"
 
 
 def _create(client, **kw):
-    """台本の呼び出し。モデル名が通らなければ Sonnet 5 で1度だけ。
+    """台本の呼び出し。モデル名が通らなければ FALLBACK_MODEL で1度だけ。
 
     断られた（stop_reason == "refusal"）ときは中身が空なので、
     理由を出して止める。黙って空の台本を検査へ回さない。
