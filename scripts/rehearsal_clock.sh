@@ -4,6 +4,7 @@
 # 番組の台本は「今」をいろいろな所で読むので、引数を足して回らずに時計のほうを進める。
 set -euo pipefail
 HOURS="${1:?何時間先か}"
+[[ "$HOURS" =~ ^[0-9]{1,3}$ ]] || { echo "時間は3けたまでの数字で書いてください" >&2; exit 1; }
 pip install -q libfaketime
 LIB=$(python -c "import pathlib, libfaketime; print(next(pathlib.Path(libfaketime.__file__).parent.rglob('libfaketime*.so*')))")
 BIN="$RUNNER_TEMP/rehearsal-bin"
