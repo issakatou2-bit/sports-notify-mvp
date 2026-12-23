@@ -50,6 +50,14 @@ class TranslationTests(unittest.TestCase):
                 mock.patch.object(llm_models, 'params', return_value={}):
             result = lr.translate([{'text': EN}], 'fixture')
         return result[0], create.call_count
+    def test_always_thinking_models_get_no_thinking_field(self):
+        """5.6 は thinking の disabled・between_tools が400になる（12/23 公式）。考える分の余白も足す。"""
+        import os, llm_models
+        for name, thinking in (('claude-sonnet-5-6', None), ('claude-opus-5-6', None), ('claude-sonnet-5-5', 'between_tools'), ('claude-haiku-5-5', 'disabled')):
+            with mock.patch.dict(os.environ, {'COLLESPO_LLM_TRANSLATE': name}):
+                got = llm_models.params('translate', 400)
+            self.assertEqual((got.get('thinking') or {}).get('type'), thinking, name)
+            self.assertEqual(got['max_tokens'], 400 if thinking else 2400, name)
     def test_placeholder_retries_only_once_and_recovers(self):
         row, calls = self.translation_call(['1. 1番', '1. '+JP])
         self.assertEqual(row['jp'], JP)
