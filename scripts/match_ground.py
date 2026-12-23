@@ -271,10 +271,24 @@ def _number(name, place, shape, number, flip):
     return np.asarray(small.filter(ImageFilter.GaussianBlur(NUMBER_BLUR)), np.float32)/255
 
 
+def shade(scene, a):
+    """素材の景色に残った、主役の服の影（暗い赤紫）を服の側へ移す。水色や白の服で、短パンや脇が赤紫に汚れて見えた（12/23）。"""
+    r, g, b = scene[..., 0], scene[..., 1], scene[..., 2]
+    top = np.maximum(r, b)
+    near = np.asarray(Image.fromarray(np.clip(a*4, 0, 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(26)), np.float32)/255
+    # 服の近くの、濃い赤紫だけ。白っぽい広告板・肌・客席は変えない。
+    k = np.clip((np.minimum(r, b)-g-3)/12, 0, 1)*np.clip((.66-g/np.maximum(top, 1))/.16, 0, 1)*np.clip(near*5, 0, 1)
+    k = np.asarray(Image.fromarray((k*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.6)), np.float32)/255
+    over = np.clip(np.minimum(r, b)-g, 0, None)*np.clip(near*5, 0, 1)            # 縁に残る薄い赤紫は灰色へ
+    return (scene-over[..., None]*np.array((1, 0, 1), np.float32))*(1-k[..., None]), a+k*top*.8
+
+
 def _layers(name, seconds, flip=False):
     """景色・主役の服・相手の服・主役の背番号の4枚。"""
     place = seconds*FPS*SPEED
     scene, a, b = (p[:, ::-1] if flip else p for p in (_at(p, place) for p in _load(name)))
+    if not name.startswith('mlb/'):
+        scene, a = shade(scene, a)
     ink = _number(name, place, a.shape, EPISODE.get('number'), flip)
     return [scene, a, b, np.zeros_like(a)] if ink is None else [scene, a*(1-ink), b, a*ink]
 
