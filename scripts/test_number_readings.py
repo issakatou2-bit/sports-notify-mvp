@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from notability_engine import apply_readings
-from scripts import number_readings
+from scripts import number_readings, phrase_readings
 
 
 class NumberReadingsTest(unittest.TestCase):
@@ -22,6 +22,25 @@ class NumberReadingsTest(unittest.TestCase):
                                  ('３分の２以上', 'さんぶんの２以上'), ('6回3分の1', '6回さんぶんの1'),
                                  ('十二分の五', 'じゅうにぶんの五'), ('１００分の１', 'ひゃくぶんの１')]:
             self.assertEqual(apply_readings(source), expected)
+
+    def test_farm_levels_are_not_amperes(self):
+        # 12/23 本人「MLBの３Aを３アンペアって読んでる」
+        for source, expected in (('2026年は3Aで25本塁打', '2026年はスリーエーで25本塁打'), ('３Ａへ降格', 'スリーエーへ降格'),
+                                 ('2Aと1A', 'ツーエーとワンエー'), ('5Wの成績', '5ダブリューの成績')):
+            with self.subTest(source=source):
+                self.assertEqual(apply_readings(source), expected)
+                self.assertEqual(phrase_readings.unresolved(apply_readings(source)), [])
+        for text in ('AAA級', '3AB', 'A3', '1.3Aの電流', '3Dの映像'):
+            self.assertEqual(phrase_readings.unresolved(text), [], text)
+
+    def test_can_enter_is_hairu(self):
+        # 12/23 本人「圏内に入れる、をいれる、って読んでる」
+        for source, expected in (('EL圏内に入れるかしら', 'EL圏内に這入れるかしら'), ('4位以内に入れず', '4位以内に這入れず'),
+                                 ('プレーオフに入れない', 'プレーオフに這入れない'), ('CL圏に入れそう', 'CL圏に這入れそう')):
+            with self.subTest(source=source):
+                self.assertEqual(phrase_readings.apply(source, {}), expected)
+        for text in ('圏内に入れば', '圏内に入った', '首位に入れ替わる', '先発に入れる', '冷蔵庫に入れる', '計算に入れない'):
+            self.assertEqual(phrase_readings.apply(text, {}), text)
 
     def test_time_and_non_fraction_stay_unchanged(self):
         for text in ('3分', '三分', '３分', '3分の休憩', '十分な休息', '午後3時3分', '1本・3杯・6回', '三分咲き'):
