@@ -275,6 +275,17 @@ class MergePolicyTest(unittest.TestCase):
     def test_record_deletions_keep_existing_publication(self):
         self.assertEqual(merge.merge_three_way({'a': 1}, {'a': 1}, {}, 'data/published_videos.json'), {'a': 1})
 
+    def test_expired_watch_rows_stay_removed(self):
+        """見張りが期限切れの行を消しても、合わせ直しが元へ戻していた（12/23）。両側の追加と、触られた行は残す。"""
+        path = 'data/market_watch_news_state.json'
+        base = {'reports': {'old': {'at': 1}, 'kept': {'at': 2}, 'edited': {'at': 3}}}
+        upstream = {'reports': {'old': {'at': 1}, 'kept': {'at': 2}, 'edited': {'at': 4}, 'theirs': {'at': 5}}}
+        local = {'reports': {'kept': {'at': 2}, 'ours': {'at': 6}}}
+        want = {'reports': {'kept': {'at': 2}, 'edited': {'at': 4}, 'theirs': {'at': 5}, 'ours': {'at': 6}}}
+        self.assertEqual(merge.merge_three_way(base, upstream, local, path), want)
+        self.assertEqual(merge.merge_three_way(base, local, upstream, path), want)
+        self.assertIn("old", merge.merge_three_way(base, upstream, local, 'data/other.json')['reports'])
+
     def test_caption_events_keep_both_appends_once(self):
         self.assertEqual(merge.merge_three_way({'events': [1]}, {'events': [1, 2]}, {'events': [1, 3]}, 'data/en_caption_state.json'), {'events': [1, 2, 3]})
 

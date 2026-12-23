@@ -7,9 +7,12 @@
 - モデルだけ差し替えるときは、リポジトリ変数 COLLESPO_LLM_<役割>（例 COLLESPO_LLM_REVIEW=claude-opus-5-5）。
 - 新しいモデルは「考える分」も max_tokens に数える。考える役割は下限 floor まで上げて、途中で切れないようにする。
 - 考えない役割は、Sonnet 5.5 なら thinking=between_tools、Haiku 5.5 なら disabled（どちらも effort high 以下でだけ通る）。
+- 5.6 と Opus 5.5 は考えるのを止められない（thinking を送ると400）。考えない役割では effort を low にし、考える分の余白を max_tokens に足す（12/23 公式の thinking・effort のページで確認）。
 - Haiku 4.5 などの旧モデルは effort を受け付けないので付けない（差し戻したとき用）。
 """
 import os
+
+ALWAYS_THINKS = ("claude-sonnet-5-6", "claude-opus-5-6", "claude-opus-5-5")
 
 ROLES = {
     # 原稿の読み返し（sanity）。判断が要る。10/11・10/12 に旧モデルの誤った指摘（LCS をベストオブ5 等）で回が止まった。
@@ -39,9 +42,11 @@ def params(role, max_tokens):
         return out  # 旧モデルは effort も新しい thinking も付けない
     out["output_config"] = {"effort": spec["effort"]}
     if not spec["think"]:
-        if name.startswith("claude-sonnet-5-5"):
+        if name.startswith(ALWAYS_THINKS):
+            out["output_config"] = {"effort": "low"}
+            out["max_tokens"] += 2000
+        elif name.startswith("claude-sonnet-5-5"):
             out["thinking"] = {"type": "between_tools"}
-        elif name.startswith(("claude-haiku-5", "claude-sonnet-5", "claude-opus-5")) and not name.startswith("claude-opus-5-5"):
+        elif name.startswith(("claude-haiku-5", "claude-sonnet-5", "claude-opus-5")):
             out["thinking"] = {"type": "disabled"}
-        # Opus 5.5・Fable は考えるのを止められない。effort を低めにして使う。
     return out

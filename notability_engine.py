@@ -3222,7 +3222,7 @@ def _call_ai(prompt: str, api_key: str, max_tokens: int = 700):
             _sys.path.insert(0, scripts_dir)
         import backstage_guard
         message = backstage_guard.create(client, label='notability_engine', category='notability',
-            model="claude-haiku-4-5-20251001",
+            model="claude-haiku-5-5", thinking={"type": "disabled"}, output_config={"effort": "low"},
             max_tokens=max_tokens,  # 暴走時の被害を抑えるための上限
             messages=[{"role": "user", "content": prompt}],
         )
@@ -3230,9 +3230,9 @@ def _call_ai(prompt: str, api_key: str, max_tokens: int = 700):
             block.text for block in message.content if block.type == "text"
         ).strip()
         usage = message.usage
-        # Haiku 4.5の料金: 入力$1/出力$5 per 1M tokens (2026年7月時点)
-        cost_usd = (usage.input_tokens / 1_000_000 * 1) + (
-            usage.output_tokens / 1_000_000 * 5
+        # Haiku 5.5の料金: 入力$0.10/出力$0.50 per 1M tokens (2026年12月時点、10万トークン以下)
+        cost_usd = (usage.input_tokens / 1_000_000 * .10) + (
+            usage.output_tokens / 1_000_000 * .50
         )
         truncated = message.stop_reason == "max_tokens"
         if truncated:

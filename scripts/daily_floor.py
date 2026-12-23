@@ -1,4 +1,7 @@
-"""日本時間の公開・予約を数え、不足時はクラブ戦ショートを1回ずつ補う。"""
+"""日本時間の公開・予約を数え、不足時はショートを1回ずつ補う。
+
+先にその日のクラブ戦の話題、無ければ分析ショートの作り置き（data/soccer_analysis_topics.json の stock_until がある回）。
+stock_until は「この日までは中身が古くならない」日付。試合をまたぐと変わる数字の回には、次の試合の前の日を書く。"""
 import argparse
 from collections import Counter
 from datetime import datetime
@@ -19,6 +22,15 @@ from video_visibility import exclusion_reason
 
 FLOOR = 3
 WORKFLOW = 'soccer_club_topics.yml'
+STOCK_WORKFLOW = 'soccer_national_topics.yml'
+STOCK = 'data/soccer_analysis_topics.json'
+STOCK_LEDGER = 'data/soccer_analysis_topics_published.json'
+
+
+def stock_topics(materials, ledger, day):
+    """まだ出していない分析ショートの作り置き。期限の近い順。"""
+    rows = [(row['stock_until'], f'analysis-{name}') for name, row in (materials.get('events') or {}).items() if row.get('stock_until')]
+    return [topic for until, topic in sorted(rows) if until >= day.isoformat() and topic not in ledger]
 
 
 def count_by_kind(records, day):
@@ -56,6 +68,11 @@ class Actions:
             ref=self.ref, inputs=dict(topic_key=topic, publication_day=day.isoformat())))
         return run['workflow_run_id']
 
+    def dispatch_stock(self, topic):
+        run = self.request(f'/workflows/{STOCK_WORKFLOW}/dispatches', dict(
+            ref=self.ref, inputs=dict(topic=topic, publish='true')))
+        return run['workflow_run_id']
+
     def wait(self, run_id, deadline):
         while time.monotonic() < deadline:
             row = self.request(f'/runs/{run_id}')
@@ -71,7 +88,7 @@ class Actions:
                 self.wait(run['id'], deadline)
 
 
-def check_day(snapshot, now, enabled, publishing, actions=None):
+def check_day(snapshot, now, enabled, publishing, actions=None, stock=lambda day, refresh: []):
     """公開台帳の最新版を毎回読み、実際に予約が増えた分を数える。"""
     day = now().astimezone(JST).date()
     attempted = set()
@@ -106,15 +123,16 @@ def check_day(snapshot, now, enabled, publishing, actions=None):
                 notes.append('当日の予約枠なし')
                 break
             doc = next((d for d in docs if d['topic_key'] not in attempted), None)
-            if not doc:
+            spare = next((t for t in stock(day, True) if t not in attempted), None) if not doc else None
+            if not doc and not spare:
                 if docs:
                     notes.append('候補の実行後に予約を確認できなかった')
                 break
-            key = doc['topic_key']
+            key = doc['topic_key'] if doc else spare
             attempted.add(key)
-            conclusion = actions.wait(actions.dispatch(key, day), deadline)
+            conclusion = actions.wait(actions.dispatch(key, day) if doc else actions.dispatch_stock(key), deadline)
             if conclusion != 'success':
-                notes.append(f'クラブ戦の実行結果 {conclusion}')
+                notes.append(f"{'クラブ戦' if doc else '分析の作り置き'}の実行結果 {conclusion}")
                 # アップロード後に台帳保存だけ失敗した可能性もある。次を押す前に停止して再集計する。
                 records, pool, ledger = snapshot(refresh=True)
                 shorts, longform = count_by_kind(records, day)
@@ -148,13 +166,21 @@ def main(argv=None):
             pool = club.with_flashed(pool, read('data/soccer_flash_receipts.json'))
         return read('data/published_videos.json'), pool, read('data/soccer_club_topics_published.json')
 
+    def stock(day, refresh):
+        def read(path):
+            if refresh:
+                result = subprocess.run(['git', 'show', f'FETCH_HEAD:{path}'], capture_output=True, check=True, timeout=30)
+                return json.loads(result.stdout)
+            return club.national.read(path)
+        return stock_topics(read(STOCK), read(STOCK_LEDGER), day)
+
     actions = None
     if enabled and publishing:
         if not args.ref:
             parser.error('自動補充時は --ref が必要です')
         actions = Actions(os.environ['GITHUB_REPOSITORY'], args.ref, os.environ['GH_TOKEN'], os.environ['GITHUB_API_URL'])
 
-    day, shorts, longform, available, notes = check_day(snapshot, lambda: datetime.now(JST), enabled, publishing, actions)
+    day, shorts, longform, available, notes = check_day(snapshot, lambda: datetime.now(JST), enabled, publishing, actions, stock)
     n = sum(shorts.values())
     detail = lambda counts: '、'.join(f'{k} {v}本' for k,v in sorted(counts.items())) or '0本'
     text = (f'## {day}（JST）\n\n今日はショート{n}本 / 目標{FLOOR}本（{detail(shorts)}）\n\n'
@@ -165,7 +191,8 @@ def main(argv=None):
         inventory = stock.stdout.strip()
         if stock.returncode or not inventory.isdecimal():
             inventory = '未確認'
-        line = f'今日は{n}本。あと{FLOOR-n}本。資産在庫{inventory}・クラブ戦候補{available}'
+        spare = len(stock(day, enabled and publishing))
+        line = f'今日は{n}本。あと{FLOOR-n}本。資産在庫{inventory}・クラブ戦候補{available}・分析の作り置き{spare}'
         line += '。' + '・'.join(notes) if notes else ''
         text += '\n' + line + '\n'
         print('::warning::' + line)
