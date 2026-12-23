@@ -21,6 +21,7 @@ from upload_youtube import LANDSCAPE_KINDS
 from video_visibility import exclusion_reason
 
 FLOOR = 3
+FROM_HOUR = 16       # 補うのはこの時刻から。遅れて日付をまたいだ回が、始まったばかりの日を「0本」と見て作り置きを使わない
 WORKFLOW = 'soccer_club_topics.yml'
 STOCK_WORKFLOW = 'soccer_national_topics.yml'
 STOCK = 'data/soccer_analysis_topics.json'
@@ -108,6 +109,9 @@ def check_day(snapshot, now, enabled, publishing, actions=None, stock=lambda day
                 notes.append('クラブ戦の公開設定は false')
             else:
                 notes.append('日本時間で日付をまたいだ')
+            break
+        if current.astimezone(JST).hour < FROM_HOUR:
+            notes.append(f'{FROM_HOUR}時より前なので、数えるだけ')
             break
         try:
             actions.wait_for_idle(deadline)
