@@ -1,7 +1,9 @@
 """予定の時刻に始まらない回を起こす表の試験（12/23）。"""
+import json
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -21,8 +23,8 @@ def trigger(flow):
 
 class Due(unittest.TestCase):
     def names(self, now, rows=(), setting=lambda name: 'true'):
-        """rows は {ワークフロー: [(時刻, 終わったか)]}。速報はいつも動いた事にする。"""
-        rows = {'soccer_goal_short.yml': [(now, True)], **dict(rows)}
+        """rows は {ワークフロー: [(時刻, 状態)]}。速報はいつも動いた事にする。"""
+        rows = {'soccer_goal_short.yml': [(now, 'done')], **dict(rows)}
         return dict(ticker.due(now, lambda flow: rows.get(flow, []), setting))
 
     def test_the_table_matches_each_schedule(self):
@@ -35,7 +37,7 @@ class Due(unittest.TestCase):
 
     def test_wakes_only_what_has_not_started(self):
         self.assertEqual(self.names(at('16:31')), {'thumbnail_retry.yml': {}, 'daily_floor.yml': {}})
-        self.assertEqual(self.names(at('16:31'), {'thumbnail_retry.yml': [(at('16:21'), True)], 'daily_floor.yml': [(at('04:35'), True)]}), {'daily_floor.yml': {}})
+        self.assertEqual(self.names(at('16:31'), {'thumbnail_retry.yml': [(at('16:21'), 'done')], 'daily_floor.yml': [(at('04:35'), 'done')]}), {'daily_floor.yml': {}})
         self.assertEqual(self.names(at('16:29')), {'thumbnail_retry.yml': {}})
         self.assertNotIn('daily_floor.yml', self.names(at('19:01')))          # 遅れすぎた回は起こさない
 
@@ -49,9 +51,36 @@ class Due(unittest.TestCase):
         self.assertEqual(self.names(at('09:20', 28))['soccer_weekly_long.yml'], dict(render_only='false'))
 
     def test_goal_watch_every_half_hour_without_piling_up(self):
-        def woken(ago, done):
-            return bool(ticker.due(at('03:00'), lambda flow: [(at('03:00')-timedelta(minutes=ago), done)], lambda name: ''))
-        self.assertEqual([woken(20, True), woken(29, True), woken(29, False), woken(50, False)], [False, True, False, True])
+        def woken(ago, state):
+            return bool(ticker.due(at('03:00'), lambda flow: [(at('03:00')-timedelta(minutes=ago), state)], lambda name: ''))
+        self.assertEqual([woken(20, 'done'), woken(29, 'done'), woken(29, 'busy'), woken(50, 'busy')], [False, True, False, True])
+
+    def test_a_failed_run_is_started_once_more(self):
+        def woken(*states):
+            return 'soccer_weekly_long.yml' in self.names(at('09:50', 28), {'soccer_weekly_long.yml': [(at('09:20', 28), s) for s in states]})
+        self.assertEqual([woken('failed'), woken('failed', 'failed'), woken('failed', 'busy'), woken('busy'), woken('done')], [True, False, False, False, False])
+
+    def test_samples_and_uploaded_failures_are_told_apart(self):
+        def row(number, title='回', event='schedule', status='completed', conclusion='failure'):
+            return dict(createdAt='2026-12-23T00:00:00Z', status=status, conclusion=conclusion, displayTitle=title, event=event, databaseId=number)
+        rows = [row(1), row(2), row(3, conclusion='cancelled'), row(4, status='in_progress', conclusion=''), row(5, title='見本　回'), row(6, event='workflow_run'), row(7, conclusion='success')]
+        steps = {'1': 'skipped', '2': 'failure'}
+
+        def gh(*args):
+            if args[1] == 'list':
+                return json.dumps(rows)
+            return json.dumps(dict(jobs=[dict(steps=[dict(name='Install', conclusion='failure'), dict(name=ticker.UPLOAD, conclusion=steps[args[2]])])]))
+        with patch.object(ticker, 'gh', gh):
+            self.assertEqual([s for _, s in ticker.recent('x.yml')], ['failed', 'done', 'done', 'busy', 'done'])
+
+    def test_flows_name_their_samples_and_upload_step(self):
+        for flow in {row[2] for row in ticker.TIMES}|{row[0] for row in ticker.EVERY}:
+            text = (FLOWS/flow).read_text(encoding='utf8')
+            wf = yaml.safe_load(text)
+            if {'sample_only', 'render_only'} & set((trigger(flow)['workflow_dispatch'] or {}).get('inputs') or {}):
+                self.assertIn(f"'{ticker.SAMPLE}　{wf['name']}' || '{wf['name']}'", wf['run-name'], flow)
+            if 'upload_youtube.py --video' in text or 'results_upload.py --video' in text:
+                self.assertIn(ticker.UPLOAD, [s.get('name') for job in wf['jobs'].values() for s in job['steps']], flow)
 
     def test_ticker_calls_it(self):
         step = yaml.safe_load((FLOWS/'news_ticker.yml').read_text(encoding='utf8'))['jobs']['tick']['steps']

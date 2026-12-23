@@ -1,4 +1,6 @@
 name: 日本人選手の得点・アシスト速報
+# 見本の回は名前の頭に「見本」を付け、予定の回が始まったかの見張り（ticker_due.py）で数えない。
+run-name: "${{ github.event_name == 'workflow_dispatch' && (inputs.sample_only) && '見本　日本人選手の得点・アシスト速報' || '日本人選手の得点・アシスト速報' }}"
 on:
   schedule:
     - cron: '17,47 * * * *'

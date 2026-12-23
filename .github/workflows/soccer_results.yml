@@ -1,4 +1,6 @@
 name: 毎朝 8:00　欧州サッカーの結果
+# 見本の回は名前の頭に「見本」を付け、予定の回が始まったかの見張り（ticker_due.py）で数えない。
+run-name: "${{ github.event_name == 'workflow_dispatch' && (inputs.sample_only || !inputs.publish || inputs.privacy == 'private') && '見本　毎朝 8:00　欧州サッカーの結果' || '毎朝 8:00　欧州サッカーの結果' }}"
 
 on:
   schedule:
