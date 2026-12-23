@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-mlb-seven-losses",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-mlb-seven-losses"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-mlb-seven-losses",
+      "service": "youtube",
+      "video_id": "Ye4RRIdmRHs",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-23T22:26:27Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-24",
+      "run_at": "2026-12-23T22:05:39.743651+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51447087082",
+      "attempt": "1",
+      "recorded_at": "2026-12-23T22:05:39.776800+00:00",
+      "fingerprint": "af07f5bfee8e2fa4c779b7f5ce79f653c0254864e4bed4b411b1a3e3a244e5a8",
+      "event_id": "8c7c880af1ec526450920251ad8963875aa6bf658f348135b8ed40ae05eddb2f"
+    }
+  ]
+}
