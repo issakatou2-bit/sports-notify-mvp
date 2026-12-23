@@ -23,3 +23,8 @@ def test_ui_solo_keeps_polite_form():
     with patch.dict(os.environ, {'COLLESPO_SOLO_HOST': 'ui'}):
         story.tone_segments(segments)
     assert segments[0]['text'] == '勝ちました。'
+
+
+if __name__ == '__main__':
+    import pytest
+    raise SystemExit(pytest.main([__file__, '-q', '-p', 'no:cacheprovider']))

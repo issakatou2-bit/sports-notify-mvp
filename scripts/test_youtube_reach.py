@@ -65,3 +65,8 @@ def test_existing_job_is_reused_and_old_days_dropped():
     with patch.object(reach, 'download', return_value=CSV):
         reach.run(api, store, date(2026, 12, 7))
     assert api.created == [] and 'old' not in store['videos']
+
+
+if __name__ == '__main__':
+    import pytest
+    raise SystemExit(pytest.main([__file__, '-q', '-p', 'no:cacheprovider']))

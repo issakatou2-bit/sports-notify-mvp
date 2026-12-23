@@ -122,3 +122,8 @@ def test_press_names_in_titles():
     assert "Wソックス" in pn.press_title(long)
     # シリーズの頭（〇〇の今日）は触らない
     assert pn.press_title("【MLB】村上宗隆の今日｜ホワイトソックスの地区シリーズは2勝2敗").startswith("【MLB】村上宗隆の今日｜")
+
+
+if __name__ == '__main__':
+    import pytest
+    raise SystemExit(pytest.main([__file__, '-q', '-p', 'no:cacheprovider']))

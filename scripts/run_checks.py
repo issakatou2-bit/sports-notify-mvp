@@ -198,6 +198,12 @@ def check_imports() -> int:
     return bad
 
 
+def silent_tests(source: str) -> bool:
+    """試験（test_ の関数）があるのに、ファイルをそのまま起動しても1つも動かないか。"""
+    has = re.search(r"^\s*def test_", source, re.M)
+    return bool(has) and not re.search(r"unittest\.main\(|TextTestRunner|pytest\.main\(|__main__|^test_\w+\(", source, re.M)
+
+
 def check_test_entry() -> int:
     """
     試験は出力先を argv で渡して起動するので、素の unittest.main() は
@@ -211,7 +217,12 @@ def check_test_entry() -> int:
     for name in bad:
         print(f"NG {name}: unittest.main(argv=[__file__]) にする")
     print(f"{'ok ' if not bad else 'NG '} 素の unittest.main() {len(bad)}件")
-    return len(bad)
+    # 12/24 起動の1行が無い9本（63個の試験）が、何も試さずに ok と出ていた。
+    silent = [f.name for f in sorted(ROOT.glob("scripts/test_*.py")) if silent_tests(f.read_text(encoding="utf-8", errors="replace"))]
+    for name in silent:
+        print(f"NG {name}: 試験が動かない。終わりに if __name__ == '__main__': で unittest.main(argv=[__file__]) か pytest.main([__file__]) を書く")
+    print(f"{'ok ' if not silent else 'NG '} 起動の行が無い試験 {len(silent)}件")
+    return len(bad)+len(silent)
 
 
 DAILY_DATA = re.compile(r"data/(soccer_games|soccer_results|soccer_preview|soccer_race"

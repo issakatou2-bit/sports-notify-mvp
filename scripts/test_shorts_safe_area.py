@@ -24,3 +24,7 @@ class ShortsSafeAreaTest(unittest.TestCase):
     def test_both_corner_busts_are_the_same_size(self):
         import characters
         self.assertEqual(characters.CORNER_HEIGHTS['zundamon'], characters.CORNER_HEIGHTS['metan'])
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[__file__])

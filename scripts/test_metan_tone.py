@@ -120,3 +120,7 @@ class Liven(unittest.TestCase):
         sad = td.liven(segs(), 'k', words=['そっか、残念なのだ…'])
         self.assertTrue(sad[2]['text'].startswith('そっか、残念なのだ…'))
         self.assertFalse(any(s['meta'].get('reaction_word') for s in td.liven(segs(), 'k', words=[])))
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[__file__])
