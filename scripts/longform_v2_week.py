@@ -140,11 +140,13 @@ def club_color(name):
 @lru_cache(maxsize=64)
 def kit_colors(one, two=None):
     """試合の地に出る2クラブのシャツの色（白や黒もそのまま）。似た色なら相手を2色目か白・紺に替える。"""
+    import match_ground
     from PIL import ImageColor
 
     def pair(name):
         club = flag_club(name) if name else None
-        return [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club and club.get(k)]
+        rows = [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club and club.get(k)]
+        return [match_ground.dress(club['team_en'], club['primary']), *rows] if rows and club.get('team_en') else rows
     hero = (pair(one) or [NEUTRAL])[0]
     for color in pair(two)+[(240, 242, 246), (28, 38, 78)]:
         if sum(abs(a-b) for a, b in zip(hero, color)) >= 150:

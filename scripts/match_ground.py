@@ -132,12 +132,56 @@ def fixture(clubs):
     return found
 
 
+class Kit(tuple):
+    """シャツの色（r, g, b）に、短パン・靴下・縞を添えた物。色だけを使う所ではふつうの組として働く。"""
+    shorts = socks = other = None
+    bands = ()
+
+    def _all(self):
+        return tuple(self), self.shorts, self.socks, self.other, self.bands
+
+    def __eq__(self, new):
+        return self._all() == new._all() if isinstance(new, Kit) else tuple(self) == new
+
+    def __ne__(self, new):
+        return not self == new
+
+    __hash__ = tuple.__hash__
+
+
+@lru_cache(maxsize=1)
+def _dresses():
+    return json.loads((Path(__file__).resolve().parent.parent/'data/soccer_kits.json').read_text(encoding='utf-8'))['clubs']
+
+
+def dress(name, primary=None):
+    """クラブのホームの服（data/soccer_kits.json）。表に無い時は primary の1色、それも無ければ None。"""
+    from PIL import ImageColor
+    import club_display_names as names
+    found = _dresses().get((names.lookup(name) or {}).get('id')) or _dresses().get(name) or {}
+    shirt = found.get('shirt') or primary
+    if not shirt:
+        return None
+    one = Kit(ImageColor.getrgb(shirt))
+    for part in ('shorts', 'socks', 'other'):
+        if found.get(part):
+            setattr(one, part, ImageColor.getrgb(found[part]))
+    one.bands = tuple(map(tuple, found.get('bands') or ()))
+    return one
+
+
 def kits_of(clubs):
     """主役と相手の服の色。主役の色が分からない時は白、相手と見分けにくい時は相手の2色目。"""
     from PIL import ImageColor
-    found = [[NATIONAL[name]] if name in NATIONAL else
-             [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club.get(k)]
-             for name, club in fixture(clubs).values()]
+
+    def colors(name, club):
+        if name in NATIONAL:
+            return [NATIONAL[name]]
+        rows = [ImageColor.getrgb(club[k]) for k in ('primary', 'secondary') if club.get(k)]
+        if club.get('sport') == 'mlb' or not rows:
+            return rows
+        return [dress(club.get('team_en') or name, club.get('primary')), *rows]
+    found = [colors(name, club) for name, club in fixture(clubs).values()]
     hero = found[0][0] if found and found[0] else (240, 242, 246)
     others = [c for pair in found[1:] for c in pair]+[(240, 242, 246), (28, 38, 78)]
     return hero, next(c for c in others if sum(abs(a-b) for a, b in zip(hero, c)) >= 150)
@@ -283,25 +327,72 @@ def shade(scene, a):
     return (scene-over[..., None]*np.array((1, 0, 1), np.float32))*(1-k[..., None]), a+k*top*.8
 
 
-def _layers(name, seconds, flip=False):
-    """景色・主役の服・相手の服・主役の背番号の4枚。"""
+@lru_cache(maxsize=4)
+def _legs(name):
+    """後ろ姿の素材の、裾と膝の高さ（コマごと）。短パン・靴下・縞を塗り分ける素材だけにある。"""
+    path = HOME/f'{name}_legs.json'
+    if not path.exists():
+        return None
+    row = json.loads(path.read_text(encoding='utf-8'))
+    at = np.arange(len(_track(name)))/row['every']
+    return np.stack([np.interp(at, range(len(row[k])), row[k]) for k in ('hem', 'side', 'knee')], axis=1).astype(np.float32)/640
+
+
+def _parts(name, place, a, b, bands, flip):
+    """主役の服を、短パン・靴下・縞・残りのシャツに分ける。靴（相手の色で塗られる所）は濃い灰色にするので、その分も返す。"""
+    track, legs = _track(name), _legs(name)
+    h, w = a.shape
+    i = min(int(place), len(track)-1)
+    j, u = min(i+1, len(track)-1), place-int(place)
+    cx, cy, tall = track[i]+(track[j]-track[i])*u
+    hem, side, knee = (legs[i]+(legs[j]-legs[i])*u)*h
+    cx, cy, tall = (1-cx if flip else cx)*w, cy*h, tall*h
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    half = .78*tall                                     # 胴の幅の半分
+    near = np.clip((1.45*half-np.abs(x-cx))/4+.5, 0, 1)     # 遠くの味方は分けない
+    line = hem-(hem-side)*np.clip(((x-cx)/half)**2, 0, 1.3)
+    low = np.clip((y-line)/3+.5, 0, 1)*near
+    sock = np.clip((y-knee)/3+.5, 0, 1)*near
+    shorts, socks, shirt = a*(low-sock).clip(0, 1), a*sock, a*(1-low)
+    stripe = np.zeros_like(a)
+    if bands:
+        v = (x-cx)/(2*half)+.5
+        v = v if flip else 1-v                          # 表は正面から見た並び。背中では左右が逆になる
+        for start, end in bands:
+            stripe = np.maximum(stripe, np.clip(np.minimum(v-start, end-v)*2*half/2+.5, 0, 1))
+        # 番号の後ろは無地にして読めるようにする
+        wide = _digits(str(EPISODE.get('number') or '0')).width/_digits(str(EPISODE.get('number') or '0')).height*tall/2
+        plain = np.clip(np.minimum(wide+7-np.abs(x-cx), .5*tall+7-np.abs(y-cy))/2+.5, 0, 1)
+        stripe = stripe*(1-plain)*shirt
+    boot = b*sock
+    return [shirt-stripe, b-boot, shorts, socks, stripe, boot]
+
+
+def _layers(name, seconds, flip=False, bands=()):
+    """景色・主役のシャツ・相手の服・背番号・短パン・靴下・縞の7枚。塗り分けない素材では後ろの3枚は空。"""
     place = seconds*FPS*SPEED
     scene, a, b = (p[:, ::-1] if flip else p for p in (_at(p, place) for p in _load(name)))
     if not name.startswith('mlb/'):
         scene, a = shade(scene, a)
     ink = _number(name, place, a.shape, EPISODE.get('number'), flip)
-    return [scene, a, b, np.zeros_like(a)] if ink is None else [scene, a*(1-ink), b, a*ink]
+    none = np.zeros_like(a)
+    if ink is None:
+        return [scene, a, b, none, none, none, none]
+    if _legs(name) is None:
+        return [scene, a*(1-ink), b, a*ink, none, none, none]
+    a, b, shorts, socks, stripe, boot = _parts(name, place, a, b, bands, flip)
+    return [scene+boot[..., None]*.32, a*(1-ink), b, (a+stripe)*ink, shorts, socks, stripe*(1-ink)]
 
 
-def _play(names, seconds, shot):
-    """seconds の時点の3枚。場面の終わりの JOIN 秒は次の場面の頭と重ねて、切れ目なくつなぐ。"""
+def _play(names, seconds, shot, bands=()):
+    """seconds の時点の7枚。場面の終わりの JOIN 秒は次の場面の頭と重ねて、切れ目なくつなぐ。"""
     i, t, flip = scene_at(seconds, shot, len(names))
-    now = _layers(names[i], t+(JOIN if seconds >= TURN else 0), flip)
+    now = _layers(names[i], t+(JOIN if seconds >= TURN else 0), flip, bands)
     if t > TURN-JOIN:
         u = (t-TURN+JOIN)/JOIN
         u = u*u*(3-2*u)
         j, _, turned = scene_at((seconds//TURN+1)*TURN, shot, len(names))
-        now = [a+(b-a)*u for a, b in zip(now, _layers(names[j], t-TURN+JOIN, turned))]
+        now = [a+(b-a)*u for a, b in zip(now, _layers(names[j], t-TURN+JOIN, turned, bands))]
     return now
 
 
@@ -313,8 +404,12 @@ def kit(color):
 
 def frame(name, seconds, one, two, shot=0):
     """色を付けた1コマ（素材の大きさ、0〜255 の実数）。name は素材の名前か、場面の並び。"""
-    scene, a, b, ink = _play([name] if isinstance(name, str) else name, seconds, shot)
-    return np.clip(scene+(a[..., None]*kit(one)+b[..., None]*kit(two)+ink[..., None]*number_color(one))/160, 0, 255)
+    more = [getattr(one, k, None) or one for k in ('shorts', 'socks', 'other')]
+    scene, *parts = _play([name] if isinstance(name, str) else name, seconds, shot, getattr(one, 'bands', ()))
+    for part, color in zip(parts, (kit(one), kit(two), number_color(one), *map(kit, more))):
+        if part.any():
+            scene = scene+part[..., None]*color/160
+    return np.clip(scene, 0, 255)
 
 
 def number_color(shirt):
