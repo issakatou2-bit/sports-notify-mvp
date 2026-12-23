@@ -39,7 +39,13 @@
     "rbi": 34,
     "ops": ".718",
     "sb": 19,
-    "hits": 64
+    "hits": 64,
+    "wins": 20,
+    "losses": 22,
+    "era": "3.77",
+    "so": 395,
+    "ip": "346.1",
+    "whip": "1.32"
   },
   "this_season": {
     "games": 74,
@@ -48,9 +54,29 @@
     "rbi": 34,
     "ops": ".718",
     "sb": 19,
-    "hits": 64
+    "hits": 64,
+    "wins": 0,
+    "losses": 9,
+    "era": "7.34",
+    "so": 75,
+    "ip": "61.1",
+    "whip": "1.65"
   },
-  "last_season": {},
+  "last_season": {
+    "games": 22,
+    "avg": ".247",
+    "hr": 6,
+    "rbi": 45,
+    "ops": ".692",
+    "sb": 2,
+    "hits": 82,
+    "wins": 7,
+    "losses": 6,
+    "era": "3.02",
+    "so": 109,
+    "ip": "113.1",
+    "whip": "1.31"
+  },
   "recent": [
     {
       "date": "2026-09-27",
