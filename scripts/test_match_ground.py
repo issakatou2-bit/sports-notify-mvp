@@ -1,4 +1,5 @@
 """架空の試合の地（12/22）。服だけがクラブの色になり、元の赤紫・水色と切れ目が残らないことを確かめる。"""
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -172,12 +173,59 @@ class Shorts(unittest.TestCase):
         self.assertEqual(ground.kits_of({'日本': {}, 'b': red}), ((0, 46, 122), (220, 0, 0)))
 
 
+class Dress(unittest.TestCase):
+    """12/23 本人「色的に実在する感じにできてる？」。後ろ姿の短パン・靴下・縞をクラブのホームの服にする。"""
+    def setUp(self):
+        self.was = dict(ground.EPISODE)
+        ground.EPISODE['number'] = '17'
+
+    def tearDown(self):
+        ground.EPISODE.update(self.was)
+
+    def test_the_table_covers_every_club(self):
+        clubs = [c for v in json.loads((Path(__file__).resolve().parent.parent/'data/club_colors.json').read_text(encoding='utf-8'))['leagues'].values() for c in v['clubs']]
+        self.assertEqual({c['team_en'] for c in clubs}, set(ground._dresses()))
+        for c in clubs:
+            one = ground.dress(c['name_jp'], c['primary'])
+            self.assertEqual(len(one), 3)
+            self.assertTrue(all(0 <= a < b <= 1 for a, b in one.bands), c['team_en'])
+            self.assertEqual(bool(one.bands), one.other is not None)
+        self.assertIsNone(ground.dress('知らないクラブ'))
+
+    def test_shorts_socks_and_stripes_take_their_own_colour(self):
+        one = ground.Kit((250, 250, 250))
+        one.shorts, one.socks, one.other, one.bands = (200, 0, 0), (0, 0, 220), (0, 160, 0), ((.1, .3),)
+        for at in (0, 40, 80, 120, 150):       # 場面の切り替えが始まる前まで
+            im = ground.frame('back/tall_walk', at/ground.FPS/ground.SPEED, one, (40, 40, 40))
+            cx, _, _ = ground._track('back/tall_walk')[at]
+            hem, _, knee = ground._legs('back/tall_walk')[at]*640
+            x = slice(int(cx*360)-60, int(cx*360)+60)
+            red = lambda box: ((box[..., 0]-box[..., 1:].max(axis=2)) > 60).mean()
+            blue = lambda box: ((box[..., 2]-box[..., :2].max(axis=2)) > 60).mean()
+            shorts, socks, shirt = im[int(hem)+8:int(knee)-24, x], im[int(knee)+25:int(knee)+70, x], im[int(hem)-150:int(hem)-20, x]
+            self.assertGreater(red(shorts), .5, at)
+            self.assertLess(red(socks), .02, at)
+            self.assertGreater(blue(socks), .3, at)
+            self.assertLess(blue(shorts), .02, at)
+            green = (shirt[..., 1]-np.maximum(shirt[..., 0], shirt[..., 2])) > 50
+            self.assertGreater(green.mean(), .06, at)
+            # 正面から見て左の縞は、背中では右に出る
+            self.assertGreater(green[:, 60:].mean(), 5*green[:, :60].mean(), at)
+
+    def test_two_kits_with_the_same_shirt_are_different(self):
+        a, b = ground.Kit((1, 2, 3)), ground.Kit((1, 2, 3))
+        b.shorts = (9, 9, 9)
+        self.assertNotEqual(a, b)
+        self.assertEqual(a, (1, 2, 3))
+        self.assertEqual(ground.kits_of({'日本': {}, 'FC Barcelona': dict(primary='#061B55')})[0], (0, 46, 122))
+
+
 class Shade(unittest.TestCase):
     def test_the_shadow_of_the_shirt_takes_the_club_colour(self):
         """12/23 水色の服の短パンと脇に、素材の赤紫が残っていた。"""
         for name in ('back/tall_walk', 'tall_joy', 'tall_shoot', 'wide_joy'):
             im = ground.frame(name, 5, (143, 212, 246), (0, 0, 102))
-            _, a, _, _ = ground._layers(name, 5)
+            a = ground._layers(name, 5)[1]
             body = a > 30
             pink = np.minimum(im[..., 0], im[..., 2])-im[..., 1]
             self.assertLess((pink[body] > 12).mean(), .02, name)
