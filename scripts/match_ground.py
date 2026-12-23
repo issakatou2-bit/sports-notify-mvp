@@ -338,8 +338,10 @@ def _legs(name):
     return np.stack([np.interp(at, range(len(row[k])), row[k]) for k in ('hem', 'side', 'knee')], axis=1).astype(np.float32)/640
 
 
-def _parts(name, place, a, b, bands, flip):
-    """主役の服を、短パン・靴下・縞・残りのシャツに分ける。靴（相手の色で塗られる所）は濃い灰色にするので、その分も返す。"""
+def _parts(name, place, a, b, bands, panel, flip):
+    """主役の服を、短パン・靴下・縞・残りのシャツに分ける。靴（相手の色で塗られる所）は濃い灰色にするので、その分も返す。
+
+    panel＝番号の後ろを無地にする（縞が番号と同じくらい明るくて読めない時）。"""
     track, legs = _track(name), _legs(name)
     h, w = a.shape
     i = min(int(place), len(track)-1)
@@ -360,15 +362,16 @@ def _parts(name, place, a, b, bands, flip):
         v = v if flip else 1-v                          # 表は正面から見た並び。背中では左右が逆になる
         for start, end in bands:
             stripe = np.maximum(stripe, np.clip(np.minimum(v-start, end-v)*2*half/2+.5, 0, 1))
-        # 番号の後ろは無地にして読めるようにする
-        wide = _digits(str(EPISODE.get('number') or '0')).width/_digits(str(EPISODE.get('number') or '0')).height*tall/2
-        plain = np.clip(np.minimum(wide+7-np.abs(x-cx), .5*tall+7-np.abs(y-cy))/2+.5, 0, 1)
-        stripe = stripe*(1-plain)*shirt
+        if panel:
+            ink = _digits(str(EPISODE.get('number') or '0'))
+            plain = np.minimum(ink.width/ink.height*tall/2+7-np.abs(x-cx), .5*tall+7-np.abs(y-cy))
+            stripe = stripe*(1-np.clip(plain/2+.5, 0, 1))
+        stripe = stripe*shirt
     boot = b*sock
     return [shirt-stripe, b-boot, shorts, socks, stripe, boot]
 
 
-def _layers(name, seconds, flip=False, bands=()):
+def _layers(name, seconds, flip=False, bands=(), panel=False):
     """景色・主役のシャツ・相手の服・背番号・短パン・靴下・縞の7枚。塗り分けない素材では後ろの3枚は空。"""
     place = seconds*FPS*SPEED
     scene, a, b = (p[:, ::-1] if flip else p for p in (_at(p, place) for p in _load(name)))
@@ -380,19 +383,19 @@ def _layers(name, seconds, flip=False, bands=()):
         return [scene, a, b, none, none, none, none]
     if _legs(name) is None:
         return [scene, a*(1-ink), b, a*ink, none, none, none]
-    a, b, shorts, socks, stripe, boot = _parts(name, place, a, b, bands, flip)
+    a, b, shorts, socks, stripe, boot = _parts(name, place, a, b, bands, panel, flip)
     return [scene+boot[..., None]*.32, a*(1-ink), b, (a+stripe)*ink, shorts, socks, stripe*(1-ink)]
 
 
-def _play(names, seconds, shot, bands=()):
+def _play(names, seconds, shot, bands=(), panel=False):
     """seconds の時点の7枚。場面の終わりの JOIN 秒は次の場面の頭と重ねて、切れ目なくつなぐ。"""
     i, t, flip = scene_at(seconds, shot, len(names))
-    now = _layers(names[i], t+(JOIN if seconds >= TURN else 0), flip, bands)
+    now = _layers(names[i], t+(JOIN if seconds >= TURN else 0), flip, bands, panel)
     if t > TURN-JOIN:
         u = (t-TURN+JOIN)/JOIN
         u = u*u*(3-2*u)
         j, _, turned = scene_at((seconds//TURN+1)*TURN, shot, len(names))
-        now = [a+(b-a)*u for a, b in zip(now, _layers(names[j], t-TURN+JOIN, turned, bands))]
+        now = [a+(b-a)*u for a, b in zip(now, _layers(names[j], t-TURN+JOIN, turned, bands, panel))]
     return now
 
 
@@ -405,17 +408,21 @@ def kit(color):
 def frame(name, seconds, one, two, shot=0):
     """色を付けた1コマ（素材の大きさ、0〜255 の実数）。name は素材の名前か、場面の並び。"""
     more = [getattr(one, k, None) or one for k in ('shorts', 'socks', 'other')]
-    scene, *parts = _play([name] if isinstance(name, str) else name, seconds, shot, getattr(one, 'bands', ()))
+    panel = abs(_light(more[2])-_light(number_color(one))) < 110
+    scene, *parts = _play([name] if isinstance(name, str) else name, seconds, shot, getattr(one, 'bands', ()), panel)
     for part, color in zip(parts, (kit(one), kit(two), number_color(one), *map(kit, more))):
         if part.any():
             scene = scene+part[..., None]*color/160
     return np.clip(scene, 0, 255)
 
 
+def _light(color):
+    return .299*color[0]+.587*color[1]+.114*color[2]
+
+
 def number_color(shirt):
     """番号は、濃い服なら白、白や黄の服なら濃紺。"""
-    light = .299*shirt[0]+.587*shirt[1]+.114*shirt[2]
-    return np.array((22, 28, 52) if light > 165 else (246, 248, 250), np.float32)
+    return np.array((22, 28, 52) if _light(shirt) > 165 else (246, 248, 250), np.float32)
 
 
 @lru_cache(maxsize=8)
