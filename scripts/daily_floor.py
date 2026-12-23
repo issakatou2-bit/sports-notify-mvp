@@ -155,9 +155,13 @@ def main(argv=None):
     enabled = os.getenv('COLLESPO_DAILY_FLOOR', 'off') == 'on'
     publishing = os.getenv('COLLESPO_CLUB_TOPICS_PUBLISH') == 'true'
 
+    fetched = False
+
     def snapshot(*, refresh):
+        nonlocal fetched
         if refresh:
             subprocess.run(['git', 'fetch', '--no-tags', 'origin', args.ref], check=True, timeout=60)
+            fetched = True
 
         def read(path, optional=False):
             if refresh:
@@ -190,12 +194,12 @@ def main(argv=None):
     text = (f'## {day}（JST）\n\n今日はショート{n}本 / 目標{FLOOR}本（{detail(shorts)}）\n\n'
             f'長編 {sum(longform.values())}本（{detail(longform)}）\n')
     if n < FLOOR:
-        stock = subprocess.run([sys.executable, 'scripts/next_asset.py', '--stock'],
-                               capture_output=True, timeout=60, text=True, encoding='utf-8')
-        inventory = stock.stdout.strip()
-        if stock.returncode or not inventory.isdecimal():
+        assets = subprocess.run([sys.executable, 'scripts/next_asset.py', '--stock'],
+                                capture_output=True, timeout=60, text=True, encoding='utf-8')
+        inventory = assets.stdout.strip()
+        if assets.returncode or not inventory.isdecimal():
             inventory = '未確認'
-        spare = len(stock(day, enabled and publishing))
+        spare = len(stock(day, fetched))      # 数えるだけの回は main をまだ取り寄せていない
         line = f'今日は{n}本。あと{FLOOR-n}本。資産在庫{inventory}・クラブ戦候補{available}・分析の作り置き{spare}'
         line += '。' + '・'.join(notes) if notes else ''
         text += '\n' + line + '\n'

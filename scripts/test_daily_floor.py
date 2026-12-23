@@ -1,5 +1,8 @@
 """日本時間の集計と自動補充の順序を、保存台帳だけで検査する。"""
+import contextlib
 from datetime import datetime
+import io
+import os
 import sys
 import unittest
 from unittest.mock import Mock, patch
@@ -98,6 +101,20 @@ class DailyFloor(unittest.TestCase):
             _, _, _, _, notes = daily_floor.check_day(lambda **_: ({}, {}, {}), lambda: NOW.replace(hour=0, minute=12), True, True, actions, lambda day, refresh: ['analysis-soon'])
         self.assertFalse(actions.mock_calls)
         self.assertEqual(notes, ['16時より前なので、数えるだけ'])
+
+    def test_the_report_of_a_short_day_reaches_its_end(self):
+        """12/24 0:01、3本に足りない日の報告だけが、在庫の数えで落ちていた（数える関数の名前を上書き）。"""
+        files = {daily_floor.STOCK: dict(events=dict(one=dict(stock_until='2099-01-01'))), daily_floor.STOCK_LEDGER: {}}
+        env = dict(COLLESPO_DAILY_FLOOR='on', COLLESPO_CLUB_TOPICS_PUBLISH='true', GITHUB_REPOSITORY='a/b', GH_TOKEN='x',
+                   GITHUB_API_URL='https://example.invalid', GITHUB_STEP_SUMMARY='')
+        done = daily_floor.subprocess.CompletedProcess([], 0, stdout='0\n', stderr='')
+        out = io.StringIO()
+        with patch.dict(os.environ, env), patch.object(daily_floor.club.national, 'read', side_effect=files.get), patch.object(
+                daily_floor.subprocess, 'run', return_value=done) as run, patch.object(
+                daily_floor, 'check_day', return_value=(NOW.date(), daily_floor.Counter(), daily_floor.Counter(), 0, ['数えるだけ'])), contextlib.redirect_stdout(out):
+            daily_floor.main(['--ref', 'main'])
+        self.assertIn('あと3本。資産在庫0・クラブ戦候補0・分析の作り置き1。数えるだけ', out.getvalue())
+        self.assertEqual(run.call_count, 1)      # 取り寄せていない main を読みに行かない
 
 
 if __name__ == '__main__':
