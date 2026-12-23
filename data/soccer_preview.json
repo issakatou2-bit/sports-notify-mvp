@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T06:08:51.135135+00:00",
+  "generated_at": "2026-12-23T13:05:19.718452+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -14,7 +14,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2026-12-23T06:06:34.589551+00:00",
+          "retrieved_at": "2026-12-23T13:03:03.449366+00:00",
           "payload": {
             "matches": [
               {
@@ -10582,7 +10582,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2026-12-23T06:06:35.062428+00:00",
+          "retrieved_at": "2026-12-23T13:03:03.865187+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -12249,7 +12249,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2026-12-23T06:06:36.682135+00:00",
+          "retrieved_at": "2026-12-23T13:03:05.472004+00:00",
           "payload": {
             "matches": [
               {
@@ -23490,7 +23490,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2026-12-23T06:06:37.155330+00:00",
+          "retrieved_at": "2026-12-23T13:03:05.910076+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -24991,14 +24991,14 @@
       "season": {
         "start": "2026-08-23",
         "end": "2027-05-30",
-        "matchday": 16,
+        "matchday": 17,
         "year": 2026
       },
       "stale": false,
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2026-12-23T06:06:40.768080+00:00",
+          "retrieved_at": "2026-12-23T13:03:09.829623+00:00",
           "payload": {
             "matches": [
               {
@@ -35559,7 +35559,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2026-12-23T06:07:41.714394+00:00",
+          "retrieved_at": "2026-12-23T13:04:10.750485+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -35581,7 +35581,7 @@
               "id": 2494,
               "startDate": "2026-08-23",
               "endDate": "2027-05-30",
-              "currentMatchday": 16,
+              "currentMatchday": 17,
               "winner": null
             },
             "standings": [
@@ -37136,14 +37136,14 @@
       "season": {
         "start": "2026-08-28",
         "end": "2027-05-22",
-        "matchday": 14,
+        "matchday": 15,
         "year": 2026
       },
       "stale": false,
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2026-12-23T06:07:43.356892+00:00",
+          "retrieved_at": "2026-12-23T13:04:12.586454+00:00",
           "payload": {
             "matches": [
               {
@@ -45479,7 +45479,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2026-12-23T06:07:43.828592+00:00",
+          "retrieved_at": "2026-12-23T13:04:12.999065+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -45501,7 +45501,7 @@
               "id": 2522,
               "startDate": "2026-08-28",
               "endDate": "2027-05-22",
-              "currentMatchday": 14,
+              "currentMatchday": 15,
               "winner": null
             },
             "standings": [
@@ -46850,7 +46850,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2026-12-23T06:07:45.750436+00:00",
+          "retrieved_at": "2026-12-23T13:04:14.691294+00:00",
           "payload": {
             "matches": [
               {
@@ -55174,7 +55174,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2026-12-23T06:07:47.221875+00:00",
+          "retrieved_at": "2026-12-23T13:04:16.097642+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -56472,7 +56472,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2026-12-23T06:08:50.152265+00:00",
+          "retrieved_at": "2026-12-23T13:05:18.845955+00:00",
           "payload": {
             "matches": [
               {
@@ -63608,7 +63608,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2026-12-23T06:08:50.624186+00:00",
+          "retrieved_at": "2026-12-23T13:05:19.265945+00:00",
           "payload": {
             "filters": {
               "season": "2026"
