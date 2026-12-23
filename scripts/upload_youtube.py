@@ -2352,6 +2352,8 @@ def main():
     parser.add_argument("--publish-at", default=None,
                         help="JSTの公開時刻 HH:MM またはタイムゾーン付きISO日時。指定すると予約投稿になる。"
                              "過ぎている場合はそのまま公開する")
+    parser.add_argument("--check-only", action="store_true",
+                        help="投稿の直前の検査まで通して、投稿はしない（前の晩の試し通し）")
     args = parser.parse_args()
     import design_lock
     design_lock.check()  # 旧い見た目の指定なら投稿しない（11/25・11/27 本人）
@@ -2466,7 +2468,7 @@ def main():
     client_id = os.environ.get("YOUTUBE_CLIENT_ID")
     client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET")
     refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN")
-    if not (client_id and client_secret and refresh_token):
+    if not args.check_only and not (client_id and client_secret and refresh_token):
         print("[info] YouTube認証情報が未設定のため、アップロードをスキップします")
         return
 
@@ -2688,6 +2690,9 @@ def main():
         if adjacent.is_file() or args.kind != 'daily':
             gate_narration = adjacent
     require_upload_gate(video_path, gate_narration, body['snippet']['description'], rec_kind)
+    if args.check_only:
+        print(f"[info] 試し通し：投稿の直前まで通りました（題 {body['snippet']['title']}）。投稿はしていません")
+        return
     try:
         youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
         if args.kind == 'long_highlight':

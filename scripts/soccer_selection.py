@@ -99,7 +99,8 @@ def score(game,availability=None,cfg=None):
     for side in ('home','away'):
         row=clubs.lookup(game.get(side+'_team_name'))
         if row and clubs.normalize(row['id']) in marquee:add('marquee_'+side,w['marquee_each'],row['id'])
-    people=members(game);japanese=any(people.values()) or bool(game.get('home_has_jp') or game.get('away_has_jp'))
+    people=visible_members(game)       # けがなどで出られない選手しかいない試合には加点しない
+    japanese=any(people.values()) or bool((game.get('home_has_jp') or game.get('away_has_jp')) and not game.get('preview_out_names'))
     if japanese:add('japanese_club',w['japanese_club'],people)
     # 出場見込みは同じクラブ、公式FPL、時刻、実出場時間の裏づけを要する。
     if availability and availability.get('source')=='https://fantasy.premierleague.com/api/bootstrap-static/':

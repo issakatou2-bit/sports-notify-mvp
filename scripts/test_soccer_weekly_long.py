@@ -151,6 +151,15 @@ class WeeklyTests(unittest.TestCase):
                     for a, b in zip(names[::2], names[1::2])]
         return w.aggregate(self.nights, '2026-11-02', dict(tables=tables, upcoming=upcoming)), tables
 
+    def test_next_match_names_a_rival_whose_club_did_not_play_this_week(self):
+        """ヴィラの試合が月曜の締めの後だった週に、次の試合から鈴木彩艶が抜けた（12/23）。"""
+        row = dict(name='田中碧', club='リーズ', goals=0, assists=0, next=dict(date='2026-12-26', opponent='アストンヴィラ'))
+        data = dict(end='2026-12-21T09:00:00+09:00', players=[row])
+        game = w.next_games(data)[0]
+        self.assertEqual((game['people'], game['sides']), (['田中碧', '鈴木彩艶'], {'リーズ', 'アストンヴィラ'}))
+        out = dict(name='鈴木彩艶', club='アストンヴィラ', goals=0, assists=0, injury_note='けがで離脱中')
+        self.assertEqual(w.next_games(dict(data, players=[row, out]))[0]['people'], ['田中碧'])
+
     def test_ranks_and_next_match_between_japanese_clubs(self):
         data, tables = self.rich()
         doc = w.dialogue(data)

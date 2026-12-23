@@ -1902,7 +1902,11 @@ def club_token_in(token: str, norm: str) -> bool:
 
 
 def jp_players_for_club(name: str, league: str | None = None) -> list:
-    """APIが返したクラブ名に所属する日本人選手を返す。無ければ空。"""
+    """クラブ名（APIの英語名でも、画面用の日本語名でも）に所属する日本人選手を返す。無ければ空。"""
+    if re.search('[ぁ-んァ-ヶ一-龯]', str(name or '')):
+        # 5大リーグの試合の材料は日本語名で保存されている。英語名でしか引けず、日本人選手の加点が0だった（12/23）。
+        from scripts import club_display_names
+        name = (club_display_names.lookup(name) or {}).get('id') or name
     norm = normalize_club(name)
     if not norm:
         return []

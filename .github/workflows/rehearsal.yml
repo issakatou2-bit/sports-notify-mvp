@@ -1,0 +1,35 @@
+name: 前の晩の試し通し
+
+# 翌日の番組を投稿なしで通す。止まる回を前の日に見つけるため（12/19・12/20 は公開の時刻に止まって出なかった）。
+# 公開・SNS・記録の保存はしない。止める時は変数 COLLESPO_REHEARSAL を off にする。
+
+on:
+  schedule:
+    - cron: '20 13 * * *' # JST 22:20
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: rehearsal
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    if: github.event_name == 'workflow_dispatch' || vars.COLLESPO_REHEARSAL != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r scripts/requirements.txt
+      - name: Run tomorrow's programs without publishing
+        env:
+          PYTHONUTF8: '1'
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+        run: python scripts/rehearsal.py --ref "$REF"

@@ -548,8 +548,10 @@ def check_secrets_passed() -> int:
                     continue
                 given = (set(st.get("env") or {}) | set(job.get("env") or {})
                          | set(d.get("env") or {}))
-                for m in re.finditer(r"python\s+scripts/([\w_]+\.py)", run):
+                for m in re.finditer(r"python\s+scripts/([\w_]+\.py)( --check-only)?", run):
                     for k in sorted(need.get(m.group(1), ())):
+                        if m.group(2) and k.startswith("YOUTUBE_"):
+                            continue  # 試し通しは投稿しないので、投稿の鍵をわざと渡さない
                         if k not in given:
                             bad += 1
                             print(f"NG {wf.name} / {st.get('name', '?')}: "
