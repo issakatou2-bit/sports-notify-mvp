@@ -9,6 +9,11 @@ on:
         type: boolean
         required: false
         default: false
+      sample_material:
+        description: 見本に使う本物の試合（リーグ:日付:試合番号。例 ger.1:20261220:401884697。空なら保存した試合）
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -67,6 +72,7 @@ jobs:
       - name: Build and publish one short per match
         if: steps.plan.outputs.go == '1'
         env:
+          SAMPLE_EVENT: ${{ inputs.sample_material }}
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -74,7 +80,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
           if [ "$COLLESPO_SAMPLE_ONLY" = true ]; then
-            python scripts/soccer_goal_short.py --sample --out build/soccer-goal-short
+            python scripts/soccer_goal_short.py --sample --event "$SAMPLE_EVENT" --out build/soccer-goal-short
           else
             python scripts/soccer_goal_short.py --out build/soccer-goal-short
           fi

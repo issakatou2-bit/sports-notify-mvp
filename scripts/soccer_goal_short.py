@@ -115,10 +115,23 @@ def live_material(clock, receipts):
     return boards, summaries
 
 
+def past_match(value):
+    """見本用。終わった本物の試合 1つを「ESPN のリーグ:日付:試合番号」（例 ger.1:20261220:401884697）で取る。"""
+    import soccer_selection as selection
+    league, day, ident = value.split(':')
+    code = next(c['code'] for c in selection.competitions() if c['espn'] == league)
+    board = now.results.fetch_json(f'{now.results.ESPN}/{league}/scoreboard?dates={day}')
+    board = dict(board, events=[e for e in board['events'] if str(e['id']) == ident])
+    summary = now.results.fetch_json(f'{now.results.ESPN}/{league}/summary?event={ident}')
+    end = now.results.completion_time(board['events'][0]['competitions'][0], summary)
+    return {f'{code}_{day}': board}, {ident: summary}, now.results.utc(end)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--plan', action='store_true')
     ap.add_argument('--sample', action='store_true')
+    ap.add_argument('--event', help='--sample の時、保存した試合の代わりに使う本物の試合（例 ger.1:20261220:401884697）')
     ap.add_argument('--out', type=Path, default=ROOT/'build/soccer-goal-short')
     args = ap.parse_args()
     os.environ.setdefault('COLLESPO_SOCCER_LOOK', 'v5')
@@ -126,9 +139,14 @@ def main():
     if args.sample:
         boards = json.loads((ROOT/'scripts/fixtures/soccer-results/scoreboards.json').read_text(encoding='utf8'))
         summaries = json.loads((ROOT/'scripts/fixtures/soccer-results/summaries.json').read_text(encoding='utf8'))
-        items, _ = build(boards, summaries, now.results.utc('2026-09-20T17:15:00Z'))
+        clock = now.results.utc('2026-09-20T17:15:00Z')
+        if args.event:
+            boards, summaries, clock = past_match(args.event)
+        items, rejected = build(boards, summaries, clock, {})
+        if not items:
+            raise SystemExit(f'見本にできる試合がありません: {rejected}')
         for item in items:
-            item['sample_fictional'] = True
+            item['sample_fictional'] = not args.event
             print(save(item, args.out/item['games'][0]['id'], story_material(item, summaries)))
         return
     if os.environ.get('COLLESPO_SOCCER_GOAL_SHORT') != 'on':
