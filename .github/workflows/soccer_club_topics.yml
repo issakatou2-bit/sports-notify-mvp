@@ -1,4 +1,6 @@
 name: 欧州クラブ戦 話題ショート
+# 見本の回は名前の頭に「見本」を付け、予定の回が始まったかの見張り（ticker_due.py）で数えない。
+run-name: "${{ github.event_name == 'workflow_dispatch' && (inputs.sample_only) && '見本　欧州クラブ戦 話題ショート' || '欧州クラブ戦 話題ショート' }}"
 
 on:
   workflow_run:
