@@ -13,6 +13,14 @@ import yaml
 
 
 class Execution(unittest.TestCase):
+    def test_a_test_file_that_starts_nothing_is_found(self):
+        body = 'import unittest\nclass A(unittest.TestCase):\n    def test_x(self):\n        pass\n'
+        self.assertTrue(checks.silent_tests(body))
+        self.assertTrue(checks.silent_tests('def test_x():\n    pass\n'))
+        self.assertFalse(checks.silent_tests(body+"if __name__ == '__main__':\n    unittest.main(argv=[__file__])\n"))
+        self.assertFalse(checks.silent_tests('def test_x():\n    pass\ntest_x()\n'))
+        self.assertFalse(checks.silent_tests('assert 1 + 1 == 2\n'))
+
     def test_import_cache_preserves_transitive_cycles_and_refreshes_next_check(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

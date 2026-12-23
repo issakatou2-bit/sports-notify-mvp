@@ -106,3 +106,8 @@ def test_main_writes_topic_only_when_two_changes(tmp_path):
     weekly.main(['--log', str(log), '--day', '2026-12-06', '--github-output', str(out)])
     text = out.read_text(encoding='utf-8')
     assert 'topic=news-espn-week-20261206' in text and 'material={' in text
+
+
+if __name__ == '__main__':
+    import pytest
+    raise SystemExit(pytest.main([__file__, '-q', '-p', 'no:cacheprovider']))

@@ -47,3 +47,8 @@ def test_sitemap_lists_topic_pages(tmp_path):
 
 def test_plain_keeps_numbers():
     assert topics.plain('防御率4.49、123奪三振だったわ。3倍以上を投げたの。') == '防御率4.49、123奪三振だった。3倍以上を投げた。'
+
+
+if __name__ == '__main__':
+    import pytest
+    raise SystemExit(pytest.main([__file__, '-q', '-p', 'no:cacheprovider']))

@@ -158,6 +158,16 @@ def espn(headline, description, *, id=41, team='Brighton & Hove Albion'):
                 categories=[dict(type='team', teamId=331, team=dict(description=team))])
 
 
+def saved(name):
+    """順位の材料だけ、記事と同じ日の固定した物を返す（本番の材料は毎日書き換わり、7日を過ぎると照合に使えない）。"""
+    if name != 'soccer_preview.json':
+        return watch.load_data(name)
+    row = dict(team='Brighton & Hove Albion FC', position=2, points=22, played=12, won=6, draw=4, lost=2)
+    return dict(generated_at='2026-11-26T18:00:00+00:00', competitions=[dict(
+        code=soccer.LEAGUES['eng.1'], name_jp='プレミアリーグ', table=[row],
+        preview_angle_context=dict(standings=dict(source='https://api.football-data.org/v4/competitions/PL/standings'), finished=dict(source='https://api.football-data.org/v4/competitions/PL/matches', payload=dict(matches=[]))))])
+
+
 def test_soccer_detects_a_player_manager_and_large_transfer_and_skips_speculation():
     now = datetime.fromisoformat('2026-11-27T09:00:00+09:00')
     names = soccer.names(watch.load_data)
@@ -171,7 +181,7 @@ def test_soccer_detects_a_player_manager_and_large_transfer_and_skips_speculatio
     record = soccer.article_record(espn('Brighton appoint new manager', 'The club confirmed the appointment.'),
                                    'eng.1', names, now)
     assert record['kind'] == '監督就任' and record['confirmed']
-    ctx = soccer.context(record, watch.load_data)
+    ctx = soccer.context(record, saved)
     assert ctx['position'] == 2 and ctx['points'] == 22
     material = soccer.material(record, ctx)
     assert not watch.may_publish('soccer', material, 'false')
@@ -208,7 +218,7 @@ def test_closing_uses_the_event_and_a_number_on_the_screen(replay):
     names = soccer.names(watch.load_data)
     record = soccer.article_record(espn('Brighton appoint new manager', 'The club confirmed the appointment.'),
                                    'eng.1', names, now)
-    material = soccer.material(record, soccer.context(record, watch.load_data))
+    material = soccer.material(record, soccer.context(record, saved))
     doc = topic.narration('soccer', record['key'], material)
     zunda, metan = [s['text'] for s in doc['segments'][-3:-1]]
     assert '監督を代えて立て直し' in zunda and not any(ch.isdigit() for ch in zunda)
@@ -244,3 +254,8 @@ def test_manager_change_video_only_for_big_or_japanese_clubs():
     assert soccer.notable_club(dict(team_en='Brighton', league='eng.1'), load)  # 三笘薫
     assert not soccer.notable_club(dict(team_en='Wolverhampton Wanderers', league='eng.1'), load)
     assert not soccer.notable_club(dict(team_en='', league='eng.1'), load)
+
+
+if __name__ == '__main__':
+    import pytest
+    raise SystemExit(pytest.main([__file__, '-q', '-p', 'no:cacheprovider']))

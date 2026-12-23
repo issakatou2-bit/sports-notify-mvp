@@ -39,3 +39,8 @@ def test_soccer_page_drops_highlights_that_already_kicked_off(monkeypatch):
     assert "ダービー" in out
     assert "昨季上位同士" not in out
     assert soccer_page.highlights_section(preview, now=datetime(2027, 1, 1, tzinfo=timezone.utc)) == ""
+
+
+if __name__ == '__main__':
+    import pytest
+    raise SystemExit(pytest.main([__file__, '-q', '-p', 'no:cacheprovider']))
