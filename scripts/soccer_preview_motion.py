@@ -61,6 +61,14 @@ def colors(scene):
     return {hero: one, side: two}
 
 
+def person(st, d, scene, side, xy, size=46, width=300):
+    """クラブ名の右に、所属する日本人選手の名前。クラブ名に使える幅を減らす分を返す。"""
+    name = (scene.get('people') or {}).get(side)
+    if not name:
+        return 0
+    return small(st, d, xy, name, size, width, s2.ACCENT, 'rm')+30
+
+
 def rival(scene):
     return 'away' if scene['hero'] == 'home' else 'home'
 
@@ -71,7 +79,8 @@ def table(ask, tell, v):
     path = [v['previous']]+v['history']
     count = v['teams_count']
     x0, x1, y0, y1 = 110, R-34, 640, 930
-    put(ask, ask.layer(0, 'fade', 0), (L, 306), v['teams'][v['hero']], 104, R-L)
+    d = ask.layer(0, 'fade', 0)
+    put(ask, d, (L, 306), v['teams'][v['hero']], 104, R-L-person(ask, d, v, v['hero'], (R, 316), 54))
 
     def at(i, rank):
         return x0+(x1-x0)*i/(len(path)-1), y0+(y1-y0)*(rank-1)/(count-1)
@@ -130,7 +139,7 @@ def gap(ask, tell, v):
         if v['ranks'][side]:
             rank = f"{v['ranks'][side]}位"
             x += put(ask, d, (L, y+36), rank, 60, 200, s2.ACCENT)+26
-        put(ask, d, (x, y+36), v['teams'][side], 72, R-x)
+        put(ask, d, (x, y+36), v['teams'][side], 72, R-x-person(ask, d, v, side, (R, y+38)))
         d = ask.layer(.2+.08*i, 'wipe', .4)
         d.rounded_rectangle((L, y+92, L+full, y+166), 16, fill=(255, 255, 255, 26))
 
@@ -223,7 +232,7 @@ def kickoff(ask, tell, v):
         d = ask.layer(.05+.1*i, 'up', .42)
         week.glass(d, box)
         week.tint(d, box, tones[side], 'left', .95)
-        put(ask, d, (L+44, y+66), v['teams'][side], 76, R-L-90)
+        put(ask, d, (L+44, y+66), v['teams'][side], 76, R-L-90-person(ask, d, v, side, (R-36, y+68)))
     d = ask.layer(.25, 'mask', .45)
     small(ask, d, (L, 606), f"日本時間　{v['day']}　{v['half']}", 48, R-L, s2.WHITE)
     number(tell, tell.layer(.35, 'mask', .55), (L-4, 868), v['time'], 270, s2.ACCENT)

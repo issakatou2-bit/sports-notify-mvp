@@ -81,9 +81,26 @@ class Story(unittest.TestCase):
         self.assertEqual(story.lead(m), (60, 'close', 'home'))
         doc = story.narration(m)
         self.assertEqual(shared.check(doc), [])
-        self.assertIn('8位の', doc['title'])
+        self.assertIn('8位 サンダーランド', doc['title'])
         self.assertIn('勝点差は1', doc['title'])
         self.assertIsNone(story.lead(m | dict(gap=4)))
+
+    def test_japanese_players_are_named(self):
+        """12/26 の試し通しは田中碧のリーズ対鈴木彩艶のアストンヴィラなのに、2人の名前がどこにも無かった。"""
+        m = made('560697')
+        self.assertEqual((m['home']['japanese'], m['away']['japanese']), (None, '鎌田大地'))
+        m.update(player=None)
+        m['home'].update(name='アストンヴィラ', japanese='鈴木彩艶', rank=7, points=25, previous=4)
+        m['away'].update(name='リーズ', japanese='田中碧', rank=5, points=27, previous=14, history=[9, 7, 5])
+        m.update(gap=2, h2h=None)
+        doc = story.narration(m)
+        self.assertEqual(doc['title'], '田中碧のリーズは昨季14位から5位 鈴木彩艶のアストンヴィラと対戦 #Shorts')
+        self.assertIn('田中碧のリーズ', doc['segments'][0]['text'])
+        self.assertIn('鈴木彩艶がいる、アストンヴィラ', ''.join(s['text'] for s in doc['segments']))
+        self.assertEqual(shared.check(doc), [])
+        out = game('560697')
+        out['preview_out_names'] = ['鎌田大地', '冨安健洋']
+        self.assertIsNone(story.material(out, DATA['generated_at'])['away']['japanese'])
 
     def test_player_who_is_out_is_not_the_lead(self):
         g = game('560697')
