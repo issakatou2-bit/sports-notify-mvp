@@ -53,6 +53,36 @@ class RehearsalTest(unittest.TestCase):
             self.assertIn('inputs.sample_only && inputs.rehearse', steps[name]['if'])
         self.assertIn('--check-only', steps['Check the upload without uploading']['run'])
 
+    def test_the_token_does_not_follow_the_redirect_to_the_log_store(self):
+        # GitHub の記録は別の置き場へ転送される。鍵まで送ると 401 で断られ、通った回も「要確認」になる（12/23）。
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from types import SimpleNamespace
+        seen = {}
+
+        class Host(BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen[self.path] = self.headers.get('Authorization')
+                self.send_response(302 if self.path.endswith('/logs') else 200)
+                if self.path.endswith('/logs'):
+                    self.send_header('Location', '/store')
+                self.end_headers()
+                if self.path == '/store':
+                    self.wfile.write('記録の本文'.encode())
+
+            def log_message(self, *args):
+                pass
+
+        host = HTTPServer(('127.0.0.1', 0), Host)
+        threading.Thread(target=host.serve_forever, daemon=True).start()
+        try:
+            actions = SimpleNamespace(base=f'http://127.0.0.1:{host.server_port}', token='x', request=lambda path: dict(jobs=[dict(id=1)]))
+            self.assertEqual(r.job_logs(actions, 9), '記録の本文')
+        finally:
+            host.shutdown()
+            host.server_close()
+        self.assertEqual(seen, {'/jobs/1/logs': 'Bearer x', '/store': None})
+
 
 if __name__ == '__main__':
     unittest.main(argv=[__file__])
