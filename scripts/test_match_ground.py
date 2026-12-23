@@ -172,6 +172,23 @@ class Shorts(unittest.TestCase):
         self.assertEqual(ground.kits_of({'日本': {}, 'b': red}), ((0, 46, 122), (220, 0, 0)))
 
 
+class Shade(unittest.TestCase):
+    def test_the_shadow_of_the_shirt_takes_the_club_colour(self):
+        """12/23 水色の服の短パンと脇に、素材の赤紫が残っていた。"""
+        for name in ('back/tall_walk', 'tall_joy', 'tall_shoot', 'wide_joy'):
+            im = ground.frame(name, 5, (143, 212, 246), (0, 0, 102))
+            _, a, _, _ = ground._layers(name, 5)
+            body = a > 30
+            pink = np.minimum(im[..., 0], im[..., 2])-im[..., 1]
+            self.assertLess((pink[body] > 12).mean(), .02, name)
+
+    def test_the_crowd_is_left_alone(self):
+        scene = np.full((60, 60, 3), (90, 40, 80), np.float32)
+        kept, a = ground.shade(scene, np.zeros((60, 60), np.float32))
+        self.assertTrue(np.array_equal(kept, scene))
+        self.assertEqual(a.max(), 0)
+
+
 class Baseball(unittest.TestCase):
     def test_kits_follow_the_story(self):
         doc = dict(title='ウォルナーが阪神へ', segments=[dict(text='ツインズで55本。', meta={})])
