@@ -4,7 +4,13 @@ name: 道具　API のモデルの試し
 # 何も公開・書き込みしない。費用は1回1セント未満。
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      compare:
+        description: '今のモデルと並べて答えさせるモデル（例 claude-sonnet-5-6）。空なら設定の確認だけ'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -28,4 +34,6 @@ jobs:
           COLLESPO_LLM_NARRATION: ${{ vars.COLLESPO_LLM_NARRATION }}
           COLLESPO_LLM_LOCALIZE: ${{ vars.COLLESPO_LLM_LOCALIZE }}
           COLLESPO_LLM_TOPIC: ${{ vars.COLLESPO_LLM_TOPIC }}
-        run: python scripts/llm_smoke.py
+          COMPARE: ${{ inputs.compare }}
+          PYTHONUTF8: '1'
+        run: python scripts/llm_smoke.py --compare "$COMPARE"

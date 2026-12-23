@@ -180,6 +180,8 @@ class Making(unittest.TestCase):
         for name in ('Upload to YouTube', 'Post to Bluesky', 'Post to Threads', 'Post to TikTok'):
             block = WORKFLOW.split(f'- name: {name}\n')[1].split('run:')[0]
             self.assertIn("steps.story.outputs.made == 'true'", block, name)
+            if name in ('Post to Bluesky', 'Post to Threads'):      # 動画が上がらなかった日に、動画の案内だけ出さない
+                self.assertIn("&& steps.upload.outputs.uploaded == 'true'", block, name)
 
 
 if __name__ == '__main__':
