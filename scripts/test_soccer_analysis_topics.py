@@ -196,7 +196,7 @@ class RealMaterials(unittest.TestCase):
         env.update(PYTHONUTF8='1', COLLESPO_STYLE='v2', COLLESPO_SOCCER_LOOK='v6', COLLESPO_SOCCER_FOCUS='on',
                    COLLESPO_SHORT_LOOK='v4', COLLESPO_SOLO_HOST='metan', COLLESPO_SOCCER_TITLE_V2='on')
         result = subprocess.run([sys.executable, '-c', REAL_FRAME_PROBE], cwd=Path(__file__).resolve().parent,
-                                env=env, capture_output=True, text=True, encoding='utf-8', timeout=120)
+                                env=env, capture_output=True, text=True, encoding='utf-8', timeout=60*len(json.loads((Path(__file__).resolve().parents[1]/'data/soccer_analysis_topics.json').read_text(encoding='utf-8'))['events']))   # 材料が増えるほど長くかかる
         self.assertEqual(result.returncode, 0, result.stderr[-2000:])
 
 

@@ -580,8 +580,92 @@ def report(ask, tell, v):
     small(tell, tell.layer(1.2, 'fade', .3), (L, 948), '移籍の話は報道で、クラブの発表ではありません', 38, R-L)
 
 
-SCENES = dict(earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
-CUES = dict(earned=[(.1, 'rise', 'a', -11), (.9, 'pop', 'a', -9)], rivals=[(.2, 'rise', 'a', -11), (4.6, 'pop', 'a', -9)], report=[(.8, 'pop', 'a', -9), (6.0, 'stop', 'a', -6)],
+def ladder(ask, tell, v):
+    """主役のクラブの順位の大きな数字と、上位4クラブの勝点。"""
+    put(ask, ask.layer(0, 'fade', 0), (L, 300), v['club'], 100, 560)
+    small(ask, ask.layer(0, 'fade', 0), (R, 304), v['name'], 60, 300, s2.WHITE, 'rm')
+    wide = number(ask, ask.layer(0, 'fade', 0), (L-6, 590), v['place'], 270, s2.ACCENT)
+    put(ask, ask.layer(0, 'fade', 0), (L+wide+14, 552), '位', 120, 130)
+    week.flag(ask.layer(0, 'fade', 0), R-300, 424, v['club'], 156)
+    top = max(r['points'] for r in v['rows'])
+    for i, row in enumerate(v['rows']):
+        y, mine = 676+i*70, row['club'] == v['club']
+        at = .1+.15*i
+        d = tell.layer(at, 'fade', .25)
+        put(tell, d, (L, y), str(row['place']), 50, 50, s2.ACCENT if mine else SOFT)
+        week.flag(d, L+50, y-23, row['club'], 46)
+        put(tell, d, (L+150, y), row['club'], 42, 300, s2.WHITE if mine else SOFT)
+
+        def bar(d, u, y=y, row=row, mine=mine):
+            d.rounded_rectangle((540, y-23, 540+max(24, 270*row['points']/top*s2.ease_out(u)), y+23), 12, fill=s2.ACCENT if mine else DIM)
+        tell.live(at, .6, bar)
+        number(tell, tell.layer(at+.3, 'fade', .3), (R, y+22), row['points'], 56, s2.ACCENT if mine else s2.WHITE, 'rs')
+    small(tell, tell.layer(.1, 'fade', .3), (L, 950), '数字は勝点', 36)
+
+
+def tiers(ask, tell, v):
+    """今の順位の上半分と下半分に分けた相手との勝敗。丸の下が相手の順位。"""
+    small(ask, ask.layer(0, 'fade', .2), (L, 276), '相手の今の順位で分けた成績', 46, R-L, s2.WHITE)
+    for i, row in enumerate(v['rows']):
+        y, mine = 372+i*300, i == 1
+        d = ask.layer(.05+.1*i, 'mask', .45)
+        put(ask, d, (L, y), row['name'], 66, 470, s2.ACCENT if mine else s2.WHITE)
+        at = 3.2 if mine else .3
+        put(tell, tell.layer(at, 'fade', .3), (R, y), record(row), 66, 300, s2.ACCENT if mine else SOFT, anchor='rm')
+        step = min(118, (R-L)/len(row['marks']))
+        size = step-16
+        for k, game in enumerate(row['marks']):
+            word, fill, ink = base.MARK[game['mark']]
+            x, top = L+k*step, y+56
+            d = tell.layer(at+.1+k*.1, 'fade', .2)
+            d.ellipse((x, top, x+size, top+size), fill=s2.ACCENT if mine else fill, outline=RED if game['mark'] == 'L' else None, width=4)
+            put(tell, d, (x+size/2, top+size/2-1), word, 50, size, (12, 20, 48) if mine else ink, anchor='mm')
+            small(tell, d, (x+size/2, top+size+32), f"{game['place']}位", 38, step-4, SOFT, 'mm')
+    small(tell, tell.layer(.2, 'fade', .3), (L, 948), '丸の下は、対戦した相手の今の順位', 38, R-L)
+
+
+def dropped(ask, tell, v):
+    """上位5クラブが、下半分の相手との試合で落とした勝点。0のクラブだけ光る。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 290), f"{v['below']}位以下に落とした勝点", 72, R-L)
+    top = max(r['dropped'] for r in v['rows'])
+    for i, row in enumerate(v['rows']):
+        y, mine = 396+i*104, row['club'] == v['club']
+        d = ask.layer(.05+.08*i, 'fade', .3)
+        put(ask, d, (L, y), str(row['place']), 54, 50, s2.ACCENT if mine else SOFT)
+        week.flag(d, L+52, y-30, row['club'], 60)
+        put(ask, d, (L+176, y), row['club'], 48, 344, s2.ACCENT if mine else s2.WHITE)
+        at = 1.6 if mine else 3.4+.15*i
+
+        def bar(d, u, y=y, row=row):
+            if row['dropped']:
+                d.rounded_rectangle((612, y-28, 612+max(24, 210*row['dropped']/top*s2.ease_out(u)), y+28), 12, fill=(196, 70, 84))
+        tell.live(at, .6, bar)
+        number(tell, tell.layer(at+.2, 'fade', .3), (R, y+30), row['dropped'], 92 if mine else 76, s2.ACCENT if mine else s2.WHITE, 'rs')
+    small(tell, tell.layer(.3, 'fade', .3), (L, 930), '引き分けは2、負けは3。左の数字は今の順位', 38, R-L)
+
+
+def scored(ask, tell, v):
+    """主役が得点した試合の相手とスコア。得点の数だけ玉を並べる。"""
+    put(ask, ask.layer(0, 'fade', .2), (L, 306), v['name'], 110, 520)
+    number(ask, ask.layer(.1, 'mask', .45), (R-150, 370), v['goals'], 160, s2.ACCENT, 'rs')
+    put(ask, ask.layer(.1, 'mask', .45), (R, 336), '得点', 64, 140, anchor='rm')
+    for i, row in enumerate(v['rows']):
+        y = 462+i*98
+        d = tell.layer(2.4+.25*i, 'mask', .4)
+        word, fill, ink = base.MARK[row['mark']]
+        d.ellipse((L, y-34, L+68, y+34), fill=fill)
+        put(tell, d, (L+34, y-1), word, 42, 64, ink, anchor='mm')
+        week.flag(d, L+90, y-30, row['rival'], 60)
+        put(tell, d, (L+224, y), row['rival'], 42, 340)
+        for k in range(row['goals']):
+            d.ellipse((R-286+k*40, y-15, R-256+k*40, y+15), fill=s2.ACCENT)
+        number(tell, d, (R, y+30), row['score'], 84, s2.WHITE, 'rs')
+    small(tell, tell.layer(2.4, 'fade', .3), (L, 948), f"黄緑の玉が{v['name']}の得点", 38, R-L)
+
+
+SCENES = dict(ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
+CUES = dict(ladder=[(.1, 'rise', 'a', -11)], tiers=[(.3, 'rise', 'a', -11), (3.2, 'pop', 'a', -9)], dropped=[(1.6, 'pop', 'a', -9), (3.4, 'rise', 'a', -10)], scored=[(2.4, 'pop', 'a', -9)],
+            earned=[(.1, 'rise', 'a', -11), (.9, 'pop', 'a', -9)], rivals=[(.2, 'rise', 'a', -11), (4.6, 'pop', 'a', -9)], report=[(.8, 'pop', 'a', -9), (6.0, 'stop', 'a', -6)],
             lineup=[(.1, 'rise', 'a', -11)], compare=[(2.6, 'pop', 'a', -9), (4.6, 'stop', 'a', -6)], wins=[(.7, 'pop', 'a', -9), (1.2, 'pop', 'a', -9), (4.2, 'stop', 'a', -6)], faced=[(1.5, 'rise', 'a', -10), (4.2, 'pop', 'a', -9)],
             streak=[(.1, 'rise', 'a', -11), (3.8, 'stop', 'a', -6)], split=[(.4, 'pop', 'a', -9), (5.0, 'pop', 'a', -9)], draws=[(1.0, 'rise', 'a', -10)], keeper=[(.9, 'pop', 'a', -9), (3.6, 'rise', 'a', -10)],
             count=[(.3, 'rise', 'a', -10)], field=[(.2, 'pop', 'a', -9), (1.6, 'pop', 'a', -9)], team=[(.1, 'rise', 'a', -10)], nextgame=[(1.4, 'stop', 'a', -6), (4.2, 'pop', 'a', -9)],
