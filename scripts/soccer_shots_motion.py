@@ -913,7 +913,7 @@ def wholegame(ask, tell, v):
             x, y = L+(k % across)*step, 330+(k//across)*58
             d.rounded_rectangle((x+3, y+3, x+step-3, y+53), 9, fill=(255, 255, 255, 60) if k in v['offs'] else s2.ACCENT)
     tell.live(.1, 1.0, cells)
-    for x, word, count, color, at in ((L, '途中で交代', len(v['offs']), s2.WHITE, .9), (L+400, '最後まで出場', v['full'], s2.ACCENT, 3.0)):
+    for x, word, count, color, at in ((L, '途中で交代', len(v['offs']), s2.WHITE, .9), (L+400, '最後まで出場', v['full'], s2.ACCENT, 2.3)):
         d = tell.layer(at, 'mask', .45)
         small(tell, d, (x, 742), word, 50, 380, SOFT)
         wide = number(tell, d, (x-4, 930), count, 190, color)
@@ -932,14 +932,14 @@ def bookings(ask, tell, v):
             d = ask.layer(.1+.1*i, 'fade', .3)
             d.rounded_rectangle((x, y, x+wide, y+tall), 12, fill=(255, 255, 255, 24), outline=RED if k == 4 else (255, 255, 255, 70), width=5 if k == 4 else 2)
             if k < row['yellow']:
-                tell.layer(3.2+.25*i+.12*k, 'up', .25).rounded_rectangle((x, y, x+wide, y+tall), 12, fill=(255, 214, 10))
-        number(tell, tell.layer(3.4+.25*i, 'fade', .3), (R, y+tall/2+34), row['yellow'], 96, s2.WHITE, 'rs')
+                tell.layer(1.7+.25*i+.12*k, 'up', .25).rounded_rectangle((x, y, x+wide, y+tall), 12, fill=(255, 214, 10))
+        number(tell, tell.layer(1.9+.25*i, 'fade', .3), (R, y+tall/2+34), row['yellow'], 96, s2.WHITE, 'rs')
     small(tell, tell.layer(.3, 'fade', .3), (L, 948), '赤い枠の5枚目で、1試合の出場停止', 40, R-L, s2.WHITE)
 
 
 SCENES = dict(winners=winners, clutch=clutch, entries=entries, swing=swing, ironrun=ironrun, everpresent=everpresent, wholegame=wholegame, bookings=bookings, versus=versus, odds=odds, stops=stops, sides=sides, ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
 CUES = dict(winners=[(2.8, 'pop', 'a', -9)], clutch=[(.3, 'rise', 'a', -10), (4.0, 'pop', 'a', -9)], entries=[(.2, 'rise', 'a', -11)], swing=[(.2, 'rise', 'a', -10), (4.0, 'stop', 'a', -6)],
-            ironrun=[(.1, 'rise', 'a', -11)], everpresent=[(.4, 'pop', 'a', -9), (3.4, 'stop', 'a', -6)], wholegame=[(.1, 'rise', 'a', -11), (3.0, 'pop', 'a', -9)], bookings=[(3.2, 'pop', 'a', -9)],
+            ironrun=[(.1, 'rise', 'a', -11)], everpresent=[(.4, 'pop', 'a', -9), (3.4, 'stop', 'a', -6)], wholegame=[(.1, 'rise', 'a', -11), (2.3, 'pop', 'a', -9)], bookings=[(1.7, 'pop', 'a', -9)],
             versus=[(.3, 'pop', 'a', -9)], odds=[(.5, 'rise', 'a', -10), (3.4, 'pop', 'a', -9)], stops=[(.6, 'rise', 'a', -10), (2.6, 'stop', 'a', -6)], sides=[(.8, 'pop', 'a', -9), (3.0, 'pop', 'a', -9)],
             ladder=[(.1, 'rise', 'a', -11)], tiers=[(.3, 'rise', 'a', -11), (3.2, 'pop', 'a', -9)], dropped=[(1.6, 'pop', 'a', -9), (3.4, 'rise', 'a', -10)], scored=[(2.4, 'pop', 'a', -9)],
             earned=[(.1, 'rise', 'a', -11), (.9, 'pop', 'a', -9)], rivals=[(.2, 'rise', 'a', -11), (4.6, 'pop', 'a', -9)], report=[(.8, 'pop', 'a', -9), (6.0, 'stop', 'a', -6)],
