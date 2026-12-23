@@ -17,7 +17,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: soccer-flash
+  # 見本づくり（約20分）が、本番の得点の見張りを待たせないように分ける。
+  group: ${{ inputs.sample_only && 'soccer-flash-sample' || 'soccer-flash' }}
   cancel-in-progress: false
 env:
   COLLESPO_SAMPLE_ONLY: ${{ inputs.sample_only && 'true' || 'false' }}

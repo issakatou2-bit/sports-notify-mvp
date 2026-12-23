@@ -91,5 +91,14 @@ class DailyFloor(unittest.TestCase):
         self.assertEqual(done, ['a:keeper', 'analysis-soon'])
 
 
+    def test_a_late_run_after_midnight_only_counts(self):
+        """16:30・21:40 の予定が日付をまたいで来ていた（12/19〜12/23）。始まったばかりの日を0本と見て作り置きを使わない。"""
+        actions = Mock()
+        with patch.object(daily_floor.club, 'candidates', return_value=[]):
+            _, _, _, _, notes = daily_floor.check_day(lambda **_: ({}, {}, {}), lambda: NOW.replace(hour=0, minute=12), True, True, actions, lambda day, refresh: ['analysis-soon'])
+        self.assertFalse(actions.mock_calls)
+        self.assertEqual(notes, ['16時より前なので、数えるだけ'])
+
+
 if __name__ == '__main__':
     unittest.main(argv=[sys.argv[0]])
