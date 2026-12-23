@@ -36,6 +36,11 @@ on:
         type: string
         required: false
         default: ''
+      rehearse:
+        description: 明日の回として通す（sample_only の時だけ使う。前の晩の試し通し）
+        type: boolean
+        required: false
+        default: false
   # 11/20〜 19時の「明日の注目試合」→「欧州 注目試合（懸かっている物）」→ここ、の順につなぐ。
   # 懸かっている物の回を出した日は、下の Select で今夜の注目試合を出さない（本数は変えない）。
   workflow_run:
@@ -109,6 +114,10 @@ jobs:
         run: |
           pip install -r scripts/requirements.txt
           pip install pillow google-api-python-client google-auth imageio_ffmpeg
+
+      - name: Rehearsal clock
+        if: inputs.sample_only && inputs.rehearse
+        run: bash scripts/rehearsal_clock.sh 21
 
       # 19時の日次が data/soccer_games.json を作ってコミットしている。
       # それをそのまま使うことで、サイトに載る試合と動画に出る試合が
@@ -305,6 +314,14 @@ jobs:
         run: |
           bash scripts/shorts_thumbnail.sh build/soccer/collespo_short.mp4 build/soccer/short.png
 
+      - name: Check the upload without uploading
+        if: inputs.sample_only && inputs.rehearse && steps.gate.outputs.count != '0' && steps.length.outputs.skip != 'true'
+        run: |
+          python scripts/upload_youtube.py --check-only \
+            --video build/soccer/collespo_short.mp4 --kind daily --sport soccer \
+            --games data/soccer_games.json --narration build/soccer_narration.json \
+            --thumbnail build/soccer/short.png --privacy public --publish-at "19:30"
+
       # 20:00に出す。この回は20:10前後に終わるので、間に合わなければ
       # そのまま即時公開に倒れる(予約が過去になるとAPIが弾くため)。
       - name: Upload to YouTube
@@ -493,7 +510,7 @@ jobs:
 
       - name: Mark sample-only execution
         if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (always() && inputs.sample_only)
-        run: python scripts/sample_only.py --mark build/sample_only.json --require-video
+        run: python scripts/sample_only.py --mark build/sample_only.json ${{ steps.gate.outputs.count != '0' && '--require-video' || '' }}
       - name: Save sample video
         if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true') && (always() && inputs.sample_only)
         uses: actions/upload-artifact@v4
