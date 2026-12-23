@@ -67,6 +67,29 @@ class DailyFloor(unittest.TestCase):
                                   ('dispatch','b:early-goals'), ('wait','b:early-goals')])
         self.assertEqual(notes, [])
 
+    def test_stock_fills_only_after_club_topics(self):
+        """12/7・15・19 は0本だった。クラブ戦の話題が無い日は、期限内の分析の作り置きを出す。"""
+        materials = dict(events={'old': dict(stock_until='2026-11-25'), 'late': dict(stock_until='2026-12-20'),
+                                 'soon': dict(stock_until='2026-11-28'), 'done': dict(stock_until='2026-12-01'), 'manual': {}})
+        ledger = {'analysis-done': {}}
+        self.assertEqual(daily_floor.stock_topics(materials, ledger, NOW.date()), ['analysis-soon', 'analysis-late'])
+        records = {'asset': {'existing': row('first', NOW.isoformat())}, 'soccer_club_topic': {}, 'soccer_analysis_topic': {}}
+        actions, done = Mock(), []
+        actions.dispatch.side_effect = lambda key, day: key
+        actions.dispatch_stock.side_effect = lambda key: key
+
+        def wait(run, _deadline):
+            done.append(run)
+            records['soccer_analysis_topic' if run.startswith('analysis-') else 'soccer_club_topic'][run] = row(run, NOW.isoformat())
+            return 'success'
+
+        actions.wait.side_effect = wait
+        stock = lambda day, refresh: daily_floor.stock_topics(materials, {**ledger, **records['soccer_analysis_topic']}, day)
+        with patch.object(daily_floor.club, 'candidates', return_value=[{'topic_key': 'a:keeper'}]), patch.object(
+                daily_floor.club, 'reservation', return_value=NOW):
+            daily_floor.check_day(lambda **_: (records, {}, {}), lambda: NOW, True, True, actions, stock)
+        self.assertEqual(done, ['a:keeper', 'analysis-soon'])
+
 
 if __name__ == '__main__':
     unittest.main(argv=[sys.argv[0]])

@@ -58,10 +58,15 @@ def merge_three_way(base, upstream, local, path, keys=()):
     public = path.rsplit('/', 1)[-1] in PUBLIC_RECORDS
     if isinstance(upstream, dict) and isinstance(local, dict):
         original = base if isinstance(base, dict) else {}
-        return {key: merge_three_way(original.get(key, MISSING),
-                                    upstream.get(key, MISSING), local.get(key, MISSING),
-                                    path, keys + (key,))
-                for key in dict.fromkeys([*upstream, *local])}
+        merged = {key: merge_three_way(original.get(key, MISSING),
+                                      upstream.get(key, MISSING), local.get(key, MISSING),
+                                      path, keys + (key,))
+                  for key in dict.fromkeys([*upstream, *local])}
+        return {key: value for key, value in merged.items() if value is not MISSING}
+    if path.endswith('_watch_news_state.json') and base is not MISSING and (
+            upstream is MISSING and local == base or local is MISSING and upstream == base):
+        # 見張りの記録は期限が切れた行を消す。片方が消し、もう片方が触っていなければ消したままにする（12/23まで毎回戻っていた）。
+        return MISSING
     if upstream is MISSING:
         return local
     if local is MISSING:
