@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 import math
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -21,7 +22,8 @@ HOME = Path(__file__).resolve().parent.parent/'assets/match_ground'
 SIZES = dict(tall=(360, 640), wide=(640, 360))
 FPS = 24
 SPEED = .55                          # 中継の再生のようにゆっくり
-JOIN = 1.4                           # 終わりと頭を重ねてつなぐ長さ（画面の秒）
+JOIN = 1.4                           # 前の場面の終わりと次の場面の頭を重ねる長さ（画面の秒）
+TURN = 13.0                          # 1つの場面を見せる長さ（画面の秒）。素材は8秒なので SPEED で14.5秒ぶんある
 SHORTS = ('soccer_preview_story', 'soccer_shots_story', 'soccer_results_story', 'soccer_race_story')      # この地を使うショートの台本
 NOTE = '背景の試合の映像はAIで作った架空のものです。'
 NAVY = dict(tall=np.array((8, 13, 32), np.float32), wide=np.array((12, 22, 62), np.float32))      # 横は今までの長編の青みを残す
@@ -73,7 +75,7 @@ def closing(clock):
     """締めの画面の地。本編の試合をそのまま続け、題字と登録の札が読めるよう暗くする。本編で敷いていなければ None。"""
     if not LAST:
         return None
-    im = plate(clock, LAST['one'], LAST['two'], (1080, 1920), LAST['shot'], .22, LAST['sport'])
+    im = plate(clock, LAST['one'], LAST['two'], (1080, 1920), LAST['shot'], .22, LAST['sport'], LAST.get('seed', 0))
     if im is not None:
         sink_source(im)
         desk(im, LAST['tone'])
@@ -175,7 +177,7 @@ def _load(name):
     raw = subprocess.run([_ffmpeg(), '-v', 'error', '-i', str(HOME/f'{name}.mp4'), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                          stdin=subprocess.DEVNULL, capture_output=True, check=True).stdout
     frames = np.frombuffer(raw, np.uint8).reshape(-1, h, w*3, 3)
-    if len(frames) < 24:
+    if len(frames)/FPS/SPEED < TURN+JOIN-.1:
         raise ValueError(f'試合の地の素材が短すぎます: {name}')
     return frames[:, :, :w].copy(), frames[:, :, w:2*w, 1].copy(), frames[:, :, 2*w:, 1].copy()
 
@@ -187,18 +189,59 @@ def _at(part, place):
     return a if u < .02 else a+(part[min(i+1, len(part)-1)].astype(np.float32)-a)*u
 
 
-def _mix(name, seconds):
-    """seconds の時点の3枚。終わりの JOIN 秒は頭と重ねて、切れ目なく回す。"""
-    parts = _load(name)
-    span = (len(parts[0])-1)/FPS/SPEED
-    turn = span-JOIN
-    t = seconds % turn
-    now = [_at(p, (t+JOIN)*FPS*SPEED) for p in parts]
-    if t > turn-JOIN:
-        u = (t-turn+JOIN)/JOIN
+EPISODE = dict(seed='', text='')     # いまの動画。場面の並びと、最初に出す場面を決める
+# 話の中身に合う場面を最初に出す（12/23 本人「直近の名シーンがうっすら分かると面白い」）。上から順に探す。
+PLAYS = dict(soccer=(('save', 'セーブ|無失点|クリーンシート|キーパー'), ('header', 'ヘディング|ヘッド'), ('freekick', 'フリーキック|直接FK'),
+                     ('dribble', 'ドリブル'), ('tackle', 'タックル|ファウル|守備'), ('shoot', 'シュート|決定率|枠内'), ('joy', 'ゴール|得点|決勝点')),
+             mlb=(('homer', '本塁打|ホームラン'), ('pitch', '投手|先発|抑え|セーブ|奪三振|防御率|登板'), ('slide', '盗塁'), ('wall', '外野手|守備')))
+GLOOM = re.compile('敗れ|敗戦|黒星|連敗|負け|(?<!だ)けが|負傷|離脱|手術|退場|降格|解雇|戦力外')      # 喜ぶ場面を出さない回
+
+
+def episode(doc):
+    """動画を描き始める前に1回呼ぶ。同じ動画の中では並びが変わらず、別の動画では変わる。"""
+    first = ' '.join(str(s.get('text') or '') for s in (doc.get('segments') or [])[:2])
+    text = f"{doc.get('title') or doc.get('headline') or ''} {first}"
+    EPISODE.update(seed=text+str(doc.get('date') or ''), text=text)
+
+
+def order(shape, sport='soccer', seed=0):
+    """この動画で見せる場面の並び。話に合う場面が先頭、残りは動画ごとに混ぜる。"""
+    names = shots(shape, sport)
+    kind = {n: n.split('_', 1)[1] for n in names}
+    if GLOOM.search(EPISODE['text']):
+        names = [n for n in names if kind[n] != 'joy'] or names
+    random.Random(f"{EPISODE['seed']}|{seed}").shuffle(names)
+    for play, words in PLAYS.get(sport, ()):
+        lead_ = next((n for n in names if kind[n] == play), None)
+        if lead_ and re.search(words, EPISODE['text']):
+            names.remove(lead_)
+            return [lead_, *names]
+    return names
+
+
+def scene_at(seconds, shot, count):
+    """いま何番目の場面か・その場面の何秒目か・左右を返すか。shot（画面の切り替え）と時間のどちらが進んでも次の場面へ移る。
+
+    並びを一巡したら左右を返すので、同じ絵が戻るまでは count×2 場面かかる。"""
+    step = int(seconds//TURN)
+    at = shot+step
+    return at % count, seconds-step*TURN, bool(at//count % 2)
+
+
+def _layers(name, seconds, flip=False):
+    parts = [_at(p, seconds*FPS*SPEED) for p in _load(name)]
+    return [p[:, ::-1] for p in parts] if flip else parts
+
+
+def _play(names, seconds, shot):
+    """seconds の時点の3枚。場面の終わりの JOIN 秒は次の場面の頭と重ねて、切れ目なくつなぐ。"""
+    i, t, flip = scene_at(seconds, shot, len(names))
+    now = _layers(names[i], t+(JOIN if seconds >= TURN else 0), flip)
+    if t > TURN-JOIN:
+        u = (t-TURN+JOIN)/JOIN
         u = u*u*(3-2*u)
-        head = [_at(p, (t-turn+JOIN)*FPS*SPEED) for p in parts]
-        now = [a+(b-a)*u for a, b in zip(now, head)]
+        j, _, turned = scene_at((seconds//TURN+1)*TURN, shot, len(names))
+        now = [a+(b-a)*u for a, b in zip(now, _layers(names[j], t-TURN+JOIN, turned))]
     return now
 
 
@@ -208,9 +251,9 @@ def kit(color):
     return np.clip(c*.92+14, 0, 244)
 
 
-def frame(name, seconds, one, two):
-    """色を付けた1コマ（素材の大きさ、0〜255 の実数）。"""
-    scene, a, b = _mix(name, seconds)
+def frame(name, seconds, one, two, shot=0):
+    """色を付けた1コマ（素材の大きさ、0〜255 の実数）。name は素材の名前か、場面の並び。"""
+    scene, a, b = _play([name] if isinstance(name, str) else name, seconds, shot)
     return np.clip(scene+(a[..., None]*kit(one)+b[..., None]*kit(two))/160, 0, 255)
 
 
@@ -228,13 +271,15 @@ def _veil(shape, w, h):
     return np.clip(v, 0, .94).astype(np.float32)[..., None]
 
 
-def plate(clock, one, two, size, shot=0, veil=0.0, sport='soccer'):
-    """画面の大きさの1コマ。one が主役、two が相手の服の色。shot で場面を替える。素材が無ければ None。"""
+def plate(clock, one, two, size, shot=0, veil=0.0, sport='soccer', seed=0):
+    """画面の大きさの1コマ。one が主役、two が相手の服の色。素材が無ければ None。
+
+    場面は13秒ごとに次へ移り、shot（何枚目の画面か）が進んでも次へ移る。seed は並びを変える番号。"""
     shape = 'tall' if size[1] > size[0] else 'wide'
-    names = shots(shape, sport)
+    names = order(shape, sport, seed)
     if not names:
         return None
-    im = frame(names[shot % len(names)], clock, one, two)
+    im = frame(names, max(0.0, clock), one, two, shot)
     dark = np.clip(_veil(shape, im.shape[1], im.shape[0])+veil, 0, .96)
     im = Image.fromarray((im*(1-dark)+NAVY[shape]*dark).astype(np.uint8))
     # 一辺の余りを切ってから拡大する（素材と画面の縦横比はほぼ同じ）。

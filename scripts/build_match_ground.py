@@ -14,9 +14,9 @@ import numpy as np
 import match_ground as ground
 
 
-def read(path, w, h, start, end):
+def read(path, w, h, start, end, at=.5):
     cmd = [ground._ffmpeg(), '-v', 'error', '-ss', str(start), '-i', path, *(['-t', str(end-start)] if end else []),
-           '-vf', f'scale={w*2}:{h*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w*2}:{h*2}',
+           '-vf', f'scale={w*2}:{h*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w*2}:{h*2}:(iw-ow)*{at}:(ih-oh)/2',
            '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
     raw = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, h*2, w*2, 3)
@@ -91,9 +91,10 @@ def main():
     p.add_argument('--start', type=float, default=0)
     p.add_argument('--end', type=float, default=0)
     p.add_argument('--erase', default='', help='消す場所 左,上,右,下（素材の2倍の大きさ＝1280x720 での位置）')
+    p.add_argument('--at', type=float, default=.5, help='横長の元から縦を切り出す位置（0＝左端、1＝右端）')
     a = p.parse_args()
     w, h = ground.SIZES[ground.shape_of(a.name)]
-    frames = read(a.source, w, h, a.start, a.end)
+    frames = read(a.source, w, h, a.start, a.end, a.at)
     if a.erase:
         box = [int(v) for v in a.erase.split(',')]
         frames = [erase(rgb, box) for rgb in frames]

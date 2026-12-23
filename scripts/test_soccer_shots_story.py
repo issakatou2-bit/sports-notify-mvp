@@ -16,6 +16,7 @@ import soccer_shots_story as story
 
 TOPIC = 'analysis-suzuki-yuito-shots-2026'
 TARGET = 'analysis-ueda-ayase-on-target-2026'
+FOULED = 'analysis-doan-ritsu-fouled-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -115,6 +116,46 @@ class Target(unittest.TestCase):
             story.target_material('リーグ・アン', players, shots, *args)
 
 
+class Fouled(unittest.TestCase):
+    """受けたファウルの回（堂安律。12/23 に ESPN のブンデスリーガ全126試合から集計）。"""
+    def setUp(self):
+        self.doc = shared.analysis_narration(FOULED)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_upload(self):
+        self.assertEqual(shared.check(self.doc), [])
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        for seg in self.doc['segments']:
+            if seg['speaker'] == shared.ZUNDA:
+                self.assertIsNone(re.search(r'\d', seg['text']), seg['text'])
+        body = shared.metadata(self.doc)['snippet']['description']
+        for word in ('受けたファウルは、', '6試合以上', '出典: ESPN'):
+            self.assertIn(word, body)
+        self.assertNotIn('決定率', body)
+        self.doc['segments'][1]['text'] = self.doc['segments'][1]['text'].replace('23', '24')
+        self.assertTrue(story.check(self.doc))
+
+    def test_numbers_agree_with_each_other(self):
+        m = self.m
+        self.assertEqual((len(m['points']), m['front']+m['back']), (m['fouled'], m['fouled']))
+        self.assertEqual(sum(p['x'] > 50 for p in m['points']), m['front'])
+        self.assertEqual(m['each'], round(m['fouled']/m['games'], 2))
+
+    def test_story_needs_its_facts(self):
+        for change in (dict(rank=1), dict(rank=5), dict(each=1.5), dict(times=1.4), dict(mates=[23, 9]), dict(front=20, back=3)):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_the_place_is_seen_from_the_player_who_was_fouled(self):
+        row = dict(play=dict(id='1', type=dict(type='foul'), fieldPositionX=30, fieldPositionY=20,
+                             participants=[dict(athlete=dict(displayName='B')), dict(athlete=dict(displayName='A'))]))
+        stats = [dict(name='appearances', value=1), dict(name='foulsSuffered', value=1)]
+        game = dict(commentary=[row, row], rosters=[dict(team=dict(displayName='T'), roster=[dict(athlete=dict(id='7', displayName='A'), stats=stats)])])
+        players, spots = data.fouled([game])
+        self.assertEqual(players, [dict(name='A', games=1, fouled=1, club='T')])
+        self.assertEqual(spots, [dict(who='A', x=70, y=80)])
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -124,7 +165,7 @@ class Screen(unittest.TestCase):
         self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET):
+        for topic in (TOPIC, TARGET, FOULED):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))

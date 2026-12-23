@@ -1,17 +1,35 @@
-"""文脈で読みが変わる「上で」を、表示文を変えずに音声だけ直す。"""
+"""文脈で読みが変わる「上で」「3A」「圏内に入れる」を、表示文を変えずに音声だけ直す。"""
 import re
+import unicodedata
 
 # 動詞の連体形・完了形と「する上で」。物理的な「机の上で」は変えない。
 ACTION_UE = re.compile(r'([ぁ-んァ-ヶ一-龯々]+(?:する|した|る|た|う|く|ぐ|す|つ|ぬ|ぶ|む))上で')
+
+
+# VOICEVOX は「3A」をサンアンペア、「5W」をゴワットと読む（12/23 本人の指摘）。成績や階級の1文字なので、字の名前で読ませる。
+UNIT_LETTER = re.compile(r'(?<![0-9０-９A-Za-zＡ-Ｚａ-ｚ.．])([0-9０-９]+)([AVWＡＶＷ])(?![A-Za-zＡ-Ｚａ-ｚ0-9０-９])')
+LETTER = dict(A='エー', V='ブイ', W='ダブリュー')
+FARM = {'1': 'ワン', '2': 'ツー', '3': 'スリー'}
+
+# 「圏内に入れる」は「入ることができる」。VOICEVOX は「いれる」と読む（12/23 本人の指摘）。
+# 平仮名や片仮名では「は／いれる」と切れるので「這入れる」で渡す。「入れば・入れて・入れ替わる」は変えない。
+CAN_ENTER = re.compile(r'((?:圏内?|以内|上位|[0-9０-９一二三四五六七八九十]+位|トップ[0-9０-９]+|プレーオフ|トーナメント|ポストシーズン)に(?:は|も)?)入れ(?=る|な|ず|そう|ま[すせ]|た)')
+
+
+def unit_letter(match):
+    number, letter = (unicodedata.normalize('NFKC', part) for part in match.groups())
+    return (FARM.get(number, number) if letter == 'A' else number) + LETTER[letter]
 
 
 def apply(text, dictionary):
     if dictionary:
         pattern = re.compile('|'.join(re.escape(k) for k in sorted(dictionary, key=len, reverse=True)))
         text = pattern.sub(lambda match: dictionary[match[0]], text)
+    text = UNIT_LETTER.sub(unit_letter, text)
+    text = CAN_ENTER.sub(lambda match: match[1] + '這入れ', text)
     return ACTION_UE.sub(lambda match: match[1] + 'うえで', text)
 
 
 def unresolved(text):
     """同じ種類の未処理を試験・監査から調べる。"""
-    return [match[0] for match in ACTION_UE.finditer(text)]
+    return [match[0] for rule in (ACTION_UE, UNIT_LETTER, CAN_ENTER) for match in rule.finditer(text)]

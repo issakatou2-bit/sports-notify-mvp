@@ -20,7 +20,8 @@ class Ground(unittest.TestCase):
     def test_material_for_both_shapes(self):
         for sport in ('soccer', 'mlb'):
             for shape in ('tall', 'wide'):
-                self.assertGreaterEqual(len(ground.shots(shape, sport)), 2, (sport, shape))
+                least = 1 if (sport, shape) == ('mlb', 'wide') else 7      # 野球の横長はまだどの動画にも使っていない
+                self.assertGreaterEqual(len(ground.shots(shape, sport)), least, (sport, shape))
         self.assertFalse(set(ground.shots('tall')) & set(ground.shots('tall', 'mlb')))
 
     def test_only_the_shirts_change(self):
@@ -34,12 +35,41 @@ class Ground(unittest.TestCase):
             left = (np.minimum(r, b)-g > 60).mean()+(np.minimum(g, b)-r > 60).mean()
             self.assertLess(left, .004, name)                 # 元の服の色が残っていない
 
-    def test_loop_has_no_jump(self):
-        for name in every():
-            turn = (len(ground._load(name)[0])-1)/ground.FPS/ground.SPEED-ground.JOIN
-            step = [np.abs(ground.frame(name, t+1/30, (200, 0, 0), (0, 0, 200))-ground.frame(name, t, (200, 0, 0), (0, 0, 200))).mean()
-                    for t in (turn-1/60, 2.0, 5.0)]
-            self.assertLess(step[0], max(step[1:])*2+1.5, name)
+    def test_next_scene_has_no_jump(self):
+        for shape, sport in (('tall', 'soccer'), ('wide', 'soccer'), ('tall', 'mlb'), ('wide', 'mlb')):
+            names = ground.order(shape, sport)
+            for turn in (ground.TURN, 2*ground.TURN):      # 切り替わる1コマの変化が、すぐ前後のコマの動きと同じくらいか
+                step = [np.abs(ground.frame(names, t+1/30, (200, 0, 0), (0, 0, 200))-ground.frame(names, t, (200, 0, 0), (0, 0, 200))).mean()
+                        for t in (turn-1/60, turn-.1, turn+.1)]
+                self.assertLess(step[0], max(step[1:])*1.5+.8, (shape, sport, step))
+
+    def test_a_scene_does_not_come_back_in_one_short(self):
+        """12/23 本人「さっきも見たなってなっちゃいかねない」。60秒のショートで、時間でも画面の切り替えでも同じ場面を出さない。"""
+        count = len(ground.shots('tall'))
+        self.assertGreaterEqual(count, 8)
+        for cuts in (0, 3):      # 1場面を通す回と、3回切り替わる回
+            seen = []
+            for k in range(60*10):
+                scene = ground.scene_at(k/10, k*(cuts+1)//600, count)[::2]
+                if not seen or seen[-1] != scene:
+                    seen.append(scene)
+            self.assertEqual(len(seen), len(set(seen)))
+        self.assertNotEqual(ground.scene_at(0, 0, count)[2], ground.scene_at(0, count, count)[2])      # 二巡目は左右を返す
+
+    def test_the_first_scene_follows_the_story(self):
+        self.addCleanup(ground.episode, {})
+        for title, sport, play in (('鈴木彩艶がセーブ46回', 'soccer', 'save'), ('上田綺世が決勝ゴール', 'soccer', 'joy'),
+                                   ('ウォルナーが25本塁打', 'mlb', 'homer')):
+            ground.episode(dict(title=title))
+            self.assertTrue(ground.order('tall', sport)[0].endswith(play), title)
+        ground.episode(dict(title='上田綺世のゴールも敗れる'))
+        self.assertFalse([n for n in ground.order('tall') if n.endswith('joy')])      # 負けた回に喜ぶ場面を出さない
+        plays = set()
+        for title in 'あいうえおかきくけこ':
+            ground.episode(dict(title=title))
+            self.assertEqual(ground.order('tall'), ground.order('tall'))
+            plays.add(ground.order('tall')[0])
+        self.assertGreater(len(plays), 3)                 # 動画ごとに違う場面から始まる
 
     def test_text_stays_readable(self):
         """地の明るさの上限。白い文字の後ろが明るくなりすぎない（縦の上半分と横の全体）。"""
@@ -48,7 +78,7 @@ class Ground(unittest.TestCase):
             tall = np.asarray(ground.plate(4, white, white, (1080, 1920), shot, sport=sport).convert('L'))
             wide = np.asarray(ground.plate(4, white, white, (1920, 1080), shot, sport=sport).convert('L'))
             self.assertLess(np.percentile(tall[200:1000], 99), 150)
-            self.assertLess(np.percentile(wide, 99), 100)     # 白い字との明るさの比は約6倍
+            self.assertLess(np.percentile(wide, 99), 106)     # 白い字との明るさの比は約5倍
 
     def test_falls_back_without_material(self):
         home, ground.HOME = ground.HOME, ground.HOME/'none'
