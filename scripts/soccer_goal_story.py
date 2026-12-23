@@ -349,7 +349,8 @@ def narration(game):
                 result='勝利' if a > b else '敗戦' if a < b else '引き分け')
     home, away = game['home']['name_jp'], game['away']['name_jp']
     clubs = {game[s]['name_jp']: dict(team_en=game[s]['name_en'], name_jp=game[s]['name_jp'], abbr=game[s]['abbr'],
-                                    primary=None, secondary=None, league=game['league_jp']) for s in ('home', 'away')}
+                                    primary=None, secondary=None, league=game['league_jp'])
+             for s in (side, club.other_side(side))}      # 主役のクラブが先頭。背景の服の色は先頭から決まる
     # 尺が足りる範囲で補足を残す。別の日本人選手とのつながり（前）を優先して残す。
     for keep in (extra, extra[:1], []):
         segments = shared.dialogue_segments(TOPIC, [*panels, *keep, last], dict(hook), reactions=())

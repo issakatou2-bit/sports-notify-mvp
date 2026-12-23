@@ -3,9 +3,10 @@
 映像は自作の注文文から動画モデル（Google Flow の Veo 3.1 Lite、12/22）で作った物で、実際の中継・選手・クラブの映像は使わない。
 素材は assets/match_ground/*.mp4。1コマに［服を抜いた景色｜主役の服の明るさ｜相手の服の明るさ］が横に並んでいて、
 「景色 ＋ 主役の色×明るさ ＋ 相手の色×明るさ」で色が付く。ぼかした後でも足し算なので、縁に元の色が残らない。
-素材の作り方は scripts/build_match_ground.py。野球の映像（12/23）は mlb/ の下に同じ形で置く。
+素材の作り方は scripts/build_match_ground.py。back/ は無地の背中の後ろ姿で、主役の背番号を重ねる（顔は映さない）。野球の映像（12/23）は mlb/ の下に同じ形で置く。
 """
 from functools import lru_cache
+import json
 from pathlib import Path
 import math
 import os
@@ -14,7 +15,7 @@ import re
 import shutil
 import subprocess
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 import numpy as np
 
@@ -189,7 +190,8 @@ def _at(part, place):
     return a if u < .02 else a+(part[min(i+1, len(part)-1)].astype(np.float32)-a)*u
 
 
-EPISODE = dict(seed='', text='')     # いまの動画。場面の並びと、最初に出す場面を決める
+NUMBER_BLUR = 1.3                    # 背番号のぼかし（素材の画素）。景色より少し弱くして、うっすら読めるようにする
+EPISODE = dict(seed='', text='', number='')     # いまの動画。場面の並びと、最初に出す場面を決める
 # 話の中身に合う場面を最初に出す（12/23 本人「直近の名シーンがうっすら分かると面白い」）。上から順に探す。
 PLAYS = dict(soccer=(('save', 'セーブ|無失点|クリーンシート|キーパー'), ('header', 'ヘディング|ヘッド'), ('freekick', 'フリーキック|直接FK'),
                      ('dribble', 'ドリブル'), ('tackle', 'タックル|ファウル|守備'), ('shoot', 'シュート|決定率|枠内'), ('joy', 'ゴール|得点|決勝点')),
@@ -201,11 +203,18 @@ def episode(doc):
     """動画を描き始める前に1回呼ぶ。同じ動画の中では並びが変わらず、別の動画では変わる。"""
     first = ' '.join(str(s.get('text') or '') for s in (doc.get('segments') or [])[:2])
     text = f"{doc.get('title') or doc.get('headline') or ''} {first}"
-    EPISODE.update(seed=text+str(doc.get('date') or ''), text=text)
+    EPISODE.update(seed=text+str(doc.get('date') or ''), text=text, number=str((doc.get('topic_summary') or {}).get('number') or ''))
 
 
 def order(shape, sport='soccer', seed=0):
     """この動画で見せる場面の並び。話に合う場面が先頭、残りは動画ごとに混ぜる。"""
+    if EPISODE['number'] and sport == 'soccer':
+        # 主役の選手の背番号が分かる回は、番号つきの後ろ姿から始める（12/23 本人「〜〜選手だながうっすら分かると面白い」）。
+        return [n for n in (f'back/{p.stem}' for p in sorted((HOME/'back').glob(f'{shape}_*.mp4')))][:1]+_order(shape, sport, seed)
+    return _order(shape, sport, seed)
+
+
+def _order(shape, sport, seed):
     names = shots(shape, sport)
     kind = {n: n.split('_', 1)[1] for n in names}
     if GLOOM.search(EPISODE['text']):
@@ -228,9 +237,46 @@ def scene_at(seconds, shot, count):
     return at % count, seconds-step*TURN, bool(at//count % 2)
 
 
+@lru_cache(maxsize=4)
+def _track(name):
+    """無地の背中が映る素材だけにある、コマごとの番号の置き場所（中心の横・縦、字の高さ。画面に対する割合）。"""
+    path = HOME/f'{name}.json'
+    return np.array(json.loads(path.read_text(encoding='utf-8')), np.float32) if path.exists() else None
+
+
+@lru_cache(maxsize=4)
+def _digits(number):
+    from PIL import ImageDraw, ImageFont
+    font = ImageFont.truetype(str(HOME.parent/'fonts/Oswald[wght].ttf'), 400)
+    font.set_variation_by_axes([600])
+    x0, y0, x1, y1 = font.getbbox(number)
+    im = Image.new('L', (x1-x0, y1-y0))
+    ImageDraw.Draw(im).text((-x0, -y0), number, font=font, fill=255)
+    return im
+
+
+def _number(name, place, shape, number, flip):
+    """背中の番号の濃さ（0〜1）。その素材に背中の場所が無ければ None。"""
+    track = _track(name) if number else None
+    if track is None:
+        return None
+    h, w = shape
+    i = min(int(place), len(track)-1)
+    cx, cy, tall = track[i]+(track[min(i+1, len(track)-1)]-track[i])*(place-int(place))
+    im = _digits(str(number))
+    k = tall*h/im.height
+    # 小数の位置へ置く（整数に丸めると、ゆっくりの動きで番号だけが震える）。
+    x, y = (1-cx if flip else cx)*w-im.width*k/2, cy*h-im.height*k/2
+    small = im.transform((w, h), Image.AFFINE, (1/k, 0, -x/k, 0, 1/k, -y/k), Image.BICUBIC)
+    return np.asarray(small.filter(ImageFilter.GaussianBlur(NUMBER_BLUR)), np.float32)/255
+
+
 def _layers(name, seconds, flip=False):
-    parts = [_at(p, seconds*FPS*SPEED) for p in _load(name)]
-    return [p[:, ::-1] for p in parts] if flip else parts
+    """景色・主役の服・相手の服・主役の背番号の4枚。"""
+    place = seconds*FPS*SPEED
+    scene, a, b = (p[:, ::-1] if flip else p for p in (_at(p, place) for p in _load(name)))
+    ink = _number(name, place, a.shape, EPISODE.get('number'), flip)
+    return [scene, a, b, np.zeros_like(a)] if ink is None else [scene, a*(1-ink), b, a*ink]
 
 
 def _play(names, seconds, shot):
@@ -253,8 +299,14 @@ def kit(color):
 
 def frame(name, seconds, one, two, shot=0):
     """色を付けた1コマ（素材の大きさ、0〜255 の実数）。name は素材の名前か、場面の並び。"""
-    scene, a, b = _play([name] if isinstance(name, str) else name, seconds, shot)
-    return np.clip(scene+(a[..., None]*kit(one)+b[..., None]*kit(two))/160, 0, 255)
+    scene, a, b, ink = _play([name] if isinstance(name, str) else name, seconds, shot)
+    return np.clip(scene+(a[..., None]*kit(one)+b[..., None]*kit(two)+ink[..., None]*number_color(one))/160, 0, 255)
+
+
+def number_color(shirt):
+    """番号は、濃い服なら白、白や黄の服なら濃紺。"""
+    light = .299*shirt[0]+.587*shirt[1]+.114*shirt[2]
+    return np.array((22, 28, 52) if light > 165 else (246, 248, 250), np.float32)
 
 
 @lru_cache(maxsize=8)
