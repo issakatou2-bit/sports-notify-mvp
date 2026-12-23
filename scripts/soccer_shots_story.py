@@ -502,16 +502,16 @@ def iron_build(m):
     gone = int(m['gone']['day'][8:])
     panels = [
         panel(f'{who}の連続先発が、{run}試合で止まったのだ！',
-              f"目の打撲で、{gone}日の{m['gone']['rival']}戦を欠場したの。{m['club']}に入ってから、リーグ戦の先発を外れたのは初めてよ。",
+              f"目の打撲で、{gone}日の{m['gone']['rival']}戦を欠場。{m['club']}に入ってから、リーグ戦の先発を外れたのは初めてよ。",
               'ironrun', m, name=who, club=m['club'], run=run, seasons=[{k: s[k] for k in ('year', 'games', 'starts')} for s in seasons]),
         panel(f'{run}試合は、そんなにすごいのだ？',
-              f"その{run}節で先発した選手は、リーグに{m['people']}人。全部の節で先発したのは、{small}だけなの。",
+              f"その{run}節で先発した選手は、リーグに{m['people']}人。全部先発したのは、{small}だけなの。",
               'everpresent', m, name=who, run=run, people=m['people'], rows=[dict(p, name=p['name'].split('・')[-1]) for p in top]),
         panel('途中で交代はしているのだ？',
-              f"交代は、{run}試合のうち{len(m['offs'])}回だけ。{run-len(m['offs'])}試合は、最後まで出ているわ。",
+              f"{run}試合のうち、交代は{len(m['offs'])}回だけ。あとは最後まで出ているわ。",
               'wholegame', m, run=run, offs=m['offs'], full=run-len(m['offs'])),
         panel('出場停止にも、ならなかったのだ？',
-              f"警告は1シーズンに5枚で、1試合の出場停止。中盤で守る{small}は、多い年でも{max(yellow)}枚だったの。",
+              f"警告は1シーズン5枚で出場停止。でも{small}は、多い年でも{max(yellow)}枚だったの。",
               'bookings', m, rows=[dict(year=s['year'], yellow=s['yellow']) for s in seasons])]
     ends = panel('早く治ってほしいのだ！',
                  f"次の試合は{month}月{date}日、{nxt['place']}位の{nxt['rival']}が相手よ。{small}のどこが好きか、コメントで教えてね。",
@@ -566,7 +566,7 @@ NOTES = dict(
     late='winners は name が決めた決勝点（最後に同点から勝ち越した得点）。late は least 分から後の決勝点のリーグ全体の数で、twice はそれを2回以上決めた選手。outings は name が出た試合で、start は先発、into は途中から入った分。'
          'less は winners の試合が引き分けだった場合の勝点と順位。leader は今の首位。',
     iron='run は name が続けて先発した試合の数。seasons は year の夏に始まる季ごとの試合・先発・途中交代（off）・警告（yellow）の数。people は同じ節の数の間に1度でも先発した選手の数で、top は先発の多い順。'
-         'offs は途中で交代した試合の番号。injury は最初に先発を外れた試合の欠場の理由（クラブの発表）、gone はその日と相手。1シーズンに警告5枚で1試合の出場停止になる。name は守備的なミッドフィルダー。')
+         'offs は途中で交代した試合の番号。injury は最初に先発を外れた試合の欠場の理由（クラブの発表）、gone はその日と相手。1シーズンに警告5枚で1試合の出場停止になる。')
 
 
 def narration(m, topic=TOPIC, data=None):
