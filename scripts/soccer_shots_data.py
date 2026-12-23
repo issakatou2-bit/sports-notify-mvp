@@ -24,7 +24,8 @@ JST = timezone(timedelta(hours=9))
 LEAGUES = {'eng.1': 'プレミアリーグ', 'ger.1': 'ブンデスリーガ', 'esp.1': 'ラ・リーガ', 'ita.1': 'セリエA', 'fra.1': 'リーグ・アン'}
 # 画面に出す海外の選手の日本語名（一覧に無い物だけ）。
 NAMES = {'Christopher Nkunku': 'クリストファー・エンクンク', 'Nicolás Capaldo': 'ニコラス・カパルド', 'Maurice Krattenmacher': 'モーリス・クラッテンマッハー',
-         'Hennes Behrens': 'ヘネス・ベーレンス', 'Ezequiel Fernández': 'エセキエル・フェルナンデス'}
+         'Hennes Behrens': 'ヘネス・ベーレンス', 'Ezequiel Fernández': 'エセキエル・フェルナンデス', 'Maximilian Eggestein': 'マキシミリアン・エッゲシュタイン',
+         'Gregor Kobel': 'グレゴール・コーベル', 'Oliver Baumann': 'オリバー・バウマン', 'Miro Muheim': 'ミロ・ムハイム'}
 
 
 def get(url):
@@ -39,9 +40,9 @@ def get(url):
             time.sleep(wait)
 
 
-def months(day):
-    """今季（7月始まり）の月。ESPN は日付の範囲の指定を断るので、月ごとに取る。"""
-    year = day.year-(day.month < 7)
+def months(day, back=0):
+    """今季（7月始まり）の月。back は、さかのぼる季の数。ESPN は日付の範囲の指定を断るので、月ごとに取る。"""
+    year = day.year-(day.month < 7)-back
     month = 7
     while (year, month) <= (day.year, day.month):
         yield f'{year}{month:02d}'
@@ -168,6 +169,74 @@ def duel(summaries, keeper, clubs):
     return games, dict(players=players, shots=shots, faced=faced, official=official)
 
 
+def late(summaries, player, club):
+    """1部の全試合の結果と、試合を決めた勝ち越し点（その後は追いつかれなかった得点）の一覧と、player の試合ごとの出番。"""
+    import soccer_shots_story as story
+    rows = sorted(summaries, key=lambda s: s['header']['competitions'][0]['date'])
+    winners, outings = [], []
+    for summary in rows:
+        one = summary['header']['competitions'][0]
+        day = datetime.fromisoformat(one['date'].replace('Z', '+00:00')).astimezone(JST).date().isoformat()
+        final = {story.label(t['team']['displayName']): int(t['score']) for t in one['competitors']}
+        home = {r['athlete']['displayName']: story.label(t['team']['displayName']) for t in summary['rosters'] for r in t.get('roster', [])}
+        score, lead = dict.fromkeys(final, 0), None
+        for event in summary['keyEvents']:
+            if not event.get('scoringPlay'):
+                continue
+            kind, who = event['type']['type'], event['participants'][0]['athlete']['displayName']
+            own = kind == 'own-goal'
+            side = next(c for c in final if (c == home[who]) != own)
+            other = next(c for c in final if c != side)
+            score[side] += 1
+            if score[side] == score[other]:
+                lead = None
+            elif score[side] == score[other]+1:
+                lead = dict(day=day, who=who, club=side, rival=other, clock=event['clock']['displayValue'], own=own, head='header' in kind, score=f'{final[side]}-{final[other]}')
+        if score != final:
+            raise ValueError(f"試合 {summary['header']['id']} の得点の数が合いません: {score} {final}")
+        if lead:
+            winners.append(lead)
+        row = next((r for t in summary['rosters'] for r in t.get('roster', []) if r['athlete']['displayName'] == player and home[player] == club), None)
+        stats = {s['name']: s.get('value') or 0 for s in (row or {}).get('stats', [])}
+        if stats.get('appearances'):
+            clock = {i: e['clock']['displayValue'] for e in summary['keyEvents'] if e['type']['type'] == 'substitution' for i, p in enumerate(e['participants']) if p['athlete']['displayName'] == player}
+            outings.append(dict(day=day, rival=next(c for c in final if c != club), start=bool(row.get('starter')), into=clock.get(0), out=clock.get(1), goals=int(stats.get('totalGoals', 0))))
+    return together(rows, [player], club)[0], dict(winners=winners, outings=outings)
+
+
+def iron(summaries, player, club):
+    """今季と、その前の季の先発の数。今季は player が続けて先発した試合の数までで、どのクラブも同じ数の試合で数える。"""
+    import soccer_shots_story as story
+    rows = sorted(summaries, key=lambda s: s['header']['competitions'][0]['date'])
+
+    def season(summary):
+        date = summary['header']['competitions'][0]['date']
+        return int(date[:4])-(int(date[5:7]) < 7)
+    now, mine = season(rows[-1]), []
+    for summary in rows:
+        for team in summary['rosters']:
+            if story.label(team['team']['displayName']) == club:
+                row = next((r for r in team.get('roster', []) if r['athlete']['displayName'] == player), None)
+                stats = {s['name']: s.get('value') or 0 for s in (row or {}).get('stats', [])}
+                one = summary['header']['competitions'][0]
+                mine.append(dict(season=season(summary), day=datetime.fromisoformat(one['date'].replace('Z', '+00:00')).astimezone(JST).date().isoformat(),
+                                 rival=next(c for c in (story.label(t['team']['displayName']) for t in one['competitors']) if c != club), start=bool(row and row.get('starter')), off=bool(row and row.get('subbedOut')), yellow=int(stats.get('yellowCards', 0)), red=int(stats.get('redCards', 0))))
+    line = next(i for i, g in enumerate(g for g in mine if g['season'] == now) if not g['start'])
+    played, starts = {}, {}
+    for summary in rows:
+        for team in summary['rosters']:
+            key = season(summary), team['team']['id']
+            played[key] = played.get(key, 0)+1
+            for row in team.get('roster', []) if key[0] < now or played[key] <= line else ():
+                if row.get('starter'):
+                    one = starts.setdefault(row['athlete']['id'], dict(name=row['athlete']['displayName'], starts=0))
+                    one['starts'] += 1
+                    one['club'] = story.label(team['team']['displayName'])
+    if any(n < line for (s, _), n in played.items() if s == now):
+        raise ValueError(f'今季の試合が{line}に足りないクラブがあります')
+    return together([s for s in rows if season(s) == now], [player], club)[0], dict(mine=mine, starts=list(starts.values()))
+
+
 def totals(summaries):
     """選手ごとの合計と、位置つきのシュート。試合ごとの公式の合計と本数が違えば止める。"""
     players, shots = {}, []
@@ -196,9 +265,9 @@ def totals(summaries):
     return list(players.values()), shots
 
 
-def collect(league, day, count=totals):
+def collect(league, day, count=totals, back=0):
     ids, last = {}, ''
-    for month in months(day):
+    for month in months(day, back):
         for event in get(f'{API}{league}/scoreboard?dates={month}&limit=400').get('events', []):
             if event['status']['type'].get('completed'):
                 ids[event['id']] = 1
@@ -224,10 +293,11 @@ def main(argv=None):
     ap.add_argument('--player', required=True, help='ESPN の英語名')
     ap.add_argument('--club', required=True, help='クラブの日本語名')
     ap.add_argument('--key', required=True)
-    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel'), default='rate')
+    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron'), default='rate')
     ap.add_argument('--until', help='作り置きにする時、数字が古くならない最後の日 YYYY-MM-DD（次の試合の前の日）')
     ap.add_argument('--next', help='次の試合（fouled・unbeaten・together の時）。日本時間の日と相手：YYYY-MM-DD:シャルケ')
     ap.add_argument('--report', help='starter の時。移籍を認めるという報道の日と媒体：YYYY-MM-DD:ビルト紙')
+    ap.add_argument('--injury', help='iron の時。先発を外れた試合の、クラブが発表した欠場の理由')
     ap.add_argument('--topics', type=Path, default=ROOT/'data/soccer_analysis_topics.json')
     args = ap.parse_args(argv)
     import soccer_shots_story as story
@@ -236,8 +306,9 @@ def main(argv=None):
     trio = args.player.split(',')
     number = jersey(args.league, trio[0])
     how = dict(fouled=fouled, **dict.fromkeys(('together', 'starter'), lambda rows: together(rows, trio, args.club)), unbeaten=lambda rows: results(rows, args.player, args.club), lower=lambda rows: lower(rows, args.player, args.club),
+               late=lambda rows: late(rows, args.player, args.club), iron=lambda rows: iron(rows, args.player, args.club),
                duel=lambda rows: duel(rows, trio[1], (args.club, args.next.split(':')[1]))).get(args.kind, totals)
-    last, players, shots = collect(args.league, today, how)
+    last, players, shots = collect(args.league, today, how, 2 if args.kind == 'iron' else 0)
     keys = ('x', 'y') if args.kind == 'fouled' else ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
     if args.kind == 'together':
         m = story.together_material(LEAGUES[args.league], players, shots, [names[p] for p in trio], trio, args.club, last)
@@ -245,6 +316,8 @@ def main(argv=None):
         m = story.starter_material(LEAGUES[args.league], players, names[args.player], args.club, last, args.report.split(':'))
     elif args.kind == 'duel':
         m = story.duel_material(LEAGUES[args.league], players, shots, trio, [names[p] for p in trio], (args.club, args.next.split(':')[1]), last)
+    elif args.kind in ('late', 'iron'):
+        m = dict(late=story.late_material, iron=story.iron_material)[args.kind](LEAGUES[args.league], players, shots, args.player, names, args.club, last)
     elif args.kind == 'lower':
         m = story.lower_material(LEAGUES[args.league], players, shots, args.player, names[args.player], args.club, last)
     elif args.kind == 'unbeaten':
@@ -252,10 +325,12 @@ def main(argv=None):
     else:
         mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
         m = dict(target=story.target_material, fouled=story.fouled_material).get(args.kind, story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
-    if args.kind in ('fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel'):
+    if args.kind in ('fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron'):
         day, rival = args.next.split(':')
         m['next'] = dict(day=day, rival=rival, **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind != 'fouled' else {}))
         m.pop('table', None)
+    if args.injury:
+        m['injury'] = args.injury
     if number:
         m['number'] = number
     data = json.loads(args.topics.read_text(encoding='utf8'))

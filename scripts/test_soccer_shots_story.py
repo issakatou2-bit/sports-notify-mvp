@@ -22,6 +22,8 @@ TOGETHER = 'analysis-lehavre-trio-2026'
 STARTER = 'analysis-machino-starts-2026'
 LOWER = 'analysis-freiburg-lower-2026'
 DUEL = 'analysis-tanaka-zion-duel-2026'
+LATE = 'analysis-goto-winners-2026'
+IRON = 'analysis-sano-iron-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -344,6 +346,69 @@ class Duel(unittest.TestCase):
         self.assertEqual((len(got['faced']), [s['who'] for s in got['faced'][0]], got['official']), (1, ['T', 'T'], 1))
 
 
+def match(ident, date, sides, events=(), lineups=()):
+    """試合の記録の要る所だけ。sides は（クラブ, 得点）2つ、events は（種類, 時刻, 選手…）、lineups は（クラブの番, 選手, 先発, ほかの記録）。"""
+    rosters = [dict(team=dict(id=str(i), displayName=c), roster=[dict(starter=start, subbedOut=more.get('off', False), athlete=dict(id=who, displayName=who),
+               stats=[dict(name='appearances', value=1), *(dict(name=k, value=v) for k, v in more.items() if k != 'off')]) for k, who, start, more in lineups if k == i]) for i, (c, _) in enumerate(sides)]
+    return dict(header=dict(id=ident, competitions=[dict(date=date, competitors=[dict(team=dict(id=str(i), displayName=c), score=str(g)) for i, (c, g) in enumerate(sides)])]), rosters=rosters, commentary=[],
+                keyEvents=[dict(type=dict(type=kind), clock=dict(displayValue=clock), scoringPlay=kind != 'substitution', participants=[dict(athlete=dict(displayName=w)) for w in who]) for kind, clock, *who in events])
+
+
+class Late(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(LATE)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        self.assertIn('引き分けだった場合の計算', story.metadata(self.doc)['snippet']['description'])
+
+    def test_story_needs_its_facts(self):
+        wins = self.m['winners']
+        for change in (dict(goals=3), dict(winners=wins[:1]), dict(winners=[wins[0], wins[1] | dict(head=False)]), dict(twice=self.m['twice'][:1]), dict(less=dict(points=26, place=3, level=0)), dict(less=dict(points=26, place=4, level=1))):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_the_winner_is_the_last_goal_from_level(self):
+        people = [(0, 'A', True, {}), (0, 'S', False, dict(totalGoals=1)), (1, 'B', True, {})]
+        games = [match('1', '2026-12-01T12:30Z', (('X', 3), ('Y', 1)), [('goal', "10'", 'A'), ('goal', "50'", 'B'), ('substitution', "80'", 'S', 'A'), ('goal---header', "86'", 'S'), ('goal', "90'+1'", 'A')], people),
+                 match('2', '2026-12-08T12:30Z', (('X', 0), ('Y', 1)), [('own-goal', "88'", 'A')], people[:1]+people[2:]),
+                 match('3', '2026-12-15T12:30Z', (('X', 1), ('Y', 1)), [('goal', "10'", 'A'), ('goal', "50'", 'B')], people[:1]+people[2:])]
+        _, got = data.late(games, 'S', 'X')
+        self.assertEqual([(w['who'], w['club'], w['clock'], w['own'], w['head']) for w in got['winners']], [('S', 'X', "86'", False, True), ('A', 'Y', "88'", True, False)])
+        self.assertEqual([(o['start'], o['into'], o['out'], o['goals']) for o in got['outings']], [(False, "80'", None, 1)])
+        games[0]['keyEvents'].pop()
+        with self.assertRaises(ValueError):
+            data.late(games, 'S', 'X')
+
+
+class Iron(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(IRON)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        self.assertIn('マインツの発表', story.metadata(self.doc)['snippet']['description'])
+
+    def test_story_needs_its_facts(self):
+        top, seasons = self.m['top'], self.m['seasons']
+        for change in (dict(missed=2), dict(injury=None), dict(top=[top[0], top[1] | dict(starts=81)]), dict(seasons=[seasons[0] | dict(yellow=5), *seasons[1:]]), dict(seasons=[seasons[0] | dict(starts=33), *seasons[1:]])):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_everyone_is_counted_over_the_same_rounds(self):
+        def game(ident, date, s_starts):
+            return match(ident, date, (('X', 1), ('Y', 0)), lineups=[(0, 'S', s_starts, dict(yellowCards=1, off=ident == '1')), (1, 'B', True, {})])
+        rows = [game('1', '2026-05-01T12:30Z', True), game('2', '2026-08-30T12:30Z', True), game('3', '2026-09-06T12:30Z', False)]
+        games, got = data.iron(rows[::-1], 'S', 'X')
+        self.assertEqual({p['name']: p['starts'] for p in got['starts']}, dict(S=2, B=2))      # 3試合目は B も数えない
+        self.assertEqual([(g['season'], g['start'], g['off'], g['yellow']) for g in got['mine']], [(2025, True, True, 1), (2026, True, False, 1), (2026, False, False, 1)])
+        self.assertEqual(len(games), 2)      # 順位表は今季だけ
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -353,7 +418,7 @@ class Screen(unittest.TestCase):
         self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))

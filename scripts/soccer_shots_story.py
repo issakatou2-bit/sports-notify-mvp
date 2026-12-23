@@ -223,6 +223,42 @@ def duel_material(league, games, data, players, names, clubs, day):
                 me=table[clubs[0]], other=table[clubs[1]], rank=1+sum(r['against'] < table[clubs[0]]['against'] for r in table.values()), table=table)
 
 
+LATE = 85           # 終盤と呼ぶ分
+
+
+def minute(clock):
+    return int(clock.split("'")[0])
+
+
+def late_material(league, games, data, player, names, club, day):
+    """終盤の勝ち越し点の材料。主役の決勝点が無かった時（引き分け）の順位も出す。player は英語名。"""
+    table = standings(games)
+    rows = [w for w in data['winners'] if minute(w['clock']) >= LATE]
+    count = {}
+    for w in rows:
+        if not w['own']:
+            count[w['who']] = count.get(w['who'], 0)+1
+    mine = [w for w in data['winners'] if w['who'] == player and not w['own']]
+    twice = [dict(name=names[w], club=next(r['club'] for r in rows if r['who'] == w), goals=n) for w, n in sorted(count.items(), key=lambda x: x[0] != player) if n > 1]
+    less = table[club]['points']-2*len(mine)
+    return dict(kind='late', league=league, club=club, name=names[player], day=day, source=SOURCE, teams=len(table), least=LATE, late=len(rows), twice=twice,
+                goals=sum(o['goals'] for o in data['outings']), winners=[{k: w[k] for k in ('day', 'rival', 'clock', 'score', 'head')} for w in mine], outings=data['outings'],
+                me=table[club], leader=next(dict(club=c, points=r['points']) for c, r in table.items() if r['place'] == 1),
+                less=dict(points=less, place=1+sum(r['points'] > less for c, r in table.items() if c != club), level=sum(r['points'] == less for c, r in table.items() if c != club)), table=table)
+
+
+def iron_material(league, games, data, player, names, club, day):
+    """先発が続いた試合の数の材料。同じ節の数で、リーグの全員の先発と比べる。player は英語名。"""
+    table = standings(games)
+    mine = data['mine']
+    run = next(i for i, g in enumerate(mine) if not g['start'])
+    order = sorted(data['starts'], key=lambda p: -p['starts'])[:4]
+    seasons = [[g for g in mine if g['season'] == s] for s in sorted({g['season'] for g in mine})]
+    return dict(kind='iron', league=league, club=club, name=names[player], day=day, source=SOURCE, teams=len(table), run=run, since=mine[0]['season'], missed=len(mine)-run,
+                seasons=[dict(year=rows[0]['season'], games=len(rows), starts=sum(g['start'] for g in rows), off=sum(g['off'] for g in rows), yellow=sum(g['yellow'] for g in rows), red=sum(g['red'] for g in rows)) for rows in seasons],
+                gone={k: mine[run][k] for k in ('day', 'rival')}, offs=[i for i, g in enumerate(mine) if g['off']], people=len(data['starts']), top=[dict(p, name=names[p['name']]) for p in order], me=table[club], table=table)
+
+
 def panel(question, answer, kind, m, **scene):
     return question, answer, kind, [], dict(scene=dict(kind=kind, teams=dict(home=m['club'], away=m.get('rival', '')), hero='home', **scene))
 
@@ -422,7 +458,70 @@ def duel_build(m):
     return f"{who}は{m['shots']}本打って0点 次の相手は外から{keeper['outer']}本中{keeper['saved']}本止めた{wall}", panels, ends
 
 
+def late_build(m):
+    me, nxt, wins, leader = m['me'], m['next'], m['winners'], m['leader']
+    starts = [o for o in m['outings'] if o['start']]
+    bench = [o for o in m['outings'] if not o['start']]
+    if (len(wins) != 2 or m['goals'] != 2 or not all(w['head'] and minute(w['clock']) >= m['least'] for w in wins) or minute(wins[0]['clock']) >= 90 or minute(wins[1]['clock']) != 90
+            or len(starts) != 1 or len(bench) < 10 or bench[-1]['day'] != wins[1]['day'] or minute(bench[-1]['into']) <= 85 or [t['name'] for t in m['twice']][:1] != [m['name']] or len(m['twice']) != 2
+            or m['twice'][1]['goals'] != 2 or me['place'] != 2 or m['less']['place'] < 4 or m['less']['level']):
+        raise shared.Unavailable('この台本は、2得点とも終盤のヘッドの決勝点・先発は1試合だけ・直近は残り5分を切って入って決めた・終盤の決勝点が2つの選手がほかに1人だけ・今は2位で、その勝点が無いと4位以下の時だけです')
+    who, club, other = m['name'], m['club'], m['twice'][1]
+    small = who[:2]
+    (_, first_month, _), (_, _, last_date) = (tuple(map(int, w['day'].split('-'))) for w in wins)
+    _, month, date = map(int, nxt['day'].split('-'))
+    gap = leader['points']-me['points']
+    panels = [
+        panel(f'{who}のゴールは、2つとも決勝点なのだ！',
+              f"{first_month}月の{wins[0]['rival']}戦は{minute(wins[0]['clock'])}分、{last_date}日の{wins[1]['rival']}戦は90分過ぎ。どちらもヘッドよ。",
+              'winners', m, name=who, club=club, rows=[dict(w, month=int(w['day'][5:7]), date=int(w['day'][8:])) for w in wins]),
+        panel('そんな時間の決勝点は、めずらしいのだ？',
+              f"{m['least']}分から後の決勝点は、今季のリーグで{m['late']}回。2回決めたのは、{small}と{other['club']}の{other['name'].split('・')[-1]}だけよ。",
+              'clutch', m, late=m['late'], least=m['least'], rows=[dict(t, name=t['name'].split('・')[-1]) for t in m['twice']]),
+        panel('ずっと試合に出ているのだ？',
+              f"それがね、先発は{len(starts)}試合だけ。{last_date}日も、残り5分を切ってから入ったの。",
+              'entries', m, name=who, starts=len(starts), bench=len(bench), rows=[dict(rival=o['rival'], start=o['start'], into=0 if o['start'] else minute(o['into']), out=minute(o['out']) if o['out'] else 90, goals=o['goals']) for o in m['outings']]),
+        panel('その2点は、どれくらい大きいのだ？',
+              f"引き分けを勝ちに変えて、勝点を{2*len(wins)}つ増やしたの。無ければ、首位との差は{gap}から{leader['points']-m['less']['points']}に開くわ。",
+              'swing', m, club=club, points=me['points'], place=me['place'], less=m['less']['points'], down=m['less']['place'], extra=2*len(wins), leader=leader)]
+    ends = panel('次は先発でも見たいのだ！',
+                 f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}よ。先発か途中からか、コメントで教えてね。",
+                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=club, ask='先発？　途中から？　コメントで')
+    return f"{who}の2得点は2つとも終盤の決勝点 {club}の勝点を{2*len(wins)}増やした", panels, ends
+
+
+def iron_build(m):
+    seasons, nxt, top, run = m['seasons'], m['next'], m['top'], m['run']
+    yellow = [s['yellow'] for s in seasons]
+    if (len(seasons) != 3 or m['missed'] != 1 or any(s['starts'] != s['games'] for s in seasons[:2]) or run != sum(s['starts'] for s in seasons) or top[0]['name'] != m['name'] or top[0]['starts'] != run
+            or top[1]['starts'] >= run or max(yellow) > 4 or any(s['red'] for s in seasons) or 5*len(m['offs']) > run or m.get('injury') != '目の打撲'):
+        raise shared.Unavailable('この台本は、3季目の途中まで全試合に先発・休んだのは目の打撲の1試合だけ・同じ期間に全部先発したのはリーグで1人だけ・警告は毎季4枚まで・途中交代は5試合に1回より少ない時だけです')
+    who, second = m['name'], top[1]
+    small = who[:2]
+    _, month, date = map(int, nxt['day'].split('-'))
+    gone = int(m['gone']['day'][8:])
+    panels = [
+        panel(f'{who}の連続先発が、{run}試合で止まったのだ！',
+              f"目の打撲で、{gone}日の{m['gone']['rival']}戦を欠場したの。{m['club']}に入ってから、リーグ戦の先発を外れたのは初めてよ。",
+              'ironrun', m, name=who, club=m['club'], run=run, seasons=[{k: s[k] for k in ('year', 'games', 'starts')} for s in seasons]),
+        panel(f'{run}試合は、そんなにすごいのだ？',
+              f"その{run}節で先発した選手は、リーグに{m['people']}人。全部の節で先発したのは、{small}だけなの。",
+              'everpresent', m, name=who, run=run, people=m['people'], rows=[dict(p, name=p['name'].split('・')[-1]) for p in top]),
+        panel('途中で交代はしているのだ？',
+              f"交代は、{run}試合のうち{len(m['offs'])}回だけ。{run-len(m['offs'])}試合は、最後まで出ているわ。",
+              'wholegame', m, run=run, offs=m['offs'], full=run-len(m['offs'])),
+        panel('出場停止にも、ならなかったのだ？',
+              f"警告は1シーズンに5枚で、1試合の出場停止。中盤で守る{small}は、多い年でも{max(yellow)}枚だったの。",
+              'bookings', m, rows=[dict(year=s['year'], yellow=s['yellow']) for s in seasons])]
+    ends = panel('早く治ってほしいのだ！',
+                 f"次の試合は{month}月{date}日、{nxt['place']}位の{nxt['rival']}が相手よ。{small}のどこが好きか、コメントで教えてね。",
+                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=m['club'], ask=f'{small}のどこが好き？　コメントで')
+    return f"{who}の連続先発は{run}試合で止まる 同じ期間に全試合先発したのはリーグで1人だけ", panels, ends
+
+
 def build(m):
+    if m.get('kind') in ('late', 'iron'):
+        return dict(late=late_build, iron=iron_build)[m['kind']](m)
     if m.get('kind') == 'duel':
         return duel_build(m)
     if m.get('kind') == 'lower':
@@ -463,6 +562,13 @@ def build(m):
     return f"{who}の決定率は{m['league']}1位 シュート{m['shots']}本で{m['goals']}得点", panels, ends
 
 
+NOTES = dict(
+    late='winners は name が決めた決勝点（最後に同点から勝ち越した得点）。late は least 分から後の決勝点のリーグ全体の数で、twice はそれを2回以上決めた選手。outings は name が出た試合で、start は先発、into は途中から入った分。'
+         'less は winners の試合が引き分けだった場合の勝点と順位。leader は今の首位。',
+    iron='run は name が続けて先発した試合の数。seasons は year の夏に始まる季ごとの試合・先発・途中交代（off）・警告（yellow）の数。people は同じ節の数の間に1度でも先発した選手の数で、top は先発の多い順。'
+         'offs は途中で交代した試合の番号。injury は最初に先発を外れた試合の欠場の理由（クラブの発表）、gone はその日と相手。1シーズンに警告5枚で1試合の出場停止になる。name は守備的なミッドフィルダー。')
+
+
 def narration(m, topic=TOPIC, data=None):
     """topic と data は、分析の回（analysis-<名前>）として投稿する時に渡す。"""
     title, panels, ends = build(m)
@@ -474,7 +580,7 @@ def narration(m, topic=TOPIC, data=None):
         credit=f"音声: VOICEVOX:ずんだもん・四国めたん　出典: {m['source']}",
         duration_budget=dict(limit=shared.LIMIT, grace=0),
         sanity_materials=[dict(source=m['source'], sport='soccer', facts=m,
-                               note='リーグ戦の全試合の記録を選手ごとに足した値。'+('outer はペナルティエリアの外、inner は中からのリーグ全体のシュートと得点で、per は1点に要る本数。inside は name がエリアの中から打った本数。keeper は names の2人目で、outer は外から枠に飛ばされた本数、saved はそのうち止めた本数。rank は失点の少なさの順。me は club、other は rival の順位表の行。' if m.get('kind') == 'duel' else '順位は全試合の結果から作った今の順位。line は順位表の上半分の最後の順位。high は line 位までの相手、low はそれより下の相手との成績。top は上位5クラブで、dropped は下半分の相手との試合で取れなかった勝点（引き分け2・負け3）。rank は同じクラブの中での得点の順。scored は name が得点した試合で、score は自分のクラブが先。' if m.get('kind') == 'lower' else 'full は name が先発した試合、other は先発しなかった試合（途中出場も入る）の合計。each は1試合の得点、lost は1試合の失点、places は相手の今の順位、average はその平均。games の points は、その試合までの勝点の合計。report は移籍を認めるという報道の日と媒体で、クラブの発表ではない。' if m.get('kind') == 'starter' else '順位は全試合の結果から作った。me は主役のクラブ、same は負けの数が同じ上位のクラブ、draws は引き分けの相手と今の順位、low はそのうち下位5チームの数、lost は最後に負けた日本時間の日、rate はセーブ÷（セーブ＋オウンゴールを除く失点）。' if m.get('kind') == 'unbeaten' else 'full は names の3人が全員先発した試合、other はそれ以外の試合の合計。each は1試合の得点、lost は1試合の失点。wins は full のうち勝った試合で、assist は name のアシスト、shots は自分のチームのシュート、faced は相手のシュート。most は同じクラブのほかの選手の最多アシスト。' if m.get('kind') == 'together' else 'each は受けたファウル÷出場試合。front は相手の陣地、back は自分の陣地で受けた回数。mates は同じクラブのほかの選手の多い順。' if m.get('kind') == 'fouled' else 'rate は枠内÷シュート、each は枠内÷出場試合。' if m.get('kind') == 'target' else '決定率は得点÷シュート。')+'順位は同じ条件の選手だけで数えた。')]))
+                               note='リーグ戦の全試合の記録を選手ごとに足した値。'+(NOTES[m['kind']] if m.get('kind') in NOTES else 'outer はペナルティエリアの外、inner は中からのリーグ全体のシュートと得点で、per は1点に要る本数。inside は name がエリアの中から打った本数。keeper は names の2人目で、outer は外から枠に飛ばされた本数、saved はそのうち止めた本数。rank は失点の少なさの順。me は club、other は rival の順位表の行。' if m.get('kind') == 'duel' else '順位は全試合の結果から作った今の順位。line は順位表の上半分の最後の順位。high は line 位までの相手、low はそれより下の相手との成績。top は上位5クラブで、dropped は下半分の相手との試合で取れなかった勝点（引き分け2・負け3）。rank は同じクラブの中での得点の順。scored は name が得点した試合で、score は自分のクラブが先。' if m.get('kind') == 'lower' else 'full は name が先発した試合、other は先発しなかった試合（途中出場も入る）の合計。each は1試合の得点、lost は1試合の失点、places は相手の今の順位、average はその平均。games の points は、その試合までの勝点の合計。report は移籍を認めるという報道の日と媒体で、クラブの発表ではない。' if m.get('kind') == 'starter' else '順位は全試合の結果から作った。me は主役のクラブ、same は負けの数が同じ上位のクラブ、draws は引き分けの相手と今の順位、low はそのうち下位5チームの数、lost は最後に負けた日本時間の日、rate はセーブ÷（セーブ＋オウンゴールを除く失点）。' if m.get('kind') == 'unbeaten' else 'full は names の3人が全員先発した試合、other はそれ以外の試合の合計。each は1試合の得点、lost は1試合の失点。wins は full のうち勝った試合で、assist は name のアシスト、shots は自分のチームのシュート、faced は相手のシュート。most は同じクラブのほかの選手の最多アシスト。' if m.get('kind') == 'together' else 'each は受けたファウル÷出場試合。front は相手の陣地、back は自分の陣地で受けた回数。mates は同じクラブのほかの選手の多い順。' if m.get('kind') == 'fouled' else 'rate は枠内÷シュート、each は枠内÷出場試合。' if m.get('kind') == 'target' else '決定率は得点÷シュート。')+'順位は同じ条件の選手だけで数えた。')]))
     if shared.estimate(doc) > shared.LIMIT:
         raise shared.Unavailable(f'原稿が制限時間を超えます: {shared.estimate(doc):.1f}秒')
     return shared.tone_gate(doc)
@@ -492,7 +598,7 @@ def check(doc):
 def information(doc):
     if check(doc):
         raise ValueError('原稿と材料が不一致です')
-    return [dict(subject=s['meta']['head'], fact=dict(fouled='ファウルの集計', together='先発と結果の集計', starter='先発と結果の集計', lower='順位と結果の集計', duel='シュートとセーブの集計').get(doc['topic_summary'].get('kind'), 'シュートの集計'), value=s['meta']['scene'], source=doc['topic_summary']['source'], segments=[i])
+    return [dict(subject=s['meta']['head'], fact=dict(fouled='ファウルの集計', together='先発と結果の集計', starter='先発と結果の集計', lower='順位と結果の集計', duel='シュートとセーブの集計', late='得点と結果の集計', iron='先発の集計').get(doc['topic_summary'].get('kind'), 'シュートの集計'), value=s['meta']['scene'], source=doc['topic_summary']['source'], segments=[i])
             for i, s in enumerate(doc['segments']) if s['speaker'] == shared.METAN and s['kind'] != 'outro']
 
 
@@ -525,8 +631,15 @@ def metadata(doc):
                 f"{m['names'][1]}の本数は、出場した{m['keeper']['games']}試合で枠に飛んだシュートのうち、打った場所の記録がある物です。")
         if m['keeper']['official'] > m['keeper']['placed']:
             note += f"公式のセーブ{m['keeper']['official']}本のうち{m['keeper']['official']-m['keeper']['placed']}本は場所の記録が無く、入れていません。"
+    if m.get('kind') == 'late':
+        note = (f"{m['league']}の{year}年{month}月{date}日までの全試合の記録を集計。決勝点は、勝った試合で、最後に同点から勝ち越した得点です。リーグ全体の{m['late']}回にはオウンゴールを含みます。"
+                '勝点の比べは、2試合とも引き分けだった場合の計算です。途中出場の時刻は ESPN の記録で、資料によって少し違います。')
+    if m.get('kind') == 'iron':
+        note = (f"{m['league']}の{m['since']}年夏から{year}年{month}月{date}日までの全試合の記録を集計。比べたのは、{m['since']}-{(m['since']+1)%100}年と翌シーズンの全試合と、今季の{m['seasons'][-1]['starts']}試合目までです。"
+                f"欠場の理由は{m['club']}の発表、"
+                '出場停止の決まりはブンデスリーガの物。復帰の時期は発表されていません。')
     who = m.get('names') or [m['name']]
-    word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位', together='先発', starter='先発', lower='順位表', duel='シュート').get(m.get('kind'), '決定率')
+    word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位', together='先発', starter='先発', lower='順位表', duel='シュート', late='決勝点', iron='連続先発').get(m.get('kind'), '決定率')
     body = '\n\n'.join([said, note, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん',
                         ' '.join('#'+tag for tag in (*who, m['league'], 'サッカー', 'Shorts'))])
     return dict(snippet=dict(title=doc['title'], description=body, tags=[*who, m['club'], m['league'], word, '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
