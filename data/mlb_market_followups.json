@@ -1990,6 +1990,138 @@
           ]
         }
       ]
+    },
+    "mlb-seven-losses": {
+      "checked_on": "2026-12-24",
+      "title": "大リーグは7年続けて赤字と議会に回答 年俸の上限案ならドジャースは1億7600万ドル減",
+      "readings": {
+        "大リーグ機構": "ダイリーグキコウ",
+        "大谷翔平": "オオタニショウヘイ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/メジャーリーグベースボール",
+        "https://ja.wikipedia.org/wiki/大谷翔平"
+      ],
+      "hook": {
+        "score": "大リーグ機構",
+        "result": "赤字が続くと議会に回答",
+        "subject": "赤字と説明した期間",
+        "big": "7",
+        "unit": "年",
+        "note": "金額は示していない"
+      },
+      "opening": "大リーグが、もうかっていないと言い出したのだ！",
+      "ending": [
+        "言い分がこれだけ違うと、話し合いは大変そうなのだ。",
+        "ええ。ロックアウトの交渉は、年明けに再開する見込みよ。"
+      ],
+      "sub": "数字で読む",
+      "items": [
+        {
+          "ask": "大リーグが、もうかっていないと言い出したのだ！",
+          "text": "大リーグ機構が議会への手紙で、7年続けて赤字だと答えたの。でも、赤字の金額は示していないわ。",
+          "head": "議会への回答",
+          "rows": [
+            [
+              "回答の日",
+              "現地12月23日"
+            ],
+            [
+              "説明",
+              "7年続けて赤字"
+            ],
+            [
+              "赤字の金額",
+              "示していない"
+            ]
+          ],
+          "big": {
+            "label": "赤字と説明した期間",
+            "value": "7",
+            "unit": "年"
+          },
+          "source_names": "MLB公式・ESPN・ヤフースポーツ",
+          "sources": [
+            "https://www.mlb.com/news/mlb-response-to-congressional-inquiry-regarding-lockout",
+            "https://www.espn.com/mlb/story/_/id/50868180/rob-manfred-says-mlb-lost-money-7-straight-seasons",
+            "https://sports.yahoo.com/mlb/article/mlb-claims-it-has-operated-at-a-loss-in-response-to-house-democrats-who-asked-league-to-release-financial-numbers-203646025.html"
+          ]
+        },
+        {
+          "ask": "お客さんは入っているのに、ふしぎなのだ。",
+          "text": "議員の手紙では、2026年の売り上げは過去最高の129億ドルよ。選手会も、情報を出していないと反発しているわ。",
+          "head": "食い違う言い分",
+          "rows": [
+            [
+              "2026年の売り上げ",
+              "129億ドル（議員の手紙）"
+            ],
+            [
+              "機構",
+              "支出の方が多い"
+            ],
+            [
+              "選手会",
+              "情報を出していない"
+            ]
+          ],
+          "source_names": "ESPN・ヤフースポーツ",
+          "sources": [
+            "https://www.espn.com/mlb/story/_/id/50868180/rob-manfred-says-mlb-lost-money-7-straight-seasons",
+            "https://sports.yahoo.com/mlb/article/mlb-claims-it-has-operated-at-a-loss-in-response-to-house-democrats-who-asked-league-to-release-financial-numbers-203646025.html"
+          ]
+        },
+        {
+          "ask": "選手の取り分は、どうなっているのだ？",
+          "text": "機構の計算では、2003年ごろの57.6%から、2026年は46.9%に下がったの。選手会は、5割を超えると見ているわ。",
+          "head": "売り上げのうち選手の分",
+          "rows": [
+            [
+              "2003〜06年",
+              "57.6%（機構の計算）"
+            ],
+            [
+              "2026年",
+              "46.9%（機構の計算）"
+            ],
+            [
+              "選手会（6月）",
+              "2026年は5割超"
+            ]
+          ],
+          "source_names": "MLB公式・USAトゥデイ・ESPN・FOXスポーツ",
+          "sources": [
+            "https://www.mlb.com/news/mlb-response-to-congressional-inquiry-regarding-lockout",
+            "https://sports.yahoo.com/sports-business/articles/mlb-tells-congress-losing-money-175302528.html",
+            "https://www.espn.com/mlb/story/_/id/48941916/mlbpa-negotiator-sees-clear-distance-2-sides-cba",
+            "https://www.foxsports.com/stories/mlb/mlbpa-chief-bruce-meyer-union-has-never-been-broken-will-fight-salary-cap"
+          ]
+        },
+        {
+          "ask": "それで、機構は何をしたいのだ？",
+          "text": "年俸の総額に上限を付けたいの。今の案だと、大谷翔平のいるドジャースは1億7600万ドル減らす計算よ。",
+          "head": "機構の上限案（2028年から）",
+          "rows": [
+            [
+              "上限",
+              "約2億5800万ドル"
+            ],
+            [
+              "ドジャース",
+              "1億7600万ドル減"
+            ],
+            [
+              "メッツ",
+              "1億800万ドル減"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://www.mlb.com/news/mlb-response-to-congressional-inquiry-regarding-lockout",
+            "https://www.espn.com/mlb/story/_/id/50868180/rob-manfred-says-mlb-lost-money-7-straight-seasons"
+          ]
+        }
+      ]
     }
   }
 }
