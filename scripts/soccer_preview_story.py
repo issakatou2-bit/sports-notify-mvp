@@ -193,7 +193,7 @@ def panel(question, answer, kind, **scene):
 def gap_words(m, hero):
     mine, rival = m[hero], m[other(hero)]
     first = '首位の' if rival['rank'] == 1 else ''
-    who = f"{rival['japanese']}がいる、{first}{rival['name']}" if rival.get('japanese') else first+rival['name']
+    who = f"{rival['japanese']}がいる{'、' if first else ''}{first}{rival['name']}" if rival.get('japanese') else first+rival['name']
     size = '勝点は並んでいるの。' if not m['gap'] else f"差はわずか{m['gap']}よ。" if m['gap'] <= 3 else f"差は{m['gap']}もあるわ。" if m['gap'] >= CLEAR else f"差は{m['gap']}よ。"
     rank = f"{rival['rank']}位で" if rival['rank'] and rival['rank'] != 1 else ''
     return f"相手は{who}。{rank}勝点{rival['points']}だから、{size}" if m['gap'] else f"相手は{who}。{rank}勝点は同じ{rival['points']}で並んでいるの。"

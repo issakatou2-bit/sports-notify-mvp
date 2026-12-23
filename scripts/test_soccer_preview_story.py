@@ -96,7 +96,7 @@ class Story(unittest.TestCase):
         doc = story.narration(m)
         self.assertEqual(doc['title'], '田中碧のリーズは昨季14位から5位 鈴木彩艶のアストンヴィラと対戦 #Shorts')
         self.assertIn('田中碧のリーズ', doc['segments'][0]['text'])
-        self.assertIn('鈴木彩艶がいる、アストンヴィラ', ''.join(s['text'] for s in doc['segments']))
+        self.assertIn('鈴木彩艶がいるアストンヴィラ', ''.join(s['text'] for s in doc['segments']))
         self.assertEqual(shared.check(doc), [])
         out = game('560697')
         out['preview_out_names'] = ['鎌田大地', '冨安健洋']
