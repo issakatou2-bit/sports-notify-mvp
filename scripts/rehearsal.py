@@ -45,7 +45,9 @@ def findings(log):
 def job_logs(actions, run_id):
     text = []
     for job in actions.request(f'/runs/{run_id}/jobs')['jobs']:
-        request = Request(f"{actions.base}/jobs/{job['id']}/logs", headers={'Authorization': f'Bearer {actions.token}'})
+        # 記録の本体は別の置き場へ転送される。鍵を転送先へ送ると 401 で断られるので、最初の相手にだけ付ける。
+        request = Request(f"{actions.base}/jobs/{job['id']}/logs")
+        request.add_unredirected_header('Authorization', f'Bearer {actions.token}')
         try:
             with urlopen(request, timeout=60) as response:
                 text.append(response.read().decode('utf-8', 'replace'))
