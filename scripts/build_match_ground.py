@@ -83,6 +83,25 @@ def split(rgb, blur, level):
     return [soft(scene*np.clip(rest, 0, 1)[..., None], blur/2), *parts]
 
 
+def back_track(frames):
+    """中央の選手の無地の背中に番号を置く場所。肩の線と肩幅から決め、震えないように前後のコマとならす。"""
+    rows = []
+    for rgb in frames:
+        m = half(masks(rgb)[0]) > .5
+        h, w = m.shape
+        wide = m.sum(axis=1)
+        top = int(np.argmax(wide > .55*np.percentile(wide[wide > 0], 97)))      # 肩
+        span = float(np.percentile(wide[top:top+int(h*.12)], 80))                 # 袖までの幅
+        body = m[top+int(.35*span):top+int(1.0*span)]
+        at = np.nonzero(body.sum(axis=0) > body.shape[0]*.6)[0]
+        rows.append(((at[0]+at[-1])/2/w, (top+.66*span)/h, .50*span/h))
+    a = np.array(rows)
+    k = np.exp(-.5*(np.arange(-12, 13)/5)**2)
+    k /= k.sum()
+    pad = np.pad(a, ((12, 12), (0, 0)), 'edge')
+    return np.stack([np.convolve(pad[:, i], k, 'valid') for i in range(3)], axis=1)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('source')
@@ -92,12 +111,17 @@ def main():
     p.add_argument('--end', type=float, default=0)
     p.add_argument('--erase', default='', help='消す場所 左,上,右,下（素材の2倍の大きさ＝1280x720 での位置）')
     p.add_argument('--at', type=float, default=.5, help='横長の元から縦を切り出す位置（0＝左端、1＝右端）')
+    p.add_argument('--down', type=float, default=0, help='絵を下げる割合。空いた上は、ぼけた客席の折り返しで埋める')
+    p.add_argument('--back', action='store_true', help='中央の選手の無地の背中に番号を置く場所も書き出す（<名前>.json）')
     a = p.parse_args()
     w, h = ground.SIZES[ground.shape_of(a.name)]
     frames = read(a.source, w, h, a.start, a.end, a.at)
     if a.erase:
         box = [int(v) for v in a.erase.split(',')]
         frames = [erase(rgb, box) for rgb in frames]
+    if a.down:
+        d = round(h*2*a.down)
+        frames = [np.concatenate([rgb[:d][::-1], rgb[:h*2-d]]) for rgb in frames]
     level = []
     for i in (0, 1):
         found = [rgb.max(axis=2)[masks(rgb)[i] > .8] for rgb in frames[::12]]
@@ -106,6 +130,11 @@ def main():
         print('服', i, '画素', len(found), '明るさの中央', round(level[-1]))
     out = ground.HOME/f'{a.name}.mp4'
     out.parent.mkdir(parents=True, exist_ok=True)
+    if a.back:
+        import json
+        track = back_track(frames)
+        out.with_suffix('.json').write_text(json.dumps([[round(float(v), 5) for v in row] for row in track]), encoding='utf-8')
+        print('番号の場所', track[0].round(3), track[-1].round(3))
     pipe = subprocess.Popen([ground._ffmpeg(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w*3}x{h}',
                              '-r', str(ground.FPS), '-i', '-', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow',
                              '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE)

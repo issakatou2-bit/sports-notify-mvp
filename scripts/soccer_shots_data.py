@@ -148,6 +148,17 @@ def collect(league, day, count=totals):
         return last, *count(pool.map(lambda i: get(f'{API}{league}/summary?event={i}'), ids))
 
 
+def jersey(league, player):
+    """ESPN の選手登録の背番号。背景の後ろ姿に重ねる。キーパーはクラブの色の服を着ないので使わない。"""
+    teams = get(f'{API}{league}/teams')['sports'][0]['leagues'][0]['teams']
+    with ThreadPoolExecutor(4) as pool:
+        for squad in pool.map(lambda t: get(f"{API}{league}/teams/{t['team']['id']}/roster").get('athletes', []), teams):
+            for one in squad:
+                if one['displayName'] == player:
+                    return '' if (one.get('position') or {}).get('abbreviation') == 'G' else str(one.get('jersey') or '')
+    return ''
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--league', choices=LEAGUES, required=True)
@@ -162,6 +173,7 @@ def main(argv=None):
     import soccer_shots_story as story
     today = datetime.now(JST).date()
     names = japanese_names()
+    number = jersey(args.league, args.player)
     how = dict(fouled=fouled, unbeaten=lambda rows: results(rows, args.player, args.club)).get(args.kind, totals)
     last, players, shots = collect(args.league, today, how)
     keys = ('x', 'y') if args.kind == 'fouled' else ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
@@ -174,6 +186,8 @@ def main(argv=None):
         day, rival = args.next.split(':')
         m['next'] = dict(day=day, rival=rival, **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind == 'unbeaten' else {}))
         m.pop('table', None)
+    if number:
+        m['number'] = number
     data = json.loads(args.topics.read_text(encoding='utf8'))
     data['events'][args.key] = dict(checked_on=today.isoformat(), league=m['league'], **(dict(stock_until=args.until) if args.until else {}), shots=m)
     doc = story.narration(m, f'analysis-{args.key}', data['events'][args.key])
