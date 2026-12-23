@@ -79,22 +79,105 @@ def half(ask, tell, v):
 
 def each(ask, tell, v):
     """1試合あたりの枠内シュートの上位5人。"""
-    put(ask, ask.layer(0, 'mask', .45), (L, 292), '1試合あたりの枠内シュート', 62, R-L)
+    put(ask, ask.layer(0, 'mask', .45), (L, 292), v.get('head', '1試合あたりの枠内シュート'), 62, R-L)
     top = max(p['each'] for p in v['top'])
+    left = 600 if max(len(p['name'].split('・')[-1]) for p in v['top']) > 6 else 500      # 長い名前の時は棒を右へ寄せる
     for i, row in enumerate(v['top']):
         y, mine = 404+i*108, row['name'] == v['name']
         d = ask.layer(.05+.05*i, 'fade', .25)
         put(ask, d, (L, y), str(i+1), 60, 60, s2.ACCENT if mine else SOFT)
         week.flag(d, L+54, y-28, row['club'], 56)
-        put(ask, d, (L+176, y), row['name'].split('・')[-1], 54, 240, s2.WHITE if mine else SOFT)
+        put(ask, d, (L+176, y), row['name'].split('・')[-1], 54, left-L-190, s2.WHITE if mine else SOFT, minimum=36)
         start = .3+.3*(len(v['top'])-1-i)
 
         def bar(d, u, y=y, row=row, mine=mine):
-            end = 500+max(24, 270*row['each']/top*s2.ease_out(u))
-            d.rounded_rectangle((500, y-30, end, y+30), 14, fill=s2.ACCENT if mine else DIM)
+            end = left+max(24, (770-left)*row['each']/top*s2.ease_out(u))
+            d.rounded_rectangle((left, y-30, end, y+30), 14, fill=s2.ACCENT if mine else DIM)
         tell.live(start, .7, bar)
         number(tell, tell.layer(start+.4, 'fade', .3), (R, y+28), f"{row['each']:.2f}", 68, s2.ACCENT if mine else s2.WHITE, 'rs')
     small(tell, tell.layer(.3, 'fade', .3), (L, 938), f"{v['least']}試合以上に出た選手で比較", 38, R-L)
+
+
+def count(ask, tell, v):
+    """受けた回数の大きな数字と、1回を1つの丸で並べた図。"""
+    put(ask, ask.layer(0, 'fade', 0), (L, 306), v['name'], 120, 560)
+    small(ask, ask.layer(0, 'fade', 0), (R, 292), '受けたファウル', 50, 330, s2.WHITE, 'rm')
+    small(ask, ask.layer(0, 'fade', 0), (R, 346), '今季のリーグ戦', 34, 300, SOFT, 'rm')
+    wide = number(ask, ask.layer(0, 'fade', 0), (L-6, 640), v['count'], 270, s2.ACCENT)
+    put(ask, ask.layer(0, 'fade', 0), (L+wide+20, 600), '回', 110, 120)
+    put(tell, tell.layer(.2, 'mask', .45), (R, 500), f"{v['games']}試合で", 72, 300, anchor='rm')
+    put(tell, tell.layer(2.6, 'mask', .45), (R, 594), f"1試合 {v['each']:.2f}回", 60, 340, s2.ACCENT, anchor='rm')
+    across = -(-v['count']//2)
+    step = (R-L)/across
+    size = min(64, step-10)
+
+    def field(d, u):
+        for k in range(round(u*v['count'])):
+            x, y = L+(k % across)*step, 724+(k//across)*(size+26)
+            d.ellipse((x, y, x+size, y+size), fill=s2.ACCENT)
+    tell.live(.2, 2.2, field)
+    small(tell, tell.layer(.2, 'fade', .3), (L, 930), '丸1つがファウル1回', 38, R-L)
+
+
+def field(ask, tell, v):
+    """受けた場所。上が相手のゴール。右の数は、相手の陣地と自分の陣地の回数。"""
+    line, top, foot = (255, 255, 255, 120), 282, 916
+    scale = (foot-top)/105
+    right = L+68*scale
+    middle, centre = (top+foot)/2, (L+right)/2
+    d = ask.layer(0, 'fade', .2)
+    d.rectangle((L, top, right, foot), fill=(255, 255, 255, 14))
+    d = ask.layer(.05, 'wipe', .6)
+    d.rectangle((L, top, right, foot), outline=line, width=4)
+    d.line((L, middle, right, middle), fill=line, width=4)
+    d.ellipse((centre-9.15*scale, middle-9.15*scale, centre+9.15*scale, middle+9.15*scale), outline=line, width=4)
+    for a, b in ((top, top+16.5*scale), (foot-16.5*scale, foot)):
+        d.rectangle((centre-20.16*scale, a, centre+20.16*scale, b), outline=line, width=4)
+    d.rectangle((centre-3.66*scale, top-16, centre+3.66*scale, top), outline=s2.WHITE, width=5)
+    for i, shot in enumerate(sorted(v['points'], key=lambda s: -s['x'])):
+        x, y = right-shot['y']/100*(right-L), foot-shot['x']/100*(foot-top)
+        fill = s2.ACCENT if shot['x'] > 50 else s2.WHITE
+
+        def dot(d, u, x=x, y=y, fill=fill):
+            d.ellipse((x-13, y-13, x+13, y+13), fill=fill[:3]+(round(255*u),), outline=(12, 20, 48, round(255*u)), width=2)
+        tell.live(.1+i*.09, .3, dot)
+    for y, name, value, fill, at in (((top+middle)/2, '相手の陣地', v['front'], s2.ACCENT, .1), ((middle+foot)/2, '自分の陣地', v['back'], s2.WHITE, 1.6)):
+        d = tell.layer(at, 'mask', .45)
+        put(tell, d, (right+48, y-86), name, 54, R-right-48, SOFT)
+        wide = number(tell, d, (right+42, y+92), value, 170, fill)
+        put(tell, d, (right+wide+58, y+62), '回', 72, 90)
+
+
+def team(ask, tell, v):
+    """同じクラブの中で、受けた回数の多い3人。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 300), f"{v['club']}の中で", 76, R-L)
+    most = v['rows'][0]['count']
+    for i, row in enumerate(v['rows']):
+        y = 440+i*176
+        put(ask, ask.layer(.05+.1*i, 'mask', .45), (L, y), row['name'], 62, 420, s2.WHITE if row['mine'] else SOFT)
+        ask.layer(.1+.1*i, 'wipe', .4).rounded_rectangle((L, y+42, R, y+106), 14, fill=(255, 255, 255, 26))
+
+        def bar(d, u, y=y, row=row):
+            d.rounded_rectangle((L, y+42, L+max(28, (R-L)*row['count']/most*s2.ease_out(u)), y+106), 14, fill=s2.ACCENT if row['mine'] else DIM)
+        start = .1+.7*i
+        tell.live(start, .8, bar)
+        d = tell.layer(start+.3, 'fade', .3)
+        put(tell, d, (R, y+24), '回', 50, 60, anchor='rs')
+        number(tell, d, (R-62, y+26), row['count'], 92, s2.ACCENT if row['mine'] else s2.WHITE, 'rs')
+
+
+def nextgame(ask, tell, v):
+    """次のリーグ戦の日と相手。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 306), '次のリーグ戦', 96, R-L)
+    d = tell.layer(1.4, 'mask', .5)
+    put(tell, d, (L, 450), v['day'], 150, R-L, s2.ACCENT)
+    d = tell.layer(1.7, 'mask', .5)
+    for i, name in enumerate((v['club'], v['rival'])):
+        week.flag(d, L, 590+i*130, name, 92)
+        put(tell, d, (L+190, 636+i*130), name, 84, R-L-190)
+    d = tell.layer(4.2, 'up', .4)
+    d.rounded_rectangle((L, 880, R, 958), 38, fill=s2.WHITE)
+    put(tell, d, ((L+R)/2, 919), f"{v['name']}のどこに注目？　コメントで", 48, R-L-60, (12, 20, 48), anchor='mm')
 
 
 def average(ask, tell, v):
@@ -223,8 +306,9 @@ def more(ask, tell, v):
     put(tell, d, ((L+R)/2, 919), '今季は何点取る？　コメントで', 48, R-L-60, (12, 20, 48), anchor='mm')
 
 
-SCENES = dict(rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
-CUES = dict(half=[(.3, 'rise', 'a', -10)], each=[(1.5, 'pop', 'a', -9)], rate=[(2.4+.25*i, 'pop', 'a', -10) for i in range(3)], average=[(.1, 'rise', 'a', -10), (2.4, 'stop', 'a', -4)],
+SCENES = dict(count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
+CUES = dict(count=[(.3, 'rise', 'a', -10)], field=[(.2, 'pop', 'a', -9), (1.6, 'pop', 'a', -9)], team=[(.1, 'rise', 'a', -10)], nextgame=[(1.4, 'stop', 'a', -6), (4.2, 'pop', 'a', -9)],
+            half=[(.3, 'rise', 'a', -10)], each=[(1.5, 'pop', 'a', -9)], rate=[(2.4+.25*i, 'pop', 'a', -10) for i in range(3)], average=[(.1, 'rise', 'a', -10), (2.4, 'stop', 'a', -4)],
             pitch=[(3.3+.2*i, 'pop', 'a', -9) for i in range(4)], dots=[(2.6, 'rise', 'a', -11), (5.2, 'rise', 'a', -9)],
             more=[(3.2, 'pop', 'a', -8)])
 base.SCENES.update(SCENES)
