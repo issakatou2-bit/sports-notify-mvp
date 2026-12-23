@@ -1329,6 +1329,195 @@
           "points": 27
         }
       }
+    },
+    "lehavre-trio-2026": {
+      "checked_on": "2026-12-23",
+      "league": "リーグ・アン",
+      "stock_until": "2027-01-02",
+      "shots": {
+        "kind": "together",
+        "league": "リーグ・アン",
+        "club": "ルアーブル",
+        "name": "水多海斗",
+        "names": [
+          "水多海斗",
+          "中村草太",
+          "瀬古歩夢"
+        ],
+        "day": "2026-12-14",
+        "source": "ESPN",
+        "teams": 18,
+        "me": {
+          "win": 2,
+          "draw": 2,
+          "loss": 10,
+          "scored": 14,
+          "against": 28,
+          "points": 8,
+          "place": 18
+        },
+        "games": [
+          {
+            "mark": "L",
+            "starts": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "mark": "D",
+            "starts": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "mark": "D",
+            "starts": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "mark": "L",
+            "starts": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "mark": "W",
+            "starts": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "mark": "W",
+            "starts": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "full": {
+          "games": 3,
+          "win": 2,
+          "draw": 1,
+          "loss": 0,
+          "scored": 3,
+          "against": 0,
+          "each": 1.0,
+          "lost": 0.0
+        },
+        "other": {
+          "games": 11,
+          "win": 0,
+          "draw": 1,
+          "loss": 10,
+          "scored": 11,
+          "against": 28,
+          "each": 1.0,
+          "lost": 2.5
+        },
+        "wins": [
+          {
+            "rival": "ランス",
+            "place": 10,
+            "score": "1-0",
+            "assist": 1,
+            "shots": 9,
+            "faced": 25
+          },
+          {
+            "rival": "ルマン",
+            "place": 13,
+            "score": "2-0",
+            "assist": 1,
+            "shots": 10,
+            "faced": 14
+          }
+        ],
+        "assists": 3,
+        "most": 1,
+        "next": {
+          "day": "2027-01-04",
+          "rival": "パリFC",
+          "place": 3,
+          "points": 24
+        },
+        "number": "17"
+      }
     }
   }
 }
