@@ -20,6 +20,7 @@ FOULED = 'analysis-doan-ritsu-fouled-2026'
 UNBEATEN = 'analysis-suzuki-zion-unbeaten-2026'
 TOGETHER = 'analysis-lehavre-trio-2026'
 STARTER = 'analysis-machino-starts-2026'
+LOWER = 'analysis-freiburg-lower-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -279,6 +280,37 @@ class Starter(unittest.TestCase):
             story.starter_material('L', [game('1', 2, True)], 'X', 'A', 'd', ['2026-11-12', 'P'])
 
 
+class Lower(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(LOWER)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        self.assertIn('対戦した時の順位ではありません', story.metadata(self.doc)['snippet']['description'])
+
+    def test_the_parts_add_up(self):
+        m = self.m
+        for key in ('win', 'draw', 'loss'):
+            self.assertEqual(m['high'][key]+m['low'][key], m['me'][key])
+        self.assertEqual(sum(r['goals'] for r in m['scored']), m['goals'])
+        self.assertTrue(all(r['place'] <= m['line'] for r in m['high']['rows']) and all(r['place'] > m['line'] for r in m['low']['rows']))
+
+    def test_story_needs_its_facts(self):
+        top = self.m['top']
+        for change in (dict(rank=1), dict(low=self.m['low'] | dict(win=6)), dict(top=[top[0] | dict(dropped=0), *top[1:]]), dict(me=self.m['me'] | dict(place=3))):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_material_from_the_results(self):
+        def game(a, b, x, y, goals=0):
+            return dict(sides=[dict(club=a, goals=x), dict(club=b, goals=y)], goals=[goals])
+        m = story.lower_material('L', [game('A', 'B', 1, 2), game('C', 'A', 0, 3, 2), game('D', 'B', 1, 1)], dict(p=2, q=3), 'p', 'X', 'A', 'd')
+        self.assertEqual((m['rank'], [r['rival'] for r in m['scored']], m['low']['win']), (2, ['C'], 1))
+        self.assertEqual({r['club']: r['dropped'] for r in m['top']}, dict(B=2, A=0, D=0, C=0))
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -288,7 +320,7 @@ class Screen(unittest.TestCase):
         self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))
