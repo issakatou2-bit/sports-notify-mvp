@@ -1970,6 +1970,219 @@
         },
         "number": "14"
       }
+    },
+    "tanaka-zion-duel-2026": {
+      "checked_on": "2026-12-24",
+      "league": "プレミアリーグ",
+      "stock_until": "2026-12-25",
+      "shots": {
+        "kind": "duel",
+        "league": "プレミアリーグ",
+        "club": "リーズ",
+        "name": "田中碧",
+        "names": [
+          "田中碧",
+          "鈴木彩艶"
+        ],
+        "rival": "アストンヴィラ",
+        "day": "2026-12-22",
+        "source": "ESPN",
+        "teams": 20,
+        "games": 15,
+        "shots": 18,
+        "goals": 0,
+        "on_target": 4,
+        "points": [
+          {
+            "x": 97.4,
+            "y": 56.8,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": true
+          },
+          {
+            "x": 89.9,
+            "y": 62.8,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": true
+          },
+          {
+            "x": 81.3,
+            "y": 50.1,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 91.3,
+            "y": 42.9,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": true
+          },
+          {
+            "x": 71.1,
+            "y": 50.0,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 78.1,
+            "y": 54.0,
+            "goal": false,
+            "on": true,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 76.9,
+            "y": 43.4,
+            "goal": false,
+            "on": true,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 81.1,
+            "y": 61.7,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 80.7,
+            "y": 56.0,
+            "goal": false,
+            "on": true,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 71.3,
+            "y": 55.8,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 90.6,
+            "y": 52.2,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": true
+          },
+          {
+            "x": 74.4,
+            "y": 46.3,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 76.6,
+            "y": 58.5,
+            "goal": false,
+            "on": true,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 92.8,
+            "y": 54.6,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": true
+          },
+          {
+            "x": 80.9,
+            "y": 51.6,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 80.7,
+            "y": 50.1,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 73.5,
+            "y": 50.3,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": false
+          },
+          {
+            "x": 86.0,
+            "y": 51.8,
+            "goal": false,
+            "on": false,
+            "head": false,
+            "inside": true
+          }
+        ],
+        "inside": 6,
+        "outer": {
+          "shots": 1453,
+          "goals": 46,
+          "per": 32
+        },
+        "inner": {
+          "shots": 2992,
+          "goals": 389,
+          "per": 8
+        },
+        "keeper": {
+          "games": 15,
+          "outer": 15,
+          "saved": 13,
+          "placed": 45,
+          "official": 46
+        },
+        "me": {
+          "win": 7,
+          "draw": 6,
+          "loss": 3,
+          "scored": 22,
+          "against": 12,
+          "points": 27,
+          "place": 5
+        },
+        "other": {
+          "win": 6,
+          "draw": 7,
+          "loss": 3,
+          "scored": 29,
+          "against": 23,
+          "points": 25,
+          "place": 7
+        },
+        "rank": 2,
+        "next": {
+          "day": "2026-12-26",
+          "rival": "アストンヴィラ",
+          "place": 7,
+          "points": 25
+        },
+        "number": "22"
+      }
     }
   }
 }
