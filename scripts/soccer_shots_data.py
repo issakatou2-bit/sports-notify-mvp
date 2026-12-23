@@ -3,6 +3,7 @@
 使い方: python scripts/soccer_shots_data.py --league ger.1 --player "Yuito Suzuki" --club フライブルク --key suzuki-yuito-shots-2026
 --kind target は、枠内シュートの回（決定率ではなく、枠に飛んだ割合と1試合あたりの本数）。
 --kind together は、同じクラブの日本人3人がそろって先発した試合と、ほかの試合の比べ。--player に英語名を「,」でつなぐ（1人目が背番号の主役）。
+--kind starter は、1人が先発した試合と、先発しなかった試合の比べ。--report に放出などの報道（YYYY-MM-DD:媒体の名前）を渡す。
 --kind fouled は、受けたファウルの回（1試合あたりの回数・受けた場所・チームの中での多さ）。--until と --next を付けると、足りない日の作り置きになる。
 集めた物は data/soccer_analysis_topics.json に入り、soccer_national_topics.yml の topic=analysis-<key> で作れる。
 """
@@ -125,7 +126,8 @@ def together(summaries, players, club):
             if sides[team['team']['id']]['club'] != club:
                 game['faced'] = shots
                 continue
-            game.update(shots=shots, starts=[rows.get(p, (False, {}))[0] for p in players], assists=[rows.get(p, (False, {}))[1].get('goalAssists', 0) for p in players])
+            game.update(shots=shots, starts=[rows.get(p, (False, {}))[0] for p in players], assists=[rows.get(p, (False, {}))[1].get('goalAssists', 0) for p in players],
+                        goals=[rows.get(p, (False, {}))[1].get('totalGoals', 0) for p in players], played=[rows.get(p, (False, {}))[1].get('appearances', 0) for p in players])
             for name, (_, stats) in rows.items():
                 assists[name] = assists.get(name, 0)+stats.get('goalAssists', 0)
         games.append(game)
@@ -188,9 +190,10 @@ def main(argv=None):
     ap.add_argument('--player', required=True, help='ESPN の英語名')
     ap.add_argument('--club', required=True, help='クラブの日本語名')
     ap.add_argument('--key', required=True)
-    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together'), default='rate')
+    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter'), default='rate')
     ap.add_argument('--until', help='作り置きにする時、数字が古くならない最後の日 YYYY-MM-DD（次の試合の前の日）')
     ap.add_argument('--next', help='次の試合（fouled・unbeaten・together の時）。日本時間の日と相手：YYYY-MM-DD:シャルケ')
+    ap.add_argument('--report', help='starter の時。移籍を認めるという報道の日と媒体：YYYY-MM-DD:ビルト紙')
     ap.add_argument('--topics', type=Path, default=ROOT/'data/soccer_analysis_topics.json')
     args = ap.parse_args(argv)
     import soccer_shots_story as story
@@ -198,19 +201,21 @@ def main(argv=None):
     names = japanese_names()
     trio = args.player.split(',')
     number = jersey(args.league, trio[0])
-    how = dict(fouled=fouled, together=lambda rows: together(rows, trio, args.club), unbeaten=lambda rows: results(rows, args.player, args.club)).get(args.kind, totals)
+    how = dict(fouled=fouled, **dict.fromkeys(('together', 'starter'), lambda rows: together(rows, trio, args.club)), unbeaten=lambda rows: results(rows, args.player, args.club)).get(args.kind, totals)
     last, players, shots = collect(args.league, today, how)
     keys = ('x', 'y') if args.kind == 'fouled' else ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
     if args.kind == 'together':
         m = story.together_material(LEAGUES[args.league], players, shots, [names[p] for p in trio], trio, args.club, last)
+    elif args.kind == 'starter':
+        m = story.starter_material(LEAGUES[args.league], players, names[args.player], args.club, last, args.report.split(':'))
     elif args.kind == 'unbeaten':
         m = story.unbeaten_material(LEAGUES[args.league], players, shots, names[args.player], args.club, last)
     else:
         mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
         m = dict(target=story.target_material, fouled=story.fouled_material).get(args.kind, story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
-    if args.kind in ('fouled', 'unbeaten', 'together'):
+    if args.kind in ('fouled', 'unbeaten', 'together', 'starter'):
         day, rival = args.next.split(':')
-        m['next'] = dict(day=day, rival=rival, **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind in ('unbeaten', 'together') else {}))
+        m['next'] = dict(day=day, rival=rival, **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind in ('unbeaten', 'together', 'starter') else {}))
         m.pop('table', None)
     if number:
         m['number'] = number
