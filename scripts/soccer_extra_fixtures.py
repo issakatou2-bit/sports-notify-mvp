@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import time
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import soccer_selection as selection
 import soccer_results as results
@@ -85,13 +86,28 @@ def error_reason(error):
     return type(error).__name__+(f' HTTP {code}' if code is not None else '')+' '+str(getattr(error,'reason',error))
 
 
+RETRY=(2,6)      # 通信の失敗だけ、この秒数を空けてやり直す
+spare=[10]       # 1回の実行でやり直す合計の上限。相手が落ちている日に延々と待たない
+
+
+def fetch_day(url):
+    """1日分。1回の予告で100回以上取りに行くので、通信の時間切れ1つで試合が抜けないようにやり直す（12/24 4:40）。"""
+    for wait in (*RETRY,None):
+        try:return results.fetch_json(url)
+        except OSError as error:
+            # 404 などの返事はやり直しても変わらない。
+            if wait is None or spare[0]<=0 or getattr(error,'code',None) is not None:raise
+            spare[0]-=1
+            time.sleep(wait)
+
+
 def fetch_board(competition,day,days=2):
     # 範囲指定で全大会が失敗したため、既存の結果取得と同じ単日指定にする。
     events={};errors=[]
     for at in (day+timedelta(days=i) for i in range(days)):
         url=f"{API}/{competition['espn']}/scoreboard?dates={at:%Y%m%d}&limit=100"
         try:
-            board=results.fetch_json(url)
+            board=fetch_day(url)
             if not isinstance(board.get('events'),list):raise ValueError('ESPN events配列なし')
         except Exception as error:
             if days<=2:raise
