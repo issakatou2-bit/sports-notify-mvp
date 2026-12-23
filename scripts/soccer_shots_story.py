@@ -255,10 +255,10 @@ def together_build(m):
               f"どちらも、{who}がアシストしたわ。今季{m['assists']}アシストは、チームでいちばん多いの。",
               'wins', m, club=club, name=who, rows=m['wins'], assists=m['assists']),
         panel('それなら、もう安心なのだ？',
-              f"まだ{full['games']}試合だけよ。{hard['rival']}戦は、シュートを{hard['faced']}本も打たれたの。順位も最下位のままよ。",
+              f"まだ{full['games']}試合だけよ。{hard['rival']}戦は、シュートを{hard['faced']}本も打たれたの。順位も最下位よ。",
               'faced', m, club=club, rival=hard['rival'], score=hard['score'], shots=hard['shots'], faced=hard['faced'], place=me['place'])]
     ends = panel('次も3人で出てほしいのだ！',
-                 f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}よ。3人のだれに注目するか、コメントで教えてね。",
+                 f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}よ。だれに注目するか、コメントで教えてね。",
                  'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=club, ask='3人のうちだれに注目？　コメントで')
     return f"{club}の日本人3人 そろって先発すると{full['win']}勝{full['draw']}分け無失点 ほかは勝ちなし", panels, ends
 
