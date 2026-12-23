@@ -72,6 +72,19 @@ class Story(unittest.TestCase):
         self.assertEqual((m['player']['name'], m[m['player']['side']]['name']), ('鎌田大地', 'クリスタルパレス'))
         self.assertTrue(story.narration(m)['title'].startswith('鎌田大地は今季1得点3アシスト'))
 
+    def test_a_close_match_leads_when_nothing_else_does(self):
+        """12/23 の試し通しで、12/26 の予告が「主役にできる試合が無い」→ 旧型23秒 → 見送りになると分かった。"""
+        m = made('560697')
+        m.update(player=None, gap=1, teams=20)
+        for side, rank, points in (('home', 8, 24), ('away', 10, 23)):
+            m[side].update(rank=rank, points=points, previous=rank)
+        self.assertEqual(story.lead(m), (60, 'close', 'home'))
+        doc = story.narration(m)
+        self.assertEqual(shared.check(doc), [])
+        self.assertIn('8位の', doc['title'])
+        self.assertIn('勝点差は1', doc['title'])
+        self.assertIsNone(story.lead(m | dict(gap=4)))
+
     def test_player_who_is_out_is_not_the_lead(self):
         g = game('560697')
         g['preview_out_names'] = ['鎌田大地']

@@ -21,6 +21,7 @@ OUTRO_CTA = '今夜の注目試合を登録で受け取る'
 SIDES = ('home', 'away')
 JAPANESE = re.compile('[ぁ-んァ-ヶ一-龯]')
 FALL = 8        # 昨季とこの差以上なら、順位の変わりようを主役にする。
+CLOSE = 3       # 勝点がこの差以内なら、ほかに強い話が無い日は接戦を主役にする。
 CLEAR = 10      # 勝点がこの差以上なら、上のチームが有利という話にする。
 
 
@@ -146,6 +147,8 @@ def lead(m):
             found.append((92, 'top', better))
         elif m['teams'] and min(ranks.values()) >= m['teams']-4:
             found.append((84, 'bottom', max(SIDES, key=lambda s: ranks[s])))
+        elif m['gap'] <= CLOSE:
+            found.append((60, 'close', better))
     return max(found, default=None, key=lambda f: f[0])
 
 
@@ -211,7 +214,7 @@ def build(m):
         panels.append(panel(ask, said, 'table', **versus, previous=mine['previous'], history=path, rank=mine['rank'],
                             points=mine['points'], teams_count=m['teams'] or 20))
     else:
-        ends = '上位どうし' if kind == 'top' else '下位どうし'
+        ends = dict(top='上位どうし', bottom='下位どうし', close='近い順位どうし')[kind]
         title = f"{place(mine)}の{mine['name']}と{place(them)}の{them['name']}が対戦 勝点差は{m['gap']}"
         size = '勝点は並んでいるの。' if not m['gap'] else f"勝点の差は{'わずか' if m['gap'] <= 3 else ''}{m['gap']}よ。"
         panels.append(panel(pick(m, 'open', f'{ends}がぶつかるのだ！', f'これは見逃せない{ends}の試合なのだ！'),

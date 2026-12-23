@@ -25,6 +25,20 @@ def material(games):return dict(generated_at='2026-10-12T10:00:00Z',games=games)
 
 
 class Tests(unittest.TestCase):
+    def test_a_match_whose_only_japanese_player_is_out_gets_no_bonus(self):
+        game=dict(game_id='1',competition_code='PL',home_team_name='ハル・シティ',away_team_name='リバプール',home_has_jp=False,away_has_jp=False)
+        self.assertTrue(select.score(game)['japanese'])
+        self.assertFalse(select.score(dict(game,preview_out_names=['守田英正','遠藤航']))['japanese'])
+
+    def test_japanese_club_names_find_their_japanese_players(self):
+        """5大リーグの材料は日本語のクラブ名で入る。英語名でしか名簿を引けず、日本人選手の加点が0だった（12/23）。"""
+        import notability_engine as ne
+        for shown, english in (('アストンヴィラ', 'Aston Villa FC'), ('リーズ', 'Leeds United FC'), ('フランクフルト', 'Eintracht Frankfurt')):
+            names = [p['name_jp'] for p in ne.jp_players_for_club(english)]
+            self.assertTrue(names, english)
+            self.assertEqual([p['name_jp'] for p in ne.jp_players_for_club(shown)], names)
+        self.assertEqual(ne.jp_players_for_club('エバートン'), [])
+
     def test_non_japanese_derby_is_selected_and_voiced_without_fictional_person(self):
         data=select.select(material([game()]),availability={})
         self.assertEqual(data['preview_selection']['count'],1)
@@ -132,7 +146,7 @@ class Tests(unittest.TestCase):
         import review_render_v3 as r3
         source=json.loads((select.ROOT/'scripts/fixtures/soccer-interest/saved-preview-20261013.json').read_text(encoding='utf8'))
         data=select.select(source,availability={})
-        self.assertEqual(data['preview_selection']['selected_ids'],['575345','575346'])
+        self.assertEqual(data['preview_selection']['selected_ids'],['575346','575345'])
         plan=slots.program('preview',data)
         self.addCleanup(r3.set_caption,'',0,0);self.addCleanup(r3.set_program_clock,None)
         for seg in plan['narration']['segments']:

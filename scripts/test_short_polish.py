@@ -37,7 +37,7 @@ class ShortPolish(unittest.TestCase):
         selected=selection.select(source,availability={})
         self.assertEqual(source,before)
         self.assertEqual(selected['preview_selection']['threshold'],30)
-        self.assertEqual(selected['preview_selection']['selected_ids'],['575353','575350','575352','575354'])
+        self.assertEqual(selected['preview_selection']['selected_ids'],['575350','575355','575353','575352'])
         self.assertEqual(selected['preview_selection']['rejected'],[])
         self.assertEqual(selected['club_registration_check']['missing'],[])
 
