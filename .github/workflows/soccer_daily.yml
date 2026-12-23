@@ -43,6 +43,7 @@ on:
         default: false
       rehearse_hours:
         description: 何時間先の回として通すか（rehearse の時だけ。前の晩は21、試合のある日を選ぶ時はその日の19時まで）
+        type: string
         required: false
         default: '21'
   # 11/20〜 19時の「明日の注目試合」→「欧州 注目試合（懸かっている物）」→ここ、の順につなぐ。

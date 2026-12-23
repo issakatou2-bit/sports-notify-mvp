@@ -129,7 +129,7 @@ class UploadLocalization(unittest.TestCase):
             workflow = yaml.load(path.read_text(encoding='utf-8'), Loader=yaml.BaseLoader)
             for job in (workflow.get('jobs') or {}).values():
                 for step in job.get('steps', []):
-                    run = step.get('run', '')
+                    run = step.get('run', '').replace('upload_youtube.py --check-only', '')  # 投稿しない確認は訳さない
                     if not any(name in run for name in ('upload_youtube.py', 'pilot_upload.py upload',
                             'soccer_results_upload.py', 'ps_daily_entry.py --stage upload',
                             'generate_ps_preview.py --upload')):

@@ -4,6 +4,7 @@ import short_common
 import copy
 from functools import lru_cache
 import math
+import re
 
 from PIL import ImageDraw
 import soccer_v5_cards as c
@@ -488,9 +489,10 @@ class Screen:
         import soccer_title_v2
         # 題の結論は表紙の見出しに出す。別の試合の場面へ持ち越さない。
         head=(spec.get('title_focus') or {}).get('head','').split('｜')[0] if soccer_title_v2.enabled() else ''
-        if head and c.measure(head,52)[1]>R-L and '対' in head:
-            left,_,right=head.partition('対')
-            head=left+'対\n'+right
+        if head and c.measure(head,52)[1]>R-L:
+            # 「AとBと対戦」の対では切らない（「戦」だけの行が残る）。カード名の対か、主語の後で改行する。
+            cut=re.search('対(?!戦)',head) or re.search('は',head)
+            if cut:head=head[:cut.end()]+'\n'+head[cut.end():]
         title_bottom=self.lines(L,260,head,52,R-L,role='supplement') if head else 0
         if not head:self.title('今日の注目カード' if len(specs)==1 else f'注目{len(specs)}試合')
         body_top=max(BODY_TOP,title_bottom+16)

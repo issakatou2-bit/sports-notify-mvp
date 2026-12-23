@@ -40,7 +40,8 @@ CASES = [
     ("Bolton Wanderers FC", ["伊藤敦樹"]),
     ("Birmingham City FC", ["藤本寛也", "岩田智輝"]),
     ("Bristol City FC", ["平河悠"]),
-    ("Tottenham Hotspur FC", ["高井幸大"]),
+    ("Tottenham Hotspur FC", []),          # 高井幸大は 9/1 から期限付き移籍
+    ("Sint-Truidense VV", ["高井幸大"]),
     ("Leeds United FC", ["田中碧"]),
     ("Coventry City FC", ["坂元達裕"]),
     ("Ipswich Town FC", ["前田大然"]),

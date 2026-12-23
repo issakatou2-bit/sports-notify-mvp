@@ -21,6 +21,7 @@ UNSAFE = ('upload_youtube.py', '--upload', 'post_bluesky.py', 'post_threads.py',
           'playlists.py', 'localize_videos.py', 'verify_published.py', 'soccer_preview_history.py',
           'player_publications.py --sync', 'soccer_publications.py --sync',
           'soccer_national_publish.py', 'captions.py --language', 'send_onesignal.py')
+CHECK_ONLY = 'upload_youtube.py --check-only'
 GUARD = "(github.event_name != 'workflow_dispatch' || inputs.sample_only != true)"
 MIXED = {('morning_recap', 'Build and upload both shorts'), ('asset_video', 'Build and upload topics'),
          ('season_review', 'Build and upload'), ('offseason_news', 'Check, render and publish through existing asset pipeline'),
@@ -44,6 +45,11 @@ class SampleOnlyTests(unittest.TestCase):
                 material = (current['workflow_dispatch']['inputs'] or {}).pop('sample_material', None)
                 if material is not None:
                     self.assertEqual((material['type'], material['default'], material['required']), ('string', '', 'false'))
+                # 前の晩の試し通し（12/23〜、soccer_daily）。どちらも見本の時だけ効く。
+                for key, kind in (('rehearse', 'boolean'), ('rehearse_hours', 'string')):
+                    extra = (current['workflow_dispatch']['inputs'] or {}).pop(key, None)
+                    if extra is not None:
+                        self.assertEqual((extra['type'], extra['required']), (kind, 'false'))
                 # nullのdispatchと、空のinputsは同じ既存入力なしとして比較。
                 if not original.get('workflow_dispatch'):
                     self.assertFalse(current['workflow_dispatch']['inputs'])
@@ -60,6 +66,11 @@ class SampleOnlyTests(unittest.TestCase):
                 for step in job.get('steps', []):
                     run = step.get('run', '')
                     step_name = step.get('name', '')
+                    if CHECK_ONLY in run:
+                        # 投稿しない確認。投稿の鍵を1つも持たず、見本の時だけ動くこと。
+                        self.assertNotIn('YOUTUBE', str((data.get('env'), job.get('env'), step.get('env'))))
+                        self.assertTrue(step['if'].startswith('inputs.sample_only && '), step['if'])
+                        run = run.replace(CHECK_ONLY, '')
                     if step.get('uses', '').startswith('actions/upload-artifact') and step.get('with', {}).get('name', '').startswith('sample-'):
                         samples.append(step)
                     if not (any(token in run for token in UNSAFE) or step.get('uses', '').startswith(('actions/deploy-pages','actions/upload-pages-artifact'))):
@@ -137,7 +148,7 @@ class SampleOnlyTests(unittest.TestCase):
                     self.assertTrue(any(s.get('id') == 'sample_source' for s in steps))
                     self.assertTrue(any(s.get('with', {}).get('name', '').startswith('sample-inherited') for s in steps))
                     for step in steps:
-                        if any(token in step.get('run', '') for token in UNSAFE):
+                        if any(token in step.get('run', '').replace(CHECK_ONLY, '') for token in UNSAFE):
                             self.assertIn("steps.sample_source.outputs.allowed == 'true'", step.get('if', ''))
 
     @unittest.skipUnless(shutil.which('bash'), 'Bashが必要')
