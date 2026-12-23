@@ -79,6 +79,15 @@ def season_record(summary, player, fetch=results.fetch_json):
     return dict(games=games, total={k: sum(g[k] for g in games) for k in keys})
 
 
+def shirt_number(summary, player):
+    """その試合の名簿の背番号。キーパーはクラブの色の服を着ないので使わない。"""
+    for squad in summary.get('rosters', []):
+        for row in squad.get('roster') or []:
+            if str(row['athlete']['id']) == str(player['athlete_id']):
+                return '' if (row.get('position') or {}).get('abbreviation') == 'G' else str(row.get('jersey') or '')
+    return ''
+
+
 def material(data, summary, fetch=results.fetch_json):
     """ゴールの試合1つ分の材料。照合できない項目は入れない。"""
     summary = summary.get('summary', summary)
@@ -106,6 +115,9 @@ def material(data, summary, fetch=results.fetch_json):
                     and str((e.get('team') or {}).get('id')) in sides]
     made['season'] = {}
     lead = main_player(made)
+    number = shirt_number(summary, lead)
+    if number:
+        made['number'] = number      # 背景の後ろ姿に重ねる
     try:
         record = season_record(summary, lead, fetch)
         if record:
@@ -349,7 +361,8 @@ def narration(game):
                 result='勝利' if a > b else '敗戦' if a < b else '引き分け')
     home, away = game['home']['name_jp'], game['away']['name_jp']
     clubs = {game[s]['name_jp']: dict(team_en=game[s]['name_en'], name_jp=game[s]['name_jp'], abbr=game[s]['abbr'],
-                                    primary=None, secondary=None, league=game['league_jp']) for s in ('home', 'away')}
+                                    primary=None, secondary=None, league=game['league_jp'])
+             for s in (side, club.other_side(side))}      # 主役のクラブが先頭。背景の服の色は先頭から決まる
     # 尺が足りる範囲で補足を残す。別の日本人選手とのつながり（前）を優先して残す。
     for keep in (extra, extra[:1], []):
         segments = shared.dialogue_segments(TOPIC, [*panels, *keep, last], dict(hook), reactions=())
