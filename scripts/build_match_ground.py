@@ -94,7 +94,7 @@ def back_track(frames):
         span = float(np.percentile(wide[top:top+int(h*.12)], 80))                 # 袖までの幅
         body = m[top+int(.35*span):top+int(1.0*span)]
         at = np.nonzero(body.sum(axis=0) > body.shape[0]*.6)[0]
-        rows.append(((at[0]+at[-1])/2/w, (top+.66*span)/h, .50*span/h))
+        rows.append(((at[0]+at[-1])/2/w, (top+.60*span)/h, .48*span/h))
     a = np.array(rows)
     k = np.exp(-.5*(np.arange(-12, 13)/5)**2)
     k /= k.sum()
@@ -111,7 +111,6 @@ def main():
     p.add_argument('--end', type=float, default=0)
     p.add_argument('--erase', default='', help='消す場所 左,上,右,下（素材の2倍の大きさ＝1280x720 での位置）')
     p.add_argument('--at', type=float, default=.5, help='横長の元から縦を切り出す位置（0＝左端、1＝右端）')
-    p.add_argument('--down', type=float, default=0, help='絵を下げる割合。空いた上は、ぼけた客席の折り返しで埋める')
     p.add_argument('--back', action='store_true', help='中央の選手の無地の背中に番号を置く場所も書き出す（<名前>.json）')
     a = p.parse_args()
     w, h = ground.SIZES[ground.shape_of(a.name)]
@@ -119,9 +118,6 @@ def main():
     if a.erase:
         box = [int(v) for v in a.erase.split(',')]
         frames = [erase(rgb, box) for rgb in frames]
-    if a.down:
-        d = round(h*2*a.down)
-        frames = [np.concatenate([rgb[:d][::-1], rgb[:h*2-d]]) for rgb in frames]
     level = []
     for i in (0, 1):
         found = [rgb.max(axis=2)[masks(rgb)[i] > .8] for rgb in frames[::12]]

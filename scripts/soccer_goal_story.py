@@ -79,15 +79,6 @@ def season_record(summary, player, fetch=results.fetch_json):
     return dict(games=games, total={k: sum(g[k] for g in games) for k in keys})
 
 
-def shirt_number(summary, player):
-    """その試合の名簿の背番号。キーパーはクラブの色の服を着ないので使わない。"""
-    for squad in summary.get('rosters', []):
-        for row in squad.get('roster') or []:
-            if str(row['athlete']['id']) == str(player['athlete_id']):
-                return '' if (row.get('position') or {}).get('abbreviation') == 'G' else str(row.get('jersey') or '')
-    return ''
-
-
 def material(data, summary, fetch=results.fetch_json):
     """ゴールの試合1つ分の材料。照合できない項目は入れない。"""
     summary = summary.get('summary', summary)
@@ -115,9 +106,6 @@ def material(data, summary, fetch=results.fetch_json):
                     and str((e.get('team') or {}).get('id')) in sides]
     made['season'] = {}
     lead = main_player(made)
-    number = shirt_number(summary, lead)
-    if number:
-        made['number'] = number      # 背景の後ろ姿に重ねる
     try:
         record = season_record(summary, lead, fetch)
         if record:

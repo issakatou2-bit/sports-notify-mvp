@@ -106,7 +106,6 @@ class GoalStoryTest(unittest.TestCase):
         self.assertIn('上田綺世', doc['title'])
         side = story.main_player(made)['side']
         self.assertEqual(next(iter(doc['clubs'])), made[side]['name_jp'])      # 背景の主役の服は、日本人選手のクラブの色
-        self.assertEqual(made.get('number', ''), story.shirt_number(summaries[item['games'][0]['id']], story.main_player(made)))
         meta = now.goal_short_metadata(item, doc)
         self.assertEqual(meta['title'], doc['title'])
         self.assertIn('VOICEVOX:ずんだもん・四国めたん', meta['description'])
@@ -122,17 +121,12 @@ class GoalStoryTest(unittest.TestCase):
             self.assertTrue((Path(tmp)/'b-story-failed/narration.json').is_file())
             self.assertFalse((Path(tmp)/'b/narration.json').exists())
 
-    def test_away_player_leads_and_keeper_has_no_number(self):
+    def test_away_player_leads(self):
         game = late_winner()
         game.update(home=game['away'], away=game['home'], score=dict(home=1, away=2))
         for row in [*game['players'], *game['goals'], *game['reds']]:
             row['side'] = club.other_side(row['side'])
         self.assertEqual(list(story.narration(game)['clubs']), ['フライブルク', 'シュツットガルト'])
-        row = dict(athlete=dict(id=10), jersey='9', position=dict(abbreviation='F'))
-        summary = dict(rosters=[dict(roster=[row])])
-        self.assertEqual(story.shirt_number(summary, dict(athlete_id='10')), '9')
-        row['position']['abbreviation'] = 'G'
-        self.assertEqual(story.shirt_number(summary, dict(athlete_id='10')), '')
 
     def test_material_failure_keeps_the_flash(self):
         with patch.object(story, 'material', side_effect=ValueError('x')):

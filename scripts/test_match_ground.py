@@ -72,7 +72,7 @@ class Ground(unittest.TestCase):
         self.assertGreater(len(plays), 3)                 # 動画ごとに違う場面から始まる
 
     def test_the_number_rides_on_the_back(self):
-        """背番号が分かる回だけ、番号つきの後ろ姿から始まる。番号は服の上に出て、文字の段と二人の頭の間に収まる。"""
+        """背番号が分かる回だけ、番号つきの後ろ姿から始まる。番号は服の上に出て、大きな数字の下・字幕の帯の上（1080x1920 で 655〜990）に収まる。"""
         self.addCleanup(ground.episode, {})
         doc = dict(title='堂安律が受けたファウル', topic_summary=dict(number='20'))
         ground.episode({**doc, 'topic_summary': {}})
@@ -90,8 +90,8 @@ class Ground(unittest.TestCase):
                 y, x = np.nonzero(np.abs(change) > 40)
                 self.assertGreater(len(x), 1200)
                 self.assertEqual(change[y, x].mean() > 0, bright)      # 濃い服は白い番号、白い服は濃い番号
-                self.assertGreater(y.min()/640, .47)
-                self.assertLess(y.max()/640, .66)
+                self.assertGreater(y.min()/640, 655/1920)
+                self.assertLess(y.max()/640, 990/1920)
                 self.assertAlmostEqual((x.min()+x.max())/2/360, .5, delta=.06)
 
     def test_text_stays_readable(self):
