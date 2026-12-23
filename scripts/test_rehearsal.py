@@ -36,12 +36,30 @@ class RehearsalTest(unittest.TestCase):
 
     def test_quiet_fallback_counts_as_a_stop(self):
         rows = r.plan(datetime(2026, 12, 23, 22, 20, tzinfo=r.JST))
-        self.assertTrue(r.run(rows, Fake(), 0, lambda a, i: '2026-12-23T00:00:00Z 作りました')[0])
+        self.assertTrue(r.run(rows, Fake(), 0, lambda a, i: '2026-12-23T00:00:00Z 作りました', lambda *a: True)[0])
         ok, lines = r.run(rows, Fake(), 0, lambda a, i: "2026-12-23T00:00:00Z [error] 投稿前検査 [daily_soccer] 説明欄に『四国めたん』の表記がありません")
         self.assertFalse(ok)
         self.assertIn('四国めたん', '\n'.join(lines))
         for result in ('failure', 'late'):
             self.assertFalse(r.run(rows, Fake(result), 0, lambda a, i: '')[0])
+
+    def test_a_night_without_games_is_not_reported_as_passed(self):
+        rows = r.plan(datetime(2026, 12, 23, 22, 20, tzinfo=r.JST))
+        log = '2026-12-23T00:00:00Z {"selected_ids": [], "count": 0, "reason": "対象時間帯の試合なし", "rejected": []}'
+        held = '2026-12-23T00:00:00Z {"count": 1, "reason": ""}\n2026-12-23T00:00:00Z \x1b[36;1mecho "今日は注目試合（懸かっている物）を予約した"\x1b[0m'
+        for log, conclusion, passed, word in ((log, 'skipped', True, '動画なし（対象時間帯の試合なし'), (log, 'success', True, '通った'),
+                                              (held, 'skipped', False, '**要確認**')):
+            fake = Fake()
+            fake.request = lambda path, data=None: dict(workflow_run_id=1, jobs=[dict(
+                steps=[dict(name=r.FINISHED['soccer_daily.yml'], conclusion=conclusion)])])
+            ok, lines = r.run(rows, fake, 0, lambda a, i: log)
+            self.assertEqual(ok, passed)
+            self.assertTrue(lines[0].startswith('- '+word), lines)
+
+    def test_the_finishing_steps_exist(self):
+        for flow, name in r.FINISHED.items():
+            doc = yaml.safe_load((ROOT/'.github/workflows'/flow).read_text(encoding='utf-8'))
+            self.assertIn(name, [s.get('name') for job in doc['jobs'].values() for s in job['steps']])
 
     def test_the_command_text_itself_is_not_a_finding(self):
         self.assertEqual(r.findings("2026-12-23T00:00:00Z \x1b[36;1mecho 作れないため\x1b[0m\n"), [])

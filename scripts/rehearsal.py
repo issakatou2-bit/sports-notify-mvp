@@ -19,6 +19,11 @@ JST = timezone(timedelta(hours=9))
 # 今までの作り方へ戻って続いた回は、実行としては成功になる。記録の文から拾う。
 FALLBACK = re.compile(r'作れないため|今までの作り方|投稿前検査 \[|^\S*(?:ValueError|KeyError|TypeError|SystemExit)\b')
 
+# ここまで進めば動画ができている段。飛ばされた回は、実行が成功でも動画は無い（12/23 は試合が無い日を「通った」と書いた）。
+FINISHED = {'soccer_daily.yml': 'Check the upload without uploading', 'soccer_weekly_long.yml': 'Render v3 and review frames'}
+# 作らないのが正しい日。これ以外の理由（点検で止まった・材料が取れない等）で動画が無ければ要確認。
+NO_GAMES = re.compile(r'"count": 0, "reason": "(対象時間帯の試合なし|注目度がしきい値以上の試合なし)"|Z (今日は注目試合（懸かっている物）を予約した)')
+
 
 def plan(now):
     """この晩に通す番組。[(名前, workflow, 入力)]"""
@@ -42,6 +47,11 @@ def findings(log):
     return out
 
 
+def made_video(actions, run_id, workflow):
+    return any(step['name'] == FINISHED[workflow] and step['conclusion'] == 'success'
+               for job in actions.request(f'/runs/{run_id}/jobs')['jobs'] for step in job.get('steps') or ())
+
+
 def job_logs(actions, run_id):
     text = []
     for job in actions.request(f'/runs/{run_id}/jobs')['jobs']:
@@ -56,21 +66,28 @@ def job_logs(actions, run_id):
     return '\n'.join(text)
 
 
-def run(rows, actions, deadline, logs=job_logs):
+def run(rows, actions, deadline, logs=job_logs, made=made_video):
     """全部を起動してから順に待つ。1つでも止まった・元の作りへ戻ったなら ok=False。"""
     started, lines, ok = [], [], True
     for name, workflow, inputs in rows:
-        started.append((name, actions.request(f'/workflows/{workflow}/dispatches',
-                                              dict(ref=actions.ref, inputs=inputs))['workflow_run_id']))
-    for name, run_id in started:
+        started.append((name, workflow, actions.request(f'/workflows/{workflow}/dispatches',
+                                                        dict(ref=actions.ref, inputs=inputs))['workflow_run_id']))
+    for name, workflow, run_id in started:
         try:
             result = actions.wait(run_id, deadline)
         except TimeoutError:
             result = '時間切れ'
-        notes = findings(logs(actions, run_id))
-        good = result == 'success' and not notes
+        log = logs(actions, run_id)
+        notes = findings(log)
+        good, word = result == 'success' and not notes, '通った'
+        if good and not made(actions, run_id, workflow):
+            why = NO_GAMES.search(log)
+            good = bool(why)
+            word = f'動画なし（{why[1] or why[2]}。動画の作りは試していない）' if why else ''
+            notes = [] if why else ['実行は成功だが動画ができていない']
         ok = ok and good
-        lines.append(f"- {'通った' if good else '**要確認**'}：{name}（結果 {result}、実行 {run_id}）")
+        word = word if good else '**要確認**'
+        lines.append(f'- {word}：{name}（結果 {result}、実行 {run_id}）')
         lines += [f'  - {n}' for n in notes[:8]]
     return ok, lines
 
