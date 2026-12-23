@@ -601,6 +601,13 @@ def next_games(data):
         row['people'].append(p['name'])
         row['sides'].add(p['club'])
         row['hot'] |= bool(p['goals'] or p['assists'])
+    # 相手のクラブの日本人選手も並べる。この週に試合が無かった選手は一覧に入っていないため。
+    listed = {p['name'] for p in data['players']}
+    for row in games.values():
+        for club in row['clubs']:
+            extra = [q['name_jp'] for q in results.ne.jp_players_for_club(club) if q['name_jp'] not in listed]
+            row['people'] += extra
+            row['sides'] |= {club} if extra else set()
     return sorted(games.values(), key=lambda g: (g['date'], g['clubs'][0]))
 
 

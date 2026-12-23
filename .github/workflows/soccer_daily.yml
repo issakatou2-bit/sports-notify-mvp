@@ -321,7 +321,9 @@ jobs:
           bash scripts/shorts_thumbnail.sh build/soccer/collespo_short.mp4 build/soccer/short.png
 
       - name: Check the upload without uploading
-        if: inputs.sample_only && inputs.rehearse && steps.gate.outputs.count != '0' && steps.length.outputs.skip != 'true'
+        if: >-
+          inputs.sample_only && inputs.rehearse && steps.gate.outputs.count != '0' && steps.length.outputs.skip != 'true' &&
+          ((steps.sanity.outcome == 'success' && steps.video.outcome == 'success') || steps.retry.outcome == 'success' || steps.story.outputs.made == 'true')
         run: |
           python scripts/upload_youtube.py --check-only \
             --video build/soccer/collespo_short.mp4 --kind daily --sport soccer \
