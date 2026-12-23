@@ -130,6 +130,31 @@ def unbeaten_material(league, games, league_saves, name, club, day):
                 rate=round(100*saves/(saves+conceded)), average=round(100*league_saves['saves']/(league_saves['saves']+league_saves['conceded'])), table=table)
 
 
+def together_material(league, games, assists, names, players, club, day):
+    """日本人選手がそろって先発した試合と、ほかの試合の比べの材料。names は画面の名前、players は同じ順の英語名。"""
+    table = standings(games)
+    mine = []
+    for game in games:
+        if club in (game['sides'][0]['club'], game['sides'][1]['club']):
+            me, other = game['sides'] if game['sides'][0]['club'] == club else game['sides'][::-1]
+            mine.append(dict(day=game['day'], rival=other['club'], scored=me['goals'], against=other['goals'], shots=game['shots'], faced=game['faced'],
+                             mark='W' if me['goals'] > other['goals'] else 'D' if me['goals'] == other['goals'] else 'L', starts=game['starts'], assists=game['assists']))
+
+    def side(rows):
+        marks = [g['mark'] for g in rows]
+        scored, against = (sum(g[k] for g in rows) for k in ('scored', 'against'))
+        return dict(games=len(rows), win=marks.count('W'), draw=marks.count('D'), loss=marks.count('L'), scored=scored, against=against,
+                    each=round(scored/len(rows), 1), lost=round(against/len(rows), 1))
+    full, other = [g for g in mine if all(g['starts'])], [g for g in mine if not all(g['starts'])]
+    if not full or not other:
+        raise shared.Unavailable('そろった試合と、そろわない試合の両方がありません')
+    total = [sum(g['assists'][i] for g in mine) for i in range(len(names))]
+    return dict(kind='together', league=league, club=club, name=names[0], names=names, day=day, source=SOURCE, teams=len(table), me=table[club],
+                games=[dict(mark=g['mark'], starts=g['starts']) for g in mine], full=side(full), other=side(other),
+                wins=[dict(rival=g['rival'], place=table[g['rival']]['place'], score=f"{g['scored']}-{g['against']}", assist=g['assists'][0], shots=g['shots'], faced=g['faced']) for g in full if g['mark'] == 'W'],
+                assists=total[0], most=max(v for k, v in assists.items() if k != players[0]), table=table)
+
+
 def panel(question, answer, kind, m, **scene):
     return question, answer, kind, [], dict(scene=dict(kind=kind, teams=dict(home=m['club'], away=''), hero='home', **scene))
 
@@ -211,7 +236,36 @@ def unbeaten_build(m):
     return f"{who}の{club}は{m['run']}試合負けなし それでも{me['place']}位の理由", panels, ends
 
 
+def together_build(m):
+    full, other, nxt, me = m['full'], m['other'], m['next'], m['me']
+    hard = max(m['wins'], key=lambda w: w['faced']) if m['wins'] else {}
+    if (len(m['names']) != 3 or full['loss'] or full['against'] or other['win'] or full['win'] != me['win'] or full['win'] != 2 or full['draw'] != 1 or full['each'] != other['each']
+            or any(w['assist'] != 1 for w in m['wins']) or m['assists'] <= m['most'] or me['place'] != m['teams'] or hard['faced'] < 2*hard['shots']):
+        raise shared.Unavailable('この台本は、3人がそろうと2勝1分け無失点・ほかは勝ちなし・1試合の得点が同じ・勝った試合の両方で主役がアシスト・最下位の時だけです')
+    club, names, who = m['club'], m['names'], m['name']
+    _, month, date = map(int, nxt['day'].split('-'))
+    panels = [
+        panel(f'{club}の日本人3人、そろうと負けないのだ！',
+              f"{'、'.join(names)}。リーグ戦で3人とも先発した{full['games']}試合は、{full['win']}勝{full['draw']}分けよ。",
+              'lineup', m, club=club, names=names, games=m['games'], win=full['win'], draw=full['draw'], loss=full['loss']),
+        panel('そろわない試合は、どうだったのだ？',
+              f"{other['games']}試合で{other['draw']}分け{other['loss']}敗。1試合の得点は同じ{full['each']:g}点でも、失点は{other['lost']}点よ。3人の時は0点なの。",
+              'compare', m, rows=[dict(name='3人が先発', **{k: full[k] for k in ('games', 'win', 'draw', 'loss', 'each', 'lost')}), dict(name='ほかの試合', **{k: other[k] for k in ('games', 'win', 'draw', 'loss', 'each', 'lost')})]),
+        panel('勝った試合は、だれが決めたのだ？',
+              f"どちらも、{who}がアシストしたわ。今季{m['assists']}アシストは、チームでいちばん多いの。",
+              'wins', m, club=club, name=who, rows=m['wins'], assists=m['assists']),
+        panel('それなら、もう安心なのだ？',
+              f"まだ{full['games']}試合だけよ。{hard['rival']}戦は、シュートを{hard['faced']}本も打たれたの。順位も最下位のままよ。",
+              'faced', m, club=club, rival=hard['rival'], score=hard['score'], shots=hard['shots'], faced=hard['faced'], place=me['place'])]
+    ends = panel('次も3人で出てほしいのだ！',
+                 f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}よ。3人のだれに注目するか、コメントで教えてね。",
+                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=club, ask='3人のうちだれに注目？　コメントで')
+    return f"{club}の日本人3人 そろって先発すると{full['win']}勝{full['draw']}分け無失点 ほかは勝ちなし", panels, ends
+
+
 def build(m):
+    if m.get('kind') == 'together':
+        return together_build(m)
     if m.get('kind') == 'unbeaten':
         return unbeaten_build(m)
     if m.get('kind') == 'fouled':
@@ -255,7 +309,7 @@ def narration(m, topic=TOPIC, data=None):
         credit=f"音声: VOICEVOX:ずんだもん・四国めたん　出典: {m['source']}",
         duration_budget=dict(limit=shared.LIMIT, grace=0),
         sanity_materials=[dict(source=m['source'], sport='soccer', facts=m,
-                               note='リーグ戦の全試合の記録を選手ごとに足した値。'+('順位は全試合の結果から作った。me は主役のクラブ、same は負けの数が同じ上位のクラブ、draws は引き分けの相手と今の順位、low はそのうち下位5チームの数、lost は最後に負けた日本時間の日、rate はセーブ÷（セーブ＋オウンゴールを除く失点）。' if m.get('kind') == 'unbeaten' else 'each は受けたファウル÷出場試合。front は相手の陣地、back は自分の陣地で受けた回数。mates は同じクラブのほかの選手の多い順。' if m.get('kind') == 'fouled' else 'rate は枠内÷シュート、each は枠内÷出場試合。' if m.get('kind') == 'target' else '決定率は得点÷シュート。')+'順位は同じ条件の選手だけで数えた。')]))
+                               note='リーグ戦の全試合の記録を選手ごとに足した値。'+('順位は全試合の結果から作った。me は主役のクラブ、same は負けの数が同じ上位のクラブ、draws は引き分けの相手と今の順位、low はそのうち下位5チームの数、lost は最後に負けた日本時間の日、rate はセーブ÷（セーブ＋オウンゴールを除く失点）。' if m.get('kind') == 'unbeaten' else 'full は names の3人が全員先発した試合、other はそれ以外の試合の合計。each は1試合の得点、lost は1試合の失点。wins は full のうち勝った試合で、assist は name のアシスト、shots は自分のチームのシュート、faced は相手のシュート。most は同じクラブのほかの選手の最多アシスト。' if m.get('kind') == 'together' else 'each は受けたファウル÷出場試合。front は相手の陣地、back は自分の陣地で受けた回数。mates は同じクラブのほかの選手の多い順。' if m.get('kind') == 'fouled' else 'rate は枠内÷シュート、each は枠内÷出場試合。' if m.get('kind') == 'target' else '決定率は得点÷シュート。')+'順位は同じ条件の選手だけで数えた。')]))
     if shared.estimate(doc) > shared.LIMIT:
         raise shared.Unavailable(f'原稿が制限時間を超えます: {shared.estimate(doc):.1f}秒')
     return shared.tone_gate(doc)
@@ -273,7 +327,7 @@ def check(doc):
 def information(doc):
     if check(doc):
         raise ValueError('原稿と材料が不一致です')
-    return [dict(subject=s['meta']['head'], fact='ファウルの集計' if doc['topic_summary'].get('kind') == 'fouled' else 'シュートの集計', value=s['meta']['scene'], source=doc['topic_summary']['source'], segments=[i])
+    return [dict(subject=s['meta']['head'], fact=dict(fouled='ファウルの集計', together='先発と結果の集計').get(doc['topic_summary'].get('kind'), 'シュートの集計'), value=s['meta']['scene'], source=doc['topic_summary']['source'], segments=[i])
             for i, s in enumerate(doc['segments']) if s['speaker'] == shared.METAN and s['kind'] != 'outro']
 
 
@@ -292,8 +346,11 @@ def metadata(doc):
     if m.get('kind') == 'fouled':
         note = (f"{m['league']}の{year}年{month}月{date}日までの全試合の記録を集計。受けたファウルは、相手の反則で止められた回数です。"
                 f"1試合あたりの順位は、{m['least']}試合以上に出た{m['among']}人の中で比べました。")
-    word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位').get(m.get('kind'), '決定率')
+    if m.get('kind') == 'together':
+        note = f"{m['league']}の{year}年{month}月{date}日までの{m['club']}の全試合を、3人が全員先発した試合とそれ以外に分けて集計。カップ戦は入っていません。"
+    who = m.get('names') or [m['name']]
+    word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位', together='先発').get(m.get('kind'), '決定率')
     body = '\n\n'.join([said, note, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん',
-                        ' '.join('#'+tag for tag in (m['name'], m['league'], 'サッカー', 'Shorts'))])
-    return dict(snippet=dict(title=doc['title'], description=body, tags=[m['name'], m['club'], m['league'], word, '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
+                        ' '.join('#'+tag for tag in (*who, m['league'], 'サッカー', 'Shorts'))])
+    return dict(snippet=dict(title=doc['title'], description=body, tags=[*who, m['club'], m['league'], word, '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
                              categoryId='17', defaultLanguage='ja', defaultAudioLanguage='ja'))

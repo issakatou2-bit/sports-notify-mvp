@@ -18,6 +18,7 @@ TOPIC = 'analysis-suzuki-yuito-shots-2026'
 TARGET = 'analysis-ueda-ayase-on-target-2026'
 FOULED = 'analysis-doan-ritsu-fouled-2026'
 UNBEATEN = 'analysis-suzuki-zion-unbeaten-2026'
+TOGETHER = 'analysis-lehavre-trio-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -202,6 +203,45 @@ class Unbeaten(unittest.TestCase):
             story.unbeaten_material('L', games, dict(saves=1, conceded=1), 'X', 'A', 'd')
 
 
+class Together(unittest.TestCase):
+    """日本人選手がそろって先発した試合と、ほかの試合の比べ（ルアーブルの3人）。"""
+    def setUp(self):
+        self.doc = shared.analysis_narration(TOGETHER)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        body = shared.metadata(self.doc)['snippet']
+        for name in self.m['names']:
+            self.assertIn('#'+name, body['description'])
+        self.assertIn('カップ戦は入っていません', body['description'])
+
+    def test_numbers_agree_with_each_other(self):
+        m = self.m
+        for side, rows in ((m['full'], [g for g in m['games'] if all(g['starts'])]), (m['other'], [g for g in m['games'] if not all(g['starts'])])):
+            self.assertEqual([side[k] for k in ('games', 'win', 'draw', 'loss')], [len(rows), *([g['mark'] for g in rows].count(k) for k in 'WDL')])
+        self.assertEqual([m['full'][k]+m['other'][k] for k in ('win', 'draw', 'loss', 'scored', 'against')], [m['me'][k] for k in ('win', 'draw', 'loss', 'scored', 'against')])
+
+    def test_story_needs_its_facts(self):
+        full, other = self.m['full'], self.m['other']
+        for change in (dict(full=full | dict(against=1)), dict(other=other | dict(win=1)), dict(other=other | dict(each=1.5)), dict(most=3), dict(me=self.m['me'] | dict(place=17))):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_material_from_the_match_records(self):
+        def side(ident, club, goals, rows):
+            return dict(id=ident, displayName=club), goals, [dict(starter=s, athlete=dict(displayName=n), stats=[dict(name='goalAssists', value=a), dict(name='totalShots', value=t)]) for n, s, a, t in rows]
+
+        def match(day, *sides):
+            return dict(header=dict(competitions=[dict(date=f'2026-12-{day}T20:00Z', competitors=[dict(team=t, score=str(g)) for t, g, _ in sides])]), rosters=[dict(team=t, roster=r) for t, _, r in sides])
+        away = side('2', 'B', 0, [('Z', True, 0, 9)])
+        games, assists = data.together([match('12', side('1', 'A', 1, [('P', True, 1, 2), ('Q', True, 0, 1)]), away), match('05', away, side('1', 'A', 0, [('P', True, 0, 4), ('Q', False, 0, 0)]))], ['P', 'Q'], 'A')
+        self.assertEqual([(g['day'], g['starts'], g['shots'], g['faced']) for g in games], [('2026-12-06', [True, False], 4, 9), ('2026-12-13', [True, True], 3, 9)])
+        m = story.together_material('L', games, assists, ['ピー', 'キュー'], ['P', 'Q'], 'A', 'd')
+        self.assertEqual((m['full']['win'], m['other']['draw'], m['wins'][0]['assist'], m['assists'], m['most']), (1, 1, 1, 1, 0))
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -211,7 +251,7 @@ class Screen(unittest.TestCase):
         self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED, UNBEATEN):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))
