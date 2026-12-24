@@ -129,7 +129,7 @@ def check_public_names(text):
     for name in sorted(latin_display_names(), key=len, reverse=True):
         text = re.sub(r'(?<![A-Za-z])'+re.escape(name)+r'(?![A-Za-z])', '', text)
     # リーグ名・大会の略号（セリエA、CL等）は保つ。
-    allowed = {'A', 'B', 'C', 'CL', 'EL'}
+    allowed = {'A', 'B', 'C', 'CL', 'EL', 'PK'}
     unknown = sorted({m[0] for m in re.finditer(r'[A-Za-z]+', text) if m[0] not in allowed})
     if unknown:
         raise ValueError('英字のクラブ名が残っています: '+'、'.join(unknown))

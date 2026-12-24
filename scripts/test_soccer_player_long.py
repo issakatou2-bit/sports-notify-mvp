@@ -39,6 +39,17 @@ class PlayerLongTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.validate_material(wrong)
 
+    def test_rank_does_not_count_penalties(self):
+        """12/24：公式と ESPN はシュートの数え方が違い、PKを含めると1位が入れ替わる。順位はPKを除いて決め、そう言う。"""
+        play = lambda i, kind, who: dict(play=dict(id=i, type=dict(type=kind), participants=[dict(athlete=dict(displayName=who))]))
+        rows = [play(1, 'penalty---scored', 'A'), play(2, 'penalty---missed', 'A'), play(2, 'penalty---missed', 'A'), play(3, 'goal', 'B')]
+        self.assertEqual(p.penalties([dict(commentary=rows)]), {'A': (2, 1)})
+        self.assertEqual(self.m['penalties'], dict(shots=0, goals=0))
+        said = [s['text'] for s in self.doc['segments'] if '人の中で' in s['text']]
+        self.assertTrue(said and all(t.startswith('PKを除くと') for t in said))
+        self.assertIn('PKを除いて計算', p.description(self.m))
+        self.assertIn('ESPN の集計', p.description(self.m))
+
     def test_changed_material_or_text_is_stopped(self):
         import sanity_internal
         p.validate_document(self.doc)
