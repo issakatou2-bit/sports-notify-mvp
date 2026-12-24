@@ -39,6 +39,18 @@ class CheckSampleTest(unittest.TestCase):
         self.assertEqual(len(issues), 3)
         self.assertTrue(all('重なる' in item for item in issues))
 
+    def test_only_the_credit_under_the_face_may_cover_the_desk_presenters(self):
+        """実況席の画面：顔より下の出典は重ねてよい。顔にかかる出典・ほかの字・隅の立ち絵は今までどおり止める。加藤さん 12/24。"""
+        face = [64, 1296, 160, 1391]
+        portrait = dict(who='zundamon', face=face, side='left', facing='right', ink=[14, 1220, 196, 1472], box=[14, 1220, 196, 1472])
+        def issues(role, box, **more):
+            frame = dict(portraits=[dict(portrait, **more)], layout=[dict(role='face', box=face, corner_face=True), dict(role=role, text='字', box=box)])
+            return [i for i in check_sample.geometry_issues(frame, [1080, 1920]) if '重なる' in i]
+        self.assertEqual(issues('source', [72, 1413, 750, 1436]), [])
+        self.assertEqual(len(issues('source', [72, 1380, 750, 1403])), 1)
+        self.assertEqual(len(issues('memo', [72, 1413, 750, 1436])), 1)
+        self.assertEqual(len(issues('source', [72, 1413, 750, 1436], corner=True)), 1)
+
     def test_corner_rejects_floating_art_and_cropped_ticker(self):
         face = [120, 1250, 240, 1420]
         portrait = dict(who='zundamon', face=face, side='left', facing='right',

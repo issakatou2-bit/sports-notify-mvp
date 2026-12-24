@@ -147,13 +147,14 @@ def credit_row(im, text, color):
     draw = ImageDraw.Draw(im)
     text = str(text).replace('\n', '　')
     letters = ''.join(text.split())
-    for lines in (1, 2):
-        rows, size = r3._lines(draw, text, CREDIT_SIZE, r3.SAFE_RIGHT-r3.LEFT, lines, 20, tokens=_source_tokens)
+    # 2列の時は、顔にかからないよう字を小さくする。
+    for size, lines in ((CREDIT_SIZE, 1), (20, 1), (18, 2)):
+        rows, size = r3._lines(draw, text, size, r3.SAFE_RIGHT-r3.LEFT, lines, size, tokens=_source_tokens)
         if ''.join(''.join(rows).split()) == letters:
             break
     else:
         raise ValueError('出典が横2列に収まりません')
-    step = size+6
+    step = size+(6 if len(rows) == 1 else 3)
     # 字の下の張り出しは字体で違う（Linux の Noto は手元より数px下がる）ので、実際の字の下端を測ってそろえる。
     ink = draw.textbbox((0, 0), rows[-1], font=r3.font(size))[3]
     top = CREDIT_BOTTOM-4-ink-step*(len(rows)-1)

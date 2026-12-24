@@ -99,6 +99,9 @@ def geometry_issues(frame, size):
                 problems.append(f'{who} の立ち位置が左右逆')
         if ink:
             for entry in layout:
+                # 12/24 本人「クレジット表記は横並びにしてめたずんの下の方に被せる」。実況席の画面では、顔より下の出典だけ重ねてよい。
+                if entry['role'] == 'source' and not row.get('corner') and face and entry['box'][1] >= face[3]-4:
+                    continue
                 if (entry['role'] != 'face' and (entry.get('text') or entry['role'] == 'caption')
                         and intersects(ink, entry['box'])):
                     problems.append(f"{who} が {entry['role']} {entry.get('text', '')} に重なる")
