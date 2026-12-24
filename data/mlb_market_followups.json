@@ -2409,6 +2409,159 @@
           ]
         }
       ]
+    },
+    "okamoto-murakami-obp": {
+      "checked_on": "2026-12-24",
+      "title": "村上宗隆 安打は岡本和真より38本少ないのに出塁率は上 四球92個の1年目",
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://npb.jp/bis/players/11515130.html"
+      ],
+      "hook": {
+        "score": "村上宗隆",
+        "result": "出塁率は.347",
+        "subject": "岡本和真より少ない安打",
+        "big": "38",
+        "unit": "本",
+        "note": "岡本の出塁率は.310"
+      },
+      "opening": "安打が少ないのに塁に出ているなんて、意外なのだ！",
+      "ending": [
+        "打ち方の違う村上と岡本、来年も並べて見たいのだ！",
+        "ええ。安打の岡本和真と、四球の村上宗隆。同じ1年目でも、塁への出方は大きく違ったわ。"
+      ],
+      "sub": "数字で読む",
+      "items": [
+        {
+          "ask": "安打が少ないのに塁に出ているなんて、意外なのだ！",
+          "text": "2026年の安打は、村上宗隆が岡本和真より38本少ないの。でも出塁率は、村上が.347で上だったわ。",
+          "head": "2人の1年目",
+          "rows": [
+            [
+              "安打",
+              "岡本132・村上94"
+            ],
+            [
+              "打率",
+              "岡本.232・村上.207"
+            ],
+            [
+              "出塁率",
+              "岡本.310・村上.347"
+            ]
+          ],
+          "big": {
+            "label": "村上と岡本の安打の差",
+            "value": "38",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "ヒットのほかにも、塁に出る道があるのだ。",
+          "text": "差を埋めたのは四球よ。村上は92個で、岡本は59個。打席は村上が83少ないのに、塁に出た回数はほぼ並んだの。",
+          "head": "四球と出塁",
+          "rows": [
+            [
+              "打席",
+              "岡本636・村上553"
+            ],
+            [
+              "塁に出た回数",
+              "岡本197・村上192"
+            ],
+            [
+              "四球",
+              "岡本59・村上92"
+            ]
+          ],
+          "big": {
+            "label": "村上の四球",
+            "value": "92",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "よく選ぶうえに、遠くへも飛ばすのだ！",
+          "text": "本塁打は村上が35本、岡本が33本。村上は13打数に1本のペースよ。",
+          "head": "本塁打",
+          "rows": [
+            [
+              "1本あたりの打数",
+              "岡本17.2・村上13.0"
+            ],
+            [
+              "長打率",
+              "岡本.452・村上.478"
+            ],
+            [
+              "本塁打",
+              "岡本33・村上35"
+            ]
+          ],
+          "big": {
+            "label": "村上の本塁打",
+            "value": "35",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "これは、村上の圧勝に見えるのだ！",
+          "text": "でも、三振は村上が196個で、岡本より多いの。岡本は156試合に出て92打点。村上は足のけがもあって127試合だったわ。",
+          "head": "三振と試合数",
+          "rows": [
+            [
+              "試合",
+              "岡本156・村上127"
+            ],
+            [
+              "打点",
+              "岡本92・村上77"
+            ],
+            [
+              "三振",
+              "岡本183・村上196"
+            ]
+          ],
+          "big": {
+            "label": "村上の三振",
+            "value": "196",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/kazuma-okamoto",
+            "https://www.mlb.com/news/munetaka-murakami-to-injured-list-with-right-hamstring-strain"
+          ]
+        }
+      ]
     }
   }
 }
