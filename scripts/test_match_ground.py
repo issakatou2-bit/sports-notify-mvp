@@ -17,7 +17,9 @@ def every():
     return [name for sport in ('soccer', 'mlb') for shape in ('tall', 'wide') for name in ground.shots(shape, sport)]
 
 
-BACKS = tuple(f'back/tall_{n}' for n in ('lookup', 'sprint', 'tunnel', 'walk'))
+BACKS = tuple(f'back/tall_{n}' for n in ('cheer', 'dribble', 'lookup', 'spot', 'sprint', 'sub', 'tunnel', 'walk'))
+PLAIN = ('tall_keeper',)          # 服を塗り替えない場面
+WIDE_CLOTH = dict(tall_crowd=.60, tall_huddle=.75)      # 服が画面の大半を占める場面
 
 
 class Ground(unittest.TestCase):
@@ -30,14 +32,26 @@ class Ground(unittest.TestCase):
 
     def test_only_the_shirts_change(self):
         for name in every():
+            if name in PLAIN:
+                np.testing.assert_allclose(ground.frame(name, 3, (0, 0, 0), (0, 0, 0)), ground.frame(name, 3, (220, 20, 30), (0, 0, 200)), atol=6)      # 圧縮の誤差だけ
+                continue
             base = ground.frame(name, 3, (0, 0, 0), (0, 0, 0))
             red = ground.frame(name, 3, (220, 20, 30), (0, 0, 0))
             moved = np.abs(red-base).max(axis=2) > 40
-            self.assertGreater(moved.mean(), .002, name)      # 主役の服が画面に出ている
-            self.assertLess(moved.mean(), .30, name)          # 芝や客席まで塗っていない
+            if name != 'tall_stadium':                        # 引きの絵は選手が点の大きさ
+                self.assertGreater(moved.mean(), .002, name)  # 主役の服が画面に出ている
+            self.assertLess(moved.mean(), WIDE_CLOTH.get(name, .30), name)          # 芝や客席まで塗っていない
             r, g, b = base[..., 0], base[..., 1], base[..., 2]
             left = (np.minimum(r, b)-g > 60).mean()+(np.minimum(g, b)-r > 60).mean()
             self.assertLess(left, .004, name)                 # 元の服の色が残っていない
+
+    def test_baseball_pants_stay_white(self):
+        """野球の後ろ姿は上着だけがチームの色。裾から下（ベンチの場面は靴下の手前まで）は白いまま。"""
+        for name, top, bottom in (('mlb/tall_dugout', .60, .74), ('mlb/tall_bullpen', .70, .99), ('mlb/tall_onway', .72, .99)):
+            for seconds in (1, 6, 12):
+                h = ground.SIZES['tall'][1]
+                black, red = (ground.frame(name, seconds, c, (0, 0, 0))[int(top*h):int(bottom*h), 90:] for c in ((0, 0, 0), (220, 20, 30)))
+                self.assertLess((np.abs(red-black).max(axis=2) > 40).mean(), .004, (name, seconds))
 
     def test_next_scene_has_no_jump(self):
         for shape, sport in (('tall', 'soccer'), ('wide', 'soccer'), ('tall', 'mlb'), ('wide', 'mlb')):
@@ -62,12 +76,22 @@ class Ground(unittest.TestCase):
 
     def test_the_first_scene_follows_the_story(self):
         self.addCleanup(ground.episode, {})
-        for title, sport, play in (('鈴木彩艶がセーブ46回', 'soccer', 'save'), ('上田綺世が決勝ゴール', 'soccer', 'joy'),
+        for title, sport, play in (('鈴木彩艶がセーブ46回', 'soccer', ('save', 'keeper')), ('上田綺世が決勝ゴール', 'soccer', ('joy', 'crowd')),
                                    ('ウォルナーが25本塁打', 'mlb', 'homer')):
             ground.episode(dict(title=title))
             self.assertTrue(ground.order('tall', sport)[0].endswith(play), title)
         ground.episode(dict(title='上田綺世のゴールも敗れる'))
-        self.assertFalse([n for n in ground.order('tall') if n.endswith('joy')])      # 負けた回に喜ぶ場面を出さない
+        self.assertFalse([n for n in ground.order('tall') if n.endswith(ground.HAPPY)])      # 負けた回に喜ぶ場面を出さない
+        for title, play in (('田中碧がPKを決めた', 'spot'), ('町野修斗は途中出場', 'sub')):      # 番号つきの後ろ姿も、話に合う場面が出やすい
+            first = []
+            for k in range(40):
+                ground.episode(dict(title=title, date=str(k), topic_summary=dict(number='20')))
+                first.append(ground.order('tall')[0])
+            self.assertGreater(first.count(f'back/tall_{play}'), 12)
+            self.assertGreater(len(set(first)), 3)
+        for k in range(40):
+            ground.episode(dict(title='上田綺世のゴールも敗れる', date=str(k), topic_summary=dict(number='20')))
+            self.assertNotEqual(ground.order('tall')[0], 'back/tall_cheer')
         plays = set()
         for title in 'あいうえおかきくけこ':
             ground.episode(dict(title=title))
@@ -100,9 +124,10 @@ class Ground(unittest.TestCase):
                     y, x = np.nonzero(np.abs(change) > 40)
                     self.assertGreater(len(x), 1200)
                     self.assertEqual(change[y, x].mean() > 0, bright)      # 濃い服は白い番号、白い服は濃い番号
-                    self.assertGreater(y.min()/640, 655/1920)
+                    self.assertGreater(y.min()/640, (635 if name.endswith('_cheer') else 655)/1920)
                     self.assertLess(y.max()/640, 990/1920)
-                    self.assertAlmostEqual((x.min()+x.max())/2/360, .5, delta=.06)
+                    # 交代を待つ場面だけは、ピッチを見せるために選手が左に立つ。
+                    self.assertAlmostEqual((x.min()+x.max())/2/360, .5, delta=.32 if name.endswith('_sub') else .07)
 
     def test_text_stays_readable(self):
         """地の明るさの上限。白い文字の後ろが明るくなりすぎない（縦の上半分と横の全体）。"""
@@ -211,15 +236,15 @@ class Dress(unittest.TestCase):
             hem, _, *knees = ground._legs(name)[at]*640
             high, low = min(knees), max(knees)
             x = slice(int(cx*360)-half, int(cx*360)+half)
-            red = lambda box: ((box[..., 0]-box[..., 1:].max(axis=2)) > 60).mean()
+            red = lambda box, least=60: ((box[..., 0]-box[..., 1:].max(axis=2)) > least).mean()
             blue = lambda box: ((box[..., 2]-box[..., :2].max(axis=2)) > 60).mean()
-            shorts, socks, shirt = im[int(hem)+8:int(high-.5*half), x], im[int(low+.7*half):int(low+1.5*half), x], im[int(hem-1.6*half):int(hem)-10, x]
-            self.assertGreater(red(shorts), .5, (name, at))
+            shorts, socks, shirt = im[int(hem)+8:int(high-.5*half), x], im[int(low+.7*half):int(low+1.5*half), x], im[int(hem-(2.6 if name.endswith('_cheer') else 1.6)*half):int(hem)-10, x]      # 丈の短い上着は、番号の上まで見る
+            self.assertGreater(red(shorts, 25), .5, (name, at))      # 短パンの影の中も数える
             self.assertLess(red(socks), .02, (name, at))
-            self.assertGreater(blue(socks), .3, (name, at))
+            self.assertGreater(blue(socks), .2 if name.endswith('_dribble') else .3, (name, at))      # 蹴り足は横へ出る
             self.assertLess(blue(shorts), .02, (name, at))
             green = (shirt[..., 1]-np.maximum(shirt[..., 0], shirt[..., 2])) > 50
-            self.assertGreater(green.mean(), .06, (name, at))
+            self.assertGreater(green.mean(), .03 if name.endswith('_cheer') else .06, (name, at))
             # 正面から見て左の縞は、背中では右に出る
             self.assertGreater(green[:, half:].mean(), 5*green[:, :half].mean(), at)
 

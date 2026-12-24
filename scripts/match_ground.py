@@ -1,6 +1,6 @@
 """架空の試合の映像をぼかした地。服の色だけを、その回に出るクラブのユニフォームに塗り替える（12/22 本人）。
 
-映像は自作の注文文から動画モデル（Google Flow の Veo 3.1 Lite、12/22。back/ の lookup・sprint・tunnel は Muse、12/24）で作った物で、実際の中継・選手・クラブの映像は使わない。
+映像は自作の注文文から動画モデル（Google Flow の Veo 3.1 Lite、12/22。back/ の walk 以外と bench・crowd・huddle・keeper・lineup・stadium、mlb/ の bullpen・dugout・onway は Muse、12/24）で作った物で、実際の中継・選手・クラブの映像は使わない。
 素材は assets/match_ground/*.mp4。1コマに［服を抜いた景色｜主役の服の明るさ｜相手の服の明るさ］が横に並んでいて、
 「景色 ＋ 主役の色×明るさ ＋ 相手の色×明るさ」で色が付く。ぼかした後でも足し算なので、縁に元の色が残らない。
 素材の作り方は scripts/build_match_ground.py。back/ は無地の背中の後ろ姿で、主役の背番号を重ねる（顔は映さない）。野球の映像（12/23）は mlb/ の下に同じ形で置く。
@@ -226,9 +226,14 @@ def _at(part, place):
 NUMBER_BLUR = 1.3                    # 背番号のぼかし（素材の画素）。景色より少し弱くして、うっすら読めるようにする
 EPISODE = dict(seed='', text='', number='')     # いまの動画。場面の並びと、最初に出す場面を決める
 # 話の中身に合う場面を最初に出す（12/23 本人「直近の名シーンがうっすら分かると面白い」）。上から順に探す。
-PLAYS = dict(soccer=(('save', 'セーブ|無失点|クリーンシート|キーパー'), ('header', 'ヘディング|ヘッド'), ('freekick', 'フリーキック|直接FK'),
-                     ('dribble', 'ドリブル'), ('tackle', 'タックル|ファウル|守備'), ('shoot', 'シュート|決定率|枠内'), ('joy', 'ゴール|得点|決勝点')),
-             mlb=(('homer', '本塁打|ホームラン'), ('pitch', '投手|先発|抑え|セーブ|奪三振|防御率|登板'), ('slide', '盗塁'), ('wall', '外野手|守備')))
+# 「|」でつないだ場面は、その中から動画ごとに替える。
+PLAYS = dict(soccer=(('save|keeper', 'セーブ|無失点|クリーンシート|キーパー'), ('header', 'ヘディング|ヘッド'), ('freekick', 'フリーキック|直接FK'),
+                     ('dribble', 'ドリブル'), ('tackle', 'タックル|ファウル|守備'), ('shoot', 'シュート|決定率|枠内'), ('joy|crowd', 'ゴール|得点|決勝点'),
+                     ('bench', 'ベンチ|控え|出場機会'), ('lineup|stadium', '先発|スタメン|開幕|次の試合|順位')),
+             mlb=(('homer', '本塁打|ホームラン'), ('pitch|bullpen', '投手|先発|抑え|セーブ|奪三振|防御率|登板'), ('slide', '盗塁'), ('wall', '外野手|守備'),
+                  ('bat|onway', '安打|打率|打者|打席'), ('dugout', '移籍|契約|残留|ベンチ')))
+BACK_PLAYS = (('spot', 'PK|ペナルティキック'), ('sub', '途中出場|交代|ベンチ'), ('dribble', 'ドリブル'), ('cheer', 'ゴール|得点|決勝点'))     # 番号つきの後ろ姿
+HAPPY = ('joy', 'crowd', 'cheer')
 GLOOM = re.compile('敗れ|敗戦|黒星|連敗|負け(?!な)|(?<!だ)けが|負傷|離脱|手術|退場|降格|解雇|戦力外')      # 喜ぶ場面を出さない回
 
 
@@ -244,7 +249,13 @@ def order(shape, sport='soccer', seed=0):
     if EPISODE['number'] and sport == 'soccer':
         # 主役の選手の背番号が分かる回は、番号つきの後ろ姿から始める（12/23 本人「〜〜選手だながうっすら分かると面白い」）。
         backs = [f'back/{p.stem}' for p in sorted((HOME/'back').glob(f'{shape}_*.mp4'))]
-        return backs and [random.Random(f"{EPISODE['seed']}|back").choice(backs)]+_order(shape, sport, seed) or _order(shape, sport, seed)
+        if GLOOM.search(EPISODE['text']):
+            backs = [n for n in backs if n.split('_', 1)[1] not in HAPPY]
+        fit = [n for play, words in BACK_PLAYS for n in backs if n.endswith('_'+play) and re.search(words, EPISODE['text'])]
+        # 話に合う後ろ姿があっても、同じ選手の回が続くと同じ絵になるので、半分はほかから選ぶ。
+        pick = random.Random(f"{EPISODE['seed']}|back")
+        backs = fit if fit and pick.random() < .5 else backs
+        return backs and [pick.choice(backs)]+_order(shape, sport, seed) or _order(shape, sport, seed)
     return _order(shape, sport, seed)
 
 
@@ -252,10 +263,10 @@ def _order(shape, sport, seed):
     names = shots(shape, sport)
     kind = {n: n.split('_', 1)[1] for n in names}
     if GLOOM.search(EPISODE['text']):
-        names = [n for n in names if kind[n] != 'joy'] or names
+        names = [n for n in names if kind[n] not in HAPPY] or names
     random.Random(f"{EPISODE['seed']}|{seed}").shuffle(names)
     for play, words in PLAYS.get(sport, ()):
-        lead_ = next((n for n in names if kind[n] == play), None)
+        lead_ = next((n for n in names if kind[n] in play.split('|')), None)
         if lead_ and re.search(words, EPISODE['text']):
             names.remove(lead_)
             return [lead_, *names]
@@ -328,6 +339,12 @@ def _legs(name):
     return np.stack([np.interp(at, range(len(row[k])), row[k]) for k in ('hem', 'side', 'knee', 'right' if 'right' in row else 'knee')], axis=1).astype(np.float32)/640
 
 
+@lru_cache(maxsize=8)
+def _spread(name):
+    """足を塗り分ける横幅（胴の半分の何倍か）。蹴り足が横へ出る素材だけ、裾から下を広げる。"""
+    return json.loads((HOME/f'{name}_legs.json').read_text(encoding='utf-8')).get('spread', 1.45)
+
+
 def _parts(name, place, a, b, bands, panel, flip):
     """主役の服を、短パン・靴下・縞・残りのシャツに分ける。靴（相手の色で塗られる所）は濃い灰色にするので、その分も返す。
 
@@ -341,7 +358,8 @@ def _parts(name, place, a, b, bands, panel, flip):
     cx, cy, tall = (1-cx if flip else cx)*w, cy*h, tall*h
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     half = .78*tall                                     # 胴の幅の半分
-    near = np.clip((1.45*half-np.abs(x-cx))/4+.5, 0, 1)     # 遠くの味方は分けない
+    reach = 1.45+(_spread(name)-1.45)*np.clip((y-hem)/tall, 0, 1)
+    near = np.clip((reach*half-np.abs(x-cx))/4+.5, 0, 1)     # 遠くの味方は分けない
     line = hem-(hem-side)*np.clip(((x-cx)/half)**2, 0, 1.3)
     low = np.clip((y-line)/3+.5, 0, 1)*near
     knee = np.where(x < cx, *(knees[::-1] if flip else knees))

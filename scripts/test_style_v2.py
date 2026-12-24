@@ -83,7 +83,7 @@ class StyleV2(unittest.TestCase):
         self.assertEqual(self.v2['slant'], 0.0)
         self.assertEqual(self.v2['variants'], ['dark'])
         for r, g, b in self.v2['pixels']:
-            self.assertLess(r, 40)
+            self.assertLess(r, 80)     # 照明の写る場面（円陣など）は60前後。字の読みやすさは上の画面の検査で見る
             self.assertGreater(b, r)   # 地は濃紺（青が赤より強い）
 
     def test_only_the_middle_slides_in_and_out(self):
