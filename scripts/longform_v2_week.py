@@ -773,6 +773,124 @@ def field(st, v):
     text(d, (x, y-62), me['name'], 44, 420, s2.ACCENT, 'Black', 'mm')
 
 
+TIMELINE_STEP = .68      # 1試合ぶんを積む間隔
+RESULTS = dict(win='勝', draw='分', loss='負')
+
+
+def timeline(st, v):
+    """キーパーの全試合を左から順に積む。下から止めた本数、その上に決められた本数。moving でない時は最初から並んでいて、on の試合だけ明るい。"""
+    heading(st, v['title'], 0 if v['moving'] else -9)
+    rows, moving = v['rows'], v['moving']
+    top, base = Y0+232, Y1-112
+    wide = (X1-X0)/len(rows)
+    high = min(46, (base-top)//max(r['saves']+r['conceded'] for r in rows))
+    marked = any(r['on'] for r in rows)
+    d = st.layer(0 if moving else -9, 'fade', .3)
+    d.line((X0, base+4, X1, base+4), fill=(255, 255, 255, 90), width=3)
+    x = X0+4
+    for label, fill in ((v['words'][0], s2.ACCENT), (v['words'][1], (160, 172, 198))):
+        d.rounded_rectangle((x, Y0+112, x+34, Y0+136), 6, fill=fill)
+        x += 46+text(d, (x+46, Y0+124), label, 34, 300)+44
+    end = .5+TIMELINE_STEP*len(rows)
+
+    def draw(d, u):
+        now = u*end if moving and u < 1 else end+9
+        done = [i for i in range(len(rows)) if .5+TIMELINE_STEP*i <= now]
+        for i in done:
+            row, late = rows[i], now-.5-TIMELINE_STEP*i
+            dim = marked and not row['on']
+            cx, count = X0+wide*(i+.5), row['saves']+row['conceded']
+            for k in range(count):
+                e = s2.clamp((late-k*.05)/.14)
+                if e <= 0:
+                    break
+                y = base-high*(k+1)+(1-s2.ease_out(e))*-26
+                color = s2.ACCENT if k < row['saves'] else (160, 172, 198)
+                d.rounded_rectangle((cx-wide*.36, y+3, cx+wide*.36, y+high-3), 7, fill=color+(round((70 if dim else 255)*e),))
+            if not count:                    # 枠に1本も飛んでこなかった試合
+                d.text((cx, base-14), '0', font=s2.num(40), fill=(90, 102, 134) if dim else SOFT, anchor='ms')
+            box = flag(d, round(cx-wide*.455), base+16, row['rival'], round(wide*.48))
+            if dim and box:                  # 話していない試合は札も薄くする
+                box = (box[0], box[1], box[2]+1, box[3]+1)
+                part = d._image.crop(box)
+                part.putalpha(part.getchannel('A').point(lambda a: a*3//10))
+                d._image.paste(part, box)
+            strong = row['on'] or not marked
+            text(d, (cx, base+90), RESULTS[row['result']], 34, 80, (s2.ACCENT if row['result'] == 'win' else s2.WHITE) if strong else (120, 132, 158), 'Black', 'mm')
+        if v.get('run') is not None and len(done) > v['run']:      # 負けなしの帯
+            a, b = X0+wide*v['run']+6, X0+wide*(done[-1]+1)-6
+            d.rounded_rectangle((a, Y0+206, b, Y0+214), 4, fill=s2.ACCENT)
+            if b-a > 330:
+                text(d, ((a+b)/2, Y0+182), f"{len(done)-v['run']}試合負けなし", 36, b-a-20, s2.ACCENT, 'Black', 'mm')
+        saves, conceded = (sum(rows[i][key] for i in done if rows[i]['on'] or not marked) for key in ('saves', 'conceded'))
+        x = X1
+        for value, color in ((conceded, (190, 200, 222)), (saves, s2.ACCENT)):
+            d.text((x, Y0+72), '本', font=s2.jp(34), fill=SOFT, anchor='rs')
+            d.text((x-42, Y0+72), str(value), font=s2.num(92), fill=color, anchor='rs')
+            x -= 190
+
+    st.live(0 if moving else -9, end if moving else .3, draw)
+
+
+def dots(st, v):
+    """人を点で並べる図。縦と横の意味は軸の名前で示す。横の点線が平均。問いの画面には主役を出さず、答えの画面で足す。"""
+    held = -9 if v['reveal'] else 0
+    heading(st, v['title'], held)
+    left, right, top, bottom = X0+110, X1-20, Y0+150, Y1-70
+    (x0, x1, xs), (y0, y1, ys) = v['x']['range'], v['y']['range']
+
+    def at(p):
+        return left+(p['x']-x0)/(x1-x0)*(right-left), bottom-(p['y']-y0)/(y1-y0)*(bottom-top)
+    d = st.layer(held+.1, 'fade', .3)
+    for value in range(y0, y1+1, ys):
+        y = at(dict(x=x0, y=value))[1]
+        d.line((left, y, right, y), fill=(255, 255, 255, 40), width=2)
+        d.text((left-18, y), f"{value}{v['y']['unit']}", font=s2.num(34), fill=SOFT, anchor='rm')
+    for value in range(x0, x1+1, xs):
+        d.text((at(dict(x=value, y=y0))[0], bottom+32), str(value), font=s2.num(36), fill=SOFT, anchor='mm')
+    text(d, (left+10, top-26), v['y']['label'], 32, 500, SOFT)
+    text(d, (right-6, top-26), v['x']['label'], 32, 700, SOFT, anchor='rm')
+    line = at(dict(x=x0, y=v['average']['value']))[1]
+    st.live(held+.4, .8, lambda d, u: d.line((left, line, left+(right-left)*max(.01, s2.ease_out(u)), line), fill=(255, 255, 255, 170), width=4))
+    text(st.layer(held+1.1, 'fade', .3), (left+14, line+26), v['average']['label'], 32, 460, s2.WHITE)
+    spots = [(*at(p), p) for p in sorted((p for p in v['players'] if not p.get('on')), key=lambda p: p['x'])]
+
+    def rise(d, u):
+        for i, (x, y, p) in enumerate(spots):
+            e = s2.ease_out(s2.clamp(u*2.2-i/len(spots)*1.2))
+            if e > 0:
+                yy = bottom-(bottom-y)*e
+                d.ellipse((x-15, yy-15, x+15, yy+15), fill=(176, 188, 212, 220), outline=(12, 20, 48), width=2)
+    st.live(held+1.2, 2.2, rise)
+    me = next(p for p in v['players'] if p.get('on'))
+    probe = ImageDraw.Draw(Image.new('L', (8, 8)))
+
+    def clear(x, y, name, size, reach, avoid):
+        """ほかの丸と平均の線に重ならない名前の置き場所（右・左・上・下の順に試す）。"""
+        w, h = probe.textlength(name, font=s2.jp(size, 'Black')), size*1.2
+        ways = ((x+reach, y, 'lm', x+reach), (x+reach, y+16, 'lm', x+reach), (x-reach, y+16, 'rm', x-reach-w), (x-reach, y, 'rm', x-reach-w), (x, y-reach-h*.4, 'mm', x-w/2), (x, y+reach+h*.4, 'mm', x-w/2))
+        def free(way):
+            a, b = way[3], way[1]-h/2
+            return a > left-60 and a+w < X1 and not b < line < b+h and not any(a-18 < q < a+w+18 and b-18 < r < b+h+18 for q, r in avoid)
+        return next((way for way in ways if free(way)), ways[2])[:3]
+    for x, y, p in spots:
+        if p.get('name'):
+            tx, ty, side = clear(x, y, p['name'], 32, 28, [(a, b) for a, b, q in spots if q is not p]+[at(me)])
+            text(st.layer(held+3.4, 'fade', .3), (tx, ty), p['name'], 32, 420, s2.WHITE, anchor=side)
+    if not v['reveal']:
+        return
+    x, y = at(me)
+
+    def star(d, u):
+        yy = bottom-(bottom-y)*s2.ease_out(u)
+        d.line((x, bottom, x, yy), fill=s2.ACCENT+(110,), width=4)
+        d.ellipse((x-34, yy-34, x+34, yy+34), fill=s2.ACCENT+(70,))
+        d.ellipse((x-21, yy-21, x+21, yy+21), fill=s2.ACCENT, outline=(12, 20, 48), width=3)
+    st.live(.15, .8, star)
+    tx, ty, side = clear(x, y, me['name'], 44, 46, [(a, b) for a, b, _ in spots])
+    text(st.layer(.75, 'fade', .3), (tx, ty), me['name'], 44, 520, s2.ACCENT, 'Black', side)
+
+
 def build(st, v):
     """得点の組み立て。上の段の終わりから次の段が伸び、最後の段で合計になる。"""
     heading(st, v['title'])
@@ -890,7 +1008,7 @@ def ask(st, v):
 
 LAYOUTS = dict(week_lead=lead, week_hook=hook, week_teaser=teaser, week_goal=goal, week_quiz=quiz, week_bars=bars,
                week_games=games, week_ranks=ranks, week_fixtures=fixtures, week_people=people,
-               week_replay=replay, week_field=field, week_build=build,
+               week_replay=replay, week_field=field, week_build=build, week_timeline=timeline, week_dots=dots,
                week_shotmap=shotmap, week_rates=rates, week_choice=choice, week_matches=matches, week_ask=ask)
 
 
@@ -916,7 +1034,9 @@ def cues(v):
         return [(.25, 'rise', 'a', -8), (1.35, 'stop', 'a', -4)]
     if v['layout'] == 'week_replay':
         return [(at+(.2 if s['goal'] else 0), 'impact' if s['goal'] else 'pop', 'a', -7 if s['goal'] else -16) for at, s in zip(replay_times(v)[0], v['points'])]
-    if v['layout'] == 'week_field':
+    if v['layout'] == 'week_timeline':
+        return [(.5+TIMELINE_STEP*i, 'pop', 'a', -13) for i in range(len(v['rows']))]+[(.5+TIMELINE_STEP*len(v['rows']), 'stop', 'a', -6)] if v['moving'] else []
+    if v['layout'] in ('week_field', 'week_dots'):
         return [(.15, 'rise', 'a', -6), (.85, 'impact', 'a', -9)] if v['reveal'] else [(1.2, 'rise', 'a', -9)]
     if v['layout'] == 'week_build':
         steps = len(v['rows'])

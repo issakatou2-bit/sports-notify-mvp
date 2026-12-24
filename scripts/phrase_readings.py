@@ -16,6 +16,10 @@ FARM = {'1': 'ワン', '2': 'ツー', '3': 'スリー'}
 CAN_ENTER = re.compile(r'((?:圏内?|以内|上位|[0-9０-９一二三四五六七八九十]+位|トップ[0-9０-９]+|プレーオフ|トーナメント|ポストシーズン)に(?:は|も)?)入れ(?=る|な|ず|そう|ま[すせ]|た)')
 
 
+# 「いちばん上は」を VOICEVOX は「いちばんじょうは」と読む（12/25 長編の見本で見つけた）。「一番上手い」は変えない。
+TOP_UE = re.compile(r'(いちばん|一番)上(?=が(?![らりるれろっ])|[はのにでとをもへだなよ、。！？]|から|まで|$)')
+
+
 def unit_letter(match):
     number, letter = (unicodedata.normalize('NFKC', part) for part in match.groups())
     return (FARM.get(number, number) if letter == 'A' else number) + LETTER[letter]
@@ -27,9 +31,10 @@ def apply(text, dictionary):
         text = pattern.sub(lambda match: dictionary[match[0]], text)
     text = UNIT_LETTER.sub(unit_letter, text)
     text = CAN_ENTER.sub(lambda match: match[1] + '這入れ', text)
+    text = TOP_UE.sub(lambda match: match[1] + 'うえ', text)
     return ACTION_UE.sub(lambda match: match[1] + 'うえで', text)
 
 
 def unresolved(text):
     """同じ種類の未処理を試験・監査から調べる。"""
-    return [match[0] for rule in (ACTION_UE, UNIT_LETTER, CAN_ENTER) for match in rule.finditer(text)]
+    return [match[0] for rule in (ACTION_UE, UNIT_LETTER, CAN_ENTER, TOP_UE) for match in rule.finditer(text)]

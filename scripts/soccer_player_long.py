@@ -158,8 +158,65 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
                 matches=matches, place=table[club]['place'], next=nxt, **extra)
 
 
+# ---------------------------------------------------------------- キーパー版（材料の view が keeper）
+def keeper(m):
+    return __import__('soccer_keeper_long') if m.get('view') == 'keeper' else None
+
+
+class Script:
+    """画面の札と台詞を積む入れ物。"""
+    def __init__(self):
+        self.panels, self.segments, self.chapters = {}, [], [dict(id='opening', title='今回の問い')]
+
+    @staticmethod
+    def note(kind, text):
+        return dict(kind=kind, text=text) if text else None
+
+    @staticmethod
+    def day(day):
+        return day_label(day)
+
+    @staticmethod
+    def clock(value):
+        return clock_words(value)
+
+    def card(self, key, chapter, heading, rows, atomic=(), /, **v2):
+        self.panels[key] = dict(type='soccer_weekly', heading=heading, rows=rows, atomic=list(dict.fromkeys(a for a in atomic if a)), v2=v2)
+        return key, chapter
+
+    def _say(self, who, text, ref):
+        from metan_tone import fix
+        self.segments.append(dict(kind='talk', speaker=who, text=fix(text) if who == 2 else text, panel=ref[0], chapter=ref[1],
+                                  meta=dict(who='ずんだもん' if who == 3 else 'めたん')))
+
+    def z(self, text, ref):
+        self._say(3, text, ref)
+
+    def t(self, text, ref):
+        self._say(2, text, ref)
+
+    def outro(self, ref):
+        import review_render_v3
+        self.t(review_render_v3.INSEASON_OUTRO_TEXT, ref)
+
+    def chapter(self, ident, label):
+        self.chapters.append(dict(id=ident, title=label))
+        return ident
+
+    def document(self, m, top):
+        def call(kind, panel):
+            return [dict(kind=kind, text='コレスポ', speaker=who, panel=panel, meta=dict(who=person)) for who, person in ((3, 'ずんだもん'), (2, 'めたん'))]
+        weekly.set_grounds(self.panels, self.segments)
+        weekly.check_public_names(title(m)+' '+' '.join(s['text'] for s in self.segments)+' '+' '.join(p['heading']+' '+' '.join(p['rows']) for p in self.panels.values()))
+        segments = cast_looks.dress(call('intro', 'opening')+self.segments+call('outro', 'closing'), short=False)
+        return dict(kind=KIND, label=m['day'], top=top, title=title(m), cover=cover(m), chapters=self.chapters, panels=self.panels, segments=segments,
+                    soccer_player_long_material=m, sanity_materials=[dict(source='soccer_player_long_material', sport='soccer', date_jst=m['day'], facts=m)])
+
+
 # ---------------------------------------------------------------- 材料の検査
 def validate_material(m):
+    if keeper(m):
+        return keeper(m).validate_material(m)
     """材料の数字どうしが合うこと。合わなければ台本を作らない。"""
     def need(ok, what):
         if not ok:
@@ -239,17 +296,27 @@ def clock_words(value):
 
 
 def title(m):
+    if keeper(m):
+        text = keeper(m).title(m)
+        weekly.check_public_names(text)
+        return text
     text = f"{m['name']}はなぜ少ないシュートで決められるのか {m['shots']}本で{m['goals']}得点の決定率{facts(m)['rate']}%"
     weekly.check_public_names(text)
     return text
 
 
 def cover(m):
+    if keeper(m):
+        return keeper(m).cover(m)
     return dict(sport='soccer', tag='欧州サッカー', period='', head=['少ない本数で', 'なぜ決まる'],
                 sub=f"{m['name']}　決定率{facts(m)['rate']}%", mood='指さし')
 
 
 def description(m, chapters=None):
+    if keeper(m):
+        first, rest = keeper(m).description_lines(m)
+        return '\n'.join([title(m), '', first, '', *(chapters+[''] if chapters else []), *rest, '出典：ESPN https://www.espn.com/soccer/',
+                          '音声：VOICEVOX ずんだもん / 四国めたん', '立ち絵: 坂本アヒル', '#欧州サッカー #'+m['name']])
     f = facts(m)
     lines = [title(m), '',
              f"{m['name']}（{m['club']}）の今季のシュート{m['shots']}本を、1本ずつの記録で調べます。", '']
@@ -268,6 +335,9 @@ def description(m, chapters=None):
 # ---------------------------------------------------------------- 台本
 def dialogue(m):
     validate_material(m)
+    if keeper(m):
+        script = Script()
+        return script.document(m, keeper(m).dialogue(m, script))
     import review_render_v3
     from metan_tone import fix
     f = facts(m)
@@ -591,6 +661,9 @@ def validate_upload(args, now=None):
     start = datetime.fromisoformat(f"{nxt['day']}T{nxt['time'] or '00:00'}+09:00")
     if now >= start:
         raise ValueError('次の試合が始まった後は投稿しません')
+    when = getattr(args, 'publish_at', None) or ''
+    if 'T' in when and not now < datetime.fromisoformat(when.replace('Z', '+00:00')) < start:
+        raise ValueError('公開の予約は、今より後で次の試合の開始より前にします')
 
 
 def main(argv=None):
@@ -603,13 +676,20 @@ def main(argv=None):
     ap.add_argument('--club', help='--collect の時：クラブの日本語名')
     ap.add_argument('--league', default=LEAGUE)
     ap.add_argument('--memo', action='append', default=[], help='--collect の時：右上の投稿者メモ（2つまで）')
+    ap.add_argument('--view', choices=('shots', 'keeper'), default='shots', help='--collect の時：keeper はキーパーのセーブ率の回')
+    ap.add_argument('--before', help='--view keeper の時：昨季そのクラブにいたキーパーの ESPN の英語名')
+    ap.add_argument('--moved', default='', help='--view keeper の時：そのキーパーの移籍が発表された日 YYYY-MM-DD')
     ap.add_argument('--rich', action='store_true', help='--collect の時：1本ずつの再生・全員の図・得点の組み立てを入れる')
     args = ap.parse_args(argv)
     stored = load(args.data) if args.data.exists() else dict(
         about='長編「選手1人の深掘り」の材料（scripts/soccer_player_long.py --collect が ESPN の全試合の記録から作る）。', players={})
     if args.collect:
         memo = args.memo or (stored['players'].get(args.key) or {}).get('memo', [])
-        material = gather(args.player, args.club, args.league, memo, rich=args.rich)
+        if args.view == 'keeper':
+            import soccer_keeper_long
+            material = soccer_keeper_long.gather(args.player, args.club, args.league, args.before, memo, moved=args.moved)
+        else:
+            material = gather(args.player, args.club, args.league, memo, rich=args.rich)
         validate_material(material)
         stored['players'][args.key] = material
         save(args.data, stored)

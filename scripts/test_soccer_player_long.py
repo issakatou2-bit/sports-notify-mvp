@@ -187,5 +187,95 @@ class PlayerLongTests(unittest.TestCase):
         self.assertIn('ESPN', gate.call_args.args[2])
 
 
+class KeeperLongTests(unittest.TestCase):
+    """キーパー版（材料の view が keeper）。"""
+    def setUp(self):
+        self.m = p.load(p.DATA)['players']['suzuki-zion-2026']
+        self.doc = p.dialogue(self.m)
+
+    def test_numbers_come_from_the_matches(self):
+        import soccer_keeper_long as k
+        m, f = self.m, k.facts(self.m)
+        self.assertEqual((m['saves'], m['conceded']), (sum(g['saves'] for g in m['matches']), sum(g['against']-g['own'] for g in m['matches'])))
+        self.assertTrue(all(k.outcome(g) != 'loss' for g in m['matches'][f['run']:]))
+        self.assertEqual(k.outcome(m['matches'][f['run']-1]), 'loss')
+        self.assertEqual(f['rank'], 1+sum(k.rate(r) > f['rate'] for r in m['field']))
+        for change in (lambda w: w.update(saves=w['saves']+1), lambda w: w['matches'][0].update(conceded=9), lambda w: w['field'].reverse(),
+                       lambda w: w['field'][0].update(name='Unknown Keeper')):
+            wrong = copy.deepcopy(m)
+            change(wrong)
+            with self.assertRaises(ValueError):
+                p.validate_material(wrong)
+
+    def test_own_goals_and_a_change_of_keeper(self):
+        import soccer_keeper_long as k
+        row = lambda name, pos, **s: dict(athlete=dict(displayName=name), starter=True, position=dict(abbreviation=pos), stats=[dict(name=a, value=b) for a, b in s.items()])
+        def match(day, own, *keepers):
+            return dict(header=dict(competitions=[dict(date=day, competitors=[dict(team=dict(id=1, displayName='A'), score='1', homeAway='home'), dict(team=dict(id=2, displayName='B'), score='2', homeAway='away')])]),
+                        rosters=[dict(team=dict(id=1), roster=[*keepers, row('back', 'D', appearances=1, ownGoals=own)]), dict(team=dict(id=2), roster=[])])
+        one = k.keepers([match('2026-09-01T15:00Z', 1, row('X', 'G', appearances=1, saves=3, goalsConceded=2))], str)['X']
+        self.assertEqual((one['saves'], one['conceded'], one['games'][0]['day']), (3, 1, '2026-09-02'))
+        two = k.keepers([match('2026-09-01T15:00Z', 1, row('X', 'G', appearances=1, saves=3, goalsConceded=1), row('Y', 'G', appearances=1, saves=0, goalsConceded=1))], str)
+        self.assertEqual([two[n]['conceded'] for n in 'XY'], [1, 1])
+
+    def test_words_and_length(self):
+        talk = [s for s in self.doc['segments'] if s['kind'] == 'talk']
+        self.assertFalse([s['text'] for s in talk if s['speaker'] == 3 and DIGITS.search(s['text'])])
+        public = ' '.join(s['text'] for s in talk)+json.dumps(self.doc['panels'], ensure_ascii=False)+p.description(self.m)+p.title(self.m)
+        self.assertNotIn('相手', public)
+        self.assertNotIn('AI', public)
+        self.assertIn('日本時間', public)
+        self.assertLessEqual(len(p.title(self.m)), 48)
+        self.assertTrue(210 <= p.estimate(self.doc) <= 300, p.estimate(self.doc))
+
+    def test_replay_and_dots(self):
+        import longform_v2_week as week
+        shown = {k: q['v2'] for k, q in self.doc['panels'].items()}
+        chart = shown['replay']
+        self.assertEqual(sum(r['saves'] for r in chart['rows']), self.m['saves'])
+        cues = week.cues(chart)
+        self.assertEqual(len(cues), len(self.m['matches'])+1)
+        # 負けなしの話をする前に、積み上げが終わる（話す速さの見積もり）。
+        talk = [s for s in self.doc['segments'] if s.get('panel') == 'replay']
+        self.assertLess(cues[-1][0], sum(len(s['text'])/7.5+.4 for s in talk[:3]))
+        for key in ('dots_ask', 'dots'):
+            v = shown[key]
+            (x0, x1, _), (y0, y1, _) = v['x']['range'], v['y']['range']
+            self.assertTrue(all(x0 <= q['x'] <= x1 and y0 <= q['y'] <= y1 for q in v['players']))
+            self.assertEqual(sum(q.get('on', False) for q in v['players']), 1)
+
+    def test_changed_text_is_stopped_and_every_screen_draws(self):
+        import sanity_internal
+        import render_soccer_weekly as render
+        self.assertEqual(sanity_internal.check([self.doc]), [])
+        render.preflight(self.doc)
+        wrong = copy.deepcopy(self.doc)
+        wrong['segments'][3]['text'] += '99本です。'
+        with self.assertRaisesRegex(ValueError, '不一致'):
+            p.validate_document(wrong)
+
+    def test_the_title_goes_to_the_same_record_and_playlist(self):
+        import backfill_records
+        import playlist_classification
+        title = p.title(self.m)
+        self.assertEqual(playlist_classification.classify(title), p.KIND)
+        self.assertEqual(next(kind for kind, words in backfill_records.PATTERNS if re.search(words, title)), p.KIND)
+
+    def test_publication_stays_before_the_next_match(self):
+        with tempfile.TemporaryDirectory() as temp:
+            doc, material = Path(temp)/'dialogue.json', Path(temp)/'material.json'
+            p.save(doc, self.doc)
+            p.save(material, self.m)
+            now = datetime(2026, 12, 25, 12, tzinfo=p.JST)
+            with patch.dict(os.environ, {p.SWITCH: 'on'}):
+                for when, ok in (('2026-12-26T15:00:00+09:00', True), ('2026-12-26T22:00:00+09:00', False), ('2026-12-25T11:00:00+09:00', False)):
+                    args = SimpleNamespace(narration=doc, games=material, force=False, video_date=self.m['day'], publish_at=when)
+                    if ok:
+                        p.validate_upload(args, now)
+                    else:
+                        with self.assertRaisesRegex(ValueError, '予約'):
+                            p.validate_upload(args, now)
+
+
 if __name__ == '__main__':
     unittest.main(argv=[__file__])

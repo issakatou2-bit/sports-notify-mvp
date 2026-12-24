@@ -42,6 +42,13 @@ class NumberReadingsTest(unittest.TestCase):
         for text in ('圏内に入れば', '圏内に入った', '首位に入れ替わる', '先発に入れる', '冷蔵庫に入れる', '計算に入れない'):
             self.assertEqual(phrase_readings.apply(text, {}), text)
 
+    def test_top_is_ue(self):
+        for source, expected in (('いちばん上は、ケレハー', 'いちばんうえは、ケレハー'), ('一番上の4人', '一番うえの4人'), ('いちばん上が日本', 'いちばんうえが日本')):
+            with self.subTest(source=source):
+                self.assertEqual(phrase_readings.apply(source, {}), expected)
+        for text in ('一番上手い', 'いちばん上がった', '一番上位', 'いちばん上達した'):
+            self.assertEqual(phrase_readings.apply(text, {}), text)
+
     def test_time_and_non_fraction_stay_unchanged(self):
         for text in ('3分', '三分', '３分', '3分の休憩', '十分な休息', '午後3時3分', '1本・3杯・6回', '三分咲き'):
             self.assertEqual(apply_readings(text), text)
