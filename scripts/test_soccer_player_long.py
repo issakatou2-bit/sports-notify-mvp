@@ -66,8 +66,18 @@ class PlayerLongTests(unittest.TestCase):
         self.assertEqual([c['id'] for c in self.doc['chapters']], ['opening', 'place', 'compare', 'when', 'future', 'next'])
         for chapter in self.doc['chapters']:
             shown = dict.fromkeys(s['panel'] for s in talk if s['chapter'] == chapter['id'])
-            # 問いと答えで色が付くシュート図は、同じ画面の2段。
-            self.assertTrue(1 <= len([k for k in shown if k != 'map_ask']) <= 2, chapter['id'])
+            # シュート図と本数当ては、問いの画面と答えの画面で1組。
+            self.assertTrue(1 <= len([k for k in shown if k not in ('map_ask', 'choice')]) <= 2, chapter['id'])
+
+    def test_the_answer_follows_the_numbers(self):
+        """場所の良さだけで決まるとは言わない。平均どおりなら何点かと、枠に飛ぶ・入る割合の差で答える。"""
+        f = p.facts(self.m)
+        self.assertTrue(f['expected'] < f['placed'] < self.m['goals']-3)
+        self.assertGreater(f['on_share'], f['league_on_share'])
+        self.assertGreater(f['on_rate'], f['league_on'])
+        answer = ' '.join(s['text'] for s in self.doc['segments'] if s.get('panel') == 'answer')
+        self.assertIn(f"約{f['placed']}点", answer)
+        self.assertIn('枠に飛ぶ割合も、そこから入る割合も高い', answer)
 
     def test_every_screen_draws_one_frame(self):
         import longform_render_v3 as v3
