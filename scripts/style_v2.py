@@ -75,8 +75,8 @@ def settle(d, xy, text, font, u, color=ACCENT, anchor='ls'):
     lay = Image.new('RGBA', (x1-x0, y1-y0))
     ImageDraw.Draw(lay).text((xy[0]-x0, xy[1]-y0), text, font=font, fill=color, anchor=anchor)
     end = round((x1-x0)*ease_out(u))
-    if end > 0:
-        d._image.alpha_composite(lay.crop((0, 0, end, y1-y0)), (max(0, x0), max(0, y0)))
+    if end > max(0, -x0):
+        d._image.alpha_composite(lay, (max(0, x0), max(0, y0)), (max(0, -x0), max(0, -y0), end, y1-y0))
 
 
 @lru_cache(maxsize=4)
