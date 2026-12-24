@@ -154,7 +154,9 @@ def credit_row(im, text, color):
     else:
         raise ValueError('出典が横2列に収まりません')
     step = size+6
-    top = CREDIT_BOTTOM-step*len(rows)
+    # 字の下の張り出しは字体で違う（Linux の Noto は手元より数px下がる）ので、実際の字の下端を測ってそろえる。
+    ink = draw.textbbox((0, 0), rows[-1], font=r3.font(size))[3]
+    top = CREDIT_BOTTOM-4-ink-step*(len(rows)-1)
     # 白い服の上でも読めるよう、下端の実況席まで暗い帯を敷く。上の縁だけぼかす。
     shade = Image.new('L', (im.width, 1475-top+34), 0)
     ImageDraw.Draw(shade).rectangle((0, 26, im.width, shade.height), fill=205)
