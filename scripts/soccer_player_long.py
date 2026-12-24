@@ -47,6 +47,23 @@ def gather(player, club, league=LEAGUE, memo=(), today=None):
     return assemble(data.LEAGUES[league], summaries, events, player, names, club, last, story.label, memo, today)
 
 
+def penalties(summaries):
+    """選手ごとのPKの本数と得点。"""
+    import soccer_shots_data as data
+    found = {}
+    for summary in summaries:
+        here = {}
+        for row in summary['commentary']:
+            play = row.get('play') or {}
+            made = data.shot(play)
+            if made and ((play.get('type') or {}).get('type') or '').startswith('penalty'):
+                here[made['id']] = made
+        for made in here.values():
+            shots, goals = found.get(made['who'], (0, 0))
+            found[made['who']] = (shots+1, goals+int(made['goal']))
+    return found
+
+
 def assemble(league_name, summaries, events, player, names, club, day, label, memo, today):
     import soccer_shots_data as data
     import soccer_shots_story as story
@@ -54,6 +71,10 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
     rows = [dict(name=p['name'], club=label(p['club']), games=p['games'], shots=p['shots'],
                  on_target=p['on_target'], goals=p['goals']) for p in players]
     mine = next(p for p in rows if p['name'] == player)
+    # 決定率の順位はPKを除いて決める。公式と ESPN はシュートの数え方が違い、PKを含めると1位と2位が入れ替わる（12/24 鈴木唯人とエンクンク）。
+    spot = penalties(summaries)
+    open_play = [dict(p, shots=p['shots']-spot.get(p['name'], (0, 0))[0], goals=p['goals']-spot.get(p['name'], (0, 0))[1]) for p in rows]
+    own_play = next(p for p in open_play if p['name'] == player)
 
     def jp(name):
         if name not in names:
@@ -62,7 +83,7 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
 
     def public(p):
         return dict(p, name=jp(p['name']))
-    many = sorted((p for p in rows if p['shots'] >= LEAST), key=lambda p: (-p['goals']/p['shots'], p['name']))
+    many = sorted((p for p in open_play if p['shots'] >= LEAST), key=lambda p: (-p['goals']/p['shots'], p['name']))
     scorers = sorted(rows, key=lambda p: (-p['goals'], p['shots'], p['name']))[:3]
     league = dict(shots=0, goals=0, on_target=0, inside_shots=0, inside_goals=0)
     games, points, matches, faced = [], [], [], {}
@@ -124,7 +145,8 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
     matches.sort(key=lambda m: m['day'])
     return dict(checked_on=today.isoformat(), source='ESPN', league=league_name, day=day, season_games=len(summaries),
                 teams=len(table), name=jp(player), club=club, memo=list(memo), least=LEAST, among=len(many),
-                rank=1+sum(p['goals']/p['shots'] > mine['goals']/mine['shots'] for p in many),
+                rank=1+sum(p['goals']/p['shots'] > own_play['goals']/own_play['shots'] for p in many),
+                penalties=dict(zip(('shots', 'goals'), spot.get(player, (0, 0)))),
                 shots_rank=1+sum(p['shots'] > mine['shots'] for p in rows),
                 games=mine['games'], shots=mine['shots'], on_target=mine['on_target'], goals=mine['goals'], points=points,
                 league_totals=league, top=[public(p) for p in many[:3]], scorers=[public(p) for p in scorers],
@@ -156,7 +178,8 @@ def validate_material(m):
     need(1 <= m['rank'] <= m['among'], '順位')
     if m['rank'] <= len(m['top']):
         row = m['top'][m['rank']-1]
-        need((row['name'], row['shots'], row['goals']) == (m['name'], m['shots'], m['goals']), '決定率の順位と本人の数字')
+        spot = m['penalties']
+        need((row['name'], row['shots'], row['goals']) == (m['name'], m['shots']-spot['shots'], m['goals']-spot['goals']), '決定率の順位と本人の数字')
     need(m['next']['day'] > m['day'] and 1 <= m['next']['place'] <= m['teams'] and 1 <= m['place'] <= m['teams'], '次の試合')
     # この回の問い「少ないシュートで決められるのはなぜか」が成り立つ材料に限る。
     if not (m['shots'] >= m['least'] and m['rank'] <= 3 and m['shots_rank'] > 10
@@ -206,7 +229,7 @@ def clock_words(value):
 
 
 def title(m):
-    text = f"{m['name']}はなぜ少ないシュートで決められるのか 決定率{facts(m)['rate']}%は{m['league']}{m['rank']}位"
+    text = f"{m['name']}はなぜ少ないシュートで決められるのか {m['shots']}本で{m['goals']}得点の決定率{facts(m)['rate']}%"
     weekly.check_public_names(text)
     return text
 
@@ -223,8 +246,9 @@ def description(m, chapters=None):
     if chapters:
         lines += chapters+['']
     lines += [f"集計の範囲：今季の{m['league']}のリーグ戦{m['season_games']}試合（{day_label(m['day'])}の試合まで）。カップ戦と欧州の大会は含みません。",
-              f"決定率は得点÷シュート。順位はシュート{m['least']}本以上の{m['among']}人の中の順位です。",
+              f"決定率は得点÷シュート。順位はPKを除いて計算した、シュート{m['least']}本以上の{m['among']}人の中の順位です。",
               f"リーグ平均{f['average']}%と、エリアの中・外の数字はPKを含みます。オウンゴールは含みません。",
+              'シュートの本数は ESPN の集計です。リーグの公式サイトとは数え方が違い、選手によって数本ずれます。',
               '出典：ESPN https://www.espn.com/soccer/',
               '音声：VOICEVOX ずんだもん / 四国めたん',
               '立ち絵: 坂本アヒル', '#欧州サッカー #'+m['name']]
@@ -272,23 +296,23 @@ def dialogue(m):
 
     # 1. 始まり
     ref = card('opening', 'opening', f"{name}の決定率",
-               [f"シュート{m['shots']}本で{m['goals']}得点", f"決定率{f['rate']}%（{m['least']}本以上の{m['among']}人で{m['rank']}位）",
+               [f"シュート{m['shots']}本で{m['goals']}得点", f"決定率{f['rate']}%（PKを除くと{m['least']}本以上の{m['among']}人で{m['rank']}位）",
                 f"{league}の平均は{f['average']}%"], [name, club], layout='week_hook',
                tiles=[dict(label='今季のシュート', value=m['shots'], unit='本'), dict(label='今季の得点', value=m['goals'], unit='点')],
-               rows=[[f"決定率 {f['rate']}%", f"{m['least']}本以上打った{m['among']}人で{m['rank']}位", club],
+               rows=[[f"決定率 {f['rate']}%", f"PKを除くと{m['among']}人で{m['rank']}位（{m['least']}本以上）", club],
                      [f"リーグ平均 {f['average']}%", '全選手の得点÷シュート', ''],
                      [name, f"{club}　{m['games']}試合に出場", club]],
                club=club, aside=note('投稿者メモ', memo[0] if memo else ''))
     z(f'{name}のゴール、今季はずっと気になっていたのだ！', ref)
     t(f"今季の{league}で{m['shots']}本打って、{m['goals']}得点。決定率は{f['rate']}%よ。", ref)
-    t(f"シュートを{m['least']}本以上打った{m['among']}人の中で、{m['rank']}番目に高いの。"
-      if m['rank'] > 1 else f"シュートを{m['least']}本以上打った{m['among']}人の中で、いちばん高いの。", ref)
+    t(f"PKを除くと、シュートを{m['least']}本以上打った{m['among']}人の中で、{m['rank']}番目に高いの。"
+      if m['rank'] > 1 else f"PKを除くと、シュートを{m['least']}本以上打った{m['among']}人の中で、いちばん高いの。", ref)
     z('たくさん打つ選手という感じではないのに、不思議なのだ。どうしてそんなに決まるのだ？', ref)
     t(f"実際、本数はリーグで{m['shots_rank']}番目なの。今日は、少ないシュートで決められる理由を、数字で順番に見ていくわ。", ref)
     ref = card('ahead', 'opening', 'このあと分かること', ['どこから打っているのか', 'ほかの点取り屋との違い', 'この決定率は続くのか'], [],
                layout='week_teaser', title='このあと分かること',
                rows=['どこから打っているのか', 'ほかの点取り屋との違い', 'この決定率は続くのか'], club=club,
-               aside=note('集計の範囲', f"今季のリーグ戦{m['season_games']}試合。{day_label(m['day'])}の試合まで。"))
+               aside=note('集計の範囲', f"今季のリーグ戦{m['season_games']}試合。{day_label(m['day'])}の試合まで。本数はESPNの集計です。"))
     t('このあと分かるのは3つ。どこから打っているのか、点取り屋と何が違うのか、そしてこの率が続くのかよ。', ref)
 
     # 2. どこから打っているか

@@ -17,6 +17,10 @@
       "least": 20,
       "among": 64,
       "rank": 1,
+      "penalties": {
+        "shots": 0,
+        "goals": 0
+      },
       "shots_rank": 37,
       "games": 13,
       "shots": 23,
@@ -205,17 +209,17 @@
           "name": "クリストファー・エンクンク",
           "club": "ライプツィヒ",
           "games": 12,
-          "shots": 27,
+          "shots": 26,
           "on_target": 14,
-          "goals": 8
+          "goals": 7
         },
         {
-          "name": "パトリック・シック",
-          "club": "レバークーゼン",
-          "games": 13,
-          "shots": 52,
-          "on_target": 24,
-          "goals": 14
+          "name": "アダム・ダギム",
+          "club": "ホッフェンハイム",
+          "games": 14,
+          "shots": 20,
+          "on_target": 11,
+          "goals": 5
         }
       ],
       "scorers": [
