@@ -12,6 +12,11 @@ def check(documents):
                 __import__('scheduled_longs').validate_document(doc)
             except (ValueError, KeyError, TypeError) as error:
                 errors.append('長編の材料照合: '+str(error))
+        if 'soccer_player_long_material' in doc:
+            try:
+                __import__('soccer_player_long').validate_document(doc)
+            except (ValueError, KeyError, TypeError) as error:
+                errors.append('選手の長編の材料照合: '+str(error))
         if 'soccer_weekly_material' in doc:
             try:
                 __import__('soccer_weekly_long').validate_document(doc)

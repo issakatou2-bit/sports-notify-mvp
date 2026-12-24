@@ -26,6 +26,7 @@ NARRATIONS = {
     'soccer_voices': ['build/soccer_voices/narration.json'],
     'soccer_week': ['build/week_narration.json'],
     'soccer_weekly_long': ['build/soccer_weekly/dialogue.json'],
+    'soccer_player_long': ['build/soccer_player_long/dialogue.json'],
     'scheduled_longs': ['build/scheduled_long/dialogue.json'],
     'related_videos': ['"$p/narration.json"'],
     'soccer_national_long': ['build/national_long/dialogue.json'],
@@ -43,6 +44,7 @@ KINDS = {
     'mlb_market_topics': 'mlb_market_topic',
     'soccer_stake': 'soccer_stake',
     'soccer_weekly_long': 'soccer_weekly',
+    'soccer_player_long': 'soccer_player_long',
     'related_videos': 'long_highlight',
     'soccer_national_long': 'soccer_national_long',
 }

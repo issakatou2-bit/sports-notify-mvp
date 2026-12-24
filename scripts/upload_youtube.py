@@ -727,7 +727,7 @@ def record_kind(kind: str, morning_mode: str = "players",
 # 資産動画(asset)だけは日付ではなく話題で引くので、別の分岐が受け持つ。
 # --kind の選択肢と食い違っていないかは test_consistency が見る。
 DATED_KINDS = ("daily", "morning", "longform", "weekly", "verdict",
-               "soccer_race", "soccer_leaders", "soccer_week", "soccer_results", "soccer_voices", "soccer_national_topic", "soccer_analysis_topic", "soccer_club_topic", "mlb_market_topic", "soccer_national", "player_story", "soccer_weekly", "soccer_national_long", "soccer_stake", "soccer_cup_long", "mlb_market_long", "long_highlight")
+               "soccer_race", "soccer_leaders", "soccer_week", "soccer_results", "soccer_voices", "soccer_national_topic", "soccer_analysis_topic", "soccer_club_topic", "mlb_market_topic", "soccer_national", "player_story", "soccer_weekly", "soccer_national_long", "soccer_stake", "soccer_cup_long", "mlb_market_long", "long_highlight", "soccer_player_long")
 
 
 def published_video(kind: str, date_key: str,
@@ -757,6 +757,8 @@ def material_date_key(kind: str, sport: str, games: dict, explicit: str | None =
     elif kind == 'soccer_weekly':
         expected = games['key']
         __import__('soccer_weekly_long').week_window(expected)
+    elif kind == 'soccer_player_long':
+        expected = games['day']
     elif kind == 'soccer_national':
         expected = __import__('soccer_national').instant(games['as_of']).astimezone(timezone(timedelta(hours=9))).date().isoformat()
     elif kind == 'soccer_results':
@@ -1323,7 +1325,7 @@ OTHER_CHANNEL_LINES = _other_channels()
 # 「kind != weekly」で判定していたので、長編がショート扱いのまま
 # 公開された。説明欄に #Shorts が入り、タグにも Shorts が付いていた。
 # 種類が増えるたびに同じ間違いが起きるので、集合で持つ。
-LANDSCAPE_KINDS = {"weekly", "longform", "soccer_weekly", "soccer_national_long", "soccer_cup_long", "mlb_market_long"}
+LANDSCAPE_KINDS = {"weekly", "longform", "soccer_weekly", "soccer_national_long", "soccer_cup_long", "mlb_market_long", "soccer_player_long"}
 
 
 def _postseason_data(path: str = "data/postseason.json") -> dict:
@@ -1498,6 +1500,9 @@ def build_metadata(games_path: str, date_label: str, kind: str = "daily",
             pathlib.Path(narration_path).with_name('render_timeline.json'))
     if kind == 'long_highlight':
         return __import__('scheduled_longs').highlight_metadata(_json_or_empty(narration_path))
+    if kind == 'soccer_player_long':
+        return __import__('soccer_player_long').metadata(_json_or_empty(narration_path),
+                                                       pathlib.Path(narration_path).parent/'render_timeline.json')
     if kind == 'soccer_weekly':
         return __import__('soccer_weekly_long').metadata(_json_or_empty(narration_path),
                                                        pathlib.Path(narration_path).parent/'render_timeline.json')
@@ -2308,7 +2313,7 @@ def main():
     parser.add_argument("--kind", default="daily",
                         choices=["daily", "weekly", "asset", "verdict",
                                   "morning", "longform", "soccer_race", "soccer_leaders",
-                                   "soccer_week", "soccer_results", "soccer_voices", "soccer_national", "soccer_national_topic", "soccer_analysis_topic", "soccer_club_topic", "mlb_market_topic", "player_story", "soccer_weekly", "soccer_national_long", "soccer_stake", "soccer_cup_long", "mlb_market_long", "long_highlight"],
+                                   "soccer_week", "soccer_results", "soccer_voices", "soccer_national", "soccer_national_topic", "soccer_analysis_topic", "soccer_club_topic", "mlb_market_topic", "player_story", "soccer_weekly", "soccer_national_long", "soccer_stake", "soccer_cup_long", "mlb_market_long", "long_highlight", "soccer_player_long"],
 
                         help="daily=ショート / weekly=週次まとめ / "
                              "asset=資産動画 / verdict=答え合わせ / "
@@ -2366,6 +2371,8 @@ def main():
         __import__('scheduled_longs').validate_upload(args)
     if args.kind == 'soccer_weekly':
         __import__('soccer_weekly_long').validate_upload(args)
+    if args.kind == 'soccer_player_long':
+        __import__('soccer_player_long').validate_upload(args)
     if args.kind == 'soccer_national_long':
         __import__('soccer_national_long').validate_upload(args)
     if args.kind == 'soccer_club_topic':

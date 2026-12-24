@@ -431,7 +431,7 @@ def bars(st, v):
         d.rounded_rectangle((x, Y0+20, x+32, Y0+52), 7, fill=color)
         x -= 34
     for i, ((y, h), row) in enumerate(zip(places(Y0+116, Y1-54, len(rows), 18, 118), rows)):
-        on, at = row['value'] == top, .15+.09*(len(rows)-1-i)
+        on, at = row.get('on', row['value'] == top), .15+.09*(len(rows)-1-i)
         d = st.layer(at, 'up')
         flag(d, X0, y+h*.34-23, row['club'], 46)
         text(d, (X0+400, y+h*.34), row['name'], 48, 300, s2.WHITE if on else v2.LABEL, 'Black', 'rm')
@@ -576,8 +576,167 @@ def aside(st, note):
         v2.rich(d, x0+30, y0+88+line*i, row, size)
 
 
+# ---------------------------------------------------------------- 選手1人の長編（scripts/soccer_player_long.py）
+def shotmap(st, v):
+    """右がねらうゴールの、ピッチの半分。問いの画面は薄い点だけ、答えの画面で得点に色が付く。"""
+    import soccer_shots_motion as shots
+    reveal = v['reveal']
+    held = -9 if reveal else 0      # 答えの画面は、ピッチと点を置いたまま色だけ付ける
+    heading(st, v['title'], held)
+    top, bottom, goal = Y0+128, Y1, X1-34
+    scale = 720/52.5                # 1m の長さ。左の端がハーフライン
+    left, middle = goal-720, (top+bottom)/2
+    line = (255, 255, 255, 120)
+    d = st.layer(held, 'fade', .2)
+    d.rectangle((left, top, goal, bottom), fill=(255, 255, 255, 14))
+    d = st.layer(held+.05, 'wipe', .6)
+    d.rectangle((left, top, goal, bottom), outline=line, width=4)
+    for half, deep in ((20.16, 16.5), (9.16, 5.5)):
+        d.rectangle((goal-deep*scale, middle-half*scale, goal, middle+half*scale), outline=line, width=4)
+    r = 9.15*scale
+    d.arc((goal-11*scale-r, middle-r, goal-11*scale+r, middle+r), 127, 233, fill=line, width=4)
+    d.arc((left-r, middle-r, left+r, middle+r), -90, 90, fill=line, width=4)
+    d.ellipse((goal-11*scale-5, middle-5, goal-11*scale+5, middle+5), fill=line)
+    d.rectangle((goal, middle-3.66*scale, goal+22, middle+3.66*scale), outline=s2.WHITE, width=5)
+
+    def place(shot):
+        x, y = shots.spot(shot)     # 縦長の図の位置を、ゴールからの距離と左右の m に戻して横に倒す
+        return goal-(y-shots.GOAL_Y)/shots.SCALE*scale, middle+(x-shots.CENTER)/shots.SCALE*scale
+    order = [s for s in v['points'] if not s['goal']]+[s for s in v['points'] if s['goal']]
+    for i, shot in enumerate(order):
+        x, y = place(shot)
+        if not reveal:
+            st.layer(.3+.04*i, 'fade', .2).ellipse((x-12, y-12, x+12, y+12), fill=(255, 255, 255, 40), outline=(255, 255, 255, 190), width=3)
+        elif not shot['goal']:
+            st.layer(held, 'fade', .2).ellipse((x-12, y-12, x+12, y+12), fill=(196, 204, 220, 255), outline=(12, 20, 48), width=2)
+        else:
+            st.layer(held, 'fade', .2).ellipse((x-12, y-12, x+12, y+12), fill=(255, 255, 255, 40), outline=(255, 255, 255, 190), width=3)
+    if reveal:
+        for i, shot in enumerate(s for s in order if s['goal']):
+            x, y = place(shot)
+            d = st.layer(.15+.14*i, 'fade', .25)
+            d.ellipse((x-23, y-23, x+23, y+23), fill=s2.ACCENT+(70,))
+            d.ellipse((x-15, y-15, x+15, y+15), fill=s2.ACCENT, outline=(12, 20, 48), width=3)
+    goals = sum(s['goal'] for s in order)
+    inside = sum(s['inside'] for s in order)
+    wide = left-X0-30
+    box = (X0, top, left-30, bottom)
+    glass(st.layer(held+.1, 'fade', .25), box)
+    if not reveal:
+        d = st.layer(.2, 'mask', .45)
+        text(d, (X0+40, top+80), '今季のシュート', 44, wide-60, SOFT)
+        d.text((X0+40, top+360), str(len(order)), font=s2.num(250), fill=s2.WHITE, anchor='ls')
+        d.text((X0+58+d.textlength(str(len(order)), font=s2.num(250)), top+360), '本', font=s2.jp(76, 'Bold'), fill=s2.WHITE, anchor='ls')
+        text(st.layer(.4, 'fade', .3), (X0+40, bottom-60), '丸1つがシュート1本', 36, wide-60, SOFT, 'Medium')
+        return
+    for i, (label, value, color) in enumerate((('エリアの中', inside, s2.WHITE), ('エリアの外', len(order)-inside, s2.WHITE),
+                                              ('得点', goals, s2.ACCENT))):
+        y = top+40+i*170
+        d = st.layer(.2+.2*i, 'up')
+        text(d, (X0+40, y+70), label, 44, 260, color)
+        d.text((left-130, y+120), str(value), font=s2.num(150), fill=color, anchor='rs')
+        d.text((left-118, y+120), '本', font=s2.jp(48, 'Bold'), fill=s2.WHITE, anchor='ls')
+    d = st.layer(.3, 'fade', .3)
+    for x, label, fill in ((X0+40, '得点', s2.ACCENT), (X0+220, '得点以外', (196, 204, 220))):
+        d.ellipse((x, bottom-56, x+28, bottom-28), fill=fill)
+        text(d, (x+42, bottom-42), label, 34, 120)
+
+
+def rates(st, v):
+    """名前つきの横棒の比べ。まとまりごとに、いちばん大きい値が端まで伸びる。"""
+    heading(st, v['title'])
+    groups = v['groups']
+    count = sum(len(g['rows']) for g in groups)
+    head, gap = 66, 26
+    step = min(150, (Y1-Y0-122-head*len(groups)-gap*(len(groups)-1))//count)
+    y, order = Y0+122, 0
+    for group in groups:
+        text(st.layer(.1+.1*order, 'fade', .3), (X0+4, y+head//2), group['head'], 36, X1-X0, SOFT)
+        y += head
+        top = max(r['value'] for r in group['rows'])
+        for row in group['rows']:
+            on, at = row['on'], .2+.14*order
+            d = st.layer(at, 'up')
+            glass(d, (X0, y+4, X1, y+step-4), on, 18)
+            text(d, (X0+34, y+step//2), row['name'], 40, 470, s2.WHITE if on else v2.LABEL, 'Black')
+            tall = min(58, step-30)
+
+            def bar(d, u, y=y, row=row, on=on, top=top, tall=tall):
+                x = X0+530
+                end = x+max(24, 560*row['value']/top*s2.ease_out(u))
+                d.rounded_rectangle((x, y+(step-tall)//2, end, y+(step+tall)//2), 12, fill=s2.ACCENT if on else (150, 162, 188))
+                s2.settle(d, (X1-30, y+step//2), row['text'], s2.jp(min(64, step-18), 'Black'), u, s2.ACCENT if on else s2.WHITE, 'rm')
+            st.live(at+.1, .7, bar)
+            y += step
+            order += 1
+        y += gap
+
+
+def choice(st, v):
+    """本数当ての3択。答えは次の画面。"""
+    heading(st, v['title'])
+    text(st.layer(.1, 'fade', .3), (X0+4, Y0+150), v['sub'], 42, X1-X0, SOFT)
+    width = (X1-X0-2*28)//3
+    for i, value in enumerate(v['options']):
+        x = X0+i*(width+28)
+        d = st.layer(.2+.14*i, 'up')
+        glass(d, (x, Y0+220, x+width, Y1-20))
+        mid = x+width//2
+        d.text((mid, Y0+300), 'ABC'[i], font=s2.num(84), fill=s2.ACCENT, anchor='mm')
+        d.text((mid, Y0+590), value, font=s2.num(230), fill=s2.WHITE, anchor='ms')
+        d.text((mid, Y0+660), v['unit'], font=s2.jp(52, 'Bold'), fill=SOFT, anchor='mm')
+
+
+def matches(st, v):
+    """クラブの全試合を2列に。主役が得点した試合だけ明るく、得点の数だけ玉を置く。"""
+    heading(st, v['title'])
+    rows = v['rows']
+    across = (len(rows)+1)//2
+    width = (X1-X0-20)//2
+    spots = places(Y0+116, Y1-46, across, 10, 92)
+    for i, row in enumerate(rows):
+        x, (y, h) = X0+(i//across)*(width+20), spots[i % across]
+        on = row['goals'] > 0
+        d = st.layer(.12+.05*(i % across)+.2*(i//across), 'up')
+        glass(d, (x, y, x+width, y+h), on, 16)
+        color, cy = s2.WHITE if on else (128, 140, 166), y+h//2
+        d.text((x+18, cy), row['date'], font=s2.num(36), fill=color, anchor='lm')
+        flag(d, x+116, cy-20, row['rival'], 40)
+        text(d, (x+204, cy), row['rival'], 32, 222, color, 'Black' if on else 'Medium', minimum=18)
+        d.text((x+484, cy), row['score'], font=s2.num(44), fill=color, anchor='mm')
+        if on:
+            for k in range(row['goals']):
+                cx = x+width-26-k*36
+                d.ellipse((cx-15, cy-15, cx+15, cy+15), fill=s2.ACCENT)
+        elif not row['played']:
+            text(d, (x+width-16, cy), '出場なし', 24, 110, color, 'Medium', 'rm', 18)
+    d = st.layer(.5, 'fade', .3)
+    d.ellipse((X0+4, Y1-30, X0+32, Y1-2), fill=s2.ACCENT)
+    text(d, (X0+46, Y1-16), f"{v['name']}の得点。左の列から日付順。スコアは{v['club']}の点が先", 30, X1-X0-60, SOFT, 'Medium')
+
+
+def ask(st, v):
+    """終わりの問い1つ。"""
+    heading(st, v['title'])
+    d = st.layer(.2, 'up')
+    box = (X0, Y0+150, X1, Y1-40)
+    glass(d, box, True)
+    f = s2.jp(84, 'Black')
+    lines = [r for r in caption_breaks.wrap(v['question'], lambda s: d.textlength(s, font=f), X1-X0-120, splitter=short_phrases) if r]
+    if len(lines) > 3:
+        raise ValueError('問いが札に入りません: '+v['question'])
+    y = Y0+350-(len(lines)-1)*55
+    for i, value in enumerate(lines):
+        d.text(((X0+X1)//2, y+110*i), value, font=f, fill=s2.WHITE, anchor='mm')
+    d = st.layer(.45, 'fade', .3)
+    for x, side in ((X0+60, 'home'), (X1-60-133, 'away')):
+        flag(d, x, Y1-150, v[side]['name'], 70)
+    text(d, ((X0+X1)//2, Y1-115), v['sub'], 40, X1-X0-440, SOFT, anchor='mm')
+
+
 LAYOUTS = dict(week_lead=lead, week_hook=hook, week_teaser=teaser, week_goal=goal, week_quiz=quiz, week_bars=bars,
-               week_games=games, week_ranks=ranks, week_fixtures=fixtures, week_people=people)
+               week_games=games, week_ranks=ranks, week_fixtures=fixtures, week_people=people,
+               week_shotmap=shotmap, week_rates=rates, week_choice=choice, week_matches=matches, week_ask=ask)
 
 
 @lru_cache(maxsize=4)

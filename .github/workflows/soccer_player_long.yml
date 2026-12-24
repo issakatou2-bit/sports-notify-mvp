@@ -1,0 +1,145 @@
+name: 欧州サッカー 選手1人の深掘り（長尺）
+run-name: "${{ inputs.render_only && '見本　欧州サッカー 選手1人の深掘り（長尺）' || '欧州サッカー 選手1人の深掘り（長尺）' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: '材料の鍵（data/soccer_player_long.json）'
+        type: string
+        default: 'suzuki-yuito-2026'
+      render_only:
+        description: '書き出しだけで投稿しない'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: soccer-player-long
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: '1'
+  COLLESPO_SOCCER_PLAYER_LONG: ${{ vars.COLLESPO_SOCCER_PLAYER_LONG || 'off' }}
+  COLLESPO_LONGFORM_STYLE: v3
+  COLLESPO_MOTION: ${{ vars.COLLESPO_MOTION || '' }}
+  COLLESPO_BUBBLE: ${{ vars.COLLESPO_BUBBLE || '' }}
+  COLLESPO_STYLE: v2
+  COLLESPO_CAPTION_BREAKS: ${{ vars.COLLESPO_CAPTION_BREAKS || '' }}
+  COLLESPO_GLASS_BACKGROUND: ${{ vars.COLLESPO_GLASS_BACKGROUND || 'stripes' }}
+  COLLESPO_SLANT_VARIANT: ${{ vars.COLLESPO_SLANT_VARIANT || 'cream' }}
+
+jobs:
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          pip install -r scripts/requirements.txt
+          pip install pillow google-api-python-client google-auth
+      - name: Write fixed dialogue from the material
+        id: material
+        env:
+          MATERIAL_KEY: ${{ inputs.key }}
+        run: |
+          set -o pipefail
+          python scripts/soccer_player_long.py --key "$MATERIAL_KEY" --out-dir build/soccer_player_long | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Sanity gate
+        env:
+          ANTHROPIC_API_KEY: ''
+        run: python scripts/sanity.py --general --strict --narration build/soccer_player_long/dialogue.json --out data/sanity_soccer_player_long.json --hold-record build/sanity_hold_soccer_player_long.json --kind soccer_player_long
+        # 定型台本の全文再構成で照合する。生成API・有料の二段目は使用しない。
+      - name: Install video tools
+        timeout-minutes: 16
+        run: bash scripts/install_video_tools.sh
+      - name: Start VOICEVOX engine
+        run: |
+          docker run -d --rm -p 50021:50021 --name voicevox voicevox/voicevox_engine:cpu-latest
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Synthesize both voices
+        env:
+          ANTHROPIC_API_KEY: ''
+        run: python scripts/synthesize_narration.py --narration build/soccer_player_long/dialogue.json --out-dir build/soccer_player_long/audio
+      - name: Render v3 and review frames
+        env:
+          ANTHROPIC_API_KEY: ''
+        run: |
+          python scripts/render_soccer_weekly.py --dialogue build/soccer_player_long/dialogue.json --frames build/soccer_player_long/frames
+          python scripts/render_soccer_weekly.py --dialogue build/soccer_player_long/dialogue.json --audio-dir build/soccer_player_long/audio --out build/soccer_player_long --require-audio
+      - name: Upload to YouTube
+        if: vars.COLLESPO_SOCCER_PLAYER_LONG == 'on' && !inputs.render_only
+        env:
+          # 題と説明の英訳（全ての投稿と同じ既存の経路）。台本・sanity では使わない。
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          VIDEO_DATE: ${{ steps.material.outputs.video_date }}
+        run: |
+          python scripts/longform_cover.py --doc build/soccer_player_long/dialogue.json --out build/soccer_player_long/thumb.png \
+            || { echo "::warning::表紙を作れず冒頭の画面を使います"; cp build/soccer_player_long/frames/opening.png build/soccer_player_long/thumb.png; }
+          python scripts/upload_youtube.py --video build/soccer_player_long/collespo_longform.mp4 --games build/soccer_player_long/material.json --narration build/soccer_player_long/dialogue.json --kind soccer_player_long --sport soccer --video-date "$VIDEO_DATE" --thumbnail build/soccer_player_long/thumb.png --privacy public --publish-at '20:30'
+          python scripts/verify_published.py --kind soccer_player_long --video-date "$VIDEO_DATE" --hold-record build/sanity_hold_soccer_player_long.json
+      - name: Commit video record
+        if: always() && vars.COLLESPO_SOCCER_PLAYER_LONG == 'on' && !inputs.render_only
+        run: bash scripts/commit_data.sh "soccer player long record" data/published_videos.json data/playlists.json data/localized.json
+      - name: Save quota-exceeded thumbnails
+        if: always() && hashFiles('build/thumbnail_pending/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: thumbnail-pending
+          path: |
+            build/thumbnail_pending/
+            !build/**/portrait/**
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Save videos and material
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soccer-player-long-${{ github.run_id }}
+          path: |
+            build/soccer_player_long/
+            !build/**/portrait/**
+          retention-days: 14
+          if-no-files-found: error
+      - name: Save sanity gate records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanity-gate-soccer-player
+          path: |
+            data/sanity_soccer_player_long.json
+            build/sanity_hold_soccer_player_long.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Save voice and render records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-render-records-${{ github.job }}-${{ github.run_attempt }}
+          path: |
+            build/**/voice_manifest.json
+            build/**/render_timeline.json
+            !build/**/portrait/**
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Keep unsaved data records
+        if: always() && hashFiles('build/data-save-recovery/**/FAILED') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsaved-data-${{ github.job }}-${{ github.run_attempt }}
+          path: build/data-save-recovery/
+          retention-days: 14
+          if-no-files-found: error
