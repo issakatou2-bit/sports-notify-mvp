@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T06:22:44.362730+00:00",
+  "generated_at": "2026-12-24T13:18:27.318449+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -7,14 +7,14 @@
       "season": {
         "start": "2026-08-21",
         "end": "2027-05-30",
-        "matchday": 16,
+        "matchday": 17,
         "year": 2026
       },
       "stale": false,
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2026-12-24T06:20:29.601810+00:00",
+          "retrieved_at": "2026-12-24T13:16:09.431200+00:00",
           "payload": {
             "matches": [
               {
@@ -10406,7 +10406,7 @@
                 "matchday": 16,
                 "stage": "REGULAR_SEASON",
                 "group": null,
-                "lastUpdated": "2026-12-24T00:20:28Z",
+                "lastUpdated": "2026-12-24T10:33:39Z",
                 "homeTeam": {
                   "id": 71,
                   "name": "Sunderland AFC",
@@ -10582,7 +10582,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2026-12-24T06:20:30.033739+00:00",
+          "retrieved_at": "2026-12-24T13:16:09.952651+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -10604,7 +10604,7 @@
               "id": 2502,
               "startDate": "2026-08-21",
               "endDate": "2027-05-30",
-              "currentMatchday": 16,
+              "currentMatchday": 17,
               "winner": null
             },
             "standings": [
@@ -11006,7 +11006,8 @@
           "home": "Aston Villa FC",
           "away": "Leeds United FC",
           "home_short": "Aston Villa",
-          "away_short": "Leeds United"
+          "away_short": "Leeds United",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11014,7 +11015,8 @@
           "home": "Everton FC",
           "away": "Sunderland AFC",
           "home_short": "Everton",
-          "away_short": "Sunderland"
+          "away_short": "Sunderland",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11022,7 +11024,8 @@
           "home": "Fulham FC",
           "away": "Brighton & Hove Albion FC",
           "home_short": "Fulham",
-          "away_short": "Brighton Hove"
+          "away_short": "Brighton Hove",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11030,7 +11033,8 @@
           "home": "Tottenham Hotspur FC",
           "away": "AFC Bournemouth",
           "home_short": "Tottenham",
-          "away_short": "Bournemouth"
+          "away_short": "Bournemouth",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11038,7 +11042,8 @@
           "home": "Ipswich Town FC",
           "away": "Brentford FC",
           "home_short": "Ipswich Town",
-          "away_short": "Brentford"
+          "away_short": "Brentford",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11046,7 +11051,8 @@
           "home": "Hull City AFC",
           "away": "Liverpool FC",
           "home_short": "Hull City",
-          "away_short": "Liverpool"
+          "away_short": "Liverpool",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11054,7 +11060,8 @@
           "home": "Newcastle United FC",
           "away": "Manchester City FC",
           "home_short": "Newcastle",
-          "away_short": "Man City"
+          "away_short": "Man City",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11062,7 +11069,8 @@
           "home": "Coventry City FC",
           "away": "Chelsea FC",
           "home_short": "Coventry City",
-          "away_short": "Chelsea"
+          "away_short": "Chelsea",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11070,7 +11078,8 @@
           "home": "Manchester United FC",
           "away": "Nottingham Forest FC",
           "home_short": "Man United",
-          "away_short": "Nottingham"
+          "away_short": "Nottingham",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -11078,7 +11087,8 @@
           "home": "Crystal Palace FC",
           "away": "Arsenal FC",
           "home_short": "Crystal Palace",
-          "away_short": "Arsenal"
+          "away_short": "Arsenal",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11086,7 +11096,8 @@
           "home": "Hull City AFC",
           "away": "Leeds United FC",
           "home_short": "Hull City",
-          "away_short": "Leeds United"
+          "away_short": "Leeds United",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11094,7 +11105,8 @@
           "home": "Tottenham Hotspur FC",
           "away": "Brighton & Hove Albion FC",
           "home_short": "Tottenham",
-          "away_short": "Brighton Hove"
+          "away_short": "Brighton Hove",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11102,7 +11114,8 @@
           "home": "Everton FC",
           "away": "Manchester City FC",
           "home_short": "Everton",
-          "away_short": "Man City"
+          "away_short": "Man City",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11110,7 +11123,8 @@
           "home": "Fulham FC",
           "away": "Arsenal FC",
           "home_short": "Fulham",
-          "away_short": "Arsenal"
+          "away_short": "Arsenal",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11118,7 +11132,8 @@
           "home": "Coventry City FC",
           "away": "Brentford FC",
           "home_short": "Coventry City",
-          "away_short": "Brentford"
+          "away_short": "Brentford",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11126,7 +11141,8 @@
           "home": "Newcastle United FC",
           "away": "Nottingham Forest FC",
           "home_short": "Newcastle",
-          "away_short": "Nottingham"
+          "away_short": "Nottingham",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11134,7 +11150,8 @@
           "home": "Manchester United FC",
           "away": "Sunderland AFC",
           "home_short": "Man United",
-          "away_short": "Sunderland"
+          "away_short": "Sunderland",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11142,7 +11159,8 @@
           "home": "Crystal Palace FC",
           "away": "AFC Bournemouth",
           "home_short": "Crystal Palace",
-          "away_short": "Bournemouth"
+          "away_short": "Bournemouth",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11150,7 +11168,8 @@
           "home": "Aston Villa FC",
           "away": "Liverpool FC",
           "home_short": "Aston Villa",
-          "away_short": "Liverpool"
+          "away_short": "Liverpool",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -11158,7 +11177,8 @@
           "home": "Ipswich Town FC",
           "away": "Chelsea FC",
           "home_short": "Ipswich Town",
-          "away_short": "Chelsea"
+          "away_short": "Chelsea",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11166,7 +11186,8 @@
           "home": "Leeds United FC",
           "away": "Everton FC",
           "home_short": "Leeds United",
-          "away_short": "Everton"
+          "away_short": "Everton",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11174,7 +11195,8 @@
           "home": "Brighton & Hove Albion FC",
           "away": "Manchester United FC",
           "home_short": "Brighton Hove",
-          "away_short": "Man United"
+          "away_short": "Man United",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11182,7 +11204,8 @@
           "home": "Brentford FC",
           "away": "Crystal Palace FC",
           "home_short": "Brentford",
-          "away_short": "Crystal Palace"
+          "away_short": "Crystal Palace",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11190,7 +11213,8 @@
           "home": "Arsenal FC",
           "away": "Ipswich Town FC",
           "home_short": "Arsenal",
-          "away_short": "Ipswich Town"
+          "away_short": "Ipswich Town",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11198,7 +11222,8 @@
           "home": "Sunderland AFC",
           "away": "Hull City AFC",
           "home_short": "Sunderland",
-          "away_short": "Hull City"
+          "away_short": "Hull City",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11206,7 +11231,8 @@
           "home": "Liverpool FC",
           "away": "Coventry City FC",
           "home_short": "Liverpool",
-          "away_short": "Coventry City"
+          "away_short": "Coventry City",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11214,7 +11240,8 @@
           "home": "Nottingham Forest FC",
           "away": "Fulham FC",
           "home_short": "Nottingham",
-          "away_short": "Fulham"
+          "away_short": "Fulham",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11222,7 +11249,8 @@
           "home": "AFC Bournemouth",
           "away": "Aston Villa FC",
           "home_short": "Bournemouth",
-          "away_short": "Aston Villa"
+          "away_short": "Aston Villa",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11230,7 +11258,8 @@
           "home": "Chelsea FC",
           "away": "Newcastle United FC",
           "home_short": "Chelsea",
-          "away_short": "Newcastle"
+          "away_short": "Newcastle",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -11238,7 +11267,8 @@
           "home": "Manchester City FC",
           "away": "Tottenham Hotspur FC",
           "home_short": "Man City",
-          "away_short": "Tottenham"
+          "away_short": "Tottenham",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11246,7 +11276,8 @@
           "home": "Arsenal FC",
           "away": "Brentford FC",
           "home_short": "Arsenal",
-          "away_short": "Brentford"
+          "away_short": "Brentford",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11254,7 +11285,8 @@
           "home": "Brighton & Hove Albion FC",
           "away": "AFC Bournemouth",
           "home_short": "Brighton Hove",
-          "away_short": "Bournemouth"
+          "away_short": "Bournemouth",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11262,7 +11294,8 @@
           "home": "Nottingham Forest FC",
           "away": "Hull City AFC",
           "home_short": "Nottingham",
-          "away_short": "Hull City"
+          "away_short": "Hull City",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11270,7 +11303,8 @@
           "home": "Everton FC",
           "away": "Aston Villa FC",
           "home_short": "Everton",
-          "away_short": "Aston Villa"
+          "away_short": "Aston Villa",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11278,7 +11312,8 @@
           "home": "Sunderland AFC",
           "away": "Liverpool FC",
           "home_short": "Sunderland",
-          "away_short": "Liverpool"
+          "away_short": "Liverpool",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11286,7 +11321,8 @@
           "home": "Fulham FC",
           "away": "Tottenham Hotspur FC",
           "home_short": "Fulham",
-          "away_short": "Tottenham"
+          "away_short": "Tottenham",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11294,7 +11330,8 @@
           "home": "Crystal Palace FC",
           "away": "Chelsea FC",
           "home_short": "Crystal Palace",
-          "away_short": "Chelsea"
+          "away_short": "Chelsea",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11302,7 +11339,8 @@
           "home": "Ipswich Town FC",
           "away": "Coventry City FC",
           "home_short": "Ipswich Town",
-          "away_short": "Coventry City"
+          "away_short": "Coventry City",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11310,7 +11348,8 @@
           "home": "Leeds United FC",
           "away": "Manchester City FC",
           "home_short": "Leeds United",
-          "away_short": "Man City"
+          "away_short": "Man City",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -11318,7 +11357,8 @@
           "home": "Manchester United FC",
           "away": "Newcastle United FC",
           "home_short": "Man United",
-          "away_short": "Newcastle"
+          "away_short": "Newcastle",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11326,7 +11366,8 @@
           "home": "Coventry City FC",
           "away": "Everton FC",
           "home_short": "Coventry City",
-          "away_short": "Everton"
+          "away_short": "Everton",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11334,7 +11375,8 @@
           "home": "Manchester City FC",
           "away": "Nottingham Forest FC",
           "home_short": "Man City",
-          "away_short": "Nottingham"
+          "away_short": "Nottingham",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11342,7 +11384,8 @@
           "home": "Chelsea FC",
           "away": "Sunderland AFC",
           "home_short": "Chelsea",
-          "away_short": "Sunderland"
+          "away_short": "Sunderland",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11350,7 +11393,8 @@
           "home": "Liverpool FC",
           "away": "Crystal Palace FC",
           "home_short": "Liverpool",
-          "away_short": "Crystal Palace"
+          "away_short": "Crystal Palace",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11358,7 +11402,8 @@
           "home": "Hull City AFC",
           "away": "Arsenal FC",
           "home_short": "Hull City",
-          "away_short": "Arsenal"
+          "away_short": "Arsenal",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11366,7 +11411,8 @@
           "home": "Newcastle United FC",
           "away": "Fulham FC",
           "home_short": "Newcastle",
-          "away_short": "Fulham"
+          "away_short": "Fulham",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11374,7 +11420,8 @@
           "home": "Aston Villa FC",
           "away": "Manchester United FC",
           "home_short": "Aston Villa",
-          "away_short": "Man United"
+          "away_short": "Man United",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11382,7 +11429,8 @@
           "home": "AFC Bournemouth",
           "away": "Ipswich Town FC",
           "home_short": "Bournemouth",
-          "away_short": "Ipswich Town"
+          "away_short": "Ipswich Town",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11390,7 +11438,8 @@
           "home": "Tottenham Hotspur FC",
           "away": "Leeds United FC",
           "home_short": "Tottenham",
-          "away_short": "Leeds United"
+          "away_short": "Leeds United",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -11398,7 +11447,8 @@
           "home": "Brentford FC",
           "away": "Brighton & Hove Albion FC",
           "home_short": "Brentford",
-          "away_short": "Brighton Hove"
+          "away_short": "Brighton Hove",
+          "timed": true
         }
       ],
       "openers": [
@@ -12249,7 +12299,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2026-12-24T06:20:31.519758+00:00",
+          "retrieved_at": "2026-12-24T13:16:11.645487+00:00",
           "payload": {
             "matches": [
               {
@@ -23490,7 +23540,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2026-12-24T06:20:31.913620+00:00",
+          "retrieved_at": "2026-12-24T13:16:12.147176+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -23914,7 +23964,8 @@
           "home": "Rayo Vallecano de Madrid",
           "away": "Club Atlético de Madrid",
           "home_short": "Rayo Vallecano",
-          "away_short": "Atleti"
+          "away_short": "Atleti",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23922,7 +23973,8 @@
           "home": "Levante UD",
           "away": "Valencia CF",
           "home_short": "Levante",
-          "away_short": "Valencia"
+          "away_short": "Valencia",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23930,7 +23982,8 @@
           "home": "Real Sociedad de Fútbol",
           "away": "CA Osasuna",
           "home_short": "Real Sociedad",
-          "away_short": "Osasuna"
+          "away_short": "Osasuna",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23938,7 +23991,8 @@
           "home": "RCD Espanyol de Barcelona",
           "away": "FC Barcelona",
           "home_short": "Espanyol",
-          "away_short": "Barça"
+          "away_short": "Barça",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23946,7 +24000,8 @@
           "home": "Villarreal CF",
           "away": "Sevilla FC",
           "home_short": "Villarreal",
-          "away_short": "Sevilla FC"
+          "away_short": "Sevilla FC",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23954,7 +24009,8 @@
           "home": "Real Madrid CF",
           "away": "Getafe CF",
           "home_short": "Real Madrid",
-          "away_short": "Getafe"
+          "away_short": "Getafe",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23962,7 +24018,8 @@
           "home": "Real Racing Club de Santander",
           "away": "Athletic Club",
           "home_short": "Santander",
-          "away_short": "Athletic"
+          "away_short": "Athletic",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23970,7 +24027,8 @@
           "home": "Málaga CF",
           "away": "Elche CF",
           "home_short": "Málaga",
-          "away_short": "Elche"
+          "away_short": "Elche",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23978,7 +24036,8 @@
           "home": "RC Celta de Vigo",
           "away": "RC Deportivo La Coruña",
           "home_short": "Celta",
-          "away_short": "Deportivo"
+          "away_short": "Deportivo",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -23986,7 +24045,8 @@
           "home": "Real Betis Balompié",
           "away": "Deportivo Alavés",
           "home_short": "Real Betis",
-          "away_short": "Alavés"
+          "away_short": "Alavés",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -23994,7 +24054,8 @@
           "home": "Elche CF",
           "away": "Getafe CF",
           "home_short": "Elche",
-          "away_short": "Getafe"
+          "away_short": "Getafe",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24002,7 +24063,8 @@
           "home": "Club Atlético de Madrid",
           "away": "Real Racing Club de Santander",
           "home_short": "Atleti",
-          "away_short": "Santander"
+          "away_short": "Santander",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24010,7 +24072,8 @@
           "home": "RC Deportivo La Coruña",
           "away": "Rayo Vallecano de Madrid",
           "home_short": "Deportivo",
-          "away_short": "Rayo Vallecano"
+          "away_short": "Rayo Vallecano",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24018,7 +24081,8 @@
           "home": "Real Madrid CF",
           "away": "Levante UD",
           "home_short": "Real Madrid",
-          "away_short": "Levante"
+          "away_short": "Levante",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24026,7 +24090,8 @@
           "home": "Deportivo Alavés",
           "away": "Real Sociedad de Fútbol",
           "home_short": "Alavés",
-          "away_short": "Real Sociedad"
+          "away_short": "Real Sociedad",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24034,7 +24099,8 @@
           "home": "RCD Espanyol de Barcelona",
           "away": "Real Betis Balompié",
           "home_short": "Espanyol",
-          "away_short": "Real Betis"
+          "away_short": "Real Betis",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24042,7 +24108,8 @@
           "home": "Valencia CF",
           "away": "Málaga CF",
           "home_short": "Valencia",
-          "away_short": "Málaga"
+          "away_short": "Málaga",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24050,7 +24117,8 @@
           "home": "Athletic Club",
           "away": "Villarreal CF",
           "home_short": "Athletic",
-          "away_short": "Villarreal"
+          "away_short": "Villarreal",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24058,7 +24126,8 @@
           "home": "CA Osasuna",
           "away": "FC Barcelona",
           "home_short": "Osasuna",
-          "away_short": "Barça"
+          "away_short": "Barça",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -24066,7 +24135,8 @@
           "home": "Sevilla FC",
           "away": "RC Celta de Vigo",
           "home_short": "Sevilla FC",
-          "away_short": "Celta"
+          "away_short": "Celta",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -24074,7 +24144,8 @@
           "home": "Málaga CF",
           "away": "Real Madrid CF",
           "home_short": "Málaga",
-          "away_short": "Real Madrid"
+          "away_short": "Real Madrid",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24082,7 +24153,8 @@
           "home": "FC Barcelona",
           "away": "Elche CF",
           "home_short": "Barça",
-          "away_short": "Elche"
+          "away_short": "Elche",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24090,7 +24162,8 @@
           "home": "Villarreal CF",
           "away": "Deportivo Alavés",
           "home_short": "Villarreal",
-          "away_short": "Alavés"
+          "away_short": "Alavés",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24098,7 +24171,8 @@
           "home": "Real Racing Club de Santander",
           "away": "CA Osasuna",
           "home_short": "Santander",
-          "away_short": "Osasuna"
+          "away_short": "Osasuna",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24106,7 +24180,8 @@
           "home": "Levante UD",
           "away": "RCD Espanyol de Barcelona",
           "home_short": "Levante",
-          "away_short": "Espanyol"
+          "away_short": "Espanyol",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24114,7 +24189,8 @@
           "home": "RC Celta de Vigo",
           "away": "Valencia CF",
           "home_short": "Celta",
-          "away_short": "Valencia"
+          "away_short": "Valencia",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24122,7 +24198,8 @@
           "home": "Getafe CF",
           "away": "Athletic Club",
           "home_short": "Getafe",
-          "away_short": "Athletic"
+          "away_short": "Athletic",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24130,7 +24207,8 @@
           "home": "Rayo Vallecano de Madrid",
           "away": "Sevilla FC",
           "home_short": "Rayo Vallecano",
-          "away_short": "Sevilla FC"
+          "away_short": "Sevilla FC",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24138,7 +24216,8 @@
           "home": "Real Betis Balompié",
           "away": "RC Deportivo La Coruña",
           "home_short": "Real Betis",
-          "away_short": "Deportivo"
+          "away_short": "Deportivo",
+          "timed": false
         },
         {
           "matchday": 20,
@@ -24146,7 +24225,8 @@
           "home": "Club Atlético de Madrid",
           "away": "Real Sociedad de Fútbol",
           "home_short": "Atleti",
-          "away_short": "Real Sociedad"
+          "away_short": "Real Sociedad",
+          "timed": false
         }
       ],
       "openers": [
@@ -24998,7 +25078,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2026-12-24T06:20:35.662085+00:00",
+          "retrieved_at": "2026-12-24T13:16:16.145214+00:00",
           "payload": {
             "matches": [
               {
@@ -35559,7 +35639,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2026-12-24T06:21:36.432731+00:00",
+          "retrieved_at": "2026-12-24T13:17:17.360525+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -35983,7 +36063,8 @@
           "home": "Cagliari Calcio",
           "away": "Genoa CFC",
           "home_short": "Cagliari",
-          "away_short": "Genoa"
+          "away_short": "Genoa",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -35991,7 +36072,8 @@
           "home": "Torino FC",
           "away": "Venezia FC",
           "home_short": "Torino",
-          "away_short": "Venezia FC"
+          "away_short": "Venezia FC",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -35999,7 +36081,8 @@
           "home": "ACF Fiorentina",
           "away": "SS Lazio",
           "home_short": "Fiorentina",
-          "away_short": "Lazio"
+          "away_short": "Lazio",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -36007,7 +36090,8 @@
           "home": "AS Roma",
           "away": "Frosinone Calcio",
           "home_short": "Roma",
-          "away_short": "Frosinone"
+          "away_short": "Frosinone",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -36015,7 +36099,8 @@
           "home": "AC Monza",
           "away": "AC Milan",
           "home_short": "Monza",
-          "away_short": "Milan"
+          "away_short": "Milan",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -36023,7 +36108,8 @@
           "home": "FC Internazionale Milano",
           "away": "US Sassuolo Calcio",
           "home_short": "Inter",
-          "away_short": "Sassuolo"
+          "away_short": "Sassuolo",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -36031,7 +36117,8 @@
           "home": "Udinese Calcio",
           "away": "Atalanta BC",
           "home_short": "Udinese",
-          "away_short": "Atalanta"
+          "away_short": "Atalanta",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -36039,7 +36126,8 @@
           "home": "Como 1907",
           "away": "US Lecce",
           "home_short": "Como 1907",
-          "away_short": "Lecce"
+          "away_short": "Lecce",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -36047,7 +36135,8 @@
           "home": "Parma Calcio 1913",
           "away": "SSC Napoli",
           "home_short": "Parma",
-          "away_short": "Napoli"
+          "away_short": "Napoli",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -36055,7 +36144,8 @@
           "home": "Bologna FC 1909",
           "away": "Juventus FC",
           "home_short": "Bologna",
-          "away_short": "Juventus"
+          "away_short": "Juventus",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36063,7 +36153,8 @@
           "home": "Genoa CFC",
           "away": "AC Monza",
           "home_short": "Genoa",
-          "away_short": "Monza"
+          "away_short": "Monza",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36071,7 +36162,8 @@
           "home": "Venezia FC",
           "away": "AS Roma",
           "home_short": "Venezia FC",
-          "away_short": "Roma"
+          "away_short": "Roma",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36079,7 +36171,8 @@
           "home": "AC Milan",
           "away": "ACF Fiorentina",
           "home_short": "Milan",
-          "away_short": "Fiorentina"
+          "away_short": "Fiorentina",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36087,7 +36180,8 @@
           "home": "Juventus FC",
           "away": "Torino FC",
           "home_short": "Juventus",
-          "away_short": "Torino"
+          "away_short": "Torino",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36095,7 +36189,8 @@
           "home": "Frosinone Calcio",
           "away": "Bologna FC 1909",
           "home_short": "Frosinone",
-          "away_short": "Bologna"
+          "away_short": "Bologna",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36103,7 +36198,8 @@
           "home": "US Lecce",
           "away": "Parma Calcio 1913",
           "home_short": "Lecce",
-          "away_short": "Parma"
+          "away_short": "Parma",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36111,7 +36207,8 @@
           "home": "Atalanta BC",
           "away": "Como 1907",
           "home_short": "Atalanta",
-          "away_short": "Como 1907"
+          "away_short": "Como 1907",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36119,7 +36216,8 @@
           "home": "SS Lazio",
           "away": "FC Internazionale Milano",
           "home_short": "Lazio",
-          "away_short": "Inter"
+          "away_short": "Inter",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36127,7 +36225,8 @@
           "home": "US Sassuolo Calcio",
           "away": "Udinese Calcio",
           "home_short": "Sassuolo",
-          "away_short": "Udinese"
+          "away_short": "Udinese",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -36135,7 +36234,8 @@
           "home": "SSC Napoli",
           "away": "Cagliari Calcio",
           "home_short": "Napoli",
-          "away_short": "Cagliari"
+          "away_short": "Cagliari",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36143,7 +36243,8 @@
           "home": "AC Monza",
           "away": "Frosinone Calcio",
           "home_short": "Monza",
-          "away_short": "Frosinone"
+          "away_short": "Frosinone",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36151,7 +36252,8 @@
           "home": "AS Roma",
           "away": "AC Milan",
           "home_short": "Roma",
-          "away_short": "Milan"
+          "away_short": "Milan",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36159,7 +36261,8 @@
           "home": "Bologna FC 1909",
           "away": "Genoa CFC",
           "home_short": "Bologna",
-          "away_short": "Genoa"
+          "away_short": "Genoa",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36167,7 +36270,8 @@
           "home": "Como 1907",
           "away": "SS Lazio",
           "home_short": "Como 1907",
-          "away_short": "Lazio"
+          "away_short": "Lazio",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36175,7 +36279,8 @@
           "home": "ACF Fiorentina",
           "away": "US Lecce",
           "home_short": "Fiorentina",
-          "away_short": "Lecce"
+          "away_short": "Lecce",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36183,7 +36288,8 @@
           "home": "Parma Calcio 1913",
           "away": "Venezia FC",
           "home_short": "Parma",
-          "away_short": "Venezia FC"
+          "away_short": "Venezia FC",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36191,7 +36297,8 @@
           "home": "Torino FC",
           "away": "Atalanta BC",
           "home_short": "Torino",
-          "away_short": "Atalanta"
+          "away_short": "Atalanta",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36199,7 +36306,8 @@
           "home": "FC Internazionale Milano",
           "away": "Juventus FC",
           "home_short": "Inter",
-          "away_short": "Juventus"
+          "away_short": "Juventus",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36207,7 +36315,8 @@
           "home": "Cagliari Calcio",
           "away": "US Sassuolo Calcio",
           "home_short": "Cagliari",
-          "away_short": "Sassuolo"
+          "away_short": "Sassuolo",
+          "timed": true
         },
         {
           "matchday": 19,
@@ -36215,7 +36324,8 @@
           "home": "Udinese Calcio",
           "away": "SSC Napoli",
           "home_short": "Udinese",
-          "away_short": "Napoli"
+          "away_short": "Napoli",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36223,7 +36333,8 @@
           "home": "Parma Calcio 1913",
           "away": "FC Internazionale Milano",
           "home_short": "Parma",
-          "away_short": "Inter"
+          "away_short": "Inter",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36231,7 +36342,8 @@
           "home": "Atalanta BC",
           "away": "AS Roma",
           "home_short": "Atalanta",
-          "away_short": "Roma"
+          "away_short": "Roma",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36239,7 +36351,8 @@
           "home": "Cagliari Calcio",
           "away": "Como 1907",
           "home_short": "Cagliari",
-          "away_short": "Como 1907"
+          "away_short": "Como 1907",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36247,7 +36360,8 @@
           "home": "SS Lazio",
           "away": "Bologna FC 1909",
           "home_short": "Lazio",
-          "away_short": "Bologna"
+          "away_short": "Bologna",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36255,7 +36369,8 @@
           "home": "SSC Napoli",
           "away": "ACF Fiorentina",
           "home_short": "Napoli",
-          "away_short": "Fiorentina"
+          "away_short": "Fiorentina",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36263,7 +36378,8 @@
           "home": "US Lecce",
           "away": "Udinese Calcio",
           "home_short": "Lecce",
-          "away_short": "Udinese"
+          "away_short": "Udinese",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36271,7 +36387,8 @@
           "home": "US Sassuolo Calcio",
           "away": "AC Monza",
           "home_short": "Sassuolo",
-          "away_short": "Monza"
+          "away_short": "Monza",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36279,7 +36396,8 @@
           "home": "AC Milan",
           "away": "Torino FC",
           "home_short": "Milan",
-          "away_short": "Torino"
+          "away_short": "Torino",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36287,7 +36405,8 @@
           "home": "Juventus FC",
           "away": "Genoa CFC",
           "home_short": "Juventus",
-          "away_short": "Genoa"
+          "away_short": "Genoa",
+          "timed": true
         },
         {
           "matchday": 20,
@@ -36295,7 +36414,8 @@
           "home": "Venezia FC",
           "away": "Frosinone Calcio",
           "home_short": "Venezia FC",
-          "away_short": "Frosinone"
+          "away_short": "Frosinone",
+          "timed": true
         },
         {
           "matchday": 21,
@@ -36303,7 +36423,8 @@
           "home": "Bologna FC 1909",
           "away": "Atalanta BC",
           "home_short": "Bologna",
-          "away_short": "Atalanta"
+          "away_short": "Atalanta",
+          "timed": true
         }
       ],
       "openers": [
@@ -37151,7 +37272,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2026-12-24T06:21:37.757841+00:00",
+          "retrieved_at": "2026-12-24T13:17:19.062697+00:00",
           "payload": {
             "matches": [
               {
@@ -45487,7 +45608,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2026-12-24T06:21:38.124879+00:00",
+          "retrieved_at": "2026-12-24T13:17:19.556213+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -45873,7 +45994,8 @@
           "home": "Borussia Dortmund",
           "away": "1. FSV Mainz 05",
           "home_short": "Dortmund",
-          "away_short": "Mainz"
+          "away_short": "Mainz",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -45881,7 +46003,8 @@
           "home": "VfB Stuttgart",
           "away": "FC Augsburg",
           "home_short": "Stuttgart",
-          "away_short": "Augsburg"
+          "away_short": "Augsburg",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -45889,7 +46012,8 @@
           "home": "1. FC Köln",
           "away": "SC Freiburg",
           "home_short": "1. FC Köln",
-          "away_short": "Freiburg"
+          "away_short": "Freiburg",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -45897,7 +46021,8 @@
           "home": "Eintracht Frankfurt",
           "away": "FC Schalke 04",
           "home_short": "Frankfurt",
-          "away_short": "Schalke"
+          "away_short": "Schalke",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -45905,7 +46030,8 @@
           "home": "TSG 1899 Hoffenheim",
           "away": "SV 07 Elversberg",
           "home_short": "Hoffenheim",
-          "away_short": "Elversberg"
+          "away_short": "Elversberg",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -45913,7 +46039,8 @@
           "home": "SC Paderborn 07",
           "away": "RB Leipzig",
           "home_short": "SC Paderborn",
-          "away_short": "RB Leipzig"
+          "away_short": "RB Leipzig",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -45921,7 +46048,8 @@
           "home": "Borussia Mönchengladbach",
           "away": "FC Bayern München",
           "home_short": "M'gladbach",
-          "away_short": "Bayern"
+          "away_short": "Bayern",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -45929,7 +46057,8 @@
           "home": "SV Werder Bremen",
           "away": "1. FC Union Berlin",
           "home_short": "Bremen",
-          "away_short": "Union Berlin"
+          "away_short": "Union Berlin",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -45937,7 +46066,8 @@
           "home": "Hamburger SV",
           "away": "Bayer 04 Leverkusen",
           "home_short": "HSV",
-          "away_short": "Leverkusen"
+          "away_short": "Leverkusen",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -45945,7 +46075,8 @@
           "home": "RB Leipzig",
           "away": "VfB Stuttgart",
           "home_short": "RB Leipzig",
-          "away_short": "Stuttgart"
+          "away_short": "Stuttgart",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -45953,7 +46084,8 @@
           "home": "1. FSV Mainz 05",
           "away": "TSG 1899 Hoffenheim",
           "home_short": "Mainz",
-          "away_short": "Hoffenheim"
+          "away_short": "Hoffenheim",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -45961,7 +46093,8 @@
           "home": "FC Augsburg",
           "away": "Borussia Mönchengladbach",
           "home_short": "Augsburg",
-          "away_short": "M'gladbach"
+          "away_short": "M'gladbach",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -45969,7 +46102,8 @@
           "home": "1. FC Köln",
           "away": "Borussia Dortmund",
           "home_short": "1. FC Köln",
-          "away_short": "Dortmund"
+          "away_short": "Dortmund",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -45977,7 +46111,8 @@
           "home": "SV 07 Elversberg",
           "away": "Eintracht Frankfurt",
           "home_short": "Elversberg",
-          "away_short": "Frankfurt"
+          "away_short": "Frankfurt",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -45985,7 +46120,8 @@
           "home": "SC Freiburg",
           "away": "Hamburger SV",
           "home_short": "Freiburg",
-          "away_short": "HSV"
+          "away_short": "HSV",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -45993,7 +46129,8 @@
           "home": "1. FC Union Berlin",
           "away": "SC Paderborn 07",
           "home_short": "Union Berlin",
-          "away_short": "SC Paderborn"
+          "away_short": "SC Paderborn",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -46001,7 +46138,8 @@
           "home": "FC Bayern München",
           "away": "Bayer 04 Leverkusen",
           "home_short": "Bayern",
-          "away_short": "Leverkusen"
+          "away_short": "Leverkusen",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -46009,7 +46147,8 @@
           "home": "FC Schalke 04",
           "away": "SV Werder Bremen",
           "home_short": "Schalke",
-          "away_short": "Bremen"
+          "away_short": "Bremen",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46017,7 +46156,8 @@
           "home": "VfB Stuttgart",
           "away": "1. FSV Mainz 05",
           "home_short": "Stuttgart",
-          "away_short": "Mainz"
+          "away_short": "Mainz",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46025,7 +46165,8 @@
           "home": "SC Paderborn 07",
           "away": "1. FC Köln",
           "home_short": "SC Paderborn",
-          "away_short": "1. FC Köln"
+          "away_short": "1. FC Köln",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46033,7 +46174,8 @@
           "home": "TSG 1899 Hoffenheim",
           "away": "RB Leipzig",
           "home_short": "Hoffenheim",
-          "away_short": "RB Leipzig"
+          "away_short": "RB Leipzig",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46041,7 +46183,8 @@
           "home": "Hamburger SV",
           "away": "FC Augsburg",
           "home_short": "HSV",
-          "away_short": "Augsburg"
+          "away_short": "Augsburg",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46049,7 +46192,8 @@
           "home": "Borussia Mönchengladbach",
           "away": "1. FC Union Berlin",
           "home_short": "M'gladbach",
-          "away_short": "Union Berlin"
+          "away_short": "Union Berlin",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46057,7 +46201,8 @@
           "home": "Borussia Dortmund",
           "away": "SC Freiburg",
           "home_short": "Dortmund",
-          "away_short": "Freiburg"
+          "away_short": "Freiburg",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46065,7 +46210,8 @@
           "home": "Eintracht Frankfurt",
           "away": "FC Bayern München",
           "home_short": "Frankfurt",
-          "away_short": "Bayern"
+          "away_short": "Bayern",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46073,7 +46219,8 @@
           "home": "SV Werder Bremen",
           "away": "SV 07 Elversberg",
           "home_short": "Bremen",
-          "away_short": "Elversberg"
+          "away_short": "Elversberg",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -46081,7 +46228,8 @@
           "home": "Bayer 04 Leverkusen",
           "away": "FC Schalke 04",
           "home_short": "Leverkusen",
-          "away_short": "Schalke"
+          "away_short": "Schalke",
+          "timed": true
         },
         {
           "matchday": 18,
@@ -46089,7 +46237,8 @@
           "home": "SV Werder Bremen",
           "away": "SC Freiburg",
           "home_short": "Bremen",
-          "away_short": "Freiburg"
+          "away_short": "Freiburg",
+          "timed": true
         }
       ],
       "openers": [
@@ -46866,7 +47015,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2026-12-24T06:21:39.563934+00:00",
+          "retrieved_at": "2026-12-24T13:17:21.128410+00:00",
           "payload": {
             "matches": [
               {
@@ -55190,7 +55339,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2026-12-24T06:21:40.941618+00:00",
+          "retrieved_at": "2026-12-24T13:17:22.611258+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -55576,7 +55725,8 @@
           "home": "Stade Brestois 29",
           "away": "Olympique de Marseille",
           "home_short": "Brest",
-          "away_short": "Marseille"
+          "away_short": "Marseille",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -55584,7 +55734,8 @@
           "home": "ES Troyes AC",
           "away": "Stade Rennais FC 1901",
           "home_short": "Troyes",
-          "away_short": "Stade Rennais"
+          "away_short": "Stade Rennais",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -55592,7 +55743,8 @@
           "home": "Toulouse FC",
           "away": "Angers SCO",
           "home_short": "Toulouse",
-          "away_short": "Angers SCO"
+          "away_short": "Angers SCO",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -55600,7 +55752,8 @@
           "home": "AS Monaco FC",
           "away": "OGC Nice",
           "home_short": "Monaco",
-          "away_short": "Nice"
+          "away_short": "Nice",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -55608,7 +55761,8 @@
           "home": "FC Lorient",
           "away": "AJ Auxerre",
           "home_short": "Lorient",
-          "away_short": "Auxerre"
+          "away_short": "Auxerre",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -55616,7 +55770,8 @@
           "home": "Le Mans FC",
           "away": "Olympique Lyonnais",
           "home_short": "Le Mans",
-          "away_short": "Olympique Lyon"
+          "away_short": "Olympique Lyon",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -55624,7 +55779,8 @@
           "home": "Paris FC",
           "away": "Le Havre AC",
           "home_short": "Paris FC",
-          "away_short": "Le Havre"
+          "away_short": "Le Havre",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -55632,7 +55788,8 @@
           "home": "Lille OSC",
           "away": "RC Strasbourg Alsace",
           "home_short": "Lille",
-          "away_short": "Strasbourg"
+          "away_short": "Strasbourg",
+          "timed": true
         },
         {
           "matchday": 15,
@@ -55640,7 +55797,8 @@
           "home": "Racing Club de Lens",
           "away": "Paris Saint-Germain FC",
           "home_short": "RC Lens",
-          "away_short": "PSG"
+          "away_short": "PSG",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55648,7 +55806,8 @@
           "home": "Olympique de Marseille",
           "away": "Lille OSC",
           "home_short": "Marseille",
-          "away_short": "Lille"
+          "away_short": "Lille",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55656,7 +55815,8 @@
           "home": "Angers SCO",
           "away": "Paris Saint-Germain FC",
           "home_short": "Angers SCO",
-          "away_short": "PSG"
+          "away_short": "PSG",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55664,7 +55824,8 @@
           "home": "Stade Rennais FC 1901",
           "away": "Racing Club de Lens",
           "home_short": "Stade Rennais",
-          "away_short": "RC Lens"
+          "away_short": "RC Lens",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55672,7 +55833,8 @@
           "home": "OGC Nice",
           "away": "Le Havre AC",
           "home_short": "Nice",
-          "away_short": "Le Havre"
+          "away_short": "Le Havre",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55680,7 +55842,8 @@
           "home": "AJ Auxerre",
           "away": "ES Troyes AC",
           "home_short": "Auxerre",
-          "away_short": "Troyes"
+          "away_short": "Troyes",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55688,7 +55851,8 @@
           "home": "RC Strasbourg Alsace",
           "away": "Le Mans FC",
           "home_short": "Strasbourg",
-          "away_short": "Le Mans"
+          "away_short": "Le Mans",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55696,7 +55860,8 @@
           "home": "Paris FC",
           "away": "Toulouse FC",
           "home_short": "Paris FC",
-          "away_short": "Toulouse"
+          "away_short": "Toulouse",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55704,7 +55869,8 @@
           "home": "AS Monaco FC",
           "away": "Stade Brestois 29",
           "home_short": "Monaco",
-          "away_short": "Brest"
+          "away_short": "Brest",
+          "timed": true
         },
         {
           "matchday": 16,
@@ -55712,7 +55878,8 @@
           "home": "Olympique Lyonnais",
           "away": "FC Lorient",
           "home_short": "Olympique Lyon",
-          "away_short": "Lorient"
+          "away_short": "Lorient",
+          "timed": true
         },
         {
           "matchday": 17,
@@ -55720,7 +55887,8 @@
           "home": "ES Troyes AC",
           "away": "AS Monaco FC",
           "home_short": "Troyes",
-          "away_short": "Monaco"
+          "away_short": "Monaco",
+          "timed": true
         }
       ],
       "openers": [
@@ -56496,7 +56664,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2026-12-24T06:22:43.571154+00:00",
+          "retrieved_at": "2026-12-24T13:18:26.040820+00:00",
           "payload": {
             "matches": [
               {
@@ -63632,7 +63800,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2026-12-24T06:22:43.950126+00:00",
+          "retrieved_at": "2026-12-24T13:18:26.836290+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -64360,7 +64528,8 @@
           "home": "FK Bodø/Glimt",
           "away": "Club Atlético de Madrid",
           "home_short": "Bodø/Glimt",
-          "away_short": "Atleti"
+          "away_short": "Atleti",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64368,7 +64537,8 @@
           "home": "Galatasaray SK",
           "away": "Feyenoord Rotterdam",
           "home_short": "Galatasaray",
-          "away_short": "Feyenoord"
+          "away_short": "Feyenoord",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64376,7 +64546,8 @@
           "home": "Real Madrid CF",
           "away": "LASK Linz",
           "home_short": "Real Madrid",
-          "away_short": "LASK"
+          "away_short": "LASK",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64384,7 +64555,8 @@
           "home": "FC Internazionale Milano",
           "away": "Liverpool FC",
           "home_short": "Inter",
-          "away_short": "Liverpool"
+          "away_short": "Liverpool",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64392,7 +64564,8 @@
           "home": "VfB Stuttgart",
           "away": "Club Brugge KV",
           "home_short": "Stuttgart",
-          "away_short": "Club Brugge"
+          "away_short": "Club Brugge",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64400,7 +64573,8 @@
           "home": "Aston Villa FC",
           "away": "Borussia Dortmund",
           "home_short": "Aston Villa",
-          "away_short": "Dortmund"
+          "away_short": "Dortmund",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64408,7 +64582,8 @@
           "home": "PAE AEK",
           "away": "AS Roma",
           "home_short": "PAE AEK",
-          "away_short": "Roma"
+          "away_short": "Roma",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64416,7 +64591,8 @@
           "home": "FC Porto",
           "away": "SK Slavia Praha",
           "home_short": "Porto",
-          "away_short": "Slavia Praha"
+          "away_short": "Slavia Praha",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64424,7 +64600,8 @@
           "home": "Lille OSC",
           "away": "ŠK Slovan Bratislava",
           "home_short": "Lille",
-          "away_short": "Sl. Bratislava"
+          "away_short": "Sl. Bratislava",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64432,7 +64609,8 @@
           "home": "Fenerbahçe SK",
           "away": "Villarreal CF",
           "home_short": "Fenerbahçe",
-          "away_short": "Villarreal"
+          "away_short": "Villarreal",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64440,7 +64618,8 @@
           "home": "Sabah FK",
           "away": "SSC Napoli",
           "home_short": "Sabah FK",
-          "away_short": "Napoli"
+          "away_short": "Napoli",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64448,7 +64627,8 @@
           "home": "Racing Club de Lens",
           "away": "Manchester City FC",
           "home_short": "RC Lens",
-          "away_short": "Man City"
+          "away_short": "Man City",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64456,7 +64636,8 @@
           "home": "Sporting Clube de Portugal",
           "away": "FC Barcelona",
           "home_short": "Sporting CP",
-          "away_short": "Barça"
+          "away_short": "Barça",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64464,7 +64645,8 @@
           "home": "Como 1907",
           "away": "Paris Saint-Germain FC",
           "home_short": "Como 1907",
-          "away_short": "PSG"
+          "away_short": "PSG",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64472,7 +64654,8 @@
           "home": "Real Betis Balompié",
           "away": "Arsenal FC",
           "home_short": "Real Betis",
-          "away_short": "Arsenal"
+          "away_short": "Arsenal",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64480,7 +64663,8 @@
           "home": "Manchester United FC",
           "away": "FC Bayern München",
           "home_short": "Man United",
-          "away_short": "Bayern"
+          "away_short": "Bayern",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64488,7 +64672,8 @@
           "home": "Viking FK",
           "away": "PSV",
           "home_short": "Viking",
-          "away_short": "PSV"
+          "away_short": "PSV",
+          "timed": true
         },
         {
           "matchday": 7,
@@ -64496,7 +64681,8 @@
           "home": "RB Leipzig",
           "away": "FK Shakhtar Donetsk",
           "home_short": "RB Leipzig",
-          "away_short": "Shaktar"
+          "away_short": "Shaktar",
+          "timed": true
         }
       ],
       "openers": [
