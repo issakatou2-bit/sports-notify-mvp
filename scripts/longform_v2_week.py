@@ -642,6 +642,160 @@ def shotmap(st, v):
         text(d, (x+42, bottom-42), label, 34, 120)
 
 
+BUILD_STEP = 2.2      # 台詞が1段ずつ追いつく間隔
+
+
+def replay_times(v):
+    """1本ずつの出る時刻。得点は間を長く取り、試合が替わる所でひと呼吸置く。"""
+    out, t, day, first = [], .9, None, v['points'][0]['day']
+    for shot in v['points']:
+        if day not in (None, shot['day']):
+            t += .22+(v['pause'] if day == first else 0)      # 最初の試合の後は、台詞が追いつくまで待つ
+        out.append(t)
+        t += .85 if shot['goal'] else .36
+        day = shot['day']
+    return out, t
+
+
+def replay(st, v):
+    """今季のシュートを打った順に1本ずつ流す。得点と、平均の選手が同じ本数で取る点を、左の2本の棒で競わせる。"""
+    import soccer_shots_motion as shots
+    heading(st, v['title'])
+    top, bottom, goal = Y0+128, Y1, X1-34      # 縮尺と置き場所は shotmap と同じ
+    scale = 720/52.5
+    left, middle = goal-720, (top+bottom)/2
+    line = (255, 255, 255, 120)
+    d = st.layer(0, 'fade', .3)
+    d.rectangle((left, top, goal, bottom), fill=(255, 255, 255, 14), outline=line, width=4)
+    for half, deep in ((20.16, 16.5), (9.16, 5.5)):
+        d.rectangle((goal-deep*scale, middle-half*scale, goal, middle+half*scale), outline=line, width=4)
+    r = 9.15*scale
+    d.arc((goal-11*scale-r, middle-r, goal-11*scale+r, middle+r), 127, 233, fill=line, width=4)
+    d.arc((left-r, middle-r, left+r, middle+r), -90, 90, fill=line, width=4)
+    mouth = (goal, middle-3.66*scale, goal+24, middle+3.66*scale)
+    d.rectangle(mouth, outline=s2.WHITE, width=5)
+    spots = []
+    for shot in v['points']:
+        x, y = shots.spot(shot)
+        spots.append((max(left+20, goal-(y-shots.GOAL_Y)/shots.SCALE*scale), middle+(x-shots.CENTER)/shots.SCALE*scale))
+    times, end = replay_times(v)
+    glass(st.layer(0, 'fade', .3), (X0, top, left-30, bottom))
+    total, average, most = len(v['points']), v['average']/100, max(v['goals'], 1)
+
+    def draw(d, u):
+        now = u*end if u < 1 else end+9
+        done = [i for i, at in enumerate(times) if at <= now]
+        for i in done:
+            x, y, late, shot = *spots[i], now-times[i], v['points'][i]
+            if not shot['goal']:
+                d.ellipse((x-11, y-11, x+11, y+11), fill=(196, 204, 220, 255), outline=(12, 20, 48), width=2)
+                continue
+            glow = s2.clamp(1-(late-.3)/.6)
+            if glow > 0:                       # 打った所からゴールへ伸びる線と、光るゴール
+                e = s2.ease_out(s2.clamp(late/.22))
+                d.line((x, y, x+(goal+10-x)*e, y+(middle-y)*e), fill=s2.ACCENT+(round(255*glow),), width=8)
+                if late > .2:
+                    d.rectangle(mouth, fill=s2.ACCENT+(round(200*glow),))
+            d.ellipse((x-22, y-22, x+22, y+22), fill=s2.ACCENT+(70,))
+            d.ellipse((x-14, y-14, x+14, y+14), fill=s2.ACCENT, outline=(12, 20, 48), width=3)
+        goals = sum(v['points'][i]['goal'] for i in done)
+        if done:
+            shot = v['points'][done[-1]]
+            flag(d, X0+36, top+30, shot['rival'], 48)
+            text(d, (X0+148, top+54), f"{shot['label']} {shot['rival']}戦", 40, left-30-X0-170, s2.WHITE)
+        d.text((X0+36, top+322), str(goals), font=s2.num(230), fill=s2.ACCENT, anchor='ls')
+        d.text((X0+54+d.textlength(str(goals), font=s2.num(230)), top+322), '点', font=s2.jp(70), fill=s2.WHITE, anchor='ls')
+        text(d, (left-60, top+298), f'{len(done)}/{total}本目' if done else f'全{total}本', 44, 260, SOFT, 'Bold', 'rm')
+        for i, (name, value, on) in enumerate(((v['name'], goals, True), ('平均の選手', len(done)*average, False))):
+            x, y = X0+36, top+386+i*116
+            text(d, (x, y), name, 36, 320, s2.WHITE if on else SOFT, 'Black')
+            d.text((left-60, y), f'{value}点' if on else f'{value:.1f}点', font=s2.jp(42, 'Black'), fill=s2.ACCENT if on else s2.WHITE, anchor='rm')
+            d.rounded_rectangle((x, y+30, left-60, y+62), 10, fill=(255, 255, 255, 22))
+            wide = (left-60-x)*value/most
+            if wide > 1:
+                d.rounded_rectangle((x, y+30, x+max(20, wide), y+62), 10, fill=s2.ACCENT if on else (150, 162, 188))
+    st.live(0, end, draw)
+
+
+def field(st, v):
+    """全員を点で並べる。横がシュートの本数、縦が得点。斜めの線がリーグの平均。問いの画面には主役を出さず、答えの画面で足す。"""
+    held = -9 if v['reveal'] else 0
+    heading(st, v['title'], held)
+    left, right, top, bottom = X0+90, X1-20, Y0+140, Y1-70
+    low, high, most = v['low'], v['high'], v['most']
+
+    def at(shots_, goals):
+        return left+(shots_-low)/(high-low)*(right-left), bottom-goals/most*(bottom-top)
+    d = st.layer(held+.1, 'fade', .3)
+    for value in range(0, most+1, 5):
+        y = at(low, value)[1]
+        d.line((left, y, right, y), fill=(255, 255, 255, 40), width=2)
+        d.text((left-18, y), str(value), font=s2.num(36), fill=SOFT, anchor='rm')
+    for value in range(low, high+1, 10):
+        d.text((at(value, 0)[0], bottom+32), str(value), font=s2.num(36), fill=SOFT, anchor='mm')
+    text(d, (left+10, top-22), '得点', 32, 200, SOFT)
+    text(d, (at((high-5 if (high-low) % 10 == 0 else high-3), 0)[0], bottom+32), 'シュート（本）', 32, 300, SOFT, anchor='mm')
+    rate = v['average']/100
+    st.live(held+.4, .8, lambda d, u: d.line((*at(low, low*rate), *at(low+(high-low)*max(.01, s2.ease_out(u)), (low+(high-low)*max(.01, s2.ease_out(u)))*rate)),
+                                        fill=(255, 255, 255, 170), width=4))
+    text(st.layer(held+1.1, 'fade', .3), (right-6, at(high, high*rate)[1]+72), f"リーグの平均 {v['average']}%", 32, 420, s2.WHITE, anchor='rm')
+    seen = {}
+    others = sorted((p for p in v['players'] if not p.get('on')), key=lambda p: (p['shots'], p['goals']))
+    placed = []
+    for p in others:                           # 同じ値の選手は少し横へずらし、人数が見えるようにする
+        n = seen[p['shots'], p['goals']] = seen.get((p['shots'], p['goals']), -1)+1
+        x, y = at(p['shots'], p['goals'])
+        placed.append((x+n*9, y, p))
+
+    def rise(d, u):
+        for i, (x, y, p) in enumerate(placed):
+            e = s2.ease_out(s2.clamp((u*2.2-i/len(placed)*1.2)))
+            if e > 0:
+                yy = bottom-(bottom-y)*e
+                d.ellipse((x-13, yy-13, x+13, yy+13), fill=(176, 188, 212, 200), outline=(12, 20, 48), width=2)
+    st.live(held+1.2, 2.2, rise)
+    for x, y, p in placed:
+        if p.get('name'):
+            side = p.get('side', 'rm')
+            text(st.layer(held+3.4, 'fade', .3), (x+(-26 if side == 'rm' else 26), y), p['name'], 32, 420, s2.WHITE, anchor=side)
+    if not v['reveal']:
+        return
+    me = next(p for p in v['players'] if p.get('on'))
+    x, y = at(me['shots'], me['goals'])
+
+    def star(d, u):
+        yy = bottom-(bottom-y)*s2.ease_out(u)
+        d.line((x, bottom, x, yy), fill=s2.ACCENT+(110,), width=4)
+        d.ellipse((x-32, yy-32, x+32, yy+32), fill=s2.ACCENT+(70,))
+        d.ellipse((x-20, yy-20, x+20, yy+20), fill=s2.ACCENT, outline=(12, 20, 48), width=3)
+    st.live(.15, .8, star)
+    d = st.layer(.75, 'fade', .3)
+    text(d, (x, y-62), me['name'], 44, 420, s2.ACCENT, 'Black', 'mm')
+
+
+def build(st, v):
+    """得点の組み立て。上の段の終わりから次の段が伸び、最後の段で合計になる。"""
+    heading(st, v['title'])
+    x, wide = X0+560, X1-X0-560-240
+    total, start = v['total'], 0
+    for i, ((y, h), row) in enumerate(zip(places(Y0+116, Y1-10, len(v['rows'])+1, 18, 160), v['rows']+[None])):
+        at, on = .2+BUILD_STEP*i, row is None
+        value, base = (total, 0) if on else (row['value'], start)
+        d = st.layer(at, 'up')
+        glass(d, (X0, y, X1, y+h), on)
+        text(d, (X0+34, y+h//2), f"{v['name']}の得点" if on else row['name'], 42, 500, s2.ACCENT if on else s2.WHITE, 'Black')
+        label = f'{total}点' if on else f"{'+' if i else ''}{row['value']}点"
+
+        def bar(d, u, y=y, h=h, value=value, base=base, on=on, label=label):
+            a = x+wide*base/total
+            if base:
+                d.line((a, y-18, a, y+h/2), fill=(255, 255, 255, 90), width=3)
+            d.rounded_rectangle((a, y+h/2-32, a+max(14, wide*value/total*s2.ease_out(u)), y+h/2+32), 12, fill=s2.ACCENT if on else (150, 162, 188))
+            s2.settle(d, (X1-28, y+h/2), label, s2.jp(58, 'Black'), u, s2.ACCENT if on else s2.WHITE, 'rm')
+        st.live(at+.25, .8, bar)
+        start += 0 if on else row['value']
+
+
 def rates(st, v):
     """名前つきの横棒の比べ。まとまりごとに、いちばん大きい値が端まで伸びる。"""
     heading(st, v['title'])
@@ -736,6 +890,7 @@ def ask(st, v):
 
 LAYOUTS = dict(week_lead=lead, week_hook=hook, week_teaser=teaser, week_goal=goal, week_quiz=quiz, week_bars=bars,
                week_games=games, week_ranks=ranks, week_fixtures=fixtures, week_people=people,
+               week_replay=replay, week_field=field, week_build=build,
                week_shotmap=shotmap, week_rates=rates, week_choice=choice, week_matches=matches, week_ask=ask)
 
 
@@ -759,6 +914,13 @@ def cues(v):
         return [(at, 'pop', 'a', -4 if e['on'] else -12) for e, at in zip(v['events'], goal_times(v)[0])]
     if v['layout'] == 'week_bars':
         return [(.25, 'rise', 'a', -8), (1.35, 'stop', 'a', -4)]
+    if v['layout'] == 'week_replay':
+        return [(at+(.2 if s['goal'] else 0), 'impact' if s['goal'] else 'pop', 'a', -7 if s['goal'] else -16) for at, s in zip(replay_times(v)[0], v['points'])]
+    if v['layout'] == 'week_field':
+        return [(.15, 'rise', 'a', -6), (.85, 'impact', 'a', -9)] if v['reveal'] else [(1.2, 'rise', 'a', -9)]
+    if v['layout'] == 'week_build':
+        steps = len(v['rows'])
+        return [(.45+BUILD_STEP*i, 'rise', 'a', -9) for i in range(steps)]+[(.45+BUILD_STEP*steps, 'impact', 'a', -7)]
     return [(.15, 'impact', 'a', -9)] if v['layout'] == 'week_lead' else []
 
 
