@@ -454,6 +454,21 @@ im = v3.render_line(8, page, topic=doc["top"], panel=doc["panels"][key], panel_t
     return _run_code(body)
 
 
+def render_soccer_player_long() -> Image:
+    body = """
+import soccer_player_long as w
+import longform_render_v3 as v3
+import render_soccer_weekly as render
+doc = w.dialogue(next(iter(w.load(w.DATA)["players"].values())))
+render.install(doc)
+seg = next(s for s in doc["segments"] if s["panel"] == "map" and s["kind"] == "talk")
+page = v3.paginate([seg])[0]
+im = v3.render_line(8, page, topic=doc["top"], panel=doc["panels"]["map"], panel_t=8, chapters=doc["chapters"], dur=10)
+
+"""
+    return _run_code(body)
+
+
 def render_morning_design_preview() -> Image:
     body = """
 import json
@@ -608,6 +623,11 @@ KINDS = {
     "soccer_weekly_long": {
         "workflows": ["soccer_weekly_long", "scheduled_longs"],
         "render": render_soccer_weekly_long,
+        "why": "",
+    },
+    "soccer_player_long": {
+        "workflows": ["soccer_player_long"],
+        "render": render_soccer_player_long,
         "why": "",
     },
     "morning_design_preview": {
