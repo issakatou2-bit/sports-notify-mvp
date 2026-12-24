@@ -169,7 +169,7 @@ def title(m):
 
 
 def cover(m):
-    return dict(sport='soccer', tag='欧州サッカー', period='', head=['何番目に', '止めている？'], sub=f"{m['name']}　セーブ率{facts(m)['rate']}%", mood='指さし')
+    return dict(sport='soccer', tag='欧州サッカー', period='', head=[m['name']+'は', '何番目？'], sub=f"プレミア{facts(m)['among']}人のセーブ率", mood='指さし')
 
 
 def description_lines(m):
