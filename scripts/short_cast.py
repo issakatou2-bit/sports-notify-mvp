@@ -158,10 +158,11 @@ def credit_row(im, text, color):
     ink = draw.textbbox((0, 0), rows[-1], font=r3.font(size))[3]
     top = CREDIT_BOTTOM-4-ink-step*(len(rows)-1)
     # 白い服の上でも読めるよう、下端の実況席まで暗い帯を敷く。上の縁だけぼかす。
-    shade = Image.new('L', (im.width, 1475-top+34), 0)
-    ImageDraw.Draw(shade).rectangle((0, 26, im.width, shade.height), fill=205)
-    shade = shade.filter(ImageFilter.GaussianBlur(9)).crop((0, 0, im.width, 1475-top+14))
-    im.paste((8, 13, 32), (0, top-14), shade)
+    shade = Image.new('L', (im.width, 1475-top+60), 0)
+    ImageDraw.Draw(shade).rectangle((0, 16, im.width, shade.height), fill=222)
+    shade = shade.filter(ImageFilter.GaussianBlur(5)).crop((0, 0, im.width, 1475-top+24))
+    im.paste((8, 13, 32), (0, top-24), shade)
+    color = tuple(max(a, b) for a, b in zip(color[:3], (206, 213, 228)))
     for i, row in enumerate(rows):
         r3._text(draw, (r3.LEFT, top+i*step), row, font=r3.font(size), fill=color, role='source')
 
