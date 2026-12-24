@@ -100,8 +100,7 @@ def season(ask, tell, v):
     size, total = s2.num(230), sum(g['count'] for g in games)
 
     def count(d, u):
-        lit = sum(g['count'] for i, g in enumerate(games) if u*1.7 >= .5+1.2*(i+1)/len(games))
-        d.text((L-6, 556), str(total if u >= 1 else lit), font=size, fill=s2.ACCENT, anchor='ls')
+        s2.settle(d, (L-6, 556), total, size, u)
     tell.live(0, 1.7, count)
     tell.note(ruler(), (L-6, 556), total, size, 'ls', 'national_fact')
     x = L-6+ruler().textlength(str(total), font=size)+18

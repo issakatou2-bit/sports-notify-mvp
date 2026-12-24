@@ -25,10 +25,8 @@ def hero(ask, v, name, how):
     final = format(v['rate'], form)
 
     def draw(d, u):
-        # 1コマ目から数字を見せる（0から始めると、何の回か分からない）。
-        value = v['rate']*(.4+.6*s2.ease_out(u))
         wide = d.textlength(final, font=size)
-        d.text((L-6+wide, 640), format(value, form) if u < 1 else final, font=size, fill=s2.ACCENT if u >= 1 else s2.WHITE, anchor='rs')
+        s2.settle(d, (L-6, 640), final, size, u)
         d.text((L+wide+14, 638), '%', font=s2.num(130), fill=s2.WHITE, anchor='ls')
     ask.live(0, 1.4, draw)
     ask.note(ruler(), (L-6, 640), final, size, 'ls', 'national_fact')
@@ -203,7 +201,7 @@ def streak(ask, tell, v):
         faded = i < old
         d.ellipse((x, y, x+size, y+size), fill=fill[:3]+(90,) if faded else fill, outline=base.RED if mark == 'L' else None, width=4)
         put(tell, d, (x+size/2, y+size/2-1), word, 48, size, SOFT if faded else ink, anchor='mm')
-    small(tell, tell.layer(.2, 'fade', .3), (L, 934), '今季のリーグ戦　右下が最新', 38, R-L)
+    small(tell, tell.layer(.2, 'fade', .3), (L, 934), f"明るい丸が負けなしの{v['run']}試合　右下が最新", 38, R-L)
 
 
 def split(ask, tell, v):
@@ -285,9 +283,8 @@ def average(ask, tell, v):
         d.rounded_rectangle((L, y+56, R, y+136), 16, fill=(255, 255, 255, 26))
 
         def bar(d, u, y=y, value=value, mine=mine):
-            e = s2.ease_out(u)
-            d.rounded_rectangle((L, y+56, L+max(32, full*value/v['rate']*e), y+136), 16, fill=s2.ACCENT if mine else DIM)
-            d.text((R, y+38), f'{value*e:.1f}%', font=s2.num(88), fill=s2.WHITE, anchor='rs')
+            d.rounded_rectangle((L, y+56, L+max(32, full*value/v['rate']*s2.ease_out(u)), y+136), 16, fill=s2.ACCENT if mine else DIM)
+            s2.settle(d, (R, y+38), f'{value:.1f}%', s2.num(88), u, s2.WHITE, 'rs')
         tell.live(.9 if mine else .1, .9, bar)
         tell.note(ruler(), (R, y+38), f'{value:.1f}%', s2.num(88), 'rs', 'national_fact')
     ask.layer(.35, 'fade', .3).line((L, 690, R, 690), fill=(255, 255, 255, 56), width=2)
@@ -383,8 +380,11 @@ def dots(ask, tell, v):
         week.flag(d, L, y-32, row['club'], 64)
         put(ask, d, (L+142, y), row['name'], 72, 290)
         start = 2.6 if i == 0 else 5.2
-        d = tell.layer(start, 'mask', .45)
-        put(tell, d, (R, y), f"{row['shots']}本で{row['goals']}得点", 60, 480, s2.ACCENT if i else s2.WHITE, anchor='rm')
+        # 本数は問いの間から出し、丸は枠だけ置く（見出しだけの空の画面にしない。12/24）。
+        put(ask, d, (R, y), f"{row['shots']}本で{row['goals']}得点", 60, 480, s2.ACCENT if i else s2.WHITE, anchor='rm')
+        for k in range(row['shots']):
+            x, top = L+(k % across)*step, y+62+(k//across)*step
+            d.ellipse((x, top, x+size, top+size), outline=(255, 255, 255, 110), width=3)
 
         def field(d, u, y=y, row=row, start=start):
             shown = s2.clamp(u/.6)*row['shots']

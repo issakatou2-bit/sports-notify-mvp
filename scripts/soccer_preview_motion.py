@@ -147,7 +147,7 @@ def gap(ask, tell, v):
             e = s2.ease_out(u)
             end = L+max(32, full*v['points'][side]/max(1, top)*e)
             d.rounded_rectangle((L, y+92, end, y+166), 16, fill=tones[side], outline=(255, 255, 255, 120), width=2)
-            d.text((R, y+162), str(round(v['points'][side]*e)), font=s2.num(92), fill=s2.WHITE, anchor='rs')
+            s2.settle(d, (R, y+162), v['points'][side], s2.num(92), u, s2.WHITE, 'rs')
         tell.live(.1+.35*i, .9, bar)
         tell.note(ImageDraw.Draw(Image.new('RGBA', (W, H))), (R, y+162), v['points'][side], s2.num(92), 'rs', 'national_fact')
     d = ask.layer(.35, 'fade', .3)
@@ -155,7 +155,7 @@ def gap(ask, tell, v):
     put(ask, d, (L, 850), '勝点の差', 72, 400, anchor='lm')
 
     def total(d, u):
-        d.text((R, 948), str(round(v['gap']*s2.ease_out(u))), font=s2.num(260), fill=s2.ACCENT, anchor='rs')
+        s2.settle(d, (R, 948), v['gap'], s2.num(260), u, anchor='rs')
     tell.live(1.5, .6, total)
     tell.note(ImageDraw.Draw(Image.new('RGBA', (W, H))), (R, 948), v['gap'], s2.num(260), 'rs', 'national_fact')
 
@@ -202,7 +202,7 @@ def h2h(ask, tell, v):
 
 
 def player(ask, tell, v):
-    """日本人選手の今季。得点とアシストを0から数える。"""
+    """日本人選手の今季。得点とアシストの板。"""
     tones = colors(v)
     d = ask.layer(0, 'fade', 0)
     small(ask, d, (L, 278), v['teams'][v['hero']], 44)
@@ -218,7 +218,7 @@ def player(ask, tell, v):
         put(ask, d, (x+wide/2, 872), unit, 68, wide-40, anchor='mm')
 
         def count(d, u, x=x, value=value):
-            d.text((x+wide/2, 800), str(round(value*s2.ease_out(u))), font=s2.num(300), fill=s2.ACCENT, anchor='ms')
+            s2.settle(d, (x+wide/2, 800), value, s2.num(300), u, anchor='ms')
         tell.live(.3+.45*i, .6, count)
         tell.note(ImageDraw.Draw(Image.new('RGBA', (W, H))), (x+wide/2, 800), value, s2.num(300), 'ms', 'national_fact')
 

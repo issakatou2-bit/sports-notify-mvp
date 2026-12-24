@@ -417,6 +417,24 @@ class Screen(unittest.TestCase):
         self.assertAlmostEqual(motion.spot(dict(x=88.5, y=50))[1], motion.GOAL_Y+11*motion.SCALE)
         self.assertLess(motion.spot(dict(x=90, y=70))[0], motion.CENTER)      # 攻める側から見て左は、図でも左
 
+    def test_numbers_never_show_a_value_on_the_way(self):
+        """数字は最初のコマから止まった値。25.0%→30.4% のような途中の値を写さない。"""
+        import pathlib, re
+        from PIL import Image, ImageDraw
+        import style_v2 as s2
+
+        def shape(u, color, anchor):
+            im = Image.new('RGBA', (700, 400))
+            s2.settle(ImageDraw.Draw(im), (350, 300), '30.4', s2.num(200), u, color, anchor)
+            return im.getchannel('A').point(lambda a: 255 if a > 127 else 0).getbbox()
+        for color in (s2.ACCENT, s2.WHITE):
+            for anchor in ('ls', 'rs', 'ms', 'lm'):
+                self.assertEqual({shape(u, color, anchor) for u in (0, .01, .3, .7, 1)}, {shape(1, color, anchor)})
+        here = pathlib.Path(__file__).parent
+        for name in ('soccer_shots_motion', 'soccer_goal_motion', 'soccer_preview_motion', 'soccer_results_motion', 'longform_v2_week'):
+            text = (here/f'{name}.py').read_text(encoding='utf-8')
+            self.assertIsNone(re.search(r'str\(round\([^\n]*(ease_out|\*e\))', text), name)
+
     def test_every_scene_passes_the_frame_check(self):
         for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON):
             doc = shared.analysis_narration(topic)

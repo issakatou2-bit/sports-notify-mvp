@@ -60,6 +60,25 @@ def mix(c1, c2, t):
     return tuple(int(round(a + (b - a) * t)) for a, b in zip(c1, c2))
 
 
+def settle(d, xy, text, font, u, color=ACCENT, anchor='ls'):
+    """止まった値のまま、左から色が満ちる数字。u は 0〜1。
+
+    0から数えると、途中のコマに本当でない値（30.4% の前の 25.0% など）が写る。
+    切り抜かれたり止めて見られたりするので、値は最初から変えない（12/24）。
+    """
+    text = str(text)
+    if u >= 1:
+        d.text(xy, text, font=font, fill=color, anchor=anchor)
+        return
+    d.text(xy, text, font=font, fill=WHITE if color == ACCENT else GREY, anchor=anchor)
+    x0, y0, x1, y1 = (round(k) for k in d.textbbox(xy, text, font=font, anchor=anchor))
+    lay = Image.new('RGBA', (x1-x0, y1-y0))
+    ImageDraw.Draw(lay).text((xy[0]-x0, xy[1]-y0), text, font=font, fill=color, anchor=anchor)
+    end = round((x1-x0)*ease_out(u))
+    if end > 0:
+        d._image.alpha_composite(lay.crop((0, 0, end, y1-y0)), (max(0, x0), max(0, y0)))
+
+
 @lru_cache(maxsize=4)
 def _base(w, h):
     """中心から外へ暗くなるグラデーション（対角線の0.62倍で一番暗い）＋±5の粒子。乱数は固定。"""

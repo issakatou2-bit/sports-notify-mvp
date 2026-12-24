@@ -259,11 +259,10 @@ def lead(st, v):
 
 
 def _number(st, at, x, base, value, unit, size, unit_size, color=s2.ACCENT):
-    """0から数えて止まる数字。桁の幅は止まった形で決める。"""
+    """色が満ちて止まる数字。値は最初から変えない。"""
     def draw(d, u):
-        shown = str(round(int(value)*s2.ease_out(u)))
         full = d.textlength(str(value), font=s2.num(size))
-        d.text((x+full, base), shown, font=s2.num(size), fill=color, anchor='rs')
+        s2.settle(d, (x+full, base), value, s2.num(size), u, color, 'rs')
         if unit:
             d.text((x+full+14, base), unit, font=s2.jp(unit_size), fill=s2.WHITE, anchor='ls')
     st.live(at, .7, draw)
@@ -445,8 +444,9 @@ def bars(st, v):
                 color = s2.ACCENT if k < row['goals'] else s2.WHITE if k < row['target'] else SHOT_OFF
                 d.rounded_rectangle((left+cell*k+3, y+pad, left+cell*(k+1)-3, y+h-pad), 10, fill=color)
             x = left+full+24
-            d.text((x, y+h*.30), str(shown), font=s2.num(58), fill=s2.ACCENT if on else s2.WHITE, anchor='lm')
-            d.text((x+8+d.textlength(str(shown), font=s2.num(58)), y+h*.30+18), v['unit'], font=s2.jp(30), fill=SOFT, anchor='ls')
+            total = str(row['value'])
+            s2.settle(d, (x, y+h*.30), total, s2.num(58), u, s2.ACCENT if on else s2.WHITE, 'lm')
+            d.text((x+8+d.textlength(total, font=s2.num(58)), y+h*.30+18), v['unit'], font=s2.jp(30), fill=SOFT, anchor='ls')
             if u >= 1:
                 detail = f"枠内{row['target']}"+(f"・{row['goals']}得点" if row['goals'] else '')
                 text(d, (x, y+h*.82), detail, 30, 226, s2.WHITE)
