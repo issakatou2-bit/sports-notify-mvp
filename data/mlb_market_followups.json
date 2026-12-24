@@ -2262,6 +2262,153 @@
           ]
         }
       ]
+    },
+    "matsui-walks-2026": {
+      "checked_on": "2026-12-24",
+      "title": "松井裕樹 四球36個でも防御率1.83 得点圏は50打数で5安打しか打たれず",
+      "readings": {
+        "松井裕樹": "マツイユウキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2023/stats/idp1_e.html",
+        "https://ja.wikipedia.org/wiki/松井裕樹"
+      ],
+      "hook": {
+        "score": "松井裕樹",
+        "result": "得点圏は50打数5安打",
+        "subject": "2026年の防御率",
+        "big": "1.83",
+        "unit": "",
+        "note": "四球は36個"
+      },
+      "opening": "四球が多いのに点を取られないなんて、不思議なのだ！",
+      "ending": [
+        "ピンチの三振、来年もパドレスで見たいのだ！",
+        "ええ。得点圏で打たせないのが、2026年の松井裕樹だったわ。来年は、四球を減らせるかが見どころね。"
+      ],
+      "sub": "数字で読む",
+      "items": [
+        {
+          "ask": "四球が多いのに点を取られないなんて、不思議なのだ！",
+          "text": "松井裕樹は2026年、64回を投げて四球が36。それでも防御率は1.83で、メジャー3年間で一番よ。",
+          "head": "松井裕樹の防御率",
+          "rows": [
+            [
+              "2024年",
+              "3.73"
+            ],
+            [
+              "2025年",
+              "3.98"
+            ],
+            [
+              "2026年",
+              "1.83"
+            ]
+          ],
+          "big": {
+            "label": "2026年の防御率",
+            "value": "1.83",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=yearByYear&group=pitching",
+            "https://www.espn.com/mlb/player/splits/_/id/4142414/yuki-matsui"
+          ]
+        },
+        {
+          "ask": "四球で走者が出たら、ふつうは危ないのだ。",
+          "text": "大きいのは、得点圏での強さよ。50打数で5安打しか打たれず、被打率は.100だったわ。",
+          "head": "得点圏の被打率",
+          "rows": [
+            [
+              "2024年",
+              ".163"
+            ],
+            [
+              "2025年",
+              ".185"
+            ],
+            [
+              "2026年",
+              ".100"
+            ]
+          ],
+          "big": {
+            "label": "2026年 得点圏の50打数",
+            "value": "5",
+            "unit": "安打"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=statSplits&sitCodes=risp,risp2,ron&group=pitching&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=statSplits&sitCodes=risp,risp2,ron&group=pitching&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=statSplits&sitCodes=risp,risp2,ron&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142414/yuki-matsui"
+          ]
+        },
+        {
+          "ask": "ピンチになるほど、打たれないのだ！",
+          "text": "2アウトで得点圏なら、27打数で1安打だけ。16三振も奪ったの。",
+          "head": "2アウト得点圏",
+          "rows": [
+            [
+              "打数",
+              "27"
+            ],
+            [
+              "四球",
+              "4"
+            ],
+            [
+              "安打",
+              "1"
+            ]
+          ],
+          "big": {
+            "label": "2アウト得点圏の三振",
+            "value": "16",
+            "unit": "三振"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=statSplits&sitCodes=risp,risp2,ron&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142414/yuki-matsui"
+          ]
+        },
+        {
+          "ask": "四球が多くても、これなら安心なのだ！",
+          "text": "でも、9回あたりの四球は5.06個。2年続けて増えたの。契約は途中でやめず、2027年もパドレスよ。",
+          "head": "9回あたりの四球",
+          "rows": [
+            [
+              "2024年",
+              "3.88個"
+            ],
+            [
+              "2025年",
+              "4.69個"
+            ],
+            [
+              "2026年",
+              "5.06個"
+            ]
+          ],
+          "big": {
+            "label": "2026年の9回あたりの四球",
+            "value": "5.06",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=yearByYear&group=pitching",
+            "https://www.espn.com/mlb/player/splits/_/id/4142414/yuki-matsui",
+            "https://www.mlbtraderumors.com/2026/11/padres-exercise-club-option-on-kyle-hart-yuki-matsui-declines-to-opt-out.html",
+            "https://www.mlb.com/news/yuki-matsui-wandy-peralta-kyle-hart-return-padres-2027"
+          ]
+        }
+      ]
     }
   }
 }
