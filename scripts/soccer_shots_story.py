@@ -309,7 +309,7 @@ def fouled_build(m):
               'team', m, club=club, rows=[dict(name=who, count=m['fouled'], mine=True), *(dict(name=f'チーム{i}番目', count=c, mine=False) for i, c in enumerate(m['mates'], 2))])]
     ends = panel('倒されるのも、役に立つのだ？',
                  f"フリーキックをもらえるもの。次のリーグ戦は{month}月{date}日の{m['next']['rival']}戦よ。{who}のどこに注目するか、コメントで教えてね。",
-                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=m['next']['rival'], club=club)
+                 'nextgame', m, name=who, day=f'{month}月{date}日', time=m['next'].get('time'), rival=m['next']['rival'], club=club)
     return f"{who}が受けたファウルは1試合{m['each']:.2f}回 {m['league']}で{m['rank']}番目の多さ", panels, ends
 
 
@@ -336,7 +336,7 @@ def unbeaten_build(m):
               'keeper', m, name=who, games=m['games'], clean=m['clean'], rate=m['rate'], average=m['average'])]
     ends = panel('次は勝てるのだ？',
                  f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}。勝てば勝点で追い抜くわ。どちらが勝つか、コメントで教えてね。",
-                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=club, ask='どちらが勝つか、コメントで')
+                 'nextgame', m, name=who, day=f'{month}月{date}日', time=nxt.get('time'), rival=nxt['rival'], club=club, ask='どちらが勝つか、コメントで')
     return f"{who}の{club}は{m['run']}試合負けなし それでも{me['place']}位の理由", panels, ends
 
 
@@ -363,7 +363,7 @@ def together_build(m):
               'faced', m, club=club, rival=hard['rival'], score=hard['score'], shots=hard['shots'], faced=hard['faced'], place=me['place'])]
     ends = panel('次も3人で出てほしいのだ！',
                  f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}よ。だれに注目するか、コメントで教えてね。",
-                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=club, ask='3人のうちだれに注目？　コメントで')
+                 'nextgame', m, name=who, day=f'{month}月{date}日', time=nxt.get('time'), rival=nxt['rival'], club=club, ask='3人のうちだれに注目？　コメントで')
     return f"{club}の日本人3人 そろって先発すると{full['win']}勝{full['draw']}分け無失点 ほかは勝ちなし", panels, ends
 
 
@@ -393,7 +393,7 @@ def starter_build(m):
               'report', m, name=who, club=club, paper=m['report']['paper'], month=int(m['report']['day'].split('-')[1]), rival=games[-1]['rival'], score=f"{games[-1]['scored']}-{games[-1]['against']}")]
     ends = panel('次は先発で見たいのだ！',
                  f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}よ。{small}を先発させるか、コメントで教えてね。",
-                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=club, ask=f'{small}を先発させる？　コメントで')
+                 'nextgame', m, name=who, day=f'{month}月{date}日', time=nxt.get('time'), rival=nxt['rival'], club=club, ask=f'{small}を先発させる？　コメントで')
     return f"{who}が先発しない{other['games']}試合は全敗 {club}の勝点{me['points']}は全部先発した試合", panels, ends
 
 
@@ -424,8 +424,16 @@ def lower_build(m):
               'scored', m, name=who, goals=m['goals'], rows=m['scored'])]
     ends = panel('次も勝ってほしいのだ！',
                  f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}よ。{who}が決めるか、コメントで教えてね。",
-                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=club, ask=f'{who}は決める？　コメントで')
+                 'nextgame', m, name=who, day=f'{month}月{date}日', time=nxt.get('time'), rival=nxt['rival'], club=club, ask=f'{who}は決める？　コメントで')
     return f"{who}の{club}が2位の理由 {below}位以下には{low['games']}戦全勝", panels, ends
+
+
+def clock(nxt):
+    """試合が始まる日本時間を台詞の形にする。時刻がまだ決まっていない試合は空。"""
+    if not nxt.get('time'):
+        return ''
+    hour, minute = map(int, nxt['time'].split(':'))
+    return f'の{hour}時'+(f'{minute}分' if minute else '')
 
 
 def duel_build(m):
@@ -446,15 +454,15 @@ def duel_build(m):
         panel('外からだと、入りにくいのだ？',
               f"リーグ全体だと、外からは{m['outer']['per']}本に1点ほど。中からなら{m['inner']['per']}本に1点ほどよ。",
               'odds', m, outer=m['outer'], inner=m['inner']),
-        panel('相手のキーパーは、手ごわいのだ？',
-              f"{wall}は、外から枠に飛んだ{keeper['outer']}本のうち{keeper['saved']}本を止めているわ。",
+        panel(f'{wall}は、手ごわいのだ？',
+              f"外から枠に飛んだ{keeper['outer']}本のうち、{keeper['saved']}本を止めているわ。",
               'stops', m, name=wall, club=m['rival'], outer=keeper['outer'], saved=keeper['saved'], games=keeper['games']),
         panel(f"それなら、{m['club']}は苦しいのだ？",
-              f"そうでもないの。失点{me['against']}はリーグで{m['rank']}番目に少なくて、{other['place']}位の相手より上の{me['place']}位よ。",
+              f"そうでもないの。失点{me['against']}はリーグで{m['rank']}番目に少なくて、{other['place']}位の{m['rival']}より上の{me['place']}位よ。",
               'sides', m, rows=[dict(club=c, **{k: r[k] for k in ('place', 'points', 'scored', 'against')}) for c, r in ((m['club'], me), (m['rival'], other))])]
     ends = panel('どっちを応援するか、迷うのだ！',
-                 f'{month}月{date}日の夜よ。どっちが勝つか、コメントで教えてね。',
-                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=m['club'], club=m['rival'], ask='決める？　止める？　コメントで')
+                 f'{month}月{date}日{clock(nxt)}よ。どっちが勝つか、コメントで教えてね。',
+                 'nextgame', m, name=who, day=f'{month}月{date}日', time=nxt.get('time'), rival=m['club'], club=m['rival'], ask='決める？　止める？　コメントで')
     return f"{who}は{m['shots']}本打って0点 次の相手は外から{keeper['outer']}本中{keeper['saved']}本止めた{wall}", panels, ends
 
 
@@ -486,7 +494,7 @@ def late_build(m):
               'swing', m, club=club, points=me['points'], place=me['place'], less=m['less']['points'], down=m['less']['place'], extra=2*len(wins), leader=leader)]
     ends = panel('次は先発でも見たいのだ！',
                  f"{month}月{date}日の相手は、{nxt['place']}位の{nxt['rival']}よ。先発か途中からか、コメントで教えてね。",
-                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=club, ask='先発？　途中から？　コメントで')
+                 'nextgame', m, name=who, day=f'{month}月{date}日', time=nxt.get('time'), rival=nxt['rival'], club=club, ask='先発？　途中から？　コメントで')
     return f"{who}の2得点は2つとも終盤の決勝点 {club}の勝点を{2*len(wins)}増やした", panels, ends
 
 
@@ -515,7 +523,7 @@ def iron_build(m):
               'bookings', m, rows=[dict(year=s['year'], yellow=s['yellow']) for s in seasons])]
     ends = panel('早く治ってほしいのだ！',
                  f"次の試合は{month}月{date}日、{nxt['place']}位の{nxt['rival']}が相手よ。{small}のどこが好きか、コメントで教えてね。",
-                 'nextgame', m, name=who, day=f'{month}月{date}日', rival=nxt['rival'], club=m['club'], ask=f'{small}のどこが好き？　コメントで')
+                 'nextgame', m, name=who, day=f'{month}月{date}日', time=nxt.get('time'), rival=nxt['rival'], club=m['club'], ask=f'{small}のどこが好き？　コメントで')
     return f"{who}の連続先発は{run}試合で止まる 同じ期間に全試合先発したのはリーグで1人だけ", panels, ends
 
 
