@@ -2562,6 +2562,148 @@
           ]
         }
       ]
+    },
+    "sugano-giants-return": {
+      "checked_on": "2026-12-25",
+      "title": "菅野智之が巨人に復帰 被本塁打は日本最後の年の6本からメジャーで33本に",
+      "readings": {
+        "菅野智之": "スガノトモユキ",
+        "菅野": "スガノ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41745137.html",
+        "https://ja.wikipedia.org/wiki/菅野智之"
+      ],
+      "hook": {
+        "score": "菅野智之",
+        "result": "巨人に復帰",
+        "subject": "日本で最後の年の被本塁打",
+        "big": "6",
+        "unit": "本",
+        "note": "メジャーでは2年続けて33本"
+      },
+      "opening": "菅野智之が、巨人に帰ってくるのだ！",
+      "ending": [
+        "巨人のユニフォームで投げる姿が、また見られるのだ！",
+        "ええ。2027年は、本塁打をどこまで減らせるかが見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "菅野智之が、巨人に帰ってくるのだ！",
+          "text": "日本で最後の2024年は、15勝3敗。打たれた本塁打は、1年で6本だけだったの。",
+          "head": "日本で最後の年（2024年 巨人）",
+          "rows": [
+            [
+              "勝敗",
+              "15勝3敗"
+            ],
+            [
+              "防御率",
+              "1.67"
+            ],
+            [
+              "投球回",
+              "156回2/3"
+            ]
+          ],
+          "big": {
+            "label": "2024年の被本塁打",
+            "value": "6",
+            "unit": "本"
+          },
+          "source_names": "NPB公式・Full-Count",
+          "sources": [
+            "https://npb.jp/bis/players/41745137.html",
+            "https://full-count.jp/2026/12/25/post2063827/"
+          ]
+        },
+        {
+          "ask": "今度は、どんな契約なのだ？",
+          "text": "巨人が12月24日に発表したわ。背番号は18。年俸は推定8億円と報じられているの。",
+          "head": "巨人と契約",
+          "rows": [
+            [
+              "発表",
+              "12月24日"
+            ],
+            [
+              "背番号",
+              "18"
+            ],
+            [
+              "前の球団",
+              "ロッキーズ"
+            ]
+          ],
+          "big": {
+            "label": "年俸（推定・報道）",
+            "value": "8",
+            "unit": "億円"
+          },
+          "source_names": "読売新聞・デイリースポーツ・BASEBALL KING",
+          "sources": [
+            "https://www.yomiuri.co.jp/sports/npb/20261224-GYT1T00233/",
+            "https://www.daily.co.jp/baseball/2026/12/24/0021167737.shtml",
+            "https://baseballking.jp/ns/748741/"
+          ]
+        },
+        {
+          "ask": "メジャーでは、苦しんだ印象もあるのだ…",
+          "text": "本塁打が増えたの。投げた回は日本の最後の年とほぼ同じなのに、2025年も2026年も33本打たれたわ。",
+          "head": "メジャーでの被本塁打",
+          "rows": [
+            [
+              "2025年",
+              "157回で33本"
+            ],
+            [
+              "2026年",
+              "154回1/3で33本"
+            ],
+            [
+              "防御率",
+              "4.64 → 5.37"
+            ]
+          ],
+          "big": {
+            "label": "2026年の被本塁打",
+            "value": "33",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/608372/stats?stats=yearByYear,career&group=pitching&sportId=1",
+            "https://www.espn.com/mlb/player/stats/_/id/4142423/tomoyuki-sugano",
+            "https://www.mlbtraderumors.com/2026/12/tomoyuki-sugano-signs-with-npbs-yomiuri-giants.html"
+          ]
+        },
+        {
+          "ask": "高地の球場のせいも、ありそうなのだ！",
+          "text": "でも、2026年は本拠地で13本、敵地で20本。敵地の方が多かったのよ。",
+          "head": "2026年 本拠地と敵地",
+          "rows": [
+            [
+              "本拠地",
+              "79回で13本・防御率5.13"
+            ],
+            [
+              "敵地",
+              "75回1/3で20本・防御率5.62"
+            ]
+          ],
+          "big": {
+            "label": "敵地での被本塁打",
+            "value": "20",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN・Full-Count",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/608372/stats?stats=homeAndAway&group=pitching&season=2026&sportId=1",
+            "https://www.espn.com/mlb/player/splits/_/id/4142423/tomoyuki-sugano",
+            "https://full-count.jp/2026/12/25/post2063827/"
+          ]
+        }
+      ]
     }
   }
 }
