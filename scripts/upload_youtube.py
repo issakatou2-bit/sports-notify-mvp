@@ -2523,7 +2523,9 @@ def main():
         date_label = ""
         try:
             data = json.loads(pathlib.Path(args.games).read_text(encoding="utf-8"))
-            g = [x for x in data.get("games", []) if x.get("is_notable")]
+            # 長編「選手1人の深掘り」の材料では games が出場試合の数（12/25 投稿の直前で落ちた）
+            games = data.get("games")
+            g = [x for x in games if x.get("is_notable")] if isinstance(games, list) else []
             if g:
                 date_label = (g[0].get("start_time_jst") or "").split(" ")[0]
         except (json.JSONDecodeError, OSError):

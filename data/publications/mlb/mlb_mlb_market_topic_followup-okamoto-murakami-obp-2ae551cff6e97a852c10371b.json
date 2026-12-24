@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-okamoto-murakami-obp",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-okamoto-murakami-obp"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-okamoto-murakami-obp",
+      "service": "youtube",
+      "video_id": "qbI1AiYibZA",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-25T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-25",
+      "run_at": "2026-12-24T14:55:10.445520+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51607922821",
+      "attempt": "1",
+      "recorded_at": "2026-12-24T14:55:10.466419+00:00",
+      "fingerprint": "8e9f71f62c10a6efd0fb5c4106e0a1d4efa6adb89abca971ab0ac91516214ea8",
+      "event_id": "777d88a643c5269592e60c8113d18eaf5016f8d7c4956d7b57020c6266d65ee4"
+    }
+  ]
+}

@@ -1,11 +1,14 @@
 """選手1人の深掘りの長編：材料の数字・台本の照合・言葉の決まり・画面。通信や音声生成はしない。"""
+import contextlib
 import copy
 from datetime import datetime
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import re
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -165,6 +168,23 @@ class PlayerLongTests(unittest.TestCase):
                 p.validate_upload(args, before)
                 with self.assertRaisesRegex(ValueError, '次の試合'):
                     p.validate_upload(args, datetime(2027, 1, 10, tzinfo=p.JST))
+
+    def test_the_upload_script_runs_to_the_last_step(self):
+        """12/25 材料の games（出場試合の数）を試合の一覧として読み、投稿の直前で落ちた。"""
+        import upload_youtube as upload
+        with tempfile.TemporaryDirectory() as temp:
+            doc, material, video = (Path(temp)/n for n in ('dialogue.json', 'material.json', 'v.mp4'))
+            p.save(doc, self.doc)
+            p.save(material, self.m)
+            video.write_bytes(b'x')
+            argv = ['upload_youtube.py', '--check-only', '--video', str(video), '--games', str(material), '--narration', str(doc),
+                    '--kind', p.KIND, '--sport', 'soccer', '--video-date', self.m['day'], '--privacy', 'public', '--publish-at', '20:30', '--force']
+            said = io.StringIO()
+            with patch.object(sys, 'argv', argv), patch.dict(os.environ, {p.SWITCH: 'on'}), patch.object(p, 'validate_upload'), \
+                    patch('opening_alignment.before_upload'), patch.object(upload, 'require_upload_gate') as gate, contextlib.redirect_stdout(said):
+                upload.main()
+        self.assertIn('投稿の直前まで通りました（題 '+self.doc['title'], said.getvalue())
+        self.assertIn('ESPN', gate.call_args.args[2])
 
 
 if __name__ == '__main__':
