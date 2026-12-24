@@ -2183,6 +2183,280 @@
         },
         "number": "22"
       }
+    },
+    "sano-iron-2026": {
+      "checked_on": "2026-12-24",
+      "league": "ブンデスリーガ",
+      "stock_until": "2027-01-07",
+      "shots": {
+        "kind": "iron",
+        "league": "ブンデスリーガ",
+        "club": "マインツ",
+        "name": "佐野海舟",
+        "day": "2026-12-21",
+        "source": "ESPN",
+        "teams": 18,
+        "run": 81,
+        "since": 2024,
+        "missed": 1,
+        "seasons": [
+          {
+            "year": 2024,
+            "games": 34,
+            "starts": 34,
+            "off": 2,
+            "yellow": 3,
+            "red": 0
+          },
+          {
+            "year": 2025,
+            "games": 34,
+            "starts": 34,
+            "off": 1,
+            "yellow": 1,
+            "red": 0
+          },
+          {
+            "year": 2026,
+            "games": 14,
+            "starts": 13,
+            "off": 6,
+            "yellow": 1,
+            "red": 0
+          }
+        ],
+        "gone": {
+          "day": "2026-12-19",
+          "rival": "ケルン"
+        },
+        "offs": [
+          0,
+          2,
+          51,
+          69,
+          72,
+          74,
+          75,
+          79,
+          80
+        ],
+        "people": 717,
+        "top": [
+          {
+            "name": "佐野海舟",
+            "starts": 81,
+            "club": "マインツ"
+          },
+          {
+            "name": "マキシミリアン・エッゲシュタイン",
+            "starts": 80,
+            "club": "フライブルク"
+          },
+          {
+            "name": "グレゴール・コーベル",
+            "starts": 78,
+            "club": "ドルトムント"
+          },
+          {
+            "name": "オリバー・バウマン",
+            "starts": 75,
+            "club": "ホッフェンハイム"
+          }
+        ],
+        "me": {
+          "win": 5,
+          "draw": 2,
+          "loss": 7,
+          "scored": 27,
+          "against": 30,
+          "points": 17,
+          "place": 12
+        },
+        "next": {
+          "day": "2027-01-09",
+          "rival": "ドルトムント",
+          "place": 3,
+          "points": 30
+        },
+        "injury": "目の打撲",
+        "number": "6"
+      }
+    },
+    "goto-winners-2026": {
+      "checked_on": "2026-12-24",
+      "league": "ブンデスリーガ",
+      "stock_until": "2027-01-07",
+      "shots": {
+        "kind": "late",
+        "league": "ブンデスリーガ",
+        "club": "フライブルク",
+        "name": "後藤啓介",
+        "day": "2026-12-21",
+        "source": "ESPN",
+        "teams": 18,
+        "least": 85,
+        "late": 13,
+        "twice": [
+          {
+            "name": "後藤啓介",
+            "club": "フライブルク",
+            "goals": 2
+          },
+          {
+            "name": "ミロ・ムハイム",
+            "club": "ハンブルク",
+            "goals": 2
+          }
+        ],
+        "goals": 2,
+        "winners": [
+          {
+            "day": "2026-10-12",
+            "rival": "シャルケ",
+            "clock": "85'",
+            "score": "2-1",
+            "head": true
+          },
+          {
+            "day": "2026-12-20",
+            "rival": "シュツットガルト",
+            "clock": "90'+4'",
+            "score": "2-1",
+            "head": true
+          }
+        ],
+        "outings": [
+          {
+            "day": "2026-08-30",
+            "rival": "ブレーメン",
+            "start": false,
+            "into": "80'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-09-05",
+            "rival": "パーダーボルン",
+            "start": false,
+            "into": "82'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-09-12",
+            "rival": "ボルシアMG",
+            "start": false,
+            "into": "78'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-09-19",
+            "rival": "フランクフルト",
+            "start": false,
+            "into": "84'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-10-12",
+            "rival": "シャルケ",
+            "start": false,
+            "into": "69'",
+            "out": null,
+            "goals": 1
+          },
+          {
+            "day": "2026-10-18",
+            "rival": "レバークーゼン",
+            "start": true,
+            "into": null,
+            "out": "65'",
+            "goals": 0
+          },
+          {
+            "day": "2026-10-31",
+            "rival": "アウクスブルク",
+            "start": false,
+            "into": "62'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-11-09",
+            "rival": "ウニオン",
+            "start": false,
+            "into": "68'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-11-21",
+            "rival": "エルフェアスベルク",
+            "start": false,
+            "into": "81'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-11-29",
+            "rival": "ライプツィヒ",
+            "start": false,
+            "into": "78'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-12-05",
+            "rival": "ホッフェンハイム",
+            "start": false,
+            "into": "83'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-12-13",
+            "rival": "マインツ",
+            "start": false,
+            "into": "72'",
+            "out": null,
+            "goals": 0
+          },
+          {
+            "day": "2026-12-20",
+            "rival": "シュツットガルト",
+            "start": false,
+            "into": "87'",
+            "out": null,
+            "goals": 1
+          }
+        ],
+        "me": {
+          "win": 9,
+          "draw": 3,
+          "loss": 2,
+          "scored": 30,
+          "against": 15,
+          "points": 30,
+          "place": 2
+        },
+        "leader": {
+          "club": "レバークーゼン",
+          "points": 31
+        },
+        "less": {
+          "points": 26,
+          "place": 4,
+          "level": 0
+        },
+        "next": {
+          "day": "2027-01-09",
+          "rival": "ケルン",
+          "place": 11,
+          "points": 17
+        },
+        "number": "42"
+      }
     }
   }
 }
