@@ -11,7 +11,8 @@
     "news-mlb-adrian-morejon-official": "1億ドル以上の条件が確認できない",
     "news-mlb-shota-imanaga-official": "動画制作待ち",
     "news-mlb-seiya-suzuki-official": "1億ドル以上の条件が確認できない",
-    "news-mlb-hiromi-itoh-official": "短編の比較に使える保存材料が足りない"
+    "news-mlb-hiromi-itoh-official": "短編の比較に使える保存材料が足りない",
+    "news-mlb-tomoyuki-sugano-report": "球団・年数・総額が一致する独立した2報道、またはMLB公式記録を待つ"
   },
   "first_seen": {
     "teruaki-sato": "2026-11-27T18:29:18.704662+09:00",
@@ -20,9 +21,28 @@
     "hiromi-itoh": "2026-11-28T19:04:02.246604+09:00",
     "adrian-morejon": "2026-11-29T08:43:35.742773+09:00",
     "carson-benge": "2026-11-29T08:43:35.742773+09:00",
-    "shota-imanaga": "2026-11-30T06:13:56.355717+09:00"
+    "shota-imanaga": "2026-11-30T06:13:56.355717+09:00",
+    "tomoyuki-sugano": "2026-12-25T03:33:02.865581+09:00"
   },
-  "reports": {},
+  "reports": {
+    "https://www.mlbtraderumors.com/2026/12/tomoyuki-sugano-signs-with-npbs-yomiuri-giants.html": {
+      "name_en": "Tomoyuki Sugano",
+      "name": "菅野智之",
+      "japanese": true,
+      "team_en": "San Francisco Giants",
+      "team": "ジャイアンツ",
+      "terms": null,
+      "agreement": true,
+      "conflict": false,
+      "origin": "",
+      "reporter": "",
+      "outlet": "MLBTR",
+      "url": "https://www.mlbtraderumors.com/2026/12/tomoyuki-sugano-signs-with-npbs-yomiuri-giants.html",
+      "title": "Tomoyuki Sugano Signs With NPB’s Yomiuri Giants",
+      "reported_at": "2026-12-25T03:25:31+09:00",
+      "opt_out": null
+    }
+  },
   "official_seen": {
     "news-mlb-teruaki-sato-official": "2026-11-27T18:29:18.704662+09:00",
     "news-mlb-kaima-taira-official": "2026-11-28T11:00:09.443421+09:00",
