@@ -166,14 +166,17 @@ def team(ask, tell, v):
 
 
 def nextgame(ask, tell, v):
-    """次のリーグ戦の日と相手。"""
+    """次のリーグ戦の日と時刻と相手。時刻は日本時間で、まだ決まっていない試合は日だけ。"""
     put(ask, ask.layer(0, 'mask', .45), (L, 306), '次のリーグ戦', 96, R-L)
     for i, name in enumerate((v['club'], v['rival'])):
         d = ask.layer(.1+.15*i, 'mask', .45)
         week.flag(d, L, 590+i*130, name, 92)
         put(ask, d, (L+190, 636+i*130), name, 84, R-L-190)
     d = tell.layer(.1, 'mask', .5)
-    put(tell, d, (L, 450), v['day'], 150, R-L, s2.ACCENT)
+    put(tell, d, (L, 450), v['day'], 150, R-L-(250 if v.get('time') else 0), s2.ACCENT)
+    if v.get('time'):
+        small(tell, d, (R, 412), '日本時間', 40, 230, anchor='rm')
+        put(tell, d, (R, 486), v['time'], 100, 230, s2.WHITE, anchor='rm')
     d = tell.layer(3.0, 'up', .4)
     d.rounded_rectangle((L, 880, R, 958), 38, fill=s2.WHITE)
     put(tell, d, ((L+R)/2, 919), v.get('ask') or f"{v['name']}のどこに注目？　コメントで", 48, R-L-60, (12, 20, 48), anchor='mm')

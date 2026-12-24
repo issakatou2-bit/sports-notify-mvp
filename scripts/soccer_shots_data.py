@@ -295,7 +295,7 @@ def main(argv=None):
     ap.add_argument('--key', required=True)
     ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron'), default='rate')
     ap.add_argument('--until', help='作り置きにする時、数字が古くならない最後の日 YYYY-MM-DD（次の試合の前の日）')
-    ap.add_argument('--next', help='次の試合（fouled・unbeaten・together の時）。日本時間の日と相手：YYYY-MM-DD:シャルケ')
+    ap.add_argument('--next', help='次の試合（fouled・unbeaten・together の時）。日本時間の日と相手と開始時刻：YYYY-MM-DD:シャルケ:23:30（時刻が決まっていない時は書かない）')
     ap.add_argument('--report', help='starter の時。移籍を認めるという報道の日と媒体：YYYY-MM-DD:ビルト紙')
     ap.add_argument('--injury', help='iron の時。先発を外れた試合の、クラブが発表した欠場の理由')
     ap.add_argument('--topics', type=Path, default=ROOT/'data/soccer_analysis_topics.json')
@@ -326,8 +326,8 @@ def main(argv=None):
         mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
         m = dict(target=story.target_material, fouled=story.fouled_material).get(args.kind, story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
     if args.kind in ('fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron'):
-        day, rival = args.next.split(':')
-        m['next'] = dict(day=day, rival=rival, **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind != 'fouled' else {}))
+        day, rival, *time = args.next.split(':', 2)
+        m['next'] = dict(day=day, rival=rival, **(dict(time=time[0]) if time else {}), **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind != 'fouled' else {}))
         m.pop('table', None)
     if args.injury:
         m['injury'] = args.injury

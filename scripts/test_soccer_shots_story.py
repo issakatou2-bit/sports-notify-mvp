@@ -330,6 +330,19 @@ class Duel(unittest.TestCase):
         for area in (m['outer'], m['inner']):
             self.assertEqual(area['per'], round(area['shots']/area['goals']))
 
+    def test_the_club_is_named_and_the_time_is_told(self):
+        said = '\n'.join(s['text'] for s in self.doc['segments'])
+        self.assertNotIn('相手', said)
+        self.assertIn('鈴木彩艶は、手ごわいのだ？', said)
+        self.assertIn('12月26日の21時30分よ', said)
+        m = {**self.m, 'next': {k: v for k, v in self.m['next'].items() if k != 'time'}}
+        self.assertIn('12月26日よ', story.build(m)[2][1])      # 時刻が決まる前は日だけ
+        for topic in (FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON):
+            doc = shared.analysis_narration(topic)
+            last = [s for s in doc['segments'] if s['kind'] != 'outro'][-1]
+            self.assertRegex(doc['topic_summary']['next']['time'], r'^\d\d:\d\d$')
+            self.assertIn(doc['topic_summary']['next']['time'], str(last['meta']), topic)
+
     def test_story_needs_its_facts(self):
         for change in (dict(goals=1), dict(rank=3), dict(keeper=self.m['keeper'] | dict(saved=10)), dict(keeper=self.m['keeper'] | dict(official=50)), dict(inside=9)):
             with self.assertRaises(shared.Unavailable):
