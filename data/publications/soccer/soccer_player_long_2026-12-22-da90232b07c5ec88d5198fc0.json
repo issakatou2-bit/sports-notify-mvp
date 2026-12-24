@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:player_long:2026-12-22",
+  "domain": "soccer",
+  "kind": "player_long",
+  "key_parts": {
+    "material_day": "2026-12-22"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_player_long/2026-12-22",
+      "service": "youtube",
+      "video_id": "nSMb-MnMeuw",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-26T08:00:00Z",
+      "event_day": null,
+      "material_day": "2026-12-22",
+      "edition_day": "2026-12-26",
+      "run_at": "2026-12-24T23:37:01.988147+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51686048747",
+      "attempt": "1",
+      "recorded_at": "2026-12-24T23:37:02.017401+00:00",
+      "fingerprint": "9a9c9ba2f0c65371c77aa72add91bb4f9baed5e611f91b930692ea15ff3ae30a",
+      "event_id": "b0896b7f0aedefee06cf76759533b72488bb76c5e42f2f9e94543b0f35c193b4"
+    }
+  ]
+}
