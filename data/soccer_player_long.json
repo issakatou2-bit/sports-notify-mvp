@@ -429,6 +429,739 @@
         "inside_faced": 10.07,
         "inside_faced_rank": 12
       }
+    },
+    "suzuki-yuito-2026-rich": {
+      "checked_on": "2026-12-24",
+      "source": "ESPN",
+      "league": "ブンデスリーガ",
+      "day": "2026-12-21",
+      "season_games": 126,
+      "teams": 18,
+      "name": "鈴木唯人",
+      "club": "フライブルク",
+      "memo": [
+        "鈴木は鈴木でも、アストンヴィラの彩艶ではなくフライブルクの唯人のほう",
+        "1本ずつ点を打つと、ゴール前に集まっているのが分かります"
+      ],
+      "least": 20,
+      "among": 64,
+      "rank": 1,
+      "penalties": {
+        "shots": 0,
+        "goals": 0
+      },
+      "shots_rank": 37,
+      "games": 13,
+      "shots": 23,
+      "on_target": 12,
+      "goals": 7,
+      "points": [
+        {
+          "x": 97.5,
+          "y": 52.5,
+          "goal": true,
+          "on": true,
+          "inside": true,
+          "day": "2026-08-30",
+          "rival": "ブレーメン"
+        },
+        {
+          "x": 93.7,
+          "y": 48.0,
+          "goal": true,
+          "on": true,
+          "inside": true,
+          "day": "2026-08-30",
+          "rival": "ブレーメン"
+        },
+        {
+          "x": 93.5,
+          "y": 51.4,
+          "goal": true,
+          "on": true,
+          "inside": true,
+          "day": "2026-08-30",
+          "rival": "ブレーメン"
+        },
+        {
+          "x": 88.1,
+          "y": 42.6,
+          "goal": false,
+          "on": false,
+          "inside": true,
+          "day": "2026-09-05",
+          "rival": "パーダーボルン"
+        },
+        {
+          "x": 78.0,
+          "y": 51.5,
+          "goal": false,
+          "on": false,
+          "inside": false,
+          "day": "2026-09-05",
+          "rival": "パーダーボルン"
+        },
+        {
+          "x": 92.1,
+          "y": 63.1,
+          "goal": false,
+          "on": true,
+          "inside": true,
+          "day": "2026-09-12",
+          "rival": "ボルシアMG"
+        },
+        {
+          "x": 91.9,
+          "y": 43.1,
+          "goal": true,
+          "on": true,
+          "inside": true,
+          "day": "2026-09-19",
+          "rival": "フランクフルト"
+        },
+        {
+          "x": 85.0,
+          "y": 50.8,
+          "goal": false,
+          "on": false,
+          "inside": true,
+          "day": "2026-09-19",
+          "rival": "フランクフルト"
+        },
+        {
+          "x": 69.2,
+          "y": 39.3,
+          "goal": false,
+          "on": false,
+          "inside": false,
+          "day": "2026-10-26",
+          "rival": "バイエルン"
+        },
+        {
+          "x": 92.5,
+          "y": 45.0,
+          "goal": false,
+          "on": false,
+          "inside": true,
+          "day": "2026-10-31",
+          "rival": "アウクスブルク"
+        },
+        {
+          "x": 83.8,
+          "y": 38.5,
+          "goal": false,
+          "on": true,
+          "inside": true,
+          "day": "2026-11-09",
+          "rival": "ウニオン"
+        },
+        {
+          "x": 88.4,
+          "y": 65.7,
+          "goal": false,
+          "on": false,
+          "inside": true,
+          "day": "2026-11-09",
+          "rival": "ウニオン"
+        },
+        {
+          "x": 92.3,
+          "y": 36.0,
+          "goal": true,
+          "on": true,
+          "inside": true,
+          "day": "2026-11-09",
+          "rival": "ウニオン"
+        },
+        {
+          "x": 81.5,
+          "y": 59.7,
+          "goal": false,
+          "on": false,
+          "inside": false,
+          "day": "2026-11-29",
+          "rival": "ライプツィヒ"
+        },
+        {
+          "x": 85.9,
+          "y": 42.7,
+          "goal": false,
+          "on": true,
+          "inside": true,
+          "day": "2026-11-29",
+          "rival": "ライプツィヒ"
+        },
+        {
+          "x": 85.8,
+          "y": 53.2,
+          "goal": false,
+          "on": false,
+          "inside": true,
+          "day": "2026-11-29",
+          "rival": "ライプツィヒ"
+        },
+        {
+          "x": 90.4,
+          "y": 43.5,
+          "goal": false,
+          "on": false,
+          "inside": true,
+          "day": "2026-12-05",
+          "rival": "ホッフェンハイム"
+        },
+        {
+          "x": 91.7,
+          "y": 44.5,
+          "goal": true,
+          "on": true,
+          "inside": true,
+          "day": "2026-12-13",
+          "rival": "マインツ"
+        },
+        {
+          "x": 96.3,
+          "y": 43.3,
+          "goal": true,
+          "on": true,
+          "inside": true,
+          "day": "2026-12-20",
+          "rival": "シュツットガルト"
+        },
+        {
+          "x": 75.6,
+          "y": 35.1,
+          "goal": false,
+          "on": false,
+          "inside": false,
+          "day": "2026-12-20",
+          "rival": "シュツットガルト"
+        },
+        {
+          "x": 88.4,
+          "y": 45.4,
+          "goal": false,
+          "on": true,
+          "inside": true,
+          "day": "2026-12-20",
+          "rival": "シュツットガルト"
+        },
+        {
+          "x": 85.5,
+          "y": 40.7,
+          "goal": false,
+          "on": false,
+          "inside": true,
+          "day": "2026-12-20",
+          "rival": "シュツットガルト"
+        },
+        {
+          "x": 87.5,
+          "y": 60.9,
+          "goal": false,
+          "on": true,
+          "inside": true,
+          "day": "2026-12-20",
+          "rival": "シュツットガルト"
+        }
+      ],
+      "league_totals": {
+        "shots": 3925,
+        "goals": 427,
+        "on_target": 1322,
+        "inside_shots": 2706,
+        "inside_goals": 371
+      },
+      "top": [
+        {
+          "name": "鈴木唯人",
+          "club": "フライブルク",
+          "games": 13,
+          "shots": 23,
+          "on_target": 12,
+          "goals": 7
+        },
+        {
+          "name": "クリストファー・エンクンク",
+          "club": "ライプツィヒ",
+          "games": 12,
+          "shots": 26,
+          "on_target": 14,
+          "goals": 7
+        },
+        {
+          "name": "アダム・ダギム",
+          "club": "ホッフェンハイム",
+          "games": 14,
+          "shots": 20,
+          "on_target": 11,
+          "goals": 5
+        }
+      ],
+      "scorers": [
+        {
+          "name": "パトリック・シック",
+          "club": "レバークーゼン",
+          "games": 13,
+          "shots": 52,
+          "on_target": 24,
+          "goals": 14
+        },
+        {
+          "name": "フュルクルク",
+          "club": "ブレーメン",
+          "games": 14,
+          "shots": 49,
+          "on_target": 27,
+          "goals": 11
+        },
+        {
+          "name": "フィリップ・ティーツ",
+          "club": "マインツ",
+          "games": 14,
+          "shots": 42,
+          "on_target": 21,
+          "goals": 9
+        }
+      ],
+      "matches": [
+        {
+          "day": "2026-08-30",
+          "rival": "ブレーメン",
+          "home": true,
+          "scored": 4,
+          "against": 1,
+          "played": true,
+          "start": true,
+          "shots": 3,
+          "goals": 3,
+          "inside": 3
+        },
+        {
+          "day": "2026-09-05",
+          "rival": "パーダーボルン",
+          "home": false,
+          "scored": 1,
+          "against": 0,
+          "played": true,
+          "start": true,
+          "shots": 2,
+          "goals": 0,
+          "inside": 1
+        },
+        {
+          "day": "2026-09-12",
+          "rival": "ボルシアMG",
+          "home": true,
+          "scored": 5,
+          "against": 0,
+          "played": true,
+          "start": true,
+          "shots": 1,
+          "goals": 0,
+          "inside": 1
+        },
+        {
+          "day": "2026-09-19",
+          "rival": "フランクフルト",
+          "home": false,
+          "scored": 2,
+          "against": 2,
+          "played": true,
+          "start": true,
+          "shots": 2,
+          "goals": 1,
+          "inside": 2
+        },
+        {
+          "day": "2026-10-12",
+          "rival": "シャルケ",
+          "home": true,
+          "scored": 2,
+          "against": 1,
+          "played": true,
+          "start": true,
+          "shots": 0,
+          "goals": 0,
+          "inside": 0
+        },
+        {
+          "day": "2026-10-18",
+          "rival": "レバークーゼン",
+          "home": false,
+          "scored": 1,
+          "against": 2,
+          "played": false,
+          "start": false,
+          "shots": 0,
+          "goals": 0,
+          "inside": 0
+        },
+        {
+          "day": "2026-10-26",
+          "rival": "バイエルン",
+          "home": true,
+          "scored": 1,
+          "against": 3,
+          "played": true,
+          "start": true,
+          "shots": 1,
+          "goals": 0,
+          "inside": 0
+        },
+        {
+          "day": "2026-10-31",
+          "rival": "アウクスブルク",
+          "home": false,
+          "scored": 2,
+          "against": 1,
+          "played": true,
+          "start": true,
+          "shots": 1,
+          "goals": 0,
+          "inside": 1
+        },
+        {
+          "day": "2026-11-09",
+          "rival": "ウニオン",
+          "home": true,
+          "scored": 2,
+          "against": 0,
+          "played": true,
+          "start": true,
+          "shots": 3,
+          "goals": 1,
+          "inside": 3
+        },
+        {
+          "day": "2026-11-21",
+          "rival": "エルフェアスベルク",
+          "home": false,
+          "scored": 1,
+          "against": 0,
+          "played": true,
+          "start": false,
+          "shots": 0,
+          "goals": 0,
+          "inside": 0
+        },
+        {
+          "day": "2026-11-29",
+          "rival": "ライプツィヒ",
+          "home": true,
+          "scored": 2,
+          "against": 2,
+          "played": true,
+          "start": true,
+          "shots": 3,
+          "goals": 0,
+          "inside": 2
+        },
+        {
+          "day": "2026-12-05",
+          "rival": "ホッフェンハイム",
+          "home": true,
+          "scored": 1,
+          "against": 1,
+          "played": true,
+          "start": true,
+          "shots": 1,
+          "goals": 0,
+          "inside": 1
+        },
+        {
+          "day": "2026-12-13",
+          "rival": "マインツ",
+          "home": false,
+          "scored": 4,
+          "against": 1,
+          "played": true,
+          "start": true,
+          "shots": 1,
+          "goals": 1,
+          "inside": 1
+        },
+        {
+          "day": "2026-12-20",
+          "rival": "シュツットガルト",
+          "home": true,
+          "scored": 2,
+          "against": 1,
+          "played": true,
+          "start": true,
+          "shots": 5,
+          "goals": 1,
+          "inside": 4
+        }
+      ],
+      "place": 2,
+      "next": {
+        "day": "2027-01-09",
+        "time": "23:30",
+        "rival": "ケルン",
+        "home": false,
+        "place": 11,
+        "points": 17,
+        "inside_faced": 10.07,
+        "inside_faced_rank": 12
+      },
+      "field": [
+        [
+          20,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          21,
+          4
+        ],
+        [
+          21,
+          4
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          22,
+          4
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          26,
+          3
+        ],
+        [
+          26,
+          4
+        ],
+        [
+          27,
+          5
+        ],
+        [
+          27,
+          8
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          28,
+          2
+        ],
+        [
+          28,
+          3
+        ],
+        [
+          29,
+          2
+        ],
+        [
+          30,
+          2
+        ],
+        [
+          30,
+          7
+        ],
+        [
+          31,
+          5
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          33,
+          5
+        ],
+        [
+          35,
+          3
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          36,
+          5
+        ],
+        [
+          36,
+          8
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          37,
+          8
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          38,
+          5
+        ],
+        [
+          38,
+          5
+        ],
+        [
+          39,
+          6
+        ],
+        [
+          42,
+          9
+        ],
+        [
+          43,
+          4
+        ],
+        [
+          44,
+          3
+        ],
+        [
+          45,
+          8
+        ],
+        [
+          46,
+          7
+        ],
+        [
+          49,
+          11
+        ],
+        [
+          50,
+          7
+        ],
+        [
+          52,
+          14
+        ]
+      ]
     }
   }
 }

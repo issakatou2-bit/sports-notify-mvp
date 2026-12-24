@@ -32,7 +32,7 @@ def percent(part, whole):
 
 
 # ---------------------------------------------------------------- 材料を集める
-def gather(player, club, league=LEAGUE, memo=(), today=None):
+def gather(player, club, league=LEAGUE, memo=(), today=None, rich=False):
     """ESPN から今季の全試合を足して材料にする。club は画面に出す短いクラブ名、player は ESPN の英語名。"""
     import soccer_shots_data as data
     import soccer_shots_story as story
@@ -44,7 +44,7 @@ def gather(player, club, league=LEAGUE, memo=(), today=None):
     for _ in range(3):      # 次の試合は、今月から3か月先まで探す
         events += data.get(f'{data.API}{league}/scoreboard?dates={year}{month:02d}&limit=400').get('events', [])
         year, month = (year+1, 1) if month == 12 else (year, month+1)
-    return assemble(data.LEAGUES[league], summaries, events, player, names, club, last, story.label, memo, today)
+    return assemble(data.LEAGUES[league], summaries, events, player, names, club, last, story.label, memo, today, rich)
 
 
 def penalties(summaries):
@@ -64,7 +64,7 @@ def penalties(summaries):
     return found
 
 
-def assemble(league_name, summaries, events, player, names, club, day, label, memo, today):
+def assemble(league_name, summaries, events, player, names, club, day, label, memo, today, rich=False):
     import soccer_shots_data as data
     import soccer_shots_story as story
     players, _ = data.totals(summaries)
@@ -119,7 +119,8 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
                       for r in t.get('roster', []) if r['athlete']['displayName'] == player), None)
         stats = {s['name']: int(s.get('value') or 0) for s in (entry or {}).get('stats', [])}
         own = [s for s in made.values() if s['who'] == player]
-        points += [{k: s[k] for k in ('x', 'y', 'goal', 'on', 'inside')} for s in own]
+        points += [dict({k: s[k] for k in ('x', 'y', 'goal', 'on', 'inside')},
+                        **(dict(day=when.date().isoformat(), rival=rival['club']) if rich else {})) for s in own]
         matches.append(dict(day=when.date().isoformat(), rival=rival['club'], home=me['home'], scored=me['goals'],
                             against=rival['goals'], played=bool(stats.get('appearances')),
                             start=bool(entry and entry.get('starter') and stats.get('appearances')),
@@ -143,6 +144,10 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
                place=table[rival]['place'], points=table[rival]['points'], inside_faced=allowed[rival],
                inside_faced_rank=1+sum(v > allowed[rival] for v in allowed.values()))
     matches.sort(key=lambda m: m['day'])
+    extra = {}
+    if rich:      # 打った順に流す場面と、全員を並べる場面の材料（12/24 本人「面白い要素か、見応え要素」の試し）
+        points.sort(key=lambda s: s['day'])
+        extra = dict(field=sorted([p['shots'], p['goals']] for p in rows if p['shots'] >= LEAST))
     return dict(checked_on=today.isoformat(), source='ESPN', league=league_name, day=day, season_games=len(summaries),
                 teams=len(table), name=jp(player), club=club, memo=list(memo), least=LEAST, among=len(many),
                 rank=1+sum(p['goals']/p['shots'] > own_play['goals']/own_play['shots'] for p in many),
@@ -150,7 +155,7 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
                 shots_rank=1+sum(p['shots'] > mine['shots'] for p in rows),
                 games=mine['games'], shots=mine['shots'], on_target=mine['on_target'], goals=mine['goals'], points=points,
                 league_totals=league, top=[public(p) for p in many[:3]], scorers=[public(p) for p in scorers],
-                matches=matches, place=table[club]['place'], next=nxt)
+                matches=matches, place=table[club]['place'], next=nxt, **extra)
 
 
 # ---------------------------------------------------------------- 材料の検査
@@ -182,6 +187,11 @@ def validate_material(m):
         need((row['name'], row['shots'], row['goals']) == (m['name'], m['shots']-spot['shots'], m['goals']-spot['goals']), '決定率の順位と本人の数字')
     need(m['next']['day'] > m['day'] and 1 <= m['next']['place'] <= m['teams'] and 1 <= m['place'] <= m['teams'], '次の試合')
     # この回の問い「少ないシュートで決められるのはなぜか」が成り立つ材料に限る。
+    if 'field' in m:
+        need(m['field'].count([m['shots'], m['goals']]) >= 1 and len(m['field']) >= m['among'], '全員の点')
+        need([p['day'] for p in m['points']] == sorted(p['day'] for p in m['points']), 'シュートの順番')
+        need(all(sum(p['day'] == g['day'] for p in m['points']) == g['shots']
+                 and sum(p['day'] == g['day'] and p['goal'] for p in m['points']) == g['goals'] for g in m['matches']), '試合ごとのシュート')
     if not (m['shots'] >= m['least'] and m['rank'] <= 3 and m['shots_rank'] > 10
             and percent(m['goals'], m['shots']) > percent(league['goals'], league['shots'])
             and m['scorers'][0]['name'] != m['name'] and m['scorers'][0]['goals'] > m['goals']):
@@ -315,17 +325,37 @@ def dialogue(m):
                aside=note('集計の範囲', f"今季のリーグ戦{m['season_games']}試合。{day_label(m['day'])}の試合まで。本数はESPNの集計です。"))
     t('このあと分かるのは3つ。どこから打っているのか、点取り屋と何が違うのか、そしてこの率が続くのかよ。', ref)
 
+    # 1本ずつの再生（打った順）
+    rich = 'field' in m
+    if rich:
+        part = chapter('replay', f"{m['shots']}本を再生")
+        ref = card('replay', part, f"今季の{m['shots']}本を打った順に", [f"{m['shots']}本で{m['goals']}得点", f"平均の選手なら約{f['expected']}点"],
+                   [name, club], layout='week_replay', title=f"今季の{m['shots']}本を打った順に", pause=1.8, name=surname, goals=m['goals'], average=f['average'],
+                   points=[dict(p, label=f"{date.fromisoformat(p['day']).month}/{date.fromisoformat(p['day']).day}") for p in m['points']], club=club,
+                   aside=note('図の見方', '光る線は、得点になった印です。実際のボールの軌道ではありません。'))
+        first = next(g for g in m['matches'] if g['shots'])
+        t(f"では、今季の{m['shots']}本を、打った順に流すわ。光ったら得点よ。", ref)
+        if first['goals'] == first['shots'] and first['goals'] > 1:
+            z('えっ、いきなり全部入ったのだ！', ref)
+            t(f"そうなの。最初の{first['rival']}戦は、{first['shots']}本打って{first['goals']}得点。そのあとは、外れる日もあるわ。", ref)
+        else:
+            z('どんどん打っていくのだ。', ref)
+            t(f"最初に打ったのは{first['rival']}戦ね。左の2本の棒も見ていて。", ref)
+        z('左の「平均の選手」を、どんどん引きはなしていくのだ！', ref)
+        t(f"平均の選手が同じ{m['shots']}本を打つと、約{f['expected']}点。{name}は{m['goals']}点よ。", ref)
+
     # 2. どこから打っているか
     part = chapter('place', 'どこから打つ')
     shot_rows = [f"エリアの中{f['inside']}本、外{f['outside']}本", f"得点{m['goals']}本のうちエリアの中{f['inside_goals']}本"]
     mapping = dict(layout='week_shotmap', title=f"{name}のシュート{m['shots']}本", points=m['points'], club=club)
-    ref = card('map_ask', part, mapping['title'], [f"今季のシュート{m['shots']}本の場所"], [name], reveal=False, **mapping,
+    if not rich:
+     ref = card('map_ask', part, mapping['title'], [f"今季のシュート{m['shots']}本の場所"], [name], reveal=False, **mapping,
                aside=note('図の見方', '丸1つがシュート1本。右がねらうゴールです。'))
-    z('まずは打っている場所が気になるのだ。ゴールのすぐ近くばかりなのかな？', ref)
-    t(f"これが今季の{m['shots']}本の場所よ。右にゴールがある、ピッチの半分の図ね。丸1つがシュート1本なの。", ref)
-    ref = card('map', part, mapping['title'], shot_rows, [name], reveal=True, before='map_ask', **mapping,
+     z('まずは打っている場所が気になるのだ。ゴールのすぐ近くばかりなのかな？', ref)
+     t(f"これが今季の{m['shots']}本の場所よ。右にゴールがある、ピッチの半分の図ね。丸1つがシュート1本なの。", ref)
+    ref = card('map', part, mapping['title'], shot_rows, [name], reveal=True, **({} if rich else dict(before='map_ask')), **mapping,
                aside=note('投稿者メモ', memo[1] if len(memo) > 1 else ''))
-    t(f"色を付けるわ。{m['shots']}本のうち{f['inside']}本が、ペナルティエリアの中からよ。", ref)
+    t(('その場所をまとめるわ。' if rich else '色を付けるわ。')+f"{m['shots']}本のうち{f['inside']}本が、ペナルティエリアの中からよ。", ref)
     if f['inside_goals'] == m['goals']:
         t(f"そして{m['goals']}得点は、全部エリアの中から決めているの。外から打った{f['outside']}本は、入っていないわ。", ref)
         z('遠くから打って決めたゴールは、まだ無いのだ。', ref)
@@ -388,6 +418,27 @@ def dialogue(m):
     leader_rate = percent(leader['goals'], leader['shots'])
     t(f"{leader['name']}の決定率も{leader_rate}%と高いけれど、{name}の{f['rate']}%はそれより上よ。" if leader_rate < f['rate'] else
       f"{leader['name']}の決定率は{leader_rate}%。率でも本数でも、点を重ねているのね。", ref)
+    if rich:
+        crowd = m['field']
+        high = 10*math.ceil(max(s for s, _ in crowd)/10)
+        most = 5*math.ceil(max(g for _, g in crowd)/5)
+        named = [dict(shots=p['shots'], goals=p['goals'], name=p['name'], side='rm') for p in m['scorers']]
+        rest = list(crowd)
+        for p in named+[dict(shots=m['shots'], goals=m['goals'])]:
+            if [p['shots'], p['goals']] in rest:
+                rest.remove([p['shots'], p['goals']])
+        chart = dict(layout='week_field', title=f"シュート{m['least']}本以上の{len(crowd)}人", low=m['least'], high=high, most=most, average=f['average'], club=club,
+                     players=[dict(shots=s, goals=g) for s, g in rest]+named+[dict(shots=m['shots'], goals=m['goals'], name=name, on=True)])
+        rows = [f"{len(crowd)}人のシュートと得点", f"リーグの平均は{f['average']}%"]
+        ref = card('field_ask', part, chart['title'], rows, [], reveal=False, **chart,
+                   aside=note('図の見方', '丸1つが選手1人。斜めの線より上ほど、平均よりよく決めています。'))
+        t(f"シュートを{m['least']}本以上打った{len(crowd)}人を、全員並べてみるわ。横がシュートの本数、縦が得点よ。", ref)
+        z(f'{name}は、この中のどこにいるのだ？', ref)
+        ref = card('field', part, chart['title'], rows, [name], reveal=True, before='field_ask', **chart,
+                   aside=note('図の見方', '丸1つが選手1人。斜めの線より上ほど、平均よりよく決めています。'))
+        near = [g for s, g in rest+[[p['shots'], p['goals']] for p in named] if s <= m['shots']]
+        t('ここよ。'+(f"シュートが{m['shots']}本以下の中では、いちばん得点が多いの。" if not near or max(near) < m['goals'] else '平均の線より、ずっと上ね。'), ref)
+        z('まわりの選手より、ひとりだけ高い所にいるのだ！', ref)
     ref = card('target', part, '枠に飛ぶ割合と、入る割合',
                [f"枠に飛ぶ割合　{name}{f['on_share']}%、リーグ{f['league_on_share']}%", f"枠に飛んで入る割合　{name}{f['on_rate']}%、リーグ{f['league_on']}%"],
                [name], layout='week_rates', title='枠に飛ぶ割合と、入る割合',
@@ -448,10 +499,19 @@ def dialogue(m):
                       ('枠に飛ぶ割合が高い', '枠に飛ぶ割合が高い') if on_better else ('枠に飛んで入る割合が高い', '枠に飛んだシュートが入る割合が高い'))
     placed = f"場所だけなら約{f['placed']}点"
     keep = f"{int(f['rate']//10*10)}%台が続くとは言えない"
-    ref = card('answer', part, 'この回の答え', [placed, reason, 'ただ、'+keep], [], layout='week_teaser',
+    steps = [dict(name=f"平均の選手が{m['shots']}本打つと", value=f['expected']), dict(name='打つ場所の良さ', value=round(f['placed']-f['expected'], 1)),
+             dict(name=reason.replace('が高い', 'の高さ').replace('も高い', 'の高さ').replace('割合も、', '・'), value=round(m['goals']-f['placed'], 1))]
+    if rich and all(s['value'] > 0 for s in steps):
+        ref = card('answer', part, f"{m['goals']}得点の組み立て", [f"{s['name']} {s['value']}点" for s in steps], [name], layout='week_build',
+                   title=f"{m['goals']}得点の組み立て", rows=steps, total=m['goals'], name=surname, club=club,
+                   aside=note('シュートの本数', f"今季は1試合あたり約{round(m['shots']/m['games'], 1)}本。本数が少ないぶん、率は動きやすいです。"))
+        t(f"答えを組み立てるわ。平均の選手が{m['shots']}本打つと、約{f['expected']}点。打つ場所の良さで、{steps[1]['value']}点増えるの。"
+          f"残りの{steps[2]['value']}点は、{spoken}から。合わせて{m['goals']}点よ。", ref)
+    else:
+     ref = card('answer', part, 'この回の答え', [placed, reason, 'ただ、'+keep], [], layout='week_teaser',
                title='この回の答え', rows=[placed, reason, keep], club=club,
                aside=note('シュートの本数', f"今季は1試合あたり約{round(m['shots']/m['games'], 1)}本。本数が少ないぶん、率は動きやすいです。"))
-    t(f"答えをまとめるわ。打つ場所だけなら、約{f['placed']}点。{spoken}から、{m['goals']}点まで伸びているの。", ref)
+     t(f"答えをまとめるわ。打つ場所だけなら、約{f['placed']}点。{spoken}から、{m['goals']}点まで伸びているの。", ref)
     t(f"ただ、{m['shots']}本ではまだ少ないわ。{int(f['rate']//1)}%の決定率がこのまま続くとは言えないの。", ref)
     z('すごい数字だけれど、この先どうなるのか楽しみなのだ。', ref)
 
@@ -543,12 +603,13 @@ def main(argv=None):
     ap.add_argument('--club', help='--collect の時：クラブの日本語名')
     ap.add_argument('--league', default=LEAGUE)
     ap.add_argument('--memo', action='append', default=[], help='--collect の時：右上の投稿者メモ（2つまで）')
+    ap.add_argument('--rich', action='store_true', help='--collect の時：1本ずつの再生・全員の図・得点の組み立てを入れる')
     args = ap.parse_args(argv)
     stored = load(args.data) if args.data.exists() else dict(
         about='長編「選手1人の深掘り」の材料（scripts/soccer_player_long.py --collect が ESPN の全試合の記録から作る）。', players={})
     if args.collect:
         memo = args.memo or (stored['players'].get(args.key) or {}).get('memo', [])
-        material = gather(args.player, args.club, args.league, memo)
+        material = gather(args.player, args.club, args.league, memo, rich=args.rich)
         validate_material(material)
         stored['players'][args.key] = material
         save(args.data, stored)

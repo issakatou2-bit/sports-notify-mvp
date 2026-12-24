@@ -53,6 +53,29 @@ class PlayerLongTests(unittest.TestCase):
         self.assertIn('PKを除いて計算', p.description(self.m))
         self.assertIn('ESPN の集計', p.description(self.m))
 
+    def test_rich_version(self):
+        """1本ずつの再生・全員の図・得点の組み立てを入れた版（12/24 本人「面白い要素か、見応え要素」の試し）。"""
+        import longform_v2_week as week
+        m = p.load(p.DATA)['players'][KEY+'-rich']
+        doc = p.dialogue(m)
+        p.validate_document(doc)
+        shown = {q['v2']['layout']: q['v2'] for q in doc['panels'].values()}
+        times, end = week.replay_times(shown['week_replay'])
+        self.assertEqual(len(times), m['shots'])
+        self.assertEqual(times, sorted(times))
+        # 「平均の選手が同じ本数を打つと」と言う前に、再生が終わる（話す速さの見積もり）。
+        talk = [s for s in doc['segments'] if s['panel'] == 'replay']
+        self.assertLess(end, sum(len(s['text'])/7.5+.4 for s in talk[:-1])+2)
+        self.assertEqual(sum(q.get('on', False) for q in shown['week_field']['players']), 1)
+        self.assertEqual(len(shown['week_field']['players']), len(m['field']))
+        steps = shown['week_build']
+        self.assertAlmostEqual(sum(r['value'] for r in steps['rows']), steps['total'], places=6)
+        self.assertFalse([s['text'] for s in doc['segments'] if s['speaker'] == 3 and s['kind'] == 'talk' and DIGITS.search(s['text'])])
+        wrong = copy.deepcopy(m)
+        wrong['points'][0]['day'] = wrong['points'][-1]['day']
+        with self.assertRaises(ValueError):
+            p.validate_material(wrong)
+
     def test_changed_material_or_text_is_stopped(self):
         import sanity_internal
         p.validate_document(self.doc)
