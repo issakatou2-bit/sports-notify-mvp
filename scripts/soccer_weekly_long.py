@@ -967,7 +967,7 @@ def dialogue(data):
     set_grounds(panels, segments)
     public = title(data)+' '.join(s['text'] for s in segments)+' '.join(p['heading']+' '+' '.join(p['rows']) for p in panels.values())
     check_public_names(public)
-    segments = cast_looks.dress(call('intro', segments[0]['panel'])+segments+call('outro', 'closing'))
+    segments = cast_looks.dress(call('intro', segments[0]['panel'])+segments+call('outro', 'closing'), short=False)
     return dict(kind='soccer_weekly', label=data['key'], top='日本人選手の1週間 '+period(data),
                 title=title(data), cover=cover(data), chapters=chapters, panels=panels,
                 sanity_materials=[dict(source='soccer_weekly_material', sport='soccer', date_jst=data['key'],

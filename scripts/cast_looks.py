@@ -18,6 +18,7 @@ LOOKS = {
     'z_gutsu': ('上げ', '開', _H+'口_むふ', '基本', _L+'ぐっ', ()),
     'z_cheer': ('基本', _H+'目_にっこり', '笑', '基本', _L+'ぐっ', (_H+'顔色_ほっぺ赤め',)),
     'z_point': ('上げ', '開', _H+'口_ほあ', _A+'指さし横', '基本', ()),
+    'z_open': ('上げ', '開', _H+'口_ほあ', '基本', '基本', ()),
     'z_think': ('上げ', '開', _H+'口_んー', _A+'口元', _L+'あごに指', ()),
     'z_arms': ('困り', '開', _H+'口_むくー', _A+'(非表示)', _L+'腕組み(右腕は非表示に)', ()),
     'z_sure': (_H+'眉_上がり眉', '開', _H+'口_にやり', _A+'ポケット(直立用)', _L+'ポケット', ()),
@@ -129,10 +130,14 @@ def plan(rows):
 OUTRO = {Z: 'z_nod', M: 'm_present'}         # 締め（登録のお願い）。何の回の後でも浮かない穏やかな顔
 
 
-def dress(segments):
-    """台本の全台詞に、二人の顔を meta.looks で付ける。"""
+# 横に伸ばした手が、ショートの出典の字に14pxかかる。12/23 の順位争いはこの1つで投稿前検査に止まった。
+SHORT = {'z_point': 'z_open'}
+
+
+def dress(segments, short=True):
+    """台本の全台詞に、二人の顔を meta.looks で付ける。ショートでは出典の字にかかるポーズを同じ顔の別の形へ替える。"""
     segments = list(segments)
     names = {2: M, 3: Z, '2': M, '3': Z, M: M, Z: Z}
     for seg, looks in zip(segments, plan([(names.get(s.get('speaker', 2), M), s.get('text')) for s in segments])):
-        seg.setdefault('meta', {})['looks'] = looks
+        seg.setdefault('meta', {})['looks'] = {who: SHORT.get(name, name) if short else name for who, name in looks.items()}
     return segments

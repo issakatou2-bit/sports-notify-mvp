@@ -54,6 +54,42 @@ def material(code, **more):
     return story.material(*source(code, **more))
 
 
+class Upload(unittest.TestCase):
+    def test_no_pose_covers_the_source_line(self):
+        """12/23：ずんだもんの指さしの手が出典の字にかかり、順位争いが投稿前検査で止まった。"""
+        import cast_looks
+        import short_cast
+        doc = story.narration(material('PL'))
+        clubs, total = render.clubs_for(doc), len(doc['segments'])
+        used = {cast_looks.SHORT.get(name, name) for table in (cast_looks.SPEAK, cast_looks.HEAR)
+                for moods in table.values() for names in moods.values() for name in names} | set(cast_looks.OUTRO.values())
+        self.assertNotIn('z_point', used)
+        for name in sorted(used):
+            index = 0 if name[0] == 'z' else 1
+            seg = copy.deepcopy(doc['segments'][index])
+            who = {'z': 'zundamon', 'm': 'metan'}[name[0]]
+            seg['meta']['looks'][who] = name
+            row = next(r for r in render.frame(.6, seg, doc, clubs, index, total).info['duo_portraits'] if r['who'] == who)
+            with self.subTest(name):
+                self.assertLessEqual(row['ink'][2], short_cast.SOURCE_X) if who == 'zundamon' else self.assertGreaterEqual(row['ink'][0], short_cast.SOURCE_RIGHT)
+        for code in CODES:
+            looks = {name for seg in story.narration(material(code))['segments'] for name in (seg['meta'].get('looks') or {}).values()}
+            self.assertNotIn('z_point', looks)
+
+    def test_a_stopped_upload_does_not_look_like_a_success(self):
+        import yaml
+        for name in ('soccer_race', 'soccer_leaders', 'weekly_summary'):
+            jobs = yaml.safe_load((ROOT/f'.github/workflows/{name}.yml').read_text(encoding='utf8'))['jobs']
+            steps = next(job['steps'] for job in jobs.values() if any('upload_youtube.py' in str(s.get('run')) for s in job['steps']))
+            quiet = [s for s in steps if 'upload_youtube.py' in str(s.get('run')) and s.get('continue-on-error')]
+            last = steps[-1]
+            self.assertTrue(quiet, name)
+            self.assertIn('exit 1', last['run'], name)
+            self.assertIn('always()', last['if'], name)
+            for s in quiet:
+                self.assertIn(f"steps.{s['id']}.outcome == 'failure'", last['if'], name)
+
+
 class Story(unittest.TestCase):
     def test_titles_keep_the_form_that_was_watched(self):
         self.assertEqual({c: story.narration(material(c))['title'] for c in CODES}, dict(

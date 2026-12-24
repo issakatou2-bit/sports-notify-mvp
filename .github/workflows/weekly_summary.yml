@@ -177,6 +177,7 @@ jobs:
       # 深夜に無言で現れても、誰の目にも触れない。
       # 22:00に置く。日次の枠(17:00〜20:00)とぶつからない時刻。
       - name: Upload to YouTube
+        id: upload_weekly
         if: (github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.sanity_weekly.outcome == 'success')
         continue-on-error: true
         env:
@@ -241,6 +242,7 @@ jobs:
           bash scripts/shorts_thumbnail.sh build/verdict/collespo_verdict.mp4 build/verdict/short.png
 
       - name: Upload verdict short to YouTube
+        id: upload_verdict
         if: (github.event_name != 'workflow_dispatch' || inputs.sample_only != true) && (steps.sanity_verdict.outcome == 'success')
         continue-on-error: true
         env:
@@ -349,3 +351,9 @@ jobs:
             !build/**/portrait/**
           if-no-files-found: error
           retention-days: 7
+      # 投稿の段は失敗しても先へ進む作りなので、ここで赤にしないと「成功」の表示のまま何も出ない（12/23 の順位争い）。
+      - name: Report a stopped upload
+        if: always() && (steps.upload_weekly.outcome == 'failure' || steps.upload_verdict.outcome == 'failure')
+        run: |
+          echo "::error::週間まとめは投稿できていません。Upload to YouTube の記録に理由があります"
+          exit 1
