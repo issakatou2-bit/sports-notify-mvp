@@ -7,6 +7,8 @@ from datetime import date
 
 os.environ.update(COLLESPO_SOLO_HOST='metan', COLLESPO_HOST_SPLIT='off', COLLESPO_DUO='off', COLLESPO_STYLE='v2',
                   COLLESPO_SOCCER_LOOK='v6', COLLESPO_SOCCER_FOCUS='on', COLLESPO_SHORT_LOOK='v4')
+import check_sample
+import sample_evidence
 import short_content
 import soccer_national_topics as shared
 import soccer_national_topics_render as render
@@ -481,6 +483,9 @@ class Screen(unittest.TestCase):
                 self.assertIn(name, rows[0]['text'])
             metan = next(p for p in im.info['duo_portraits'] if p['who'] == 'metan')
             zunda = next(p for p in im.info['duo_portraits'] if p['who'] == 'zundamon')
+            # 投稿前の関門と同じ照合（12/24 見本では通ったのに、順位争いの投稿がここで止まった）。
+            frame = dict(layout=im.info['v3_layout'], portraits=sample_evidence.portraits(im.info))
+            self.assertEqual(check_sample.geometry_issues(frame, im.size), [], i)
             self.assertLessEqual(rows[0]['box'][2], metan['ink'][0]+8)
             self.assertGreater(rows[0]['box'][1], zunda['face'][3])
             self.assertGreater(metan['ink'][0]-zunda['ink'][2], 500)

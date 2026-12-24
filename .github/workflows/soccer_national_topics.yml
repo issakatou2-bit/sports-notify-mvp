@@ -129,6 +129,9 @@ jobs:
         run: |
           python scripts/check_sample.py build/soccer_national_topics/collespo_national_topic.mp4
           python scripts/upload_gate.py build/soccer_national_topics/collespo_national_topic.mp4 --segments build/soccer_national_topics/narration.json --description-file build/soccer_national_topics/description.txt --kind soccer_national_topic
+      - name: Check the sample video like the upload gate does
+        if: inputs.sample_only && inputs.automatic_material == ''
+        run: python scripts/check_sample.py build/soccer_national_topics/collespo_national_topic.mp4
       - name: Resolve the reservation time
         if: env.PUBLISH == 'true'
         env:
