@@ -163,6 +163,9 @@ def corner_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
 
 # 12/22 本人「小さすぎるかな？ずんだもんは１．２倍。めたんは１．３倍」。元は2人とも420。
 DESK_HEIGHTS = dict(zundamon=504, metan=546)
+# 12/24 本人「もうちょっと左右に離して」。絵の左右には余白があるので、見えている所が画面の端へ寄るまで外へ出す。
+# めたんの顔は右のボタンの列（930より右）にかからない所で止める。
+DESK_X = dict(zundamon=-53, metan=736)
 
 
 def desk_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
@@ -173,7 +176,7 @@ def desk_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
         face = expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
         dy = speaking_offset(elapsed, active and bool(line) and 0 <= elapsed < duration)
         art = bust(who, face, height, side=side)
-        x = r3.LEFT if side == 'left' else r3.SAFE_RIGHT - art.width
+        x = DESK_X[who]
         y = 1475 - art.height + dy
         im.paste(art, (x, y), art)
         a, b, c, d = art.getbbox()
