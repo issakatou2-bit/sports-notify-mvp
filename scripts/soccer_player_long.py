@@ -180,6 +180,9 @@ def facts(m):
                 league_share=percent(league['inside_shots'], league['shots']),
                 per_inner=round(league['inside_shots']/league['inside_goals'], 1),
                 per_outer=round(outer_shots/outer_goals, 1), per_mine=round(inside/inside_goals, 1),
+                # 同じ場所から、リーグの平均どおりに決めた時の得点。場所の良さだけで、どこまで説明できるか。
+                placed=round(inside*league['inside_goals']/league['inside_shots']+(m['shots']-inside)*outer_goals/outer_shots, 1),
+                on_share=percent(m['on_target'], m['shots']), league_on_share=percent(league['on_target'], league['shots']),
                 expected=round(expected, 1), low=math.floor(expected), high=math.ceil(expected),
                 fewer=percent(m['goals']-2, m['shots']), on_rate=percent(m['goals'], m['on_target']),
                 league_on=percent(league['goals'], league['on_target']), scored=scored,
@@ -325,12 +328,14 @@ def dialogue(m):
     t(f"リーグ全体で1点が入るまでの本数は、エリアの中なら{f['per_inner']}本。外からだと{f['per_outer']}本もかかるわ。", ref)
     z('打つ場所が違うだけで、こんなに入りやすさが変わるのだ！', ref)
     if f['per_mine'] < f['per_inner']:
-        t(f"ただし{name}は、エリアの中では{f['per_mine']}本に1点。中どうしで比べても、リーグ全体よりよく決めているの。", ref)
+        t(f"でも、場所だけでは足りないの。同じ場所から平均どおりに決めても、{m['shots']}本で約{f['placed']}点。{name}は{m['goals']}点よ。", ref)
+        z('打つ場所のほかにも、理由があるのだ？', ref)
     else:
         t(f"{name}のエリアの中は、{f['per_mine']}本に1点。中どうしで比べると、リーグ全体より多くかかっているわ。", ref)
 
     # 3. ほかの点取り屋との比べ
     part = chapter('compare', '点取り屋と比べる')
+    on_better, in_better = f['on_share'] > f['league_on_share'], f['on_rate'] > f['league_on']
     answer = leader['shots']
     step = max(4, round(answer*.35))
     options = [answer+(k-answer % 3)*step for k in range(3)]
@@ -359,9 +364,21 @@ def dialogue(m):
     leader_rate = percent(leader['goals'], leader['shots'])
     t(f"{leader['name']}の決定率も{leader_rate}%と高いけれど、{name}の{f['rate']}%はそれより上よ。" if leader_rate < f['rate'] else
       f"{leader['name']}の決定率は{leader_rate}%。率でも本数でも、点を重ねているのね。", ref)
-    t(f"枠に飛んだシュートだけで見ると、{name}は{m['on_target']}本で{m['goals']}得点。{f['on_rate']}%が入っているわ。"
-      f"リーグ全体では{f['league_on']}%なの。", ref)
-    z('枠に飛んだ時に、そのまま入ることが多いのだ！', ref)
+    ref = card('target', part, '枠に飛ぶ割合と、入る割合',
+               [f"枠に飛ぶ割合　{name}{f['on_share']}%、リーグ{f['league_on_share']}%", f"枠に飛んで入る割合　{name}{f['on_rate']}%、リーグ{f['league_on']}%"],
+               [name], layout='week_rates', title='枠に飛ぶ割合と、入る割合',
+               groups=[dict(head=head, rows=[dict(name=name, value=mine, text=f'{mine}%', on=True), dict(name='リーグ全体', value=all_, text=f'{all_}%', on=False)])
+                       for head, mine, all_ in (('シュートが枠に飛ぶ割合', f['on_share'], f['league_on_share']), ('枠に飛んだシュートが入る割合', f['on_rate'], f['league_on']))],
+               club=club, aside=note('図の見方', f"枠に飛んだのは{m['shots']}本のうち{m['on_target']}本。そこから{m['goals']}点です。"))
+    z('その割合の高さは、どこから来ているのだ？', ref)
+    t(f"まず、枠に飛ぶ割合。{name}は{f['on_share']}%で、リーグ全体は{f['league_on_share']}%よ。", ref)
+    t(f"そして枠に飛んだシュートが入る割合は、{f['on_rate']}%。リーグ全体では{f['league_on']}%なの。", ref)
+    if on_better and in_better:
+        z('枠にも飛ぶし、飛んだらよく入るのだ！', ref)
+    elif on_better:
+        z('枠に飛ばすのがうまいのだ！', ref)
+    else:
+        z('枠に飛んだ時に、そのまま入ることが多いのだ！', ref)
 
     # 4. いつ決めたか
     part = chapter('when', 'いつ決めた')
@@ -402,12 +419,16 @@ def dialogue(m):
     t(f"{name}の{m['goals']}得点は、それを大きく上回っているわ。", ref)
     t(f"でも本数が少ないうちは、率は大きく動くの。得点が2点少ない{m['goals']-2}点だったら、決定率は{f['fewer']}%になるわ。", ref)
     z('ほんの少しの違いで、そんなに下がるのだ…', ref)
-    reason = 'エリアの中で打つことが多い' if share == '高い' else 'エリアの中でよく決めている'
+    # 決定率は「枠に飛ぶ割合×飛んで入る割合」。平均より高いなら、少なくともどちらかは平均より高い。
+    reason, spoken = (('枠に飛ぶ割合も、入る割合も高い', '枠に飛ぶ割合も、そこから入る割合も高い') if on_better and in_better else
+                      ('枠に飛ぶ割合が高い', '枠に飛ぶ割合が高い') if on_better else ('枠に飛んで入る割合が高い', '枠に飛んだシュートが入る割合が高い'))
+    placed = f"場所だけなら約{f['placed']}点"
     keep = f"{int(f['rate']//10*10)}%台が続くとは言えない"
-    ref = card('answer', part, 'この回の答え', [reason+'から決まりやすい', 'ただ、'+keep], [], layout='week_teaser',
-               title='この回の答え', rows=[reason+'から決まりやすい', keep], club=club,
+    ref = card('answer', part, 'この回の答え', [placed, reason, 'ただ、'+keep], [], layout='week_teaser',
+               title='この回の答え', rows=[placed, reason, keep], club=club,
                aside=note('シュートの本数', f"今季は1試合あたり約{round(m['shots']/m['games'], 1)}本。本数が少ないぶん、率は動きやすいです。"))
-    t(f"答えをまとめるわ。{reason}から、決まりやすい。ただ、{int(f['rate']//1)}%の決定率がこのまま続くとは言えないの。", ref)
+    t(f"答えをまとめるわ。打つ場所だけなら、約{f['placed']}点。{spoken}から、{m['goals']}点まで伸びているの。", ref)
+    t(f"ただ、{m['shots']}本ではまだ少ないわ。{int(f['rate']//1)}%の決定率がこのまま続くとは言えないの。", ref)
     z('すごい数字だけれど、この先どうなるのか楽しみなのだ。', ref)
 
     # 6. 次の試合

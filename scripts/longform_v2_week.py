@@ -637,7 +637,7 @@ def shotmap(st, v):
         d.text((left-130, y+120), str(value), font=s2.num(150), fill=color, anchor='rs')
         d.text((left-118, y+120), '本', font=s2.jp(48, 'Bold'), fill=s2.WHITE, anchor='ls')
     d = st.layer(.3, 'fade', .3)
-    for x, label, fill in ((X0+40, '得点', s2.ACCENT), (X0+220, '外れ', (196, 204, 220))):
+    for x, label, fill in ((X0+40, '得点', s2.ACCENT), (X0+220, '得点以外', (196, 204, 220))):
         d.ellipse((x, bottom-56, x+28, bottom-28), fill=fill)
         text(d, (x+42, bottom-42), label, 34, 120)
 
