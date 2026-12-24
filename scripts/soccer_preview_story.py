@@ -196,7 +196,7 @@ def gap_words(m, hero):
     who = f"{rival['japanese']}がいる{'、' if first else ''}{first}{rival['name']}" if rival.get('japanese') else first+rival['name']
     size = '勝点は並んでいるの。' if not m['gap'] else f"差はわずか{m['gap']}よ。" if m['gap'] <= 3 else f"差は{m['gap']}もあるわ。" if m['gap'] >= CLEAR else f"差は{m['gap']}よ。"
     rank = f"{rival['rank']}位で" if rival['rank'] and rival['rank'] != 1 else ''
-    return f"相手は{who}。{rank}勝点{rival['points']}だから、{size}" if m['gap'] else f"相手は{who}。{rank}勝点は同じ{rival['points']}で並んでいるの。"
+    return f"{who}は、{rank}勝点{rival['points']}。{size}" if m['gap'] else f"{who}は、{rank}勝点は同じ{rival['points']}で並んでいるの。"
 
 
 def build(m):
@@ -237,7 +237,7 @@ def build(m):
         panels.append(panel(pick(m, 'open', f'{ends}がぶつかるのだ！', f'これは見逃せない{ends}の試合なのだ！'),
                             f"{standing(mine)}と、{standing(them)}ね。{size}", 'gap', **gap))
     if panels[0][2] != 'gap':
-        panels.append(panel(pick(m, 'gap', '相手はどんなチームなのだ？', '次の相手は強いのだ？'), gap_words(m, hero), 'gap', **gap))
+        panels.append(panel(pick(m, 'gap', f"{them['name']}はどんなチームなのだ？", f"{them['name']}は強いのだ？"), gap_words(m, hero), 'gap', **gap))
     if mine['form'] and them['form']:
         panels.append(panel(pick(m, 'form', '最近の調子はどうなのだ？', '勢いがあるのはどっちなのだ？'),
                             f"リーグ戦の直近5試合は、{mine['name']}が{record(mine['form'])}。{them['name']}は{record(them['form'])}よ。", 'form',

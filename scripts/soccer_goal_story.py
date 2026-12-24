@@ -347,7 +347,7 @@ def build(game):
     red = next((r for r in game['reds'] if r['side'] != side and
                 0 <= club.minute_number(dict(minute=minute)) - club.minute_number(r) <= 20), None)
     if red:
-        said += f"相手は{national.minute_words(red['minute'])}に退場者を出していたの。"
+        said += f"{other}は{national.minute_words(red['minute'])}に退場者を出していたの。"
     ask = {'決勝点': ('それが勝負を決めるゴールだったのだ？', 'しびれる場面だったのだ！'),
            '同点弾': ('追いつくゴールだったのだ？', '負けていたところからなのだ！')}.get(
                top['label'], ('試合の流れはどうだったのだ？', 'そのゴールで試合はどう動いたのだ？'))

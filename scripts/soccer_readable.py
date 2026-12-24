@@ -929,7 +929,7 @@ def check_frame(im,clubs):
     errors=c.original.check_club_badges(im,clubs)
     entries=im.info['v3_layout']
     errors.extend(safe.problems(entries))
-    body=[e for e in entries if e['role'] not in ('header','source','caption','ticker','team_badge','badge','decoration','card','face')]
+    body=[e for e in entries if e['role'] not in ('header','source','memo','caption','ticker','team_badge','badge','decoration','card','face')]
     for e in entries:
         x,y,right,bottom=e['box']
         if not (0<=x<=right<=1080 and 0<=y<=bottom<=1920):errors.append(dict(outside_screen=e))

@@ -600,7 +600,7 @@ def caption_source_problems(im):
     """字幕の箱と出典が、YouTube ショートの UI に隠れない安全範囲（shorts_safe_area）の内側にあるか。"""
     import shorts_safe_area
     return [dict(caption_or_source_outside_safe_area=e) for e in im.info.get('v3_layout', [])
-            if e['role'] in ('caption', 'source') and shorts_safe_area.outside(e['box'])]
+            if e['role'] in ('caption', 'source', 'memo') and shorts_safe_area.outside(e['box'])]
 
 
 def validate_frame(im, clubs, doc):

@@ -135,6 +135,33 @@ def source(im, text, color):
                  font=r3.font(size), fill=color, role='source')
 
 
+MEMO_BOTTOM = 1468
+
+
+def memo(im, rows, t, accent, white=(255, 255, 255)):
+    """出典の下、二人の間の「投稿者メモ」。本題に入らない短い補足を、手で折った2行までで置く。加藤さん 12/24。"""
+    import style_v2 as s2
+    top = max((row['box'][3] for row in im.info['v3_layout'] if row['role'] == 'source'), default=SOURCE_TOP)+14
+    label, body = s2.jp(22, 'Bold'), s2.jp(32, 'Bold')
+    probe = ImageDraw.Draw(im)
+    wide = SOURCE_RIGHT-SOURCE_X+20
+    if len(rows) > 2 or max(probe.textlength(row, font=body) for row in rows) > wide-24 or top+44+40*len(rows) > MEMO_BOTTOM:
+        raise ValueError('投稿者メモが二人の間に収まりません: '+'／'.join(rows))
+    shown = s2.clamp((t-.5)/.35)
+    if not shown:
+        return
+    lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    x = SOURCE_X-12
+    d.rounded_rectangle((x, top, x+wide, top+44+40*len(rows)), 14, fill=(8, 13, 32, 215))
+    marks = [((x+12, top+7), '投稿者メモ', label, accent)]+[((x+12, top+36+40*i), row, body, white) for i, row in enumerate(rows)]
+    for xy, text, font, fill in marks:
+        d.text(xy, text, font=font, fill=tuple(fill)[:3]+(255,))
+        r3.record_box(im, 'memo', d.textbbox(xy, text, font=font), text)
+    lay.putalpha(lay.getchannel('A').point(lambda a: round(a*shown)))
+    im.paste(lay, (0, 0), lay)
+
+
 def finish_mlb(im, t, footer):
     import characters
     compact_body(im, lambda: r3.background(t, None))
