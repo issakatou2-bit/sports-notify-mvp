@@ -388,6 +388,8 @@ def frame(t, seg, doc, clubs, *, cast, source):
     desk(im, colors(scene)[scene['hero']])
     short_cast.caption(im, speaker, t)
     short_cast.source(im, source.removeprefix('音声: ').replace('　出典: ', ' / ')+'　立ち絵: 坂本アヒル', SOFT)
+    if (doc.get('topic_summary') or {}).get('memo') and seg['meta']['panel'] < 2:
+        short_cast.memo(im, doc['topic_summary']['memo'], 9 if seg['meta']['panel'] or not asking else t, s2.ACCENT)
     im.info['readable_zones'] = dict(body=[L, TOP, R, short_cast.BODY_BOTTOM], caption=short_cast.CAPTION,
                                      portrait=[0, short_cast.CAPTION[3], W, H])
     im.info['timeline_scene'] = scene['kind']

@@ -448,6 +448,27 @@ class Screen(unittest.TestCase):
             text = (here/f'{name}.py').read_text(encoding='utf-8')
             self.assertIsNone(re.search(r'str\(round\([^\n]*(ease_out|\*e\))', text), name)
 
+    def test_the_memo_stays_between_the_two(self):
+        """投稿者メモは始めの2つの問答だけ。二人の絵に重ならず、長い時は止める。"""
+        import characters
+        for topic in (IRON, LATE, LOWER, TOGETHER):
+            doc = shared.analysis_narration(topic)
+            clubs = render.clubs_for(doc)
+            for i, shown in ((0, True), (3, True), (4, False)) if topic == IRON else ((0, True),):
+                im = render.frame(2, doc['segments'][i], doc, clubs, i, len(doc['segments']))
+                rows = [e for e in im.info['v3_layout'] if e['role'] == 'memo']
+                self.assertEqual([e['text'] for e in rows], ['投稿者メモ', *doc['topic_summary']['memo']] if shown else [])
+                self.assertEqual(render.validate_frame(im, clubs, doc), [], (topic, i))
+                for who in im.info['duo_layer'] if shown else []:
+                    art = characters.bust(who['who'], who['face'], who['height'], who['dim']).getchannel('A')
+                    x, y = who['at']
+                    for e in rows:
+                        l, t, r, b = e['box']
+                        self.assertLess(art.crop((l-x-12, t-y, r-x+12, b-y)).getextrema()[1], 60, (topic, i, e['text']))
+        doc['topic_summary']['memo'] = ['このメモは長すぎて二人の間に入りません']
+        with self.assertRaises(ValueError):
+            render.frame(2, doc['segments'][0], doc, clubs, 0, len(doc['segments']))
+
     def test_every_scene_passes_the_frame_check(self):
         for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON):
             doc = shared.analysis_narration(topic)
