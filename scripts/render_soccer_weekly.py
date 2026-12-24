@@ -92,6 +92,8 @@ def preflight(doc):
 
 
 def document_rules(doc):
+    if 'soccer_player_long_material' in doc:
+        return __import__('soccer_player_long')
     return __import__('scheduled_longs') if 'scheduled_long_material' in doc else weekly
 
 

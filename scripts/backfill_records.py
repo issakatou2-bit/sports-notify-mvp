@@ -51,6 +51,7 @@ PATTERNS = [
     ("morning_postseason", r"^【\d{1,2}/\d{1,2}更新】"),
     ("soccer_race", r"順位争い.*【欧州サッカー】"),
     ("soccer_weekly", r"【欧州サッカー】.*日本人選手の1週間"),
+    ("soccer_player_long", r"はなぜ少ないシュートで決められるのか"),
     ("soccer_week", r"日本人選手の週末"),
     ("soccer_results", r"【欧州サッカー】.*(?:日本人選手の結果|昨夜の注目試合)"),
     ("daily_soccer", r"欧州サッカー|注目試合【サッカー】"),
