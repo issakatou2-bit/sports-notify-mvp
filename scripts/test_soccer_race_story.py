@@ -71,7 +71,7 @@ class Upload(unittest.TestCase):
             seg['meta']['looks'][who] = name
             row = next(r for r in render.frame(.6, seg, doc, clubs, index, total).info['duo_portraits'] if r['who'] == who)
             with self.subTest(name):
-                self.assertLessEqual(row['ink'][2], short_cast.SOURCE_X) if who == 'zundamon' else self.assertGreaterEqual(row['ink'][0], short_cast.SOURCE_RIGHT)
+                self.assertLessEqual(row['ink'][2], short_cast.MEMO[0]+24) if who == 'zundamon' else self.assertGreaterEqual(row['ink'][0], short_cast.MEMO[2]-24)
         for code in CODES:
             looks = {name for seg in story.narration(material(code))['segments'] for name in (seg['meta'].get('looks') or {}).values()}
             self.assertNotIn('z_point', looks)

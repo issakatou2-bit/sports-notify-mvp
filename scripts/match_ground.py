@@ -40,16 +40,6 @@ def shape_of(name):
     return name.split('/')[-1].split('_')[0]
 
 
-def sink_source(im):
-    """ショートの二人の間の、出典の字の後ろを柔らかく沈める（白い服が重なると読めないため）。"""
-    from PIL import ImageDraw, ImageFilter
-    import short_cast
-    box = (short_cast.SOURCE_X-26, short_cast.SOURCE_TOP-36, short_cast.SOURCE_RIGHT+26, short_cast.SOURCE_TOP+136)
-    back = Image.new('L', (box[2]-box[0], box[3]-box[1]))
-    ImageDraw.Draw(back).rounded_rectangle((22, 26, back.width-22, back.height-26), 30, fill=135)
-    im.paste((8, 13, 32), box[:2], back.filter(ImageFilter.GaussianBlur(14)))
-
-
 DESK = 1475          # 二人の胸上の下端（characters.desk_busts と同じ）
 
 
@@ -78,7 +68,6 @@ def closing(clock):
         return None
     im = plate(clock, LAST['one'], LAST['two'], (1080, 1920), LAST['shot'], .22, LAST['sport'], LAST.get('seed', 0))
     if im is not None:
-        sink_source(im)
         desk(im, LAST['tone'])
     return im
 
