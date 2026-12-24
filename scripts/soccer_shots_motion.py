@@ -285,8 +285,9 @@ def average(ask, tell, v):
         def bar(d, u, y=y, value=value, mine=mine):
             d.rounded_rectangle((L, y+56, L+max(32, full*value/v['rate']*s2.ease_out(u)), y+136), 16, fill=s2.ACCENT if mine else DIM)
             s2.settle(d, (R, y+38), f'{value:.1f}%', s2.num(88), u, s2.WHITE, 'rs')
-        tell.live(.9 if mine else .1, .9, bar)
-        tell.note(ruler(), (R, y+38), f'{value:.1f}%', s2.num(88), 'rs', 'national_fact')
+        side = ask if mine else tell      # 本人の値は前の画面で出ているので、問いの間から見せる（空の棒だけにしない）
+        side.live(.3 if mine else .1, .9, bar)
+        side.note(ruler(), (R, y+38), f'{value:.1f}%', s2.num(88), 'rs', 'national_fact')
     ask.layer(.35, 'fade', .3).line((L, 690, R, 690), fill=(255, 255, 255, 56), width=2)
     put(tell, tell.layer(2.3, 'mask', .45), (L, 850), '平均のおよそ', 66, 420)
     d = tell.layer(2.4, 'mask', .5)
