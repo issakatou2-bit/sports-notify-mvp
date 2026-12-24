@@ -144,7 +144,7 @@ def hero(ask, tell, v, value, unit):
     f = s2.num(250)
 
     def count(d, u):
-        d.text((L-6, 684), str(round(value*s2.ease_out(u))), font=f, fill=s2.ACCENT, anchor='ls')
+        s2.settle(d, (L-6, 684), value, f, u)
     tell.live(.2, .7, count)
     tell.note(ruler(), (L-6, 684), value, f, 'ls', 'national_fact')
     wide = ruler().textlength(str(value), font=f)
