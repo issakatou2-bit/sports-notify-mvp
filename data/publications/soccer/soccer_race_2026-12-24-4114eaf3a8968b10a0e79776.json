@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:race:2026-12-24",
+  "domain": "soccer",
+  "kind": "race",
+  "key_parts": {
+    "legacy_key": "2026-12-24"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_race/2026-12-24",
+      "service": "youtube",
+      "video_id": "wjNqdlc_tSY",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-24T11:30:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-24",
+      "run_at": "2026-12-24T10:52:39.410018+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51568143262",
+      "attempt": "1",
+      "recorded_at": "2026-12-24T10:52:39.440830+00:00",
+      "fingerprint": "d7c8100474fadf5c1cc1ecbc5dffc31272d98554edb07bfbe7b6fe334a3160c8",
+      "event_id": "b1b8b744f93f23c44854fdad2cde5d6db48bdd2d6839cb976f255f5022ef5007"
+    }
+  ]
+}
