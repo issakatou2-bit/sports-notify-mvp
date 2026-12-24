@@ -475,3 +475,9 @@ jobs:
             !build/**/portrait/**
           if-no-files-found: error
           retention-days: 3
+      # 投稿の段は失敗しても先へ進む作りなので、ここで赤にしないと「成功」の表示のまま何も出ない（12/23 の順位争い）。
+      - name: Report a stopped upload
+        if: always() && (steps.upload.outcome == 'failure')
+        run: |
+          echo "::error::順位争いは投稿できていません。Upload to YouTube の記録に理由があります"
+          exit 1
