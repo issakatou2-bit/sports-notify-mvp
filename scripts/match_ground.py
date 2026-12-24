@@ -1,6 +1,6 @@
 """架空の試合の映像をぼかした地。服の色だけを、その回に出るクラブのユニフォームに塗り替える（12/22 本人）。
 
-映像は自作の注文文から動画モデル（Google Flow の Veo 3.1 Lite、12/22）で作った物で、実際の中継・選手・クラブの映像は使わない。
+映像は自作の注文文から動画モデル（Google Flow の Veo 3.1 Lite、12/22。back/ の lookup・sprint・tunnel は Muse、12/24）で作った物で、実際の中継・選手・クラブの映像は使わない。
 素材は assets/match_ground/*.mp4。1コマに［服を抜いた景色｜主役の服の明るさ｜相手の服の明るさ］が横に並んでいて、
 「景色 ＋ 主役の色×明るさ ＋ 相手の色×明るさ」で色が付く。ぼかした後でも足し算なので、縁に元の色が残らない。
 素材の作り方は scripts/build_match_ground.py。back/ は無地の背中の後ろ姿で、主役の背番号を重ねる（顔は映さない）。野球の映像（12/23）は mlb/ の下に同じ形で置く。
@@ -254,7 +254,8 @@ def order(shape, sport='soccer', seed=0):
     """この動画で見せる場面の並び。話に合う場面が先頭、残りは動画ごとに混ぜる。"""
     if EPISODE['number'] and sport == 'soccer':
         # 主役の選手の背番号が分かる回は、番号つきの後ろ姿から始める（12/23 本人「〜〜選手だながうっすら分かると面白い」）。
-        return [n for n in (f'back/{p.stem}' for p in sorted((HOME/'back').glob(f'{shape}_*.mp4')))][:1]+_order(shape, sport, seed)
+        backs = [f'back/{p.stem}' for p in sorted((HOME/'back').glob(f'{shape}_*.mp4'))]
+        return backs and [random.Random(f"{EPISODE['seed']}|back").choice(backs)]+_order(shape, sport, seed) or _order(shape, sport, seed)
     return _order(shape, sport, seed)
 
 
@@ -329,13 +330,13 @@ def shade(scene, a):
 
 @lru_cache(maxsize=4)
 def _legs(name):
-    """後ろ姿の素材の、裾と膝の高さ（コマごと）。短パン・靴下・縞を塗り分ける素材だけにある。"""
+    """後ろ姿の素材の、裾と膝の高さ（コマごと。膝は左と右）。短パン・靴下・縞を塗り分ける素材だけにある。"""
     path = HOME/f'{name}_legs.json'
     if not path.exists():
         return None
     row = json.loads(path.read_text(encoding='utf-8'))
     at = np.arange(len(_track(name)))/row['every']
-    return np.stack([np.interp(at, range(len(row[k])), row[k]) for k in ('hem', 'side', 'knee')], axis=1).astype(np.float32)/640
+    return np.stack([np.interp(at, range(len(row[k])), row[k]) for k in ('hem', 'side', 'knee', 'right' if 'right' in row else 'knee')], axis=1).astype(np.float32)/640
 
 
 def _parts(name, place, a, b, bands, panel, flip):
@@ -347,13 +348,14 @@ def _parts(name, place, a, b, bands, panel, flip):
     i = min(int(place), len(track)-1)
     j, u = min(i+1, len(track)-1), place-int(place)
     cx, cy, tall = track[i]+(track[j]-track[i])*u
-    hem, side, knee = (legs[i]+(legs[j]-legs[i])*u)*h
+    hem, side, *knees = (legs[i]+(legs[j]-legs[i])*u)*h
     cx, cy, tall = (1-cx if flip else cx)*w, cy*h, tall*h
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     half = .78*tall                                     # 胴の幅の半分
     near = np.clip((1.45*half-np.abs(x-cx))/4+.5, 0, 1)     # 遠くの味方は分けない
     line = hem-(hem-side)*np.clip(((x-cx)/half)**2, 0, 1.3)
     low = np.clip((y-line)/3+.5, 0, 1)*near
+    knee = np.where(x < cx, *(knees[::-1] if flip else knees))
     sock = np.clip((y-knee)/3+.5, 0, 1)*near
     shorts, socks, shirt = a*(low-sock).clip(0, 1), a*sock, a*(1-low)
     stripe = np.zeros_like(a)

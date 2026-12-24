@@ -17,6 +17,9 @@ def every():
     return [name for sport in ('soccer', 'mlb') for shape in ('tall', 'wide') for name in ground.shots(shape, sport)]
 
 
+BACKS = tuple(f'back/tall_{n}' for n in ('lookup', 'sprint', 'tunnel', 'walk'))
+
+
 class Ground(unittest.TestCase):
     def test_material_for_both_shapes(self):
         for sport in ('soccer', 'mlb'):
@@ -77,23 +80,29 @@ class Ground(unittest.TestCase):
         self.addCleanup(ground.episode, {})
         doc = dict(title='堂安律が受けたファウル', topic_summary=dict(number='20'))
         ground.episode({**doc, 'topic_summary': {}})
-        self.assertNotIn('back/tall_walk', ground.order('tall'))
+        self.assertFalse(any(n.startswith('back/') for n in ground.order('tall')))
         ground.episode(doc)
-        self.assertEqual(ground.order('tall')[0], 'back/tall_walk')
+        self.assertIn(ground.order('tall')[0], BACKS)
+        picked = set()
+        for k in range(40):                     # 後ろ姿も動画ごとに替わる
+            ground.episode({**doc, 'date': str(k)})
+            picked.add(ground.order('tall')[0])
+        self.assertEqual(picked, set(BACKS))
         self.assertEqual(len(set(ground.order('tall'))), len(ground.shots('tall'))+1)
         self.assertFalse(any(n.startswith('back/') for n in ground.order('wide')+ground.order('tall', 'mlb')))
-        for shirt, bright in (((200, 20, 30), True), ((240, 242, 246), False)):
-            for t in (0, 6, 12):
-                ground.EPISODE['number'] = ''
-                plain = ground.frame('back/tall_walk', t, shirt, (0, 0, 200))
-                ground.EPISODE['number'] = '20'
-                change = (ground.frame('back/tall_walk', t, shirt, (0, 0, 200))-plain).mean(axis=2)
-                y, x = np.nonzero(np.abs(change) > 40)
-                self.assertGreater(len(x), 1200)
-                self.assertEqual(change[y, x].mean() > 0, bright)      # 濃い服は白い番号、白い服は濃い番号
-                self.assertGreater(y.min()/640, 655/1920)
-                self.assertLess(y.max()/640, 990/1920)
-                self.assertAlmostEqual((x.min()+x.max())/2/360, .5, delta=.06)
+        for name in BACKS:
+            for shirt, bright in (((200, 20, 30), True), ((240, 242, 246), False)):
+                for t in (0, 6, 12):
+                    ground.EPISODE['number'] = ''
+                    plain = ground.frame(name, t, shirt, (0, 0, 200))
+                    ground.EPISODE['number'] = '20'
+                    change = (ground.frame(name, t, shirt, (0, 0, 200))-plain).mean(axis=2)
+                    y, x = np.nonzero(np.abs(change) > 40)
+                    self.assertGreater(len(x), 1200)
+                    self.assertEqual(change[y, x].mean() > 0, bright)      # 濃い服は白い番号、白い服は濃い番号
+                    self.assertGreater(y.min()/640, 655/1920)
+                    self.assertLess(y.max()/640, 990/1920)
+                    self.assertAlmostEqual((x.min()+x.max())/2/360, .5, delta=.06)
 
     def test_text_stays_readable(self):
         """地の明るさの上限。白い文字の後ろが明るくなりすぎない（縦の上半分と横の全体）。"""
@@ -195,22 +204,24 @@ class Dress(unittest.TestCase):
     def test_shorts_socks_and_stripes_take_their_own_colour(self):
         one = ground.Kit((250, 250, 250))
         one.shorts, one.socks, one.other, one.bands = (200, 0, 0), (0, 0, 220), (0, 160, 0), ((.1, .3),)
-        for at in (0, 40, 80, 120, 150):       # 場面の切り替えが始まる前まで
-            im = ground.frame('back/tall_walk', at/ground.FPS/ground.SPEED, one, (40, 40, 40))
-            cx, _, _ = ground._track('back/tall_walk')[at]
-            hem, _, knee = ground._legs('back/tall_walk')[at]*640
-            x = slice(int(cx*360)-60, int(cx*360)+60)
+        for name, at in ((n, k) for n in BACKS for k in (0, 40, 80, 120, 150)):       # 場面の切り替えが始まる前まで
+            im = ground.frame(name, at/ground.FPS/ground.SPEED, one, (40, 40, 40))
+            cx, _, tall = ground._track(name)[at]
+            half = int(.62*tall*640)             # 選手の大きさに合わせる（胴の幅の内側）
+            hem, _, *knees = ground._legs(name)[at]*640
+            high, low = min(knees), max(knees)
+            x = slice(int(cx*360)-half, int(cx*360)+half)
             red = lambda box: ((box[..., 0]-box[..., 1:].max(axis=2)) > 60).mean()
             blue = lambda box: ((box[..., 2]-box[..., :2].max(axis=2)) > 60).mean()
-            shorts, socks, shirt = im[int(hem)+8:int(knee)-24, x], im[int(knee)+25:int(knee)+70, x], im[int(hem)-150:int(hem)-20, x]
-            self.assertGreater(red(shorts), .5, at)
-            self.assertLess(red(socks), .02, at)
-            self.assertGreater(blue(socks), .3, at)
-            self.assertLess(blue(shorts), .02, at)
+            shorts, socks, shirt = im[int(hem)+8:int(high-.5*half), x], im[int(low+.7*half):int(low+1.5*half), x], im[int(hem-1.6*half):int(hem)-10, x]
+            self.assertGreater(red(shorts), .5, (name, at))
+            self.assertLess(red(socks), .02, (name, at))
+            self.assertGreater(blue(socks), .3, (name, at))
+            self.assertLess(blue(shorts), .02, (name, at))
             green = (shirt[..., 1]-np.maximum(shirt[..., 0], shirt[..., 2])) > 50
-            self.assertGreater(green.mean(), .06, at)
+            self.assertGreater(green.mean(), .06, (name, at))
             # 正面から見て左の縞は、背中では右に出る
-            self.assertGreater(green[:, 60:].mean(), 5*green[:, :60].mean(), at)
+            self.assertGreater(green[:, half:].mean(), 5*green[:, :half].mean(), at)
 
     def test_two_kits_with_the_same_shirt_are_different(self):
         a, b = ground.Kit((1, 2, 3)), ground.Kit((1, 2, 3))
@@ -223,7 +234,7 @@ class Dress(unittest.TestCase):
 class Shade(unittest.TestCase):
     def test_the_shadow_of_the_shirt_takes_the_club_colour(self):
         """12/23 水色の服の短パンと脇に、素材の赤紫が残っていた。"""
-        for name in ('back/tall_walk', 'tall_joy', 'tall_shoot', 'wide_joy'):
+        for name in (*BACKS, 'tall_joy', 'tall_shoot', 'wide_joy'):
             im = ground.frame(name, 5, (143, 212, 246), (0, 0, 102))
             a = ground._layers(name, 5)[1]
             body = a > 30

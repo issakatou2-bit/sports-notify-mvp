@@ -14,12 +14,24 @@ import numpy as np
 import match_ground as ground
 
 
-def read(path, w, h, start, end, at=.5):
+def read(path, w, h, start, end, at=.5, lift=0.0):
     cmd = [ground._ffmpeg(), '-v', 'error', '-ss', str(start), '-i', path, *(['-t', str(end-start)] if end else []),
-           '-vf', f'scale={w*2}:{h*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w*2}:{h*2}:(iw-ow)*{at}:(ih-oh)/2',
+           '-vf', f'scale={round(w*(1+lift))*2}:{round(h*(1+lift))*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w*2}:{h*2}:(iw-ow)*{at}:(ih-oh){"" if lift else "/2"}',
            '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
     raw = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, h*2, w*2, 3)
+
+
+DEEP = []           # --deep の時だけ中身が入る
+
+
+def deep(r, g, b, pink):
+    """影の中の赤紫。明るさでなく色みの割合で決め、明るい服のすぐ近くだけに限る（客席の点を拾わない）。"""
+    top = np.maximum(r, b)
+    tone = np.clip(((np.minimum(r, b)-g)/np.maximum(top, .02)-.12)/.16, 0, 1)*np.clip((top-.05)/.05, 0, 1)
+    im = Image.fromarray((pink*255).astype(np.uint8), 'L')
+    near = im.resize((im.width//8, im.height//8), Image.BOX).filter(ImageFilter.MaxFilter(9)).resize(im.size, Image.BILINEAR)
+    return np.maximum(pink, tone*np.clip(np.asarray(near, np.float32)/255*3, 0, 1))
 
 
 def masks(rgb):
@@ -27,6 +39,8 @@ def masks(rgb):
     x = rgb.astype(np.float32)/255
     r, g, b = x[..., 0], x[..., 1], x[..., 2]
     pink = np.clip((np.minimum(r, b)-g-.10)/.16, 0, 1)*np.clip((r-.16)/.10, 0, 1)
+    if DEEP:
+        pink = deep(r, g, b, pink)
     sky = np.clip((np.minimum(g, b)-r-.10)/.16, 0, 1)*np.clip((b-g+.16)/.10, 0, 1)*np.clip((b-.16)/.10, 0, 1)
     return pink, sky*(1-pink)
 
@@ -102,6 +116,36 @@ def back_track(frames):
     return np.stack([np.convolve(pad[:, i], k, 'valid') for i in range(3)], axis=1)
 
 
+def leg_track(frames, track):
+    """後ろ姿の、裾（上着の下端の明るさの段差）と、短パンと靴下の間（肌だけの行）の高さ。
+
+    歩くたびに上下するのでコマごとに、走ると左右の膝の高さが違うので足ごとに測る。"""
+    hem, knees = [], ([], [])
+    for rgb, (cx, cy, tall) in zip(frames, track):
+        m, light = half(masks(rgb)[0]), half(rgb.max(axis=2).astype(np.float32))
+        h, w = m.shape
+        cx, cy, tall = cx*w, cy*h, tall*h
+        row = light[:, int(cx-.55*tall):int(cx+.55*tall)].mean(axis=1)
+        mid = int(cy+1.45*tall)
+        spots = range(mid-int(.5*tall), mid+int(.5*tall))
+        line = max(spots, key=lambda y: row[y-5:y].mean()-row[y:y+5].mean())
+        at = np.arange(line+int(.65*tall), min(h, line+int(1.75*tall)))
+        hem.append((line+1)/h*640)
+        for knee, x0, x1 in ((knees[0], cx-1.1*tall, cx), (knees[1], cx, cx+1.1*tall)):
+            wide = (m[at, int(x0):int(x1)] > .5).sum(axis=1)
+            # いつもの膝の高さに近い、服のいちばん細い行から、同じ細さが続く範囲の真ん中。
+            i = j = int(np.argmin(wide+.25*np.abs(at-line-tall)))
+            while i and wide[i-1] <= wide[j]+1:
+                i -= 1
+            k = j
+            while k+1 < len(at) and wide[k+1] <= wide[j]+1:
+                k += 1
+            knee.append((at[i]+at[k])/2/h*640)
+    # 1コマだけの測り違いを、前後の5コマの真ん中の値で消す。
+    middle = [np.median(np.stack([np.pad(np.array(v), 2, 'edge')[n:n+len(v)] for n in range(5)]), axis=0) for v in knees]
+    return hem, *middle
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('source')
@@ -111,10 +155,13 @@ def main():
     p.add_argument('--end', type=float, default=0)
     p.add_argument('--erase', default='', help='消す場所 左,上,右,下（素材の2倍の大きさ＝1280x720 での位置）')
     p.add_argument('--at', type=float, default=.5, help='横長の元から縦を切り出す位置（0＝左端、1＝右端）')
+    p.add_argument('--lift', type=float, default=0, help='絵を上へずらす割合（.04＝縦横を1.04倍に広げて下端をそろえる。番号が字幕の帯にかかる素材）')
     p.add_argument('--back', action='store_true', help='中央の選手の無地の背中に番号を置く場所も書き出す（<名前>.json）')
+    p.add_argument('--deep', action='store_true', help='影の中の暗い赤紫も服とみなす（夜の通路など、服のしわが暗い素材）')
+    p.add_argument('--legs', action='store_true', help='--back と一緒に。上着・短パン・靴下が同じ色の素材で、裾と膝の高さも書き出す（<名前>_legs.json）')
     a = p.parse_args()
     w, h = ground.SIZES[ground.shape_of(a.name)]
-    frames = read(a.source, w, h, a.start, a.end, a.at)
+    frames = read(a.source, w, h, a.start, a.end, a.at, a.lift)
     if a.erase:
         box = [int(v) for v in a.erase.split(',')]
         frames = [erase(rgb, box) for rgb in frames]
@@ -124,6 +171,7 @@ def main():
         found = np.concatenate(found) if found else np.array([])
         level.append(float(np.median(found)) if len(found) > 200 else 200.0)
         print('服', i, '画素', len(found), '明るさの中央', round(level[-1]))
+    DEEP[:] = [True] if a.deep else []      # 明るさの基準（上の中央値）には影を数えない。数えると服の色が実物より明るく出る
     out = ground.HOME/f'{a.name}.mp4'
     out.parent.mkdir(parents=True, exist_ok=True)
     if a.back:
@@ -131,6 +179,10 @@ def main():
         track = back_track(frames)
         out.with_suffix('.json').write_text(json.dumps([[round(float(v), 5) for v in row] for row in track]), encoding='utf-8')
         print('番号の場所', track[0].round(3), track[-1].round(3))
+        if a.legs:
+            hem, left, right = ([round(float(v), 1) for v in row] for row in leg_track(frames, track))
+            print('裾', min(hem), max(hem), *(f'{n}膝 {min(v)}〜{max(v)} 隣のコマとの差 {max(abs(np.diff(v))):.1f}' for n, v in (('左', left), ('右', right))))
+            out.with_name(out.stem+'_legs.json').write_text(json.dumps(dict(every=1, hem=hem, side=hem, knee=left, right=right)), encoding='utf-8')
     pipe = subprocess.Popen([ground._ffmpeg(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w*3}x{h}',
                              '-r', str(ground.FPS), '-i', '-', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow',
                              '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE)
