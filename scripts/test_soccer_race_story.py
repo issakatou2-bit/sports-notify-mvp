@@ -44,7 +44,7 @@ def source(code, games=True):
     comp = next(c for c in preview['competitions'] if c['code'] == code)
     if games:
         teams = [r['team'] for r in comp['table']]
-        comp['next'] = [dict(utc='2027-01-03T17:30:00Z', home=teams[i], away=teams[-1-i]) for i in range(len(teams)//2)]
+        comp['next'] = [dict(utc='2027-01-03T17:30:00Z', timed=True, home=teams[i], away=teams[-1-i]) for i in range(len(teams)//2)]
     data = race.build(preview, None, only=code)
     data.update(date_jst='2026-12-23', updated_at='2026-12-23T10:30:00+00:00')
     return preview, data
@@ -139,6 +139,22 @@ class Story(unittest.TestCase):
         self.assertIsNone(story.upcoming(comp, 'A', now))
         comp['next'][0]['utc'] = '2026-12-23T12:30:00Z'
         self.assertEqual(story.upcoming(comp, 'A', now)['day'], 23)
+
+    def test_next_match_tells_the_kickoff_in_japan_time(self):
+        """加藤さん 12/24「試合の時間まで書いてないのが気になる」。時刻が決まる前の試合は日だけ。"""
+        m = material('PL')
+        n = dict(month=12, day=26, time='21:30', home=False, name='アストンヴィラ', position=7, points=25)
+        told = lambda time: story.coming(dict(m, next=dict(n, time=time)))
+        self.assertIn('12月26日の21時30分。', told('21:30')[1])
+        self.assertIn('12月27日の0時。', story.coming(dict(m, next=dict(n, day=27, time='0:00')))[1])
+        self.assertIn('12月26日。', told('')[1])
+        comp = dict(table=[dict(team='A', position=1, points=9), dict(team='Leeds United FC', position=2, points=8)],
+                    next=[dict(utc='2026-12-26T15:00:00Z', timed=True, home='A', away='Leeds United FC')])
+        now = datetime(2026, 12, 24, 19, 30, tzinfo=story.results.JST)
+        got = story.upcoming(comp, 'A', now)
+        self.assertEqual((got['day'], got['time']), (27, '0:00'))
+        comp['next'][0]['timed'] = False
+        self.assertEqual(story.upcoming(comp, 'A', now)['time'], '')
 
     def test_absent_players_are_not_told_as_the_hero(self):
         m = material('PL')

@@ -150,7 +150,7 @@ def fetch_competition(code: str, api_key: str) -> dict:
 
     # 順位争いの「次の試合」に使う。まだ始まっていない、近い試合だけ（12/23）。
     soon = dt.datetime.now(dt.timezone.utc)+dt.timedelta(days=30)
-    out["next"] = [_match_row(m) for m in matches if m.get("status") in ("SCHEDULED", "TIMED")
+    out["next"] = [dict(_match_row(m), timed=m.get("status") == "TIMED") for m in matches if m.get("status") in ("SCHEDULED", "TIMED")
                    and m.get("utcDate", "") < soon.strftime("%Y-%m-%dT%H:%M:%SZ")]
 
     early = [
