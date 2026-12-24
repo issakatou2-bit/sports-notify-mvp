@@ -308,9 +308,8 @@ def ground(im, scene, clock=0.0, shot=0):
 
 
 def desk(im, tone):
-    """二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。二人の間の出典の後ろも沈める。"""
+    """二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。"""
     import match_ground
-    match_ground.sink_source(im)
     match_ground.desk(im, tone)
 
 

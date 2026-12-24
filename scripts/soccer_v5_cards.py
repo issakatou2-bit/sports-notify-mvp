@@ -285,7 +285,6 @@ def match_ground(t,clubs):
 def _plate(one,two,clock,shot,sport='soccer'):
     import match_ground as ground
     im=ground.plate(clock,one,two,(1080,1920),0,.10,sport,shot)
-    ground.sink_source(im)
     ground.desk(im,one)
     ground.LAST.update(one=one,two=two,shot=0,seed=shot,sport=sport,tone=one)
     return im

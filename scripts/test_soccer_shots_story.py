@@ -469,6 +469,22 @@ class Screen(unittest.TestCase):
         with self.assertRaises(ValueError):
             render.frame(2, doc['segments'][0], doc, clubs, 0, len(doc['segments']))
 
+    def test_the_credit_is_one_row_under_the_two(self):
+        """出典は二人の胸の下に横1列。めたんに重ねず、ボタンの列にもかけない。加藤さん 12/24。"""
+        doc = shared.analysis_narration(IRON)
+        clubs, n = render.clubs_for(doc), len(doc['segments'])
+        for i in (0, n-1):
+            im = render.frame(2, doc['segments'][i], doc, clubs, i, n)
+            rows = [e for e in im.info['v3_layout'] if e['role'] == 'source']
+            self.assertEqual(len(rows), 1, i)
+            for name in ('VOICEVOX:ずんだもん・四国めたん', 'ESPN', '立ち絵: 坂本アヒル'):
+                self.assertIn(name, rows[0]['text'])
+            metan = next(p for p in im.info['duo_portraits'] if p['who'] == 'metan')
+            zunda = next(p for p in im.info['duo_portraits'] if p['who'] == 'zundamon')
+            self.assertLessEqual(rows[0]['box'][2], metan['ink'][0]+8)
+            self.assertGreater(rows[0]['box'][1], zunda['face'][3])
+            self.assertGreater(metan['ink'][0]-zunda['ink'][2], 500)
+
     def test_every_scene_passes_the_frame_check(self):
         for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON):
             doc = shared.analysis_narration(topic)

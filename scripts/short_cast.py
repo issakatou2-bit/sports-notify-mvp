@@ -11,6 +11,10 @@ CAPTION = (64, 990, 930, 1135)
 BODY_BOTTOM = CAPTION[1] - 12
 SOURCE_X, SOURCE_RIGHT = 350, 645
 SOURCE_TOP, SOURCE_BOTTOM = 1215, 1345
+# 二人が実況席に座る画面（characters.desk_busts）。出典は二人の胸の下に横1列、間はメモに空ける。加藤さん 12/24。
+CREDIT_BOTTOM = 1440
+CREDIT_SIZE = 22
+MEMO = (212, 1168, 746, 1392)
 DEFERRED = ContextVar('short_cast_footer', default=None)
 BODY_ROLES = {'header', 'source', 'caption', 'ticker', 'face'}
 
@@ -121,6 +125,8 @@ def _source_tokens(text):
 def source(im, text, color):
     if not text:
         return
+    if any(not row.get('corner') for row in im.info.get('duo_layer') or ()):
+        return credit_row(im, text, color)
     draw = ImageDraw.Draw(im)
     width = SOURCE_RIGHT - SOURCE_X
     letters = ''.join(str(text).split())
@@ -135,26 +141,52 @@ def source(im, text, color):
                  font=r3.font(size), fill=color, role='source')
 
 
-MEMO_BOTTOM = 1468
+def credit_row(im, text, color):
+    """実況席の画面の出典。左のずんだもんの胸の下から横に並べる（めたんの白い服にかけない）。1列に入らない時だけ2列。"""
+    from PIL import ImageFilter
+    draw = ImageDraw.Draw(im)
+    text = str(text).replace('\n', '　')
+    letters = ''.join(text.split())
+    for lines in (1, 2):
+        rows, size = r3._lines(draw, text, CREDIT_SIZE, r3.SAFE_RIGHT-r3.LEFT, lines, 20, tokens=_source_tokens)
+        if ''.join(''.join(rows).split()) == letters:
+            break
+    else:
+        raise ValueError('出典が横2列に収まりません')
+    step = size+6
+    # 字の下の張り出しは字体で違う（Linux の Noto は手元より数px下がる）ので、実際の字の下端を測ってそろえる。
+    ink = draw.textbbox((0, 0), rows[-1], font=r3.font(size))[3]
+    top = CREDIT_BOTTOM-4-ink-step*(len(rows)-1)
+    # 白い服の上でも読めるよう、下端の実況席まで暗い帯を敷く。上の縁だけぼかす。
+    shade = Image.new('L', (im.width, 1475-top+60), 0)
+    ImageDraw.Draw(shade).rectangle((0, 16, im.width, shade.height), fill=222)
+    shade = shade.filter(ImageFilter.GaussianBlur(5)).crop((0, 0, im.width, 1475-top+24))
+    im.paste((8, 13, 32), (0, top-24), shade)
+    color = tuple(max(a, b) for a, b in zip(color[:3], (206, 213, 228)))
+    for i, row in enumerate(rows):
+        r3._text(draw, (r3.LEFT, top+i*step), row, font=r3.font(size), fill=color, role='source')
+
+
 
 
 def memo(im, rows, t, accent, white=(255, 255, 255)):
-    """出典の下、二人の間の「投稿者メモ」。本題に入らない短い補足を、手で折った2行までで置く。加藤さん 12/24。"""
+    """二人の間の「投稿者メモ」。本題に入らない短い補足を、手で折った2行までで置く。加藤さん 12/24。"""
     import style_v2 as s2
-    top = max((row['box'][3] for row in im.info['v3_layout'] if row['role'] == 'source'), default=SOURCE_TOP)+14
-    label, body = s2.jp(22, 'Bold'), s2.jp(32, 'Bold')
+    label, body = s2.jp(26, 'Bold'), s2.jp(42, 'Bold')
     probe = ImageDraw.Draw(im)
-    wide = SOURCE_RIGHT-SOURCE_X+20
-    if len(rows) > 2 or max(probe.textlength(row, font=body) for row in rows) > wide-24 or top+44+40*len(rows) > MEMO_BOTTOM:
+    text_wide = max(probe.textlength(row, font=body) for row in rows)
+    if len(rows) > 2 or text_wide > MEMO[2]-MEMO[0]-48:
         raise ValueError('投稿者メモが二人の間に収まりません: '+'／'.join(rows))
     shown = s2.clamp((t-.5)/.35)
     if not shown:
         return
     lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    x = SOURCE_X-12
-    d.rounded_rectangle((x, top, x+wide, top+44+40*len(rows)), 14, fill=(8, 13, 32, 215))
-    marks = [((x+12, top+7), '投稿者メモ', label, accent)]+[((x+12, top+36+40*i), row, body, white) for i, row in enumerate(rows)]
+    wide, high = max(round(text_wide), 200)+48, 66+54*len(rows)
+    x = (MEMO[0]+MEMO[2]-wide)//2
+    top = (MEMO[1]+MEMO[3]-high)//2
+    d.rounded_rectangle((x, top, x+wide, top+high), 16, fill=(8, 13, 32, 215))
+    marks = [((x+24, top+12), '投稿者メモ', label, accent)]+[((x+24, top+46+54*i), row, body, white) for i, row in enumerate(rows)]
     for xy, text, font, fill in marks:
         d.text(xy, text, font=font, fill=tuple(fill)[:3]+(255,))
         r3.record_box(im, 'memo', d.textbbox(xy, text, font=font), text)

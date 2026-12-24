@@ -100,7 +100,7 @@ def check_layout(image):
         if image.info.get('short_cast'):
             import short_cast
             top, end = {
-                'source': (short_cast.SOURCE_TOP, short_cast.SOURCE_BOTTOM),
+                'source': (short_cast.SOURCE_TOP, short_cast.CREDIT_BOTTOM),
                 'caption': short_cast.CAPTION[1::2],
             }.get(e['role'], (top, end))
         if e['role']=='source' and image.info.get('v3_outro'):
