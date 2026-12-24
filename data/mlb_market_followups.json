@@ -2122,6 +2122,146 @@
           ]
         }
       ]
+    },
+    "senga-roles-2026": {
+      "checked_on": "2026-12-24",
+      "title": "千賀滉大 先発では防御率9.66 8月からの救援では3.78で8セーブ 2027年の役割は",
+      "readings": {
+        "千賀滉大": "センガコウダイ",
+        "千賀": "センガ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/千賀滉大",
+        "https://npb.jp/bis/2022/stats/idp1_h.html"
+      ],
+      "hook": {
+        "score": "千賀滉大",
+        "result": "救援で8セーブ",
+        "subject": "2026年の先発の防御率",
+        "big": "9.66",
+        "unit": "",
+        "note": "8月4日からは3.78"
+      },
+      "opening": "千賀滉大が抑えで投げていたとは、意外なのだ！",
+      "ending": [
+        "先発でも抑えでも、あの落ちる球をまた見たいのだ！",
+        "ええ。救援で立て直した形を、先発でも出せるか。春の千賀の見どころね。"
+      ],
+      "sub": "数字で読む",
+      "items": [
+        {
+          "ask": "千賀滉大が抑えで投げていたとは、意外なのだ！",
+          "text": "2026年は、先発した8試合で0勝7敗、防御率9.66。メッツは6月に、救援へ回すと決めたの。",
+          "head": "2026年の先発",
+          "rows": [
+            [
+              "先発",
+              "8試合"
+            ],
+            [
+              "勝敗",
+              "0勝7敗"
+            ],
+            [
+              "救援へ回す発表",
+              "現地6月24日"
+            ]
+          ],
+          "big": {
+            "label": "先発した試合の防御率",
+            "value": "9.66",
+            "unit": ""
+          },
+          "source_names": "MLB公式・MLBTR・ヤフースポーツ",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=statSplits&sitCodes=sp,rp&group=pitching&season=2026&gameType=R",
+            "https://www.mlbtraderumors.com/2026/06/mets-move-kodai-senga-bullpen.html",
+            "https://sports.yahoo.com/articles/down-season-righty-mets-trading-110046143.html"
+          ]
+        },
+        {
+          "ask": "先発では、そんなに苦しんでいたのだ…",
+          "text": "でも、1回を任される形になった8月4日からは、18試合で防御率3.78。投げた回より多い22三振も奪ったわ。",
+          "head": "防御率の比べ",
+          "rows": [
+            [
+              "先発 8試合",
+              "9.66"
+            ],
+            [
+              "救援 全23試合",
+              "4.85"
+            ],
+            [
+              "8月4日から 18試合",
+              "3.78"
+            ]
+          ],
+          "big": {
+            "label": "8月4日からの防御率",
+            "value": "3.78",
+            "unit": ""
+          },
+          "source_names": "MLB公式・MLBTR・ヤフースポーツ",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=statSplits&sitCodes=sp,rp&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://www.mlbtraderumors.com/2026/11/mets-rumors-first-base-priority-not-second-base-kodai-senga-trade.html",
+            "https://sports.yahoo.com/articles/kodai-senga-makes-preference-clear-172328381.html"
+          ]
+        },
+        {
+          "ask": "それで、抑えも任されたのだ？",
+          "text": "抑えのウィリアムズが肩を痛めて、8月10日から8セーブ。セーブの失敗は1度だけよ。",
+          "head": "抑えとしての千賀滉大",
+          "rows": [
+            [
+              "初セーブ",
+              "現地8月10日"
+            ],
+            [
+              "セーブの失敗",
+              "1度"
+            ]
+          ],
+          "big": {
+            "label": "2026年のセーブ",
+            "value": "8",
+            "unit": "セーブ"
+          },
+          "source_names": "MLB公式・ヤフースポーツ",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=yearByYear&group=pitching",
+            "https://sports.yahoo.com/articles/down-season-righty-mets-trading-110046143.html"
+          ]
+        },
+        {
+          "ask": "それなら、このまま抑えでも見たいのだ！",
+          "text": "でも、本人の希望は先発よ。球団も、2027年の春は先発として準備させる考えなの。ほかの球団の関心も報じられているわ。",
+          "head": "2027年の役割",
+          "rows": [
+            [
+              "本人の希望",
+              "先発"
+            ],
+            [
+              "メッツの考え",
+              "春は先発で準備"
+            ],
+            [
+              "移籍の話",
+              "複数球団が関心と報道"
+            ]
+          ],
+          "source_names": "MLBTR・ヤフースポーツ・アメージンアベニュー",
+          "sources": [
+            "https://www.mlbtraderumors.com/2026/11/mets-rumors-first-base-priority-not-second-base-kodai-senga-trade.html",
+            "https://www.amazinavenue.com/new-york-mets-news/102651/2026-gm-meetings-kodai-senga-starter-trade-interest-bullpen",
+            "https://sports.yahoo.com/articles/kodai-senga-makes-preference-clear-172328381.html"
+          ]
+        }
+      ]
     }
   }
 }

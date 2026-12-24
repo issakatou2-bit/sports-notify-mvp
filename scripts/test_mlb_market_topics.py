@@ -1,6 +1,7 @@
 """MLBの材料、代表から引き継いだ画面、手動公開の接続を確認する。"""
 
 import metan_tone
+from concurrent.futures import ThreadPoolExecutor
 import copy
 import os
 from pathlib import Path
@@ -85,10 +86,19 @@ class MarketTopics(unittest.TestCase):
         env = {key: value for key,value in os.environ.items() if not key.startswith('COLLESPO_')}
         env.update(PYTHONUTF8='1', COLLESPO_STYLE='v2', COLLESPO_SOCCER_LOOK='v6',
                    COLLESPO_SOCCER_FOCUS='on', COLLESPO_SHORT_LOOK='v4', COLLESPO_SOLO_HOST='metan')
-        result = subprocess.run([sys.executable, '-c', FRAME_PROBE],
-                                cwd=Path(__file__).resolve().parent, env=env,
-                                capture_output=True, text=True, encoding='utf-8', timeout=60)
-        self.assertEqual(result.returncode, 0, result.stderr)
+        # 回が増えて1つの処理では60秒に収まらなくなったので、全部の回を分けて同時に描く（12/24）。
+        def draw(part):
+            return subprocess.run([sys.executable, '-c', FRAME_PROBE, str(part), str(FRAME_PARTS)],
+                                  cwd=Path(__file__).resolve().parent, env=env,
+                                  capture_output=True, text=True, encoding='utf-8', timeout=120)
+        with ThreadPoolExecutor(FRAME_PARTS) as pool:
+            results = list(pool.map(draw, range(FRAME_PARTS)))
+        drawn = []
+        for result in results:
+            self.assertEqual(result.returncode, 0, result.stderr)
+            drawn += result.stdout.split()
+        events = topics.national.read(topics.MLB_FOLLOWUPS)['events']
+        self.assertEqual(sorted(drawn), sorted(events))
 
     def test_manual_and_automatic_publish_use_the_same_ledger(self):
         import yaml
@@ -143,6 +153,7 @@ class MarketTopics(unittest.TestCase):
             with patch.dict(os.environ, env):
                 self.assertIs(upload_youtube.replacing_held(kind, already), expected)
 
+FRAME_PARTS = 4
 FRAME_PROBE = """
 import review_render_v3 as r3
 import soccer_national_topics as topics
@@ -152,10 +163,12 @@ from soccer_v5_cards import L
 
 # 材料に足した回はすべて画面の検査に通す（11/27 単位の無い平良の回が見本の実行で初めて落ちた）。
 import json
+import sys
 TEAMS = {'sato-cubs': '112', 'taira-bluejays': '141'}
 EVENTS = json.load(open('../data/mlb_market_followups.json', encoding='utf-8'))['events']
-for event in EVENTS:
+for event in list(EVENTS)[int(sys.argv[1])::int(sys.argv[2])]:
     team = TEAMS.get(event)
+    print(event)
     doc = topics.mlb_narration('followup-' + event)
     clubs = render.clubs_for(doc)
     for i, seg in enumerate(doc['segments'][:-1]):
