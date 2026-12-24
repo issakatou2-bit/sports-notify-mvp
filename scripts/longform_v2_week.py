@@ -808,8 +808,13 @@ def timeline(st, v):
                 color = s2.ACCENT if k < row['saves'] else (160, 172, 198)
                 d.rounded_rectangle((cx-wide*.36, y+3, cx+wide*.36, y+high-3), 7, fill=color+(round((70 if dim else 255)*e),))
             if not count:                    # 枠に1本も飛んでこなかった試合
-                d.text((cx, base-14), '0', font=s2.num(40), fill=SOFT, anchor='ms')
-            flag(d, round(cx-wide*.36), base+16, row['rival'], round(wide*.72*.7))
+                d.text((cx, base-14), '0', font=s2.num(40), fill=(90, 102, 134) if dim else SOFT, anchor='ms')
+            box = flag(d, round(cx-wide*.455), base+16, row['rival'], round(wide*.48))
+            if dim and box:                  # 話していない試合は札も薄くする
+                box = (box[0], box[1], box[2]+1, box[3]+1)
+                part = d._image.crop(box)
+                part.putalpha(part.getchannel('A').point(lambda a: a*3//10))
+                d._image.paste(part, box)
             strong = row['on'] or not marked
             text(d, (cx, base+90), RESULTS[row['result']], 34, 80, (s2.ACCENT if row['result'] == 'win' else s2.WHITE) if strong else (120, 132, 158), 'Black', 'mm')
         if v.get('run') is not None and len(done) > v['run']:      # 負けなしの帯

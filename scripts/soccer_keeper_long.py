@@ -252,8 +252,8 @@ def dialogue(m, kit):
     ref = card('dots', part, plot['title'], said+[f"{name} {f['rate']}%"], [name, best['name']], reveal=True, before='dots_ask', **plot)
     t(f"ここよ。セーブ率{f['rate']}%で、{f['among']}人の中の{f['rank']}番目。リーグ全体の{f['average']}%より上ね。", ref)
     z('平均より上なのだ！でも、もっと上にも丸があるのだ。', ref)
-    t(f"いちばん上は{best['club']}の{best['name'].split('・')[-1]}で、{rate(best)}%。上の4人は80%を超えているの。" if sum(rate(k) > 80 for k in m['field']) == 4 else
-      f"いちばん上は{best['club']}の{best['name'].split('・')[-1]}で、{rate(best)}%よ。", ref)
+    t(f"いちばん高いのは{best['club']}の{best['name'].split('・')[-1]}で、{rate(best)}%。上の4人は80%を超えているの。" if sum(rate(k) > 80 for k in m['field']) == 4 else
+      f"いちばん高いのは{best['club']}の{best['name'].split('・')[-1]}で、{rate(best)}%よ。", ref)
     t(f"{name}に飛んできたのは{f['faced']}本。平均のキーパーより、約{f['extra']}点ぶん多く防いだ計算になるわ。", ref)
 
     # 4. 失点が固まった試合
