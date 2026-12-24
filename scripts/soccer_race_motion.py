@@ -119,10 +119,14 @@ def coming(ask, tell, v):
     put(tell, tell.layer(.2, 'mask', .4), (R-36, 256+156+69), f"{v['position']}位", 64, 160, s2.ACCENT, anchor='rm')
     d = ask.layer(.2, 'fade', .3)
     small(ask, d, (L, 640), f"リーグ戦の次の試合　{v['where']}", 42, R-L, s2.WHITE)
+    if v.get('time'):
+        small(ask, d, (R, 640), '日本時間', 42, 200, s2.WHITE, 'rm')
     d, x = tell.layer(.35, 'mask', .5), L-4
     for value, unit in ((v['month'], '月'), (v['day'], '日')):
         x += number(tell, d, (x, 850), value, 210)+10
         x += put(tell, d, (x, 844), unit, 84, 100, anchor='ls')+22
+    if v.get('time'):
+        put(tell, d, (R, 844), v['time'], 100, R-x-10, s2.ACCENT, anchor='rs')
     d = tell.layer(2.6, 'up', .4)
     d.rounded_rectangle((L, 882, R, 966), 38, fill=s2.WHITE)
     put(tell, d, ((L+R)/2, 923), f"勝てば勝点{v['win']}", 56, R-L-60, v2.NAVY, anchor='mm')

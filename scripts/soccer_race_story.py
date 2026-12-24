@@ -84,7 +84,9 @@ def upcoming(comp, team, now):
         return None
     rival = match['away'] if match['home'] == team else match['home']
     row = next((r for r in comp['table'] if r['team'] == rival), None)
-    return row and dict(month=at.month, day=at.day, home=match['home'] == team, name=clubs.display(rival), position=row['position'], points=row['points'])
+    # 時刻が決まる前の試合（資料の状態が TIMED でない）は、日だけにする。
+    time = f'{at.hour}:{at.minute:02d}' if match.get('timed') else ''
+    return row and dict(month=at.month, day=at.day, time=time, home=match['home'] == team, name=clubs.display(rival), position=row['position'], points=row['points'])
 
 
 def material(preview, data):
@@ -189,9 +191,11 @@ def coming(m):
     if not n:
         return None
     where = 'ホーム' if n['home'] else 'アウェイ'
+    hour, minute = map(int, n['time'].split(':')) if n['time'] else (0, 0)
+    clock = f'の{hour}時'+(f'{minute}分' if minute else '') if n['time'] else ''
     return panel(m, '次の試合が大事になるのだ！',
-                 f"リーグ戦の次は{n['month']}月{n['day']}日。{where}で{n['position']}位の{n['name']}と戦うの。勝てば勝点は{m['points']+3}になるわ。",
-                 'coming', rival=n['name'], month=n['month'], day=n['day'], where=where, position=n['position'], win=m['points']+3)
+                 f"リーグ戦の次は{n['month']}月{n['day']}日{clock}。{where}で{n['position']}位の{n['name']}と戦うの。勝てば勝点は{m['points']+3}になるわ。",
+                 'coming', rival=n['name'], month=n['month'], day=n['day'], time=n['time'], where=where, position=n['position'], win=m['points']+3)
 
 
 def neighbors(m):
