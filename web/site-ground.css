@@ -12,3 +12,5 @@
 @media(prefers-reduced-motion:reduce){.site-ground video{transition:none}}
 @media print{.site-ground,.ground-toggle{display:none}}
 .has-ground .theme-tools label{white-space:nowrap}
+.ground-note{max-width:1200px;margin:24px auto 0;padding:0 0 16px;font-size:12px;line-height:1.6;color:var(--text-dim)}
+.ground-flush .theme-tools,.ground-flush .ground-note{padding-left:18px;padding-right:18px}
