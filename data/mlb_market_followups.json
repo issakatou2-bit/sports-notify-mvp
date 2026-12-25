@@ -2851,6 +2851,153 @@
           ]
         }
       ]
+    },
+    "imai-walks-2026": {
+      "checked_on": "2026-12-25",
+      "title": "今井達也 被打率.207なのに防御率4.93 9回あたりの四球5.99個は213人で最多",
+      "sub": "数字で読む",
+      "readings": {
+        "今井達也": "イマイタツヤ",
+        "今井": "イマイ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2025/stats/idp1_l.html",
+        "https://ja.wikipedia.org/wiki/今井達也"
+      ],
+      "hook": {
+        "score": "今井達也",
+        "result": "被打率は.207",
+        "subject": "2026年の防御率",
+        "big": "4.93",
+        "unit": "",
+        "note": "四球は51個"
+      },
+      "opening": "今井達也の球は、メジャーでもなかなか打たれないのだ！",
+      "ending": [
+        "打たれにくい球はあるのだから、もったいないのだ！",
+        "ええ。2027年もアストロズよ。初回の四球を減らせるかが、見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "今井達也の球は、メジャーでもなかなか打たれないのだ！",
+          "text": "2026年の被打率は.207で、大リーグ全体より低いの。でも、防御率は4.93よ。",
+          "head": "今井達也の1年目",
+          "rows": [
+            [
+              "被打率",
+              ".207"
+            ],
+            [
+              "大リーグ全体の被打率",
+              ".244"
+            ],
+            [
+              "奪三振",
+              "97"
+            ]
+          ],
+          "big": {
+            "label": "2026年の防御率",
+            "value": "4.93",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=yearByYear&group=pitching",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5330833/tatsuya-imai"
+          ]
+        },
+        {
+          "ask": "打たれないのに点を取られるなんて、不思議なのだ。",
+          "text": "大きいのは四球よ。9回あたり5.99個は、70回以上を投げた213人で最も多いの。",
+          "head": "9回あたりの四球",
+          "rows": [
+            [
+              "2025年 西武",
+              "2.47個"
+            ],
+            [
+              "大リーグ全体",
+              "3.41個"
+            ]
+          ],
+          "big": {
+            "label": "2026年 アストロズ",
+            "value": "5.99",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・NPB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2026&gameType=R&playerPool=All&limit=2000&sportId=1",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://npb.jp/bis/2025/stats/idp1_l.html",
+            "https://www.espn.com/mlb/player/splits/_/id/5330833/tatsuya-imai"
+          ]
+        },
+        {
+          "ask": "四球で、自分から苦しくなっていたのだ…",
+          "text": "初回で降りた先発が3試合。そこだけで10点を失ったわ。",
+          "head": "1回をもたなかった先発",
+          "rows": [
+            [
+              "現地4月10日",
+              "3失点"
+            ],
+            [
+              "現地6月12日",
+              "5失点"
+            ],
+            [
+              "現地7月27日",
+              "2失点"
+            ]
+          ],
+          "big": {
+            "label": "3試合の失点",
+            "value": "10",
+            "unit": "点"
+          },
+          "source_names": "MLB公式・ESPN・MLB.com",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=statSplits&sitCodes=sp,rp,i01&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/5330833",
+            "https://www.mlb.com/news/tatsuya-imai-moved-to-astros-bullpen"
+          ]
+        },
+        {
+          "ask": "それなら、短い回で投げるのはどうなのだ？",
+          "text": "8月からの救援8試合は、防御率2.00。大差の場面が中心だけど、本塁打は0本よ。",
+          "head": "先発と救援の比べ",
+          "rows": [
+            [
+              "先発15試合の防御率",
+              "5.83"
+            ],
+            [
+              "先発で打たれた本塁打",
+              "9本"
+            ],
+            [
+              "2027年の年俸",
+              "1800万ドル"
+            ]
+          ],
+          "big": {
+            "label": "救援8試合の防御率",
+            "value": "2.00",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN・MLB.com・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=statSplits&sitCodes=sp,rp,i01&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/5330833",
+            "https://www.mlb.com/mets/news/tatsuya-imai-declines-opt-out-will-return-to-astros-in-2027",
+            "https://www.mlbtraderumors.com/players/tatsuya-imai"
+          ]
+        }
+      ]
     }
   }
 }
