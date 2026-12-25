@@ -5,8 +5,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../web/site-theme.js'), 'utf8');
 
-function harness(saved, dark = false, blocked = false) {
-  const events = {}, nodes = {}, root = {dataset:{}}, store = {value:saved};
+function harness(saved, dark = false, blocked = false, dataset = {}) {
+  const events = {}, nodes = {}, root = {dataset}, store = {value:saved};
   const media = {matches:dark, addEventListener:(_, handler) => {events.media=handler;}};
   const element = () => ({append(){}, appendChild(){}, addEventListener(type, handler){this[type]=handler;}});
   const document = {documentElement:root, querySelector:()=>null,
@@ -29,6 +29,16 @@ test('first visit follows the device; saved manual choice takes precedence',()=>
   assert.equal(harness(null,false).root.dataset.theme,'light');
   assert.equal(harness('light',true).root.dataset.theme,'light');
   assert.equal(harness('dark',false).root.dataset.theme,'dark');
+});
+test('a page may start dark; every saved choice, auto included, still wins',()=>{
+  const page=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
+  assert.match(page,/<html[^>]* data-first-theme="dark"/);
+  const h=harness(null,false,false,{firstTheme:'dark'});
+  assert.equal(h.root.dataset.theme,'dark');
+  assert.equal(h.nodes.themeChoice.value,'dark');
+  assert.equal(harness(null,false,true,{firstTheme:'dark'}).root.dataset.theme,'dark');
+  assert.equal(harness('light',true,false,{firstTheme:'dark'}).root.dataset.theme,'light');
+  assert.equal(harness('system',false,false,{firstTheme:'dark'}).root.dataset.theme,'light');
 });
 test('auto follows device changes, while manual selection is retained',()=>{
   const h=harness(null);

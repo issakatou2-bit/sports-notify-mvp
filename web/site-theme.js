@@ -4,8 +4,10 @@
   const key = 'collespo.theme';
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const normalize = value => ['light', 'dark'].includes(value) ? value : 'system';
-  let preference = 'system';
+  // まだ選んでいない人の表示。ページが data-first-theme で指定しなければ、端末に合わせる。
+  const first = root.dataset.firstTheme || 'system';
+  const normalize = value => ['light', 'dark', 'system'].includes(value) ? value : first;
+  let preference = first;
   try { preference = normalize(localStorage.getItem(key)); } catch (_) { /* Device default still works. */ }
 
   function apply() {
