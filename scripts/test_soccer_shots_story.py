@@ -27,6 +27,7 @@ DUEL = 'analysis-tanaka-zion-duel-2026'
 LATE = 'analysis-goto-winners-2026'
 IRON = 'analysis-sano-iron-2026'
 REACH = 'analysis-machino-uno-reach-2026'
+HEIGHT = 'analysis-kosugi-height-2026'
 YEAR = 'analysis-japan-goals-year-2026'
 
 
@@ -341,7 +342,7 @@ class Duel(unittest.TestCase):
         self.assertIn('12月26日の21時30分よ', said)
         m = {**self.m, 'next': {k: v for k, v in self.m['next'].items() if k != 'time'}}
         self.assertIn('12月26日よ', story.build(m)[2][1])      # 時刻が決まる前は日だけ
-        for topic in (FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH):
+        for topic in (FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, HEIGHT):
             doc = shared.analysis_narration(topic)
             last = [s for s in doc['segments'] if s['kind'] != 'outro'][-1]
             self.assertRegex(doc['topic_summary']['next']['time'], r'^\d\d:\d\d$')
@@ -454,6 +455,40 @@ class Reach(unittest.TestCase):
         self.assertEqual(got['cards'], dict(S=[dict(day='2026-08-30', rival='Y', start=False, into="70'", out=None, clock="90'+2'")]))
 
 
+class Height(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(HEIGHT)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        self.assertEqual(self.m['on']['minutes']+self.m['off']['minutes'], 90*len(self.m['games']))
+        self.assertIn('公式記録に合わせて得点に数えました', story.metadata(self.doc)['snippet']['description'])
+
+    def test_story_needs_its_facts(self):
+        games = self.m['games']
+        for change in (dict(on=self.m['on'] | dict(each=4.1)), dict(games=[*games[:-1], games[-1] | dict(start=True)]), dict(games=[games[0] | dict(heads=[]), *games[1:]]),
+                       dict(report=self.m['report'] | dict(day='2026-12-01'))):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_only_shots_by_the_head_count(self):
+        def game(*texts):
+            one = match('1', '2026-09-06T15:30Z', (('X', 0), ('Borussia Y', 1)), [('substitution', "60'", 'B', 'S')], [(0, 'S', True, {}), (0, 'B', False, {}), (1, 'Z', True, {})])
+            return one | dict(commentary=[dict(time=dict(displayValue=at), text=text) for at, text in texts])
+        texts = [("5'", "Attempt missed. Z (Borussia Y'x) header from the centre of the box is high. Assisted by Q with a cross following a corner."),
+                 ("46'", "Attempt saved. Z (Borussia Y'x) header from the left side of the box is saved."),
+                 ("50'", "Attempt missed. Z (Borussia Y'x) right footed shot is high. Assisted by Q with a headed pass."),
+                 ("70'", "Goal! X 0, Borussia Y'x 1. Z (Borussia Y'x) header from very close range.")]
+        _, got = data.height([game(*texts)], 'S', 'X', [('2026-09-07', '46')])
+        self.assertEqual(got['league'], dict(heads=3, sides=2))
+        self.assertEqual(got['mine'][0]['minutes'], 60)
+        self.assertEqual(got['mine'][0]['heads'], [dict(clock='5', on=True, goal=False, corner=True), dict(clock='46', on=True, goal=True, corner=False), dict(clock='70', on=False, goal=True, corner=False)])
+        with self.assertRaises(ValueError):
+            data.height([game(*texts)], 'S', 'X', [('2026-09-07', '80')])
+
+
 class Year(unittest.TestCase):
     def setUp(self):
         self.doc = shared.analysis_narration(YEAR)
@@ -548,7 +583,7 @@ class Screen(unittest.TestCase):
             self.assertGreater(metan['ink'][0]-zunda['ink'][2], 500)
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, YEAR):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, HEIGHT, YEAR):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))
