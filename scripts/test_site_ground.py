@@ -33,11 +33,15 @@ class SiteGround(unittest.TestCase):
             last, first = edge(name, '-sseof', '-0.2')[-1], edge(name, '-t', '0.2')[0]
             self.assertLess(np.abs(last-first).mean(), 6, name)
 
-    def test_page_loads_it_and_says_what_it_is(self):
-        page = (WEB/'index.html').read_text(encoding='utf-8')
-        self.assertIn('/site-ground.css', page)
-        self.assertIn('/site-ground.js', page)
-        self.assertIn(ground.NOTE.rstrip('。'), page)
+    def test_every_page_loads_it_and_says_what_it_is(self):
+        self.assertIn('/site-ground.js', (WEB/'site-theme.js').read_text(encoding='utf-8'))
+        self.assertIn(ground.NOTE.rstrip('。'), (WEB/'site-ground.js').read_text(encoding='utf-8'))
+        for page in WEB.glob('*.html'):
+            text = page.read_text(encoding='utf-8')
+            if '<body' in text:
+                self.assertIn('/site-theme.js', text, page.name)
+        for page in [*WEB.glob('tiktok/*.html'), *WEB.glob('threads/*.html')]:
+            self.assertIn('data-ground="off"', page.read_text(encoding='utf-8'), page.name)      # 許可を受け取る画面
 
     def test_reader_can_stop_it(self):
         script = (WEB/'site-ground.js').read_text(encoding='utf-8')

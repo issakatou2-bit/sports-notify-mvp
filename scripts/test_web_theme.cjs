@@ -6,10 +6,10 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../web/site-theme.js'), 'utf8');
 
 function harness(saved, dark = false, blocked = false, dataset = {}) {
-  const events = {}, nodes = {}, root = {dataset}, store = {value:saved};
+  const events = {}, nodes = {}, loaded = [], root = {dataset}, store = {value:saved};
   const media = {matches:dark, addEventListener:(_, handler) => {events.media=handler;}};
   const element = () => ({append(){}, appendChild(){}, addEventListener(type, handler){this[type]=handler;}});
-  const document = {documentElement:root, querySelector:()=>null,
+  const document = {head:{append(...parts){loaded.push(...parts.map(part=>part.href||part.src));}}, documentElement:root, querySelector:()=>null,
     getElementById:id=>nodes[id], createElement:()=>element(),
     addEventListener:(type, handler)=>{events[type]=handler;},
     body:{prepend(tools){nodes.tools=tools;}}};
@@ -22,26 +22,24 @@ function harness(saved, dark = false, blocked = false, dataset = {}) {
   vm.runInNewContext(source, {document, window:{matchMedia:()=>media,addEventListener:(type,handler)=>{events[type]=handler;}},
     localStorage:{getItem(){if(blocked)throw Error('blocked');return store.value;},setItem(_,value){if(blocked)throw Error('blocked');store.value=value;}}});
   events.DOMContentLoaded();
-  return {root, media, events, nodes, store};
+  return {root, media, events, nodes, store, loaded};
 }
-test('first visit follows the device; saved manual choice takes precedence',()=>{
+test('first visit starts dark on any device; every saved choice takes precedence',()=>{
   assert.equal(harness(null,true).root.dataset.theme,'dark');
-  assert.equal(harness(null,false).root.dataset.theme,'light');
+  assert.equal(harness(null,false).root.dataset.theme,'dark');
+  assert.equal(harness(null,false,true).root.dataset.theme,'dark');
+  assert.equal(harness('system',false).root.dataset.theme,'light');
+  assert.equal(harness('system',true).root.dataset.theme,'dark');
   assert.equal(harness('light',true).root.dataset.theme,'light');
   assert.equal(harness('dark',false).root.dataset.theme,'dark');
 });
-test('a page may start dark; every saved choice, auto included, still wins',()=>{
-  const page=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
-  assert.match(page,/<html[^>]* data-first-theme="dark"/);
-  const h=harness(null,false,false,{firstTheme:'dark'});
-  assert.equal(h.root.dataset.theme,'dark');
-  assert.equal(h.nodes.themeChoice.value,'dark');
-  assert.equal(harness(null,false,true,{firstTheme:'dark'}).root.dataset.theme,'dark');
-  assert.equal(harness('light',true,false,{firstTheme:'dark'}).root.dataset.theme,'light');
-  assert.equal(harness('system',false,false,{firstTheme:'dark'}).root.dataset.theme,'light');
+test('every themed page gets the moving ground, unless it opts out',()=>{
+  assert.deepEqual(harness(null).loaded,['/site-ground.css','/site-ground.js']);
+  assert.deepEqual(harness(null,false,false,{ground:'off'}).loaded,[]);
 });
 test('auto follows device changes, while manual selection is retained',()=>{
-  const h=harness(null);
+  const h=harness('system');
+  assert.equal(h.root.dataset.theme,'light');
   h.media.matches=true; h.events.media();
   assert.equal(h.root.dataset.theme,'dark');
   const select=h.nodes.themeChoice;
@@ -51,7 +49,7 @@ test('auto follows device changes, while manual selection is retained',()=>{
   select.value='system';select.change();assert.equal(h.root.dataset.theme,'dark');
 });
 test('storage denied and invalid saved values still allow visible mode changes',()=>{
-  assert.equal(harness('invalid',true).nodes.themeChoice.value,'system');
+  assert.equal(harness('invalid',true).nodes.themeChoice.value,'dark');
   const h=harness(null,false,true);
   h.nodes.themeChoice.value='dark';h.nodes.themeChoice.change();
   assert.equal(h.root.dataset.theme,'dark');
@@ -63,7 +61,7 @@ test('changes and cleared storage in another tab are reflected',()=>{
   h.events.storage({key:'collespo.theme',newValue:'dark'});
   assert.equal(h.nodes.themeChoice.value,'dark');
   h.events.storage({key:null,newValue:null});
-  assert.equal(h.nodes.themeChoice.value,'system');
+  assert.equal(h.nodes.themeChoice.value,'dark');
 });
 
 test('history restores the latest saved choice after a cached page is shown',()=>{

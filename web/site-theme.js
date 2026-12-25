@@ -4,8 +4,8 @@
   const key = 'collespo.theme';
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-  // まだ選んでいない人の表示。ページが data-first-theme で指定しなければ、端末に合わせる。
-  const first = root.dataset.firstTheme || 'system';
+  // まだ選んでいない人には暗い表示で出す（ショートと同じ雰囲気。背景の映像も暗い方が見える）。
+  const first = 'dark';
   const normalize = value => ['light', 'dark', 'system'].includes(value) ? value : first;
   let preference = first;
   try { preference = normalize(localStorage.getItem(key)); } catch (_) { /* Device default still works. */ }
@@ -29,6 +29,15 @@
     preference = normalize(event.newValue);
     apply();
   });
+  // 動く背景。<html data-ground="off"> のページでは読まない。
+  if (root.dataset.ground !== 'off') {
+    const look = document.createElement('link');
+    look.rel = 'stylesheet';
+    look.href = '/site-ground.css';
+    const script = document.createElement('script');
+    script.src = '/site-ground.js';
+    document.head.append(look, script);
+  }
   document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('themeChoice')) return;
     const tools = document.createElement('div');

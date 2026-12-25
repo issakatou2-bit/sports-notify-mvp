@@ -19,6 +19,8 @@
     // 見た目のファイルを読めなかった時に、映像が本文の中へ大きく出ないようにする。
     if (getComputedStyle(box).position !== 'fixed') { box.remove(); return; }
     document.documentElement.classList.add('has-ground');
+    // 本文の側で余白を取っているページでは、ボタンと注記にも余白を付ける。
+    document.documentElement.classList.toggle('ground-flush', parseFloat(getComputedStyle(document.body).paddingLeft) < 8);
 
     const button = document.createElement('button');
     button.type = 'button';
@@ -26,9 +28,20 @@
     const tools = document.querySelector('.theme-tools');
     if (tools) tools.prepend(button);
 
+    const note = document.createElement('p');
+    note.className = 'ground-note';
+    note.textContent = '背景の試合の映像はAIで作った架空のものです';
+    document.body.append(note);
+
     // 通信の節約や「動きを減らす」の設定では、止まった絵だけにする。ボタンで流せる。
     let playing = saved() ? saved() === 'on' : !(still.matches || navigator.connection?.saveData);
-    const pick = Math.random() < .5 ? 'a' : 'b';
+    // 次のページでも同じ映像を続きから流す（読み直しも減る）。
+    let kept = {};
+    try { kept = JSON.parse(sessionStorage.getItem(key)) || {}; } catch (_) { /* 最初から流す。 */ }
+    const pick = ['a', 'b'].includes(kept.pick) ? kept.pick : Math.random() < .5 ? 'a' : 'b';
+    window.addEventListener('pagehide', () => {
+      try { sessionStorage.setItem(key, JSON.stringify({pick, shape, at: video.currentTime})); } catch (_) { /* 次は最初から。 */ }
+    });
     let shape = '';
     const show = () => {
       const now = tall.matches ? 'tall' : 'wide';
@@ -39,7 +52,11 @@
       }
       button.textContent = playing ? '背景を止める' : '背景を動かす';
       if (!playing || document.hidden) { video.pause(); return; }
-      if (!video.getAttribute('src')) video.src = `/bg/${shape}_${pick}.mp4`;
+      if (!video.getAttribute('src')) {
+        video.src = `/bg/${shape}_${pick}.mp4`;
+        if (kept.shape === shape && kept.at > 0) video.currentTime = kept.at;
+        kept = {};
+      }
       video.play().catch(() => { /* 省電力などで流せない時は止まった絵のまま。 */ });
     };
     video.addEventListener('playing', () => video.classList.add('on'));
