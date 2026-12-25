@@ -1782,7 +1782,7 @@ JP_PLAYERS_SOCCER = [
      "team_en": "Borussia Monchengladbach", "team_jp": "ボルシアMG",
      "league": "BL1", "match": "monchengladbach"},
     {"name_en": "Satoshi Tanaka", "name_jp": "田中聡", "kana": "タナカ・サトシ", "team_en": "Schalke",
-     "team_jp": "シャルケ", "league": "BL2", "match": "schalke"},
+     "team_jp": "シャルケ", "league": "BL1", "match": "schalke"},
 
     # --- セリエA(イタリア) ---
     # 表示名はJFA公式漢字。読みと表示を混ぜない（全42人の根拠はsoccer_player_names.json）。
@@ -1797,6 +1797,10 @@ JP_PLAYERS_SOCCER = [
      "team_jp": "ル・アーブル", "league": "FL1", "match": "havre"},
     {"name_en": "Kaito Mizuta", "name_jp": "水多海斗", "kana": "ミズタ・カイト", "team_en": "Le Havre",
      "team_jp": "ル・アーブル", "league": "FL1", "match": "havre"},
+    # 2026年12月25日追加。9月2日にリヨンへ移った後も一覧に無く、11月29日の得点が速報の対象外だった。
+    # 漢字・読み・所属は data/soccer_national_squad.json（JFA の招集名簿）と同じ。
+    {"name_en": "Keito Nakamura", "name_jp": "中村敬斗", "kana": "ナカムラ・ケイト", "team_en": "Lyon",
+     "team_jp": "リヨン", "league": "FL1", "match": "lyon"},
     # --- 2026年9月9日に追加（8月の移籍市場ぶん） -------------------
     # football-data.org が返した所属をそのまま写している。
     # 日本語表記と読みは、こちらで付けた。
