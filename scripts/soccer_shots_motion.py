@@ -1087,7 +1087,7 @@ def yearworth(ask, tell, v):
     put(ask, ask.layer(0, 'mask', .45), (L, 290), '増やした勝ち点', 88, R-L)
     top = v['rows'][0]['worth']
     for i, row in enumerate(v['rows']):
-        y, block, at = 408+i*98, ask if i else tell, .1+.12*(len(v['rows'])-i) if i else .9
+        y, block, at = 408+i*98, ask if i else tell, .1+.12*(len(v['rows'])-i) if i else .2
         color = s2.WHITE if i else s2.ACCENT
         d = block.layer(at, 'mask', .4)
         week.flag(d, L, y-30, row['club'], 60)
@@ -1103,7 +1103,7 @@ def yearworth(ask, tell, v):
 
 
 SCENES = dict(yearrace=yearrace, yearworth=yearworth, reach=reach, reachclubs=reachclubs, cardtimes=cardtimes, banned=banned, winners=winners, clutch=clutch, entries=entries, swing=swing, ironrun=ironrun, everpresent=everpresent, wholegame=wholegame, bookings=bookings, versus=versus, odds=odds, stops=stops, sides=sides, ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
-CUES = dict(yearrace=[(.3, 'rise', 'a', -11)], yearworth=[(.9, 'pop', 'a', -9)], reach=[(2.6, 'stop', 'a', -6)], reachclubs=[(.3, 'rise', 'a', -10), (2.0, 'pop', 'a', -9)], cardtimes=[(1.6+.4*i, 'pop', 'a', -10) for i in range(4)], banned=[(1.0, 'pop', 'a', -9), (2.6, 'stop', 'a', -6)],
+CUES = dict(yearrace=[(.3, 'rise', 'a', -11)], yearworth=[(.2, 'pop', 'a', -9)], reach=[(2.6, 'stop', 'a', -6)], reachclubs=[(.3, 'rise', 'a', -10), (2.0, 'pop', 'a', -9)], cardtimes=[(1.6+.4*i, 'pop', 'a', -10) for i in range(4)], banned=[(1.0, 'pop', 'a', -9), (2.6, 'stop', 'a', -6)],
             winners=[(2.8, 'pop', 'a', -9)], clutch=[(.3, 'rise', 'a', -10), (4.0, 'pop', 'a', -9)], entries=[(.2, 'rise', 'a', -11)], swing=[(.2, 'rise', 'a', -10), (4.0, 'stop', 'a', -6)],
             ironrun=[(.1, 'rise', 'a', -11)], everpresent=[(.4, 'pop', 'a', -9), (3.4, 'stop', 'a', -6)], wholegame=[(.1, 'rise', 'a', -11), (2.3, 'pop', 'a', -9)], bookings=[(1.7, 'pop', 'a', -9)],
             versus=[(.3, 'pop', 'a', -9)], odds=[(.5, 'rise', 'a', -10), (3.4, 'pop', 'a', -9)], stops=[(.6, 'rise', 'a', -10), (2.6, 'stop', 'a', -6)], sides=[(.8, 'pop', 'a', -9), (3.0, 'pop', 'a', -9)],
