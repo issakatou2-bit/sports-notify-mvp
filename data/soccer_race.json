@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T10:43:53.651812+00:00",
-  "date_jst": "2026-12-24",
-  "source_at": "2026-12-24T06:22:44.362730+00:00",
+  "updated_at": "2026-12-25T10:03:20.952521+00:00",
+  "date_jst": "2026-12-25",
+  "source_at": "2026-12-25T06:08:54.242912+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -772,6 +772,15 @@
               "text": "EL圏内まで勝点4"
             }
           ]
+        },
+        {
+          "name": "田中聡",
+          "club_jp": "シャルケ",
+          "position": 16,
+          "points": 13,
+          "out": false,
+          "out_note": "",
+          "lines": []
         }
       ],
       "lines": [
@@ -907,6 +916,32 @@
       "ready": true,
       "jp": [
         {
+          "name": "中村敬斗",
+          "club_jp": "リヨン",
+          "position": 4,
+          "points": 23,
+          "out": false,
+          "out_note": "",
+          "lines": [
+            {
+              "line": 5,
+              "position": 4,
+              "side": "inside",
+              "diff": 0,
+              "label": "EL圏内",
+              "text": "EL圏内だが、すぐ下と勝点で並んでいる"
+            },
+            {
+              "line": 3,
+              "position": 4,
+              "side": "outside",
+              "diff": 1,
+              "label": "CL圏内",
+              "text": "CL圏内まで勝点1"
+            }
+          ]
+        },
+        {
           "name": "南野拓実",
           "club_jp": "モナコ",
           "position": 5,
@@ -1021,7 +1056,9 @@
               "points": 23,
               "gf": 20,
               "ga": 15,
-              "jp": []
+              "jp": [
+                "中村敬斗"
+              ]
             },
             {
               "position": 5,
@@ -1043,6 +1080,7 @@
             "out": []
           },
           "jp": [
+            "中村敬斗",
             "南野拓実"
           ]
         },
@@ -1058,7 +1096,9 @@
               "points": 23,
               "gf": 20,
               "ga": 15,
-              "jp": []
+              "jp": [
+                "中村敬斗"
+              ]
             },
             {
               "position": 5,
@@ -1105,6 +1145,7 @@
           },
           "jp": [
             "上田綺世",
+            "中村敬斗",
             "南野拓実"
           ]
         }
@@ -1234,7 +1275,7 @@
     }
   ],
   "picked": [
-    "PL"
+    "SA"
   ],
   "moved_count": 0,
   "have_before": true,
