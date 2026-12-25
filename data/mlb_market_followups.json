@@ -2998,6 +2998,153 @@
           ]
         }
       ]
+    },
+    "suzuki-obp-rbi-2026": {
+      "checked_on": "2026-12-25",
+      "title": "鈴木誠也 出塁率.368は自己最高なのに打点は103から86へ 得点圏の打率は.309から.213",
+      "sub": "数字で読む",
+      "readings": {
+        "鈴木誠也": "スズキセイヤ",
+        "鈴木": "スズキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2021/stats/bat_c.html",
+        "https://ja.wikipedia.org/wiki/鈴木誠也"
+      ],
+      "hook": {
+        "score": "鈴木誠也",
+        "result": "出塁率は自己最高",
+        "subject": "2026年の四球",
+        "big": "81",
+        "unit": "個",
+        "note": "でも打点は17減った"
+      },
+      "opening": "鈴木誠也は、塁に出る力がすごかったのだ！",
+      "ending": [
+        "チャンスを作る側でも、頼もしいのだ！",
+        "ええ。得点圏の打率を戻せるか。パドレスでの1年目の、見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "鈴木誠也は、塁に出る力がすごかったのだ！",
+          "text": "2026年の出塁率は.368。メジャー5年間でいちばん高かったの。四球も81個で最多よ。",
+          "head": "鈴木誠也の出塁率",
+          "rows": [
+            [
+              "2024年",
+              ".366"
+            ],
+            [
+              "2025年",
+              ".326"
+            ],
+            [
+              "2026年",
+              ".368"
+            ]
+          ],
+          "big": {
+            "label": "2026年の四球",
+            "value": "81",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=yearByYear&group=hitting&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        },
+        {
+          "ask": "それなら、打点もたくさん増えたはずなのだ。",
+          "text": "それが、逆なの。2025年は103打点で、2026年は86打点。17減ったわ。",
+          "head": "打点の比べ",
+          "rows": [
+            [
+              "2025年の打点",
+              "103打点"
+            ],
+            [
+              "2025年の本塁打",
+              "32本"
+            ],
+            [
+              "2026年の本塁打",
+              "26本"
+            ]
+          ],
+          "big": {
+            "label": "2026年の打点",
+            "value": "86",
+            "unit": "打点"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=yearByYear&group=hitting&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        },
+        {
+          "ask": "塁に出ているのに減るなんて、おかしいのだ…",
+          "text": "大きいのは得点圏ね。打率は.213で、前の年は.309よ。得点圏の本塁打も、12本から6本になったわ。",
+          "head": "得点圏の打率",
+          "rows": [
+            [
+              "2024年",
+              ".256"
+            ],
+            [
+              "2025年",
+              ".309"
+            ],
+            [
+              "2026年",
+              ".213"
+            ]
+          ],
+          "big": {
+            "label": "2026年 得点圏の本塁打",
+            "value": "6",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        },
+        {
+          "ask": "チャンスで打てなかったのは、くやしいのだ…",
+          "text": "でも、自分がホームに返った得点は96。前の年の75から増えて、これも自己最多よ。",
+          "head": "鈴木誠也の得点",
+          "rows": [
+            [
+              "2024年",
+              "74"
+            ],
+            [
+              "2025年",
+              "75"
+            ],
+            [
+              "2027年の所属",
+              "パドレス"
+            ]
+          ],
+          "big": {
+            "label": "2026年の得点",
+            "value": "96",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN・MLB.com",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=yearByYear&group=hitting&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.mlb.com/padres/news/seiya-suzuki-padres-free-agent-contract"
+          ]
+        }
+      ]
     }
   }
 }
