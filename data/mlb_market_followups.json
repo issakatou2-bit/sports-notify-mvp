@@ -3145,6 +3145,147 @@
           ]
         }
       ]
+    },
+    "wisdom-kbo-hanshin": {
+      "checked_on": "2026-12-25",
+      "title": "阪神のウィズダムは韓国でも3Aでも35本塁打 韓国から来た3人の1年目は何本？",
+      "sub": "数字で読む",
+      "readings": {
+        "ウィズダム": "ウィズダム",
+        "鈴木誠也": "スズキセイヤ"
+      },
+      "reading_sources": [
+        "https://hanshintigers.jp/news/topics/info_11539.html",
+        "https://npb.jp/bis/2021/stats/bat_c.html"
+      ],
+      "hook": {
+        "score": "ウィズダム",
+        "result": "阪神と契約",
+        "subject": "韓国でも3Aでも",
+        "big": "35",
+        "unit": "本",
+        "note": "2年続けて同じ本塁打数"
+      },
+      "opening": "ウィズダムのパワーは、本物なのだ！",
+      "ending": [
+        "甲子園で、大きな一発を見たいのだ！",
+        "ええ。2027年は、三振をどこまで減らせるかが見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "ウィズダムのパワーは、本物なのだ！",
+          "text": "2025年は韓国で35本塁打。2026年は3Aの81試合で、また35本打ったの。3A全体で最多よ。",
+          "head": "ウィズダムの本塁打",
+          "rows": [
+            [
+              "2025年 韓国（起亜）",
+              "119試合・打率.236"
+            ],
+            [
+              "2026年 3A（タコマ）",
+              "81試合・打率.278"
+            ]
+          ],
+          "big": {
+            "label": "2年続けて同じ本塁打数",
+            "value": "35",
+            "unit": "本"
+          },
+          "source_names": "KBO公式・MLB公式・Full-Count",
+          "sources": [
+            "https://www.koreabaseball.com/Record/Player/HitterDetail/Total.aspx?playerId=55645",
+            "https://statsapi.mlb.com/api/v1/people/621550/stats?stats=yearByYear&group=hitting&sportId=11",
+            "https://news.yahoo.co.jp/articles/1148444899afee1aac6be22d7ba7433de7535c55"
+          ]
+        },
+        {
+          "ask": "その大砲が阪神に来るのは、どんな契約なのだ？",
+          "text": "阪神が12月24日に発表したわ。背番号は26。メジャー通算89本塁打で、カブスでは鈴木誠也の同僚だったの。",
+          "head": "阪神と契約",
+          "rows": [
+            [
+              "発表",
+              "12月24日"
+            ],
+            [
+              "背番号",
+              "26"
+            ],
+            [
+              "前の球団",
+              "マリナーズ"
+            ]
+          ],
+          "big": {
+            "label": "メジャー通算本塁打",
+            "value": "89",
+            "unit": "本"
+          },
+          "source_names": "阪神公式・日刊スポーツ・MLB公式",
+          "sources": [
+            "https://hanshintigers.jp/news/topics/info_11539.html",
+            "https://news.yahoo.co.jp/articles/54f833d7d6f356c83556eba2a1b35e24c131be40",
+            "https://statsapi.mlb.com/api/v1/people/621550/stats?stats=yearByYear,career&group=hitting&sportId=1"
+          ]
+        },
+        {
+          "ask": "韓国で打った人なら、日本でも打てそうなのだ！",
+          "text": "でも、2018年以降に韓国から阪神へ来た打者3人は、1年目の本塁打がみんな減ったの。ロハスは47本から8本よ。",
+          "head": "韓国の最後の年 → 阪神の1年目",
+          "rows": [
+            [
+              "ロサリオ（2018年）",
+              "37本 → 8本"
+            ],
+            [
+              "サンズ（2020年）",
+              "28本 → 19本"
+            ],
+            [
+              "ロハス（2021年）",
+              "47本 → 8本"
+            ]
+          ],
+          "big": {
+            "label": "ロハスの阪神1年目",
+            "value": "8",
+            "unit": "本"
+          },
+          "source_names": "KBO公式・NPB公式",
+          "sources": [
+            "https://eng.koreabaseball.com/Stats/BattingLeaders.aspx",
+            "https://npb.jp/bis/2018/stats/idb1_t.html",
+            "https://npb.jp/bis/2020/stats/idb1_t.html",
+            "https://npb.jp/bis/2021/stats/idb1_t.html"
+          ]
+        },
+        {
+          "ask": "それを聞くと、少し心配なのだ…",
+          "text": "課題は三振よ。韓国での三振率は29.2%。2026年のメジャーでも、50打席で21三振だったわ。",
+          "head": "ウィズダムの三振",
+          "rows": [
+            [
+              "2025年 韓国",
+              "486打席で142三振"
+            ],
+            [
+              "2026年 メジャー",
+              "50打席で21三振"
+            ]
+          ],
+          "big": {
+            "label": "韓国での三振率",
+            "value": "29.2",
+            "unit": "%"
+          },
+          "source_names": "KBO公式・MLB公式・東スポWEB",
+          "sources": [
+            "https://www.koreabaseball.com/Record/Player/HitterDetail/Total.aspx?playerId=55645",
+            "https://statsapi.mlb.com/api/v1/people/621550/stats?stats=yearByYear,career&group=hitting&sportId=1",
+            "https://news.yahoo.co.jp/articles/10ca4b6257248fb9d229afb2b7805dfd2e155a28"
+          ]
+        }
+      ]
     }
   }
 }
