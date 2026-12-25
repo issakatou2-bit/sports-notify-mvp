@@ -13,6 +13,7 @@ import wave
 os.environ['COLLESPO_SHORT_LOOK'] = 'v4'
 os.environ['COLLESPO_SOCCER_LOOK'] = 'v6'
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import notability_engine as ne
 import sanity
 import sanity_budget as budget
 import sanity_material
@@ -72,7 +73,9 @@ class SavedCases(Offline):
         for day in DAYS:
             with self.subTest(day=day):
                 data = load(day); before = copy.deepcopy(data)
-                actual = selected.program(data)['narration']
+                # 保存した時の名簿（中村敬斗を足す前。10月26日のリヨン戦の主役が変わる）で比べる
+                with patch.object(ne, 'JP_PLAYERS_SOCCER', [p for p in ne.JP_PLAYERS_SOCCER if p['name_en'] != 'Keito Nakamura']):
+                    actual = selected.program(data)['narration']
                 self.assertEqual(json.dumps(actual, ensure_ascii=False, indent=2),
                                  json.dumps(__import__('short_common').prepare(baseline[day]), ensure_ascii=False, indent=2))
                 self.assertEqual(data, before)

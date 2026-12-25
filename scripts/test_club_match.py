@@ -64,6 +64,7 @@ CASES = [
     ("Aston Villa FC", ["鈴木彩艶"]),
     ("AS Monaco FC", ["南野拓実"]),
     ("Le Havre AC", ["瀬古歩夢", "中村草太", "水多海斗"]),
+    ("Olympique Lyonnais", ["中村敬斗"]),
 ]
 
 # 日本人選手が居ないクラブ。1人でも当たったら誤爆。
@@ -84,7 +85,7 @@ NEGATIVE = [
     "1. FC Union Berlin", "1. FC Köln", "FC St. Pauli",
     "Juventus FC", "AC Milan", "FC Internazionale Milano", "SSC Napoli",
     "AS Roma", "SS Lazio", "Atalanta BC", "ACF Fiorentina", "Bologna FC 1909",
-    "Paris Saint-Germain FC", "Olympique de Marseille", "Olympique Lyonnais",
+    "Paris Saint-Germain FC", "Olympique de Marseille",
     "Stade Rennais FC 1901", "OGC Nice", "RC Lens",
     "FC Nantes", "Toulouse FC", "Stade Brestois 29",
 ]

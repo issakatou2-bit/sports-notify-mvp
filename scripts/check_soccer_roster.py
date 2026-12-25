@@ -9,13 +9,23 @@ ESPN の選手登録から5大リーグの日本国籍の選手を全部拾い�
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import json
 import sys
+import urllib.request
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import notability_engine as ne
 import soccer_player_identity as identity
-from soccer_shots_data import API, LEAGUES, get
+
+API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
+LEAGUES = ('eng.1', 'ger.1', 'esp.1', 'ita.1', 'fra.1')
+
+
+def get(url):
+    request = urllib.request.Request(url, headers={'User-Agent': 'collespo/1.0'})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
 
 
 def appearances(athlete):

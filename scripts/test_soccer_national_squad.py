@@ -41,7 +41,7 @@ class OfficialSquad(unittest.TestCase):
         for key,value in [('name_jp','鈴木試験'),('reading','スズキサイエン')]:
             broken=dict(p,**{key:value})
             with self.subTest(key=key),self.assertRaisesRegex(ValueError,'既存辞書'):n.squad_player(broken)
-        self.assertEqual(sum(p['name_en'] in {r['name_en'] for r in n.read(ROOT/'data/soccer_player_names.json')['players']} for p in self.roster['players']),18)
+        self.assertEqual(sum(p['name_en'] in {r['name_en'] for r in n.read(ROOT/'data/soccer_player_names.json')['players']} for p in self.roster['players']),19)
 
     def test_required_fields_and_duplicate_english_stop(self):
         for key in ('name_en','name_jp','reading','club','position'):
@@ -98,20 +98,20 @@ class OfficialSquad(unittest.TestCase):
         self.assertEqual((late['page'],late['publish_at']),(0,'2026-11-05T13:04:00+09:00'))
         self.assertIsNone(n.choose(self.games,{},None,self.now,{'soccer_national':{'2026-11-05':{'national_squad_page':0}}},Mock(),self.roster,{}))
 
-    def test_normal_tracking_and_result_names_still_42_and_reject_new_players(self):
-        self.assertEqual(len(ne.JP_PLAYERS_SOCCER),42)
-        self.assertEqual(len(n.read(ROOT/'data/soccer_player_names.json')['players']),42)
+    def test_normal_tracking_and_result_names_still_43_and_reject_new_players(self):
+        self.assertEqual(len(ne.JP_PLAYERS_SOCCER),43)
+        self.assertEqual(len(n.read(ROOT/'data/soccer_player_names.json')['players']),43)
         with self.assertRaises(ValueError):n.player_name('Taro Notcalled',True)
-        # 公式招集名簿（JFA発表）の選手は結果の回の得点者に使える。追跡の42人と全体の読みは増やさない。
+        # 公式招集名簿（JFA発表）の選手は結果の回の得点者に使える。追跡の43人と全体の読みは増やさない。
         self.assertEqual(n.player_name('Tomoki Hayakawa',True),'早川友基')
         self.assertEqual(n.player_name('Keito Nakamura',True),'中村敬斗')
         self.assertIsNone(guard.player_reading('早川友基'))
         doc=dict(program='soccer_national',national_material=dict(mode='result',goals=[
-            dict(team_id=n.JAPAN,name='中村敬斗',name_en='Keito Nakamura',own_goal=False),
+            dict(team_id=n.JAPAN,name='早川友基',name_en='Tomoki Hayakawa',own_goal=False),
             dict(team_id='205',name=None,name_en='Someone Else',own_goal=False)]))
-        self.assertEqual(n.speech_readings(doc),{'中村敬斗':('player','ナカムラケイト')})
-        with guard.dialogue_scope(doc):self.assertEqual(guard.player_reading('中村敬斗'),'ナカムラケイト')
-        self.assertIsNone(guard.player_reading('中村敬斗'))
+        self.assertEqual(n.speech_readings(doc),{'早川友基':('player','ハヤカワトモキ')})
+        with guard.dialogue_scope(doc):self.assertEqual(guard.player_reading('早川友基'),'ハヤカワトモキ')
+        self.assertIsNone(guard.player_reading('早川友基'))
 
     def test_scope_covers_every_name_club_and_both_import_paths(self):
         from scripts import name_reading_guard as other_guard
