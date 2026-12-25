@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT/'scripts')]
 import notability_engine as ne
 import soccer_availability
-from scripts import club_display_names
+import club_display_names
 
 JST = timezone(timedelta(hours=9))
 API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/{}/scoreboard?dates={}&limit=300'

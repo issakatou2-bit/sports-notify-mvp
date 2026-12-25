@@ -25,7 +25,8 @@ function harness(fetch, timers = {setTimeout, clearTimeout}) {
   const window = {handlers:{},addEventListener(k,f){this.handlers[k]=f;}};
   const state = {renders:0, document,window,fetch,AbortController,...timers};
   const context = vm.createContext(state);
-  vm.runInContext('let allGamesCache=[];let activeLeague="MLB"; function renderTab(){renders++;}',context);
+  vm.runInContext('let allGamesCache=[];let activeLeague="MLB"; function renderTab(){renders++;} function trimMatches(){}',context);
+  vm.runInContext(html.match(/^.*(?:function isSoccer|const isSoccer).*$/m)[0],context);
   vm.runInContext(segment('  let gamesRequest = null;','  // --- 最近の動き'),context);
   vm.runInContext(segment('  function selectLeagueTab(tab)', '  const notificationLeagues'),context);
   vm.runInContext('let notificationClient = null;', context);
@@ -72,6 +73,18 @@ test('reload failures keep previous data, announce staleness, and allow retry',a
   assert.equal(h.run('allGamesCache.length'),0);
   assert.equal(h.get('gamesStatus').textContent,'');
   assert.equal(h.get('gamesRetry').hidden,true);
+});
+test('days without games hide the whole block; a single sport hides the other tab',async()=>{
+  let reply=response([]);
+  const h=harness(async()=>reply);
+  h.document.querySelector=()=>h.tabs.find(tab=>!tab.hidden);
+  await h.run('renderGames()');
+  assert.equal(h.get('dayGames').hidden,true);
+  reply=response([{league:'セリエA'}]);await h.run('renderGames()');
+  assert.equal(h.get('dayGames').hidden,false);
+  assert.equal(h.get('tab-mlb').hidden,true);
+  assert.equal(h.get('tab-soccer').hidden,false);
+  assert.equal(h.run('activeLeague'),'SOCCER');
 });
 test('first-load failures clear loading text without displaying technical errors',async()=>{
   const h=harness(async()=>{throw new Error('private diagnostic');});
