@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-ohtani-two-way-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-ohtani-two-way-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-ohtani-two-way-2026",
+      "service": "youtube",
+      "video_id": "dTjo3KFvmwA",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-26T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-26",
+      "run_at": "2026-12-25T03:17:10.977693+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51714657274",
+      "attempt": "1",
+      "recorded_at": "2026-12-25T03:17:11.003290+00:00",
+      "fingerprint": "82619868ded7faf3b4161e4014184147be28c109afe1c8a82dfd49a72806a4ac",
+      "event_id": "b442d8c4fce7355784487de394c4245cd0486da1dfe6286b72291fe97a52f0bf"
+    }
+  ]
+}
