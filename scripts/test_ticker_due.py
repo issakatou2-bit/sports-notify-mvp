@@ -24,7 +24,7 @@ def trigger(flow):
 class Due(unittest.TestCase):
     def names(self, now, rows=(), setting=lambda name: 'true'):
         """rows は {ワークフロー: [(時刻, 状態)]}。速報はいつも動いた事にする。"""
-        rows = {'soccer_goal_short.yml': [(now, 'done')], **dict(rows)}
+        rows = {**{row[0]: [(now, 'done')] for row in ticker.EVERY}, **dict(rows)}
         return dict(ticker.due(now, lambda flow: rows.get(flow, []), setting))
 
     def test_the_table_matches_each_schedule(self):
@@ -54,6 +54,15 @@ class Due(unittest.TestCase):
         def woken(ago, state):
             return bool(ticker.due(at('03:00'), lambda flow: [(at('03:00')-timedelta(minutes=ago), state)], lambda name: ''))
         self.assertEqual([woken(20, 'done'), woken(29, 'done'), woken(29, 'busy'), woken(50, 'busy')], [False, True, False, True])
+
+    def test_topic_sns_is_handed_over_hourly_in_the_daytime(self):
+        def woken(clock, ago):
+            return self.names(at(clock), {'topic_sns.yml': [(at(clock)-timedelta(minutes=ago), 'done')]}).get('topic_sns.yml')
+        self.assertEqual([woken('18:41', 30), woken('18:41', 60), woken('03:00', 300), woken('07:59', 300), woken('08:00', 300)],
+                         [None, dict(mode='publish'), None, None, dict(mode='publish')])
+        for flow, _, inputs, _ in ticker.EVERY:
+            known = (trigger(flow)['workflow_dispatch'] or {}).get('inputs') or {}
+            self.assertTrue(all(value in known[key]['options'] for key, value in inputs.items()), flow)
 
     def test_a_failed_run_is_started_once_more(self):
         def woken(*states):

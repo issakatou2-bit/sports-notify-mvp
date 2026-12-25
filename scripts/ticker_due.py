@@ -38,7 +38,12 @@ TIMES = (
     ('21:40', None, 'daily_floor.yml', None, None),
     ('22:20', None, 'rehearsal.yml', None, None),
 )
-EVERY = (('soccer_goal_short.yml', timedelta(minutes=28)),)     # ゴール速報は30分おき
+# (ワークフロー, 間, 入力, 起こす時間帯〔日本時間の時〕)
+EVERY = (
+    ('soccer_goal_short.yml', timedelta(minutes=28), {}, range(24)),     # ゴール速報は30分おき
+    # 話題のショートのSNS配信は1時間おき。12/25 は 17:41〜19:41 の定時が1度も起きなかった。
+    ('topic_sns.yml', timedelta(minutes=58), dict(mode='publish'), range(8, 24)),
+)
 SAMPLE = '見本'                       # 見本の回の表示名の頭（各ワークフローの run-name）
 UPLOAD = 'Upload to YouTube'          # 投稿の段の名前。ここへ進んだ回は、失敗でも起こし直さない（二重の投稿を防ぐ）
 BUSY = timedelta(minutes=45)         # これより前から終わらない回は、止まった待ちとして数えない
@@ -55,9 +60,9 @@ def due(now, runs, setting=os.getenv):
         states = [state for at, state in runs(flow) if at >= planned]
         if states in ([], ['failed']):
             found.append((flow, inputs(now) if inputs else {}))
-    for flow, gap in EVERY:
-        if not any(now-at < (BUSY if state == 'busy' else gap) for at, state in runs(flow)):
-            found.append((flow, {}))
+    for flow, gap, inputs, hours in EVERY:
+        if now.hour in hours and not any(now-at < (BUSY if state == 'busy' else gap) for at, state in runs(flow)):
+            found.append((flow, dict(inputs)))
     return found
 
 
