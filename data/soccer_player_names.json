@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-10-25",
-  "scope": "JP_PLAYERS_SOCCER全42人の表示名。所属・移籍・出場資格の監査ではない。空白だけ除去し異体字は保持。",
+  "scope": "JP_PLAYERS_SOCCER全43人の表示名。所属・移籍・出場資格の監査ではない。空白だけ除去し異体字は保持。",
   "unconfirmed": [],
   "players": [
     {
@@ -227,6 +227,15 @@
       "source": "https://www.meiji.ac.jp/koho/press/2024/mkmht000001x9obx.html",
       "status": "confirmed",
       "checked_on": "2026-10-25"
+    },
+    {
+      "name_en": "Keito Nakamura",
+      "name_jp": "中村敬斗",
+      "reading": "ナカムラケイト",
+      "previous_name": "中村敬斗",
+      "source": "https://www.jfa.jp/samuraiblue/news/00036974/",
+      "status": "confirmed",
+      "checked_on": "2026-12-25"
     },
     {
       "name_en": "Kaito Mizuta",

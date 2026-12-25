@@ -1,4 +1,4 @@
-"""公式照合42人の表記ずれと、漢字→題・画面・読みの取り違えを検出する。"""
+"""公式照合43人の表記ずれと、漢字→題・画面・読みの取り違えを検出する。"""
 import copy
 import json
 import os
@@ -24,7 +24,7 @@ class OfficialNames(unittest.TestCase):
         expected={p['name_en']:p for p in audit['players']}
         actual={p['name_en']:p for p in ne.JP_PLAYERS_SOCCER}
         self.assertEqual(set(expected),set(actual))
-        self.assertEqual(len(expected),42)
+        self.assertEqual(len(expected),43)
         voice_names={p['name_en']:p['name_jp'] for p in voices.load_names()}
         for name,p in expected.items():
             with self.subTest(name=name):
@@ -34,6 +34,23 @@ class OfficialNames(unittest.TestCase):
                 self.assertEqual(saved['reading_aliases'][name],p['name_jp'])
                 self.assertEqual(voice_names[name],p['name_jp'])
                 self.assertEqual(readings.player_reading(name),p['reading'])
+
+    def test_long_vowel_spelling_is_the_same_person(self):
+        row=lambda name:{'athlete':{'displayName':name,'fullName':name,'firstName':name.split()[0],'lastName':name.split()[1]}}
+        self.assertIsNotNone(results.resolve_player([row('Kou Itakura')],'Ko Itakura'))
+        self.assertIsNone(results.resolve_player([row('Kaishu Sano')],'Kodai Sano'))
+        self.assertIsNone(results.resolve_player([row('Sota Nakamura')],'Keito Nakamura'))
+        self.assertIsNotNone(results.resolve_player([row('Keito Nakamura')],'Keito Nakamura'))
+
+    def test_roster_check_finds_missing_and_moved_players(self):
+        import check_soccer_roster as check
+        roster=[p for p in ne.JP_PLAYERS_SOCCER if p['name_en']!='Keito Nakamura']
+        found=[dict(name='Keito Nakamura',club='Lyon',games=10),dict(name='Kou Itakura',club='Borussia Mönchengladbach',games=8),
+               dict(name='Kodai Sano',club='Mainz',games=1),dict(name='Kazunari Kita',club='Real Sociedad',games=0)]
+        wrong,notes=check.compare(found,roster)
+        self.assertEqual([w.split(':')[0] for w in wrong],['名簿に無い','所属が違う'])
+        self.assertEqual(len(notes),1)
+        self.assertEqual(check.compare(found[:2],ne.JP_PLAYERS_SOCCER),([],[]))
 
     def test_zion_remains_zion_and_hirakawa_is_not_rei(self):
         self.assertEqual(readings.player_reading('鈴木彩艶'),'スズキザイオン')

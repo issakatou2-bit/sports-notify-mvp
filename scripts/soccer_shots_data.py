@@ -24,7 +24,7 @@ JST = timezone(timedelta(hours=9))
 LEAGUES = {'eng.1': 'プレミアリーグ', 'ger.1': 'ブンデスリーガ', 'esp.1': 'ラ・リーガ', 'ita.1': 'セリエA', 'fra.1': 'リーグ・アン'}
 # 画面に出す海外の選手の日本語名（一覧に無い物だけ）。
 NAMES = {'Adam Daghim': 'アダム・ダギム', 'Christopher Nkunku': 'クリストファー・エンクンク', 'Nicolás Capaldo': 'ニコラス・カパルド', 'Maurice Krattenmacher': 'モーリス・クラッテンマッハー',
-         'Hennes Behrens': 'ヘネス・ベーレンス', 'Ezequiel Fernández': 'エセキエル・フェルナンデス', 'Maximilian Eggestein': 'マキシミリアン・エッゲシュタイン',
+         'Kou Itakura': '板倉滉', 'Hennes Behrens': 'ヘネス・ベーレンス', 'Ezequiel Fernández': 'エセキエル・フェルナンデス', 'Maximilian Eggestein': 'マキシミリアン・エッゲシュタイン',
          'Gregor Kobel': 'グレゴール・コーベル', 'Oliver Baumann': 'オリバー・バウマン', 'Miro Muheim': 'ミロ・ムハイム',
          'Caoimhín Kelleher': 'クィービーン・ケレハー', 'James Trafford': 'ジェームズ・トラフォード', 'Emiliano Martínez': 'エミリアーノ・マルティネス', 'Carl Rushworth': 'カール・ラッシュワース'}
 

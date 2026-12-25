@@ -7,6 +7,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
+def fold(name):
+    """長音の書き方の違いをそろえる（板倉滉は、名簿が Ko、ESPN が Kou）。"""
+    return name.replace('ou', 'o').replace('oh', 'o').replace('uu', 'u')
+
+
 def same_given_name(given, name_en):
     import notability_engine as ne
     parts = (name_en or '').split()
@@ -17,7 +22,7 @@ def same_given_name(given, name_en):
     if not actual or not wanted:
         return False
     if min(len(actual), len(wanted)) > 1:
-        return actual == wanted
+        return fold(actual) == fold(wanted)
     if actual[0] != wanted[0]:
         return False
     # 当日の片側名簿には一方しかいなくても、既存の本人名簿全体で照合する。

@@ -1,122 +1,76 @@
 #!/usr/bin/env python3
-"""サッカーの日本人選手名簿が、いまの所属と合っているか。
+"""サッカーの日本人選手の名簿（JP_PLAYERS_SOCCER）が、いまの所属と合っているか。
 
-なぜ要るのか:
-  `JP_PLAYERS_SOCCER` は**手で書いた25人の名簿**で、自動では
-  更新されない。定義のコメントにこう書いてある。
+名簿は手で書いた物で、自動では増えない。抜けた選手は、得点しても速報にも結果にも出ない
+（中村敬斗は 2026年9月2日にリヨンへ移ったが、12月25日まで名簿に無く、11月29日の得点を拾えなかった）。
 
-    2026年8月4日に外部の一覧記事と突き合わせて更新。
-    欧州の移籍市場は9月2日早朝(日本時間)まで開いているため、
-    **閉幕後にもう一度確認すること。**
-
-  移籍市場は9月2日に閉じた。名簿は8月11日を最後に触られていない。
-  つまり**8月の移籍が反映されていない可能性がある。**
-
-  所属が違えば、「◯◯のいるクラブの試合」という題も、画面も、
-  読み上げも、その日ぜんぶ間違う。**題は日本人選手名で作っていて、
-  それがこの番組でいちばん効いている材料**なので、ここが古いのは痛い。
-
-何をするか:
-  football-data.org から各リーグのチームと選手を引いて、
-  日本国籍の選手を拾い、手元の名簿と突き合わせる。
-  **直しはしない。**差分を出すだけ。名簿はコードなので、
-  人が見てから直す。
-
-  無料枠で選手まで取れるかは、叩いてみないと分からない。
-  取れなければ、そう出して終わる（それも知りたいことのうち）。
+ESPN の選手登録から5大リーグの日本国籍の選手を全部拾い、今季のリーグ戦に出た選手が
+名簿に無いか、クラブが違う時は終了コード1で知らせる。名簿は直さない（人が公式発表を見てから直す）。
 """
-
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 import json
-import os
-import pathlib
 import sys
-import time
-import urllib.error
 import urllib.request
 
-HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+import notability_engine as ne
+import soccer_player_identity as identity
 
-BASE = "https://api.football-data.org/v4"
-# 名簿にあるリーグ。football-data.org のコード。
-LEAGUES = {"PL": "プレミアリーグ", "PD": "ラ・リーガ", "SA": "セリエA",
-           "BL1": "ブンデスリーガ", "FL1": "リーグ・アン",
-           "ELC": "イングランド2部", "BL2": "ドイツ2部"}
-
-
-def _get(path: str, token: str):
-    req = urllib.request.Request(BASE + path,
-                                 headers={"X-Auth-Token": token})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        return json.loads(r.read())
+API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
+LEAGUES = ('eng.1', 'ger.1', 'esp.1', 'ita.1', 'fra.1')
 
 
-def main() -> int:
-    token = os.environ.get("FOOTBALL_DATA_API_KEY") or ""
-    if not token:
-        print("[info] FOOTBALL_DATA_API_KEY がありません")
-        return 0
-    from notability_engine import JP_PLAYERS_SOCCER
-
-    mine = {p["name_en"]: p for p in JP_PLAYERS_SOCCER}
-    found = {}
-    reachable = 0
-    for code, jp_name in LEAGUES.items():
-        try:
-            d = _get(f"/competitions/{code}/teams", token)
-        except urllib.error.HTTPError as e:
-            print(f"[info] {jp_name}({code}): 取れません HTTP {e.code}")
-            continue
-        except Exception as e:                   # noqa: BLE001
-            print(f"[info] {jp_name}({code}): {type(e).__name__}")
-            continue
-        reachable += 1
-        teams = d.get("teams") or []
-        squads = sum(len(t.get("squad") or []) for t in teams)
-        print(f"[info] {jp_name}({code}): {len(teams)}クラブ / "
-              f"選手 {squads}人")
-        for t in teams:
-            for pl in (t.get("squad") or []):
-                if (pl.get("nationality") or "") != "Japan":
-                    continue
-                found[pl.get("name") or ""] = {
-                    "team_en": t.get("name") or "",
-                    "league": code,
-                    "position": pl.get("position") or "",
-                }
-        time.sleep(6)                # 無料枠は10回/分
-
-    print()
-    if not reachable:
-        print("**どのリーグも引けませんでした。**無料枠の範囲外の可能性。")
-        print("名簿は手で確かめるしかありません。")
-        return 0
-    if not found:
-        print("**選手の一覧が返っていません。**"
-              "無料枠では squad が空のようです。")
-        print("名簿は手で確かめるしかありません。")
-        return 0
-
-    print("--- APIが返した日本国籍の選手 ---")
-    for name in sorted(found):
-        row = found[name]
-        have = mine.get(name)
-        if not have:
-            print(f"  ★名簿に無い: {name} / {row['team_en']} ({row['league']})")
-        elif row["team_en"] != have["team_en"]:
-            print(f"  ★所属が違う: {name} / 名簿「{have['team_en']}」"
-                  f" → いま「{row['team_en']}」")
-        else:
-            print(f"   一致: {name} / {row['team_en']}")
-    print()
-    gone = [n for n in mine if n not in found]
-    if gone:
-        print("--- APIに見当たらない（移籍・離脱の可能性） ---")
-        for n in gone:
-            print(f"  ★{n} / 名簿では {mine[n]['team_en']}")
-    return 0
+def get(url):
+    request = urllib.request.Request(url, headers={'User-Agent': 'collespo/1.0'})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
 
 
-if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")
+def appearances(athlete):
+    categories = ((athlete.get('statistics') or {}).get('splits') or {}).get('categories') or []
+    return max([int(s.get('value') or 0) for c in categories for s in c.get('stats', []) if s.get('name') == 'appearances'], default=0)
+
+
+def japanese(league, fetch=get):
+    """そのリーグの日本国籍の選手。"""
+    teams = [t['team'] for t in fetch(f'{API}{league}/teams')['sports'][0]['leagues'][0]['teams']]
+    with ThreadPoolExecutor(4) as pool:
+        squads = pool.map(lambda t: fetch(f"{API}{league}/teams/{t['id']}/roster").get('athletes', []), teams)
+        return [dict(name=a['displayName'], club=t['displayName'], games=appearances(a))
+                for t, squad in zip(teams, squads) for a in squad if a.get('citizenship') == 'Japan']
+
+
+def compare(found, roster):
+    """(直しが要る行, 知らせるだけの行)"""
+    wrong, notes = [], []
+    for one in found:
+        first, last = one['name'].split()[0], ne.normalize_club(one['name'].split()[-1])
+        same = [p for p in roster if ne.normalize_club(p['name_en'].split()[-1]) == last and identity.fold(ne.normalize_club(p['name_en'].split()[0])) == identity.fold(ne.normalize_club(first))]
+        if not same:
+            (wrong if one['games'] else notes).append(f"名簿に無い: {one['name']}（{one['club']}、今季{one['games']}試合）")
+        elif same[0]['match'] not in ne.normalize_club(one['club']):
+            wrong.append(f"所属が違う: {same[0]['name_jp']} 名簿は{same[0]['team_jp']}、いまは{one['club']}")
+    return wrong, notes
+
+
+def main():
+    found = [row for league in LEAGUES for row in japanese(league)]
+    print(f'5大リーグの日本国籍の選手 {len(found)}人（ESPN の選手登録）')
+    if len(found) < 15:      # 普段は30人を超える。取り損ねた時に「問題なし」と言わない
+        print('選手登録を取れていません')
+        return 1
+    wrong, notes = compare(found, ne.JP_PLAYERS_SOCCER)
+    for line in wrong:
+        print('★'+line)
+    for line in notes:
+        print('（出場なし）'+line)
+    if not wrong:
+        print('名簿は今の所属と合っています')
+    return int(bool(wrong))
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
     raise SystemExit(main())

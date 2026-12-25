@@ -104,7 +104,7 @@ class NationalLong(unittest.TestCase):
         with guard.dialogue_scope(self.doc):
             for p in self.data['players']:
                 self.assertEqual(guard.player_reading(p['name']),p['reading'])
-        self.assertEqual(ne.JP_PLAYERS_SOCCER,before);self.assertEqual(len(before),42)
+        self.assertEqual(ne.JP_PLAYERS_SOCCER,before);self.assertEqual(len(before),43)
 
     def test_fixture_is_labelled_on_every_panel_and_never_normal_material(self):
         self.assertTrue(all('検証用・数値は架空' in p['heading'] for p in self.doc['panels'].values()))
