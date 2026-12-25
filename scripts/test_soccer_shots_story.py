@@ -28,6 +28,7 @@ LATE = 'analysis-goto-winners-2026'
 IRON = 'analysis-sano-iron-2026'
 REACH = 'analysis-machino-uno-reach-2026'
 HEIGHT = 'analysis-kosugi-height-2026'
+WITHOUT = 'analysis-bayern-without-kane-2026'
 YEAR = 'analysis-japan-goals-year-2026'
 
 
@@ -342,7 +343,7 @@ class Duel(unittest.TestCase):
         self.assertIn('12月26日の21時30分よ', said)
         m = {**self.m, 'next': {k: v for k, v in self.m['next'].items() if k != 'time'}}
         self.assertIn('12月26日よ', story.build(m)[2][1])      # 時刻が決まる前は日だけ
-        for topic in (FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, HEIGHT):
+        for topic in (FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, HEIGHT, WITHOUT):
             doc = shared.analysis_narration(topic)
             last = [s for s in doc['segments'] if s['kind'] != 'outro'][-1]
             self.assertRegex(doc['topic_summary']['next']['time'], r'^\d\d:\d\d$')
@@ -489,6 +490,34 @@ class Height(unittest.TestCase):
             data.height([game(*texts)], 'S', 'X', [('2026-09-07', '80')])
 
 
+class Without(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(WITHOUT)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        self.assertEqual(self.m['full']['scored']+self.m['other']['scored'], self.m['me']['scored'])
+        self.assertIn('#ケイン #バイエルン', story.metadata(self.doc)['snippet']['description'])
+
+    def test_story_needs_its_facts(self):
+        m, games = self.m, self.m['games']
+        for change in (dict(games=[games[0] | dict(played=False), *games[1:]]), dict(full=m['full'] | dict(loss=1)), dict(other=m['other'] | dict(scored=6)), dict(goals=7), dict(assists_rank=2),
+                       dict(injury=None), dict(mates=['町野修斗'])):
+            with self.assertRaises(shared.Unavailable):
+                story.build(m | change)
+
+    def test_games_split_by_appearance(self):
+        def game(ident, day, scored, there):
+            return match(ident, f'2026-{day}T13:30Z', (('X', scored), ('Y', 0)), [], [(0, 'K' if there else 'B', True, dict(totalGoals=scored, totalShots=scored+4, shotsOnTarget=scored)), (0, 'A', True, dict(goalAssists=scored))])
+        rows = [game('2', '09-08', 1, False), game('1', '09-01', 3, True)]
+        games, got = data.without(rows, 'K', 'X')
+        self.assertEqual([(g['played'], g['shots']) for g in got['mine']], [(True, 7), (False, 5)])
+        m = story.without_material('L', games, got, 'K', 'K', 'X', 'd')
+        self.assertEqual((m['full']['scored'], m['other']['scored'], m['goals'], m['assists'], m['assists_rank']), (3, 1, 3, 0, 2))
+
+
 class Year(unittest.TestCase):
     def setUp(self):
         self.doc = shared.analysis_narration(YEAR)
@@ -583,7 +612,7 @@ class Screen(unittest.TestCase):
             self.assertGreater(metan['ink'][0]-zunda['ink'][2], 500)
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, HEIGHT, YEAR):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, HEIGHT, WITHOUT, YEAR):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))
