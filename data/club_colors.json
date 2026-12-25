@@ -3394,5 +3394,47 @@
       ],
       "note": "ウィキペディアの Kit 欄に色が無い／1色だけ"
     }
+  ],
+  "lower": [
+    {
+      "team_en": "VfL Wolfsburg",
+      "name_jp": "ヴォルフスブルク",
+      "abbr": "WOB",
+      "primary": "#1A3A2F",
+      "secondary": "#FFFFFF",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/VfL_Wolfsburg",
+          "kind": "ウィキペディアの記事の Kit 欄（ホーム）",
+          "what": "body1=1A3A2F"
+        },
+        {
+          "url": "https://www.bundesliga.com/de/2bundesliga/clubs",
+          "kind": "リーグ公式（3文字の略称）",
+          "what": "VfL Wolfsburg の略称 WOB"
+        }
+      ],
+      "note": "2色目は確かめていないので白"
+    },
+    {
+      "team_en": "FC St. Pauli",
+      "name_jp": "ザンクトパウリ",
+      "abbr": "STP",
+      "primary": "#3D2E27",
+      "secondary": "#FFFFFF",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/FC_St._Pauli",
+          "kind": "ウィキペディアの記事の Kit 欄（ホーム）",
+          "what": "body1=3d2e27"
+        },
+        {
+          "url": "https://www.bundesliga.com/de/2bundesliga/clubs",
+          "kind": "リーグ公式（3文字の略称）",
+          "what": "FC St. Pauli の略称 STP"
+        }
+      ],
+      "note": "2色目は確かめていないので白"
+    }
   ]
 }

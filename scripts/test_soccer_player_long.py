@@ -277,5 +277,76 @@ class KeeperLongTests(unittest.TestCase):
                             p.validate_upload(args, now)
 
 
+class YearLongTests(unittest.TestCase):
+    """1年の日本人ゴール（材料の view が year）。"""
+    def setUp(self):
+        self.m = p.load(p.DATA)['players']['japan-goals-2026']
+        self.doc = p.dialogue(self.m)
+
+    @staticmethod
+    def game(goals, home=2, away=1):
+        """goals は (側, 種類, 選手の番号)。側は 1 がホーム、2 がアウェー。"""
+        sides = [dict(homeAway=w, score=str(s), team=dict(id=i, displayName=n)) for w, i, n, s in (('home', '1', 'SC Freiburg', home), ('away', '2', 'Werder Bremen', away))]
+        return dict(header=dict(id='9', competitions=[dict(date='2026-12-31T19:30Z', competitors=sides)]),
+                    keyEvents=[dict(scoringPlay=True, team=dict(id=t), type=dict(type=kind), clock=dict(displayValue="90'+4'"), participants=[dict(athlete=dict(id=who, displayName='Yuito Suzuki'))]) for t, kind, who in goals])
+
+    def test_a_goal_is_worth_the_points_it_added(self):
+        import soccer_year_long as y
+        self.assertEqual([y.points(2, 1), y.points(1, 1), y.points(0, 1)], [3, 1, 0])
+        f = y.facts(self.m)
+        self.assertEqual(sum(q['goals'] for q in f['by_goals']), f['count'])
+        for person in f['by_goals']:
+            for x in person['matches']:
+                self.assertEqual(x['worth'], y.points(*x['final'])-y.points(x['final'][0]-x['count'], x['final'][1]))
+        self.assertEqual(f['people'], len(f['ranked'])+len(f['zero']))
+
+    def test_goals_are_read_in_order_and_checked_against_the_score(self):
+        import soccer_year_long as y
+        names = {'Yuito Suzuki': '鈴木唯人'}
+        rows = y.goals_of(self.game([('1', 'goal', '5'), ('2', 'goal---header', '7'), ('1', 'penalty---scored', '5')]), 'ブンデスリーガ', {'5'}, names, str)
+        self.assertEqual([(r['before'], r['final'], r['how'], r['clock']) for r in rows], [([0, 0], [2, 1], '', '90+4'), ([1, 1], [2, 1], 'PK', '90+4')])
+        self.assertEqual(rows[0]['day'], '2027-01-01')         # 日付は日本時間
+        with self.assertRaisesRegex(ValueError, '結果と合いません'):
+            y.goals_of(self.game([('1', 'goal', '5')]), '', {'5'}, names, str)
+        with self.assertRaisesRegex(ValueError, '日本語名がありません'):
+            y.goals_of(self.game([('1', 'goal', '5'), ('2', 'goal', '7'), ('1', 'goal', '5')]), '', {'5'}, {}, str)
+        own = y.goals_of(self.game([('1', 'own-goal', '5'), ('2', 'goal', '7'), ('1', 'goal', '7')]), '', {'5'}, names, str)
+        self.assertEqual(own, [])
+
+    def test_wrong_material_is_stopped(self):
+        for change in (lambda w: w['goals'].reverse(), lambda w: w['goals'][0].update(final=[0, 0]), lambda w: w['next'].update(day='2026-12-31'), lambda w: w.update(day='2026-08-01'),
+                       lambda w: w.update(goals=[g for g in w['goals'] if g['name'] == '鈴木唯人'])):
+            wrong = copy.deepcopy(self.m)
+            change(wrong)
+            with self.assertRaises(ValueError):
+                p.validate_material(wrong)
+
+    def test_the_answer_stays_hidden_until_its_card(self):
+        import soccer_year_long as y
+        f, order = y.facts(self.m), list(self.doc['panels'])
+        first, second = f['tiers'][0][0]['name'], f['tiers'][1][0]['name']
+        ask = self.doc['panels']['rank_ask']['v2']
+        self.assertEqual(ask['hidden'], len(f['tiers'][0])+len(f['tiers'][1]))
+        for key in order[order.index('weight'):order.index('second')+1]:
+            view = {k: v for k, v in self.doc['panels'][key]['v2'].items() if not (key == 'rank_ask' and k == 'rows')}
+            self.assertNotIn(first, json.dumps(view, ensure_ascii=False))
+            if key != 'second':
+                self.assertNotIn(second, json.dumps(view, ensure_ascii=False))
+        said = [s for s in self.doc['segments'] if s['speaker'] == 3]
+        for s in said:
+            self.assertIsNone(re.search(r'[0-9]+(?:点|得点|位|試合)', s['text']), s['text'])
+
+    def test_every_screen_draws_and_the_race_ends_on_the_total(self):
+        import longform_v2_week as week
+        for panel in self.doc['panels'].values():
+            stage = week.stage(panel['v2'])
+            for at in (0, 1.5, 5, 99):
+                self.assertEqual(stage.at(at).size, stage.size)
+        race = self.doc['panels']['race']['v2']
+        self.assertEqual(sum(len(r['days']) for r in race['rows']), len(self.m['goals']))
+        for row in race['rows']:
+            self.assertIsNotNone(week.flag_club(row['club']), row['club'])
+
+
 if __name__ == '__main__':
     unittest.main(argv=[__file__])
