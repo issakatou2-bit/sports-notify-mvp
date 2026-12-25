@@ -52,6 +52,19 @@ class OfficialNames(unittest.TestCase):
         self.assertEqual(len(notes),1)
         self.assertEqual(check.compare(found[:2],ne.JP_PLAYERS_SOCCER),([],[]))
 
+    def test_roster_check_stops_when_a_squad_is_empty(self):
+        import check_soccer_roster as check
+        squads={'1':[dict(displayName='Keito Nakamura',citizenship='Japan')],'2':[dict(displayName='X',citizenship='France')]}
+        teams=[dict(team=dict(id=i,displayName=n)) for i,n in (('1','Lyon'),('2','Lille'))]
+        fetch=lambda url: dict(sports=[dict(leagues=[dict(teams=teams)])]) if url.endswith('/teams') else dict(athletes=squads[url.split('/')[-2]])
+        self.assertEqual([p['club'] for p in check.japanese('fra.1',fetch)],['Lyon'])
+        squads['2']=[]
+        with self.assertRaisesRegex(ValueError,'Lille'):
+            check.japanese('fra.1',fetch)
+        teams.clear()
+        with self.assertRaises(ValueError):
+            check.japanese('fra.1',fetch)
+
     def test_zion_remains_zion_and_hirakawa_is_not_rei(self):
         self.assertEqual(readings.player_reading('鈴木彩艶'),'スズキザイオン')
         self.assertEqual(readings.player_reading('鈴木ザイオン'),'スズキザイオン')
