@@ -2704,6 +2704,152 @@
           ]
         }
       ]
+    },
+    "ohtani-two-way-2026": {
+      "checked_on": "2026-12-25",
+      "title": "大谷翔平は二刀流を続ける考え 2026年の防御率1.79は自己最高 打撃は最後の18試合で本塁打0本",
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/大谷翔平",
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "二刀流を続ける考え",
+        "subject": "2026年の防御率",
+        "big": "1.79",
+        "unit": "",
+        "note": "登板は7月3日が最後"
+      },
+      "opening": "大谷翔平の投球は、やっぱりすごかったのだ！",
+      "ending": [
+        "投げて打つ大谷を、また見られそうなのだ！",
+        "ええ。投打のバランスをどう取るかが、2027年の見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "大谷翔平の投球は、やっぱりすごかったのだ！",
+          "text": "2026年は14試合に先発して、8勝2敗。防御率1.79は、自己最高だったの。",
+          "head": "投手・大谷の2026年",
+          "rows": [
+            [
+              "勝敗",
+              "8勝2敗"
+            ],
+            [
+              "先発",
+              "14試合"
+            ],
+            [
+              "奪三振",
+              "95"
+            ]
+          ],
+          "big": {
+            "label": "2026年の防御率",
+            "value": "1.79",
+            "unit": ""
+          },
+          "source_names": "MLB公式・MLBTR・theScore",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear&group=pitching&sportId=1",
+            "https://www.mlbtraderumors.com/2026/12/shohei-ohtani-discusses-2026-season-plans-to-remain-as-two-way-player.html",
+            "https://www.thescore.com/mlb/news/3690245/ohtani-winning-cy-young-no-longer-top-priority-still-planning-to-pitch"
+          ]
+        },
+        {
+          "ask": "でも、途中から投げられなくなったのだ…",
+          "text": "7月3日が最後の登板。膝と右腕を痛めたの。投げた回は、2022年の166回の半分ほどだったわ。",
+          "head": "投げた回",
+          "rows": [
+            [
+              "2022年",
+              "166回"
+            ],
+            [
+              "2026年",
+              "85回2/3"
+            ],
+            [
+              "最後の登板",
+              "7月3日"
+            ]
+          ],
+          "big": {
+            "label": "2022年に投げた回",
+            "value": "166",
+            "unit": "回"
+          },
+          "source_names": "MLB公式・MLB.com・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear&group=pitching&sportId=1",
+            "https://www.mlb.com/news/shohei-ohtani-intends-to-remain-a-two-way-player",
+            "https://www.mlbtraderumors.com/2026/12/shohei-ohtani-discusses-2026-season-plans-to-remain-as-two-way-player.html"
+          ]
+        },
+        {
+          "ask": "打つ方も、最後は苦しそうだったのだ。",
+          "text": "そうなの。8月18日までに30本打ったのに、そこからの18試合は、本塁打が0本だったわ。",
+          "head": "打者・大谷の終盤",
+          "rows": [
+            [
+              "8月18日まで",
+              "30本"
+            ],
+            [
+              "8月19日から",
+              "0本・打率.157"
+            ],
+            [
+              "最後の83打席",
+              "OPS .503"
+            ]
+          ],
+          "big": {
+            "label": "最後の18試合の本塁打",
+            "value": "0",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=gameLog&season=2026&group=hitting&sportId=1",
+            "https://www.mlbtraderumors.com/2026/12/shohei-ohtani-discusses-2026-season-plans-to-remain-as-two-way-player.html"
+          ]
+        },
+        {
+          "ask": "それなら、打つだけにする道もありそうなのだ？",
+          "text": "本人は続ける考えよ。NHKの番組で、二刀流は大きな実験だと話したの。10年契約をやり切るのが仕事だ、とも語ったわ。",
+          "head": "大谷が番組で話した事",
+          "rows": [
+            [
+              "放送",
+              "12月20日 NHK"
+            ],
+            [
+              "二刀流",
+              "続ける考え"
+            ],
+            [
+              "サイ・ヤング賞",
+              "第一の目標ではない"
+            ]
+          ],
+          "big": {
+            "label": "ドジャースとの契約",
+            "value": "10",
+            "unit": "年"
+          },
+          "source_names": "MLBTR・theScore・ライブドアニュース",
+          "sources": [
+            "https://www.mlbtraderumors.com/2026/12/shohei-ohtani-discusses-2026-season-plans-to-remain-as-two-way-player.html",
+            "https://www.thescore.com/mlb/news/3690245/ohtani-winning-cy-young-no-longer-top-priority-still-planning-to-pitch",
+            "https://news.livedoor.com/article/detail/33109782/"
+          ]
+        }
+      ]
     }
   }
 }
