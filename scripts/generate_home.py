@@ -33,7 +33,11 @@ CLUBS = {'FC Cologne': 'ケルン', 'Brest': 'ブレスト', 'Fortuna Sittard': 
          'Sheffield United': 'シェフィールド・U', 'Stoke City': 'ストーク', 'Swansea City': 'スウォンジー', 'Watford': 'ワトフォード',
          'West Bromwich Albion': 'ウェスト・ブロム', 'Wrexham': 'レクサム', 'Barrow': 'バロウ', 'Blackpool': 'ブラックプール', 'Millwall': 'ミルウォール', 'Shrewsbury Town': 'シュルーズベリー',
          'Charlton Athletic': 'チャールトン', 'West Ham United': 'ウェストハム', 'Wolverhampton Wanderers': 'ウルバーハンプトン', 'Wigan Athletic': 'ウィガン', 'Oldham Athletic': 'オールダム',
-         'Cercle Brugge KSV': 'セルクル・ブルージュ', 'Girona': 'ジローナ', 'Mallorca': 'マジョルカ', 'Metz': 'メス', 'Nantes': 'ナント', 'Cremonese': 'クレモネーゼ', 'Hellas Verona': 'ベローナ'}
+         'Cercle Brugge KSV': 'セルクル・ブルージュ', 'Girona': 'ジローナ', 'Mallorca': 'マジョルカ', 'Metz': 'メス', 'Nantes': 'ナント', 'Cremonese': 'クレモネーゼ', 'Hellas Verona': 'ベローナ',
+         'Barcelona': 'バルセロナ', 'Panathinaikos': 'パナシナイコス', 'Olympiacos': 'オリンピアコス', 'Jagiellonia Bialystok': 'ヤギェロニア・ビャウィストク', 'Kauno Zalgiris': 'カウノ・ジャルギリス',
+         'Slavia Prague': 'スラヴィア・プラハ', 'Viktoria Plzen': 'ヴィクトリア・プルゼニ', 'Hertha Berlin': 'ヘルタ・ベルリン', 'SV Darmstadt 98': 'ダルムシュタット', 'Norwich City': 'ノリッジ', 'Preston North End': 'プレストン',
+         'Union St.-Gilloise': 'ユニオン・サン＝ジロワーズ', 'OH Leuven': 'ルーヴェン', 'KV Mechelen': 'メヘレン', 'KV Kortrijk': 'コルトレイク', 'KAA Gent': 'ヘント', 'Racing Genk': 'ヘンク', 'FC Lugano': 'ルガーノ',
+         'PEC Zwolle': 'ズヴォレ', 'Telstar': 'テルスター', 'AZ Alkmaar': 'AZ', 'Go Ahead Eagles': 'ゴー・アヘッド・イーグルス', 'Willem II': 'ヴィレムII', 'Valenciennes': 'ヴァランシエンヌ', 'AS Nancy Lorraine': 'ナンシー'}
 SHORTS = ('mlb_market_topic', 'soccer_analysis_topic', 'soccer_results', 'soccer_goal_short', 'soccer_club_topic', 'daily_soccer', 'soccer_race')
 
 

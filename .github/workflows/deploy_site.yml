@@ -137,6 +137,11 @@ jobs:
             --archive-dir archive \
             --out-dir public/players
 
+      # 日本人サッカー選手と所属クラブのページ（12/25〜）。選手一覧に足すので選手ページの後、sitemap より前。
+      - name: Generate soccer player and club pages
+        continue-on-error: true
+        run: python scripts/generate_soccer_profiles.py --site public
+
       # 話題ショートの材料から「疑問に答えるページ」（12/4〜）。sitemap より前に作る。
       - name: Generate topic pages
         continue-on-error: true
@@ -172,6 +177,11 @@ jobs:
       - name: Fill the home page with fixtures and videos
         continue-on-error: true
         run: python scripts/generate_home.py --site public
+
+      # 本文の中の選手・クラブ・用語の名前から、それぞれのページへつなぐ。全部のページができた後に動かす。
+      - name: Link names to their pages
+        continue-on-error: true
+        run: python scripts/link_names.py --site public
 
       # 置いたファイルが実際にPagesへ渡るか、ここで見えるようにする。
       # ドメイン所有権の確認ファイルは、名前が1文字違うだけで通らない。

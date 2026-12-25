@@ -18,9 +18,11 @@
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import html
 import json
 import pathlib
+import urllib.parse
 import re
 
 import site_videos
@@ -167,6 +169,31 @@ def latest_team_of(name: str, games: list):
     return None
 
 
+def current_teams(names, get=None):
+    """MLB公式の在籍の記録から、いまの所属（日本語の球団名、または「フリーエージェント」）。取れない選手は入れない。"""
+    from generate_home import fetch, ne
+    get = get or fetch
+    english = {p["name_jp"]: p["name_en"] for p in ne.JP_PLAYERS_MLB}
+
+    def one(name):
+        try:
+            query = urllib.parse.urlencode({"names": english[name], "sportIds": 1, "hydrate": "rosterEntries"})
+            people = json.loads(get(f"https://statsapi.mlb.com/api/v1/people/search?{query}"))["people"]
+            if len(people) != 1:
+                return None
+            entries = sorted((e for e in people[0]["rosterEntries"] if str(e["team"]["id"]) in ne.MLB_TEAM_NAME_JP),
+                             key=lambda e: e.get("startDate") or "", reverse=True)
+        except (OSError, ValueError, KeyError):
+            return None
+        for e in entries:
+            if e.get("isActive") and not e.get("endDate"):
+                return ne.MLB_TEAM_NAME_JP[str(e["team"]["id"])]
+        return "フリーエージェント" if entries and entries[0]["status"]["description"] == "Free Agent" else None
+    with ThreadPoolExecutor(6) as pool:
+        found = dict(zip(names, pool.map(one, names)))
+    return {name: team for name, team in found.items() if team}
+
+
 def render_game(date_str: str, g: dict) -> str:
     parts = ['<div class="game">']
     parts.append(f'<div class="date">掲載日: {html.escape(date_str)}</div>')
@@ -197,12 +224,13 @@ def render_game(date_str: str, g: dict) -> str:
     return "\n".join(parts)
 
 
-def render_player_page(name: str, games: list, videos=None) -> str:
+def render_player_page(name: str, games: list, videos=None, team=None) -> str:
     ledger = site_videos.load_published_videos() if videos is None else videos
     related = site_videos.player_videos(name, ledger)
     slug = PLAYER_SLUGS[name]
-    team = latest_team_of(name, games)
-    team_part = f"{team}所属の" if team else ""
+    source = "MLB公式の所属" if team else "直近の掲載時点での所属"
+    team = team or latest_team_of(name, games)
+    team_part = "" if not team else "フリーエージェントの" if team == "フリーエージェント" else f"{team}所属の"
     description = (
         f"{team_part}{name}選手について、所属チームの注目試合をまとめています。"
         "試合の見どころと結果を掲載日ごとに振り返れます。選手本人の登板・出場実績の一覧ではありません。"
@@ -219,7 +247,7 @@ def render_player_page(name: str, games: list, videos=None) -> str:
     body.append(f'<p class="lead">{html.escape(description)}</p>')
     if team:
         body.append(
-            f'<p class="team-line">直近の掲載時点での所属: <strong>{html.escape(team)}</strong></p>'
+            f'<p class="team-line">{source}: <strong>{html.escape(team)}</strong> <a href="/standings.html">MLBの順位表</a></p>'
         )
     if related:
         body.append("<h2>公開済みの関連動画</h2>")
@@ -232,7 +260,7 @@ def render_player_page(name: str, games: list, videos=None) -> str:
     return "\n".join(body)
 
 
-def render_index(by_player: dict) -> str:
+def render_index(by_player: dict, teams=None) -> str:
     head = HEAD.format(
         title="日本人選手一覧 | コレスポ",
         description="MLBでプレーする日本人選手ごとに、コレスポが注目試合として"
@@ -249,7 +277,7 @@ def render_index(by_player: dict) -> str:
     body.append('<ul class="playerlist">')
     for name in sorted(by_player, key=lambda n: -len(by_player[n])):
         games = by_player[name]
-        team = latest_team_of(name, games)
+        team = (teams or {}).get(name) or latest_team_of(name, games)
         sub = f"{team} / {len(games)}試合を掲載" if team else f"{len(games)}試合を掲載"
         body.append(
             f'<li><a href="{PLAYER_SLUGS[name]}.html">{html.escape(name)}</a>'
@@ -281,14 +309,17 @@ def main():
         print("[warn] 対象となる選手の試合が見つかりませんでした")
         return
 
+    teams = current_teams(list(by_player))
+    if len(teams) < len(by_player):
+        print("[info] MLB公式で所属を取れない選手:", "・".join(n for n in by_player if n not in teams))
     out_dir = pathlib.Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for name, games in by_player.items():
         (out_dir / f"{PLAYER_SLUGS[name]}.html").write_text(
-            render_player_page(name, games, videos), encoding="utf-8"
+            render_player_page(name, games, videos, teams.get(name)), encoding="utf-8"
         )
-    (out_dir / "index.html").write_text(render_index(by_player), encoding="utf-8")
+    (out_dir / "index.html").write_text(render_index(by_player, teams), encoding="utf-8")
 
     print(f"[info] 選手ページを{len(by_player)}件生成しました -> {out_dir}")
 
