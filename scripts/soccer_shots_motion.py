@@ -941,8 +941,98 @@ def bookings(ask, tell, v):
     small(tell, tell.layer(.3, 'fade', .3), (L, 948), '赤い枠の5枚目で、1試合の出場停止', 40, R-L, s2.WHITE)
 
 
-SCENES = dict(winners=winners, clutch=clutch, entries=entries, swing=swing, ironrun=ironrun, everpresent=everpresent, wholegame=wholegame, bookings=bookings, versus=versus, odds=odds, stops=stops, sides=sides, ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
-CUES = dict(winners=[(2.8, 'pop', 'a', -9)], clutch=[(.3, 'rise', 'a', -10), (4.0, 'pop', 'a', -9)], entries=[(.2, 'rise', 'a', -11)], swing=[(.2, 'rise', 'a', -10), (4.0, 'stop', 'a', -6)],
+YELLOW = (255, 214, 10)
+
+
+def reach(ask, tell, v):
+    """2人の警告の枚数。最後の枠が出場停止。"""
+    put(ask, ask.layer(0, 'fade', 0), (L, 296), '今季の警告', 92, R-L)
+    wide = (R-L-4*22)/v['limit']
+    for i, row in enumerate(v['rows']):
+        y = 372+i*286
+        put(ask, ask.layer(0, 'fade', 0), (L, y+36), row['name'], 68, 500)
+        number(ask, ask.layer(0, 'fade', 0), (R-58, y+66), row['yellow'], 100, s2.ACCENT, 'rs')
+        put(ask, ask.layer(0, 'fade', 0), (R, y+58), '枚', 48, 60, SOFT, anchor='rs')
+        for k in range(v['limit']):
+            x, last = L+k*(wide+22), k == v['limit']-1
+            box = (x, y+88, x+wide, y+248)
+            ask.layer(0, 'fade', 0).rounded_rectangle(box, 14, fill=YELLOW if k < row['yellow'] else (255, 255, 255, 24), outline=RED if last else None, width=6)
+            if last:
+                put(tell, tell.layer(2.6+.3*i, 'up', .3), (x+wide/2, y+148), '出場', 44, wide-12, anchor='mm')
+                put(tell, tell.layer(2.6+.3*i, 'up', .3), (x+wide/2, y+196), '停止', 44, wide-12, anchor='mm')
+    small(tell, tell.layer(.3, 'fade', .3), (L, 950), f"{v['limit']}枚目で、次の1試合に出られない", 42, R-L, s2.WHITE)
+
+
+def reachclubs(ask, tell, v):
+    """あと1枚の選手の数を、クラブごとに黄色い札で並べる。1人だけのクラブはまとめる。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 290), 'あと1枚の選手', 84, 620)
+    d = tell.layer(.3, 'mask', .45)
+    number(tell, d, (R-60, 330), v['held'], 96, s2.WHITE, 'rs')
+    put(tell, d, (R, 324), '人', 54, 60, SOFT, anchor='rs')
+    many, one = [r for r in v['rows'] if r['count'] > 1], [r for r in v['rows'] if r['count'] == 1]
+    for i, row in enumerate(many[:4]):
+        y, at, top = 398+i*128, 2.0+.35*i, not i
+        d = tell.layer(at, 'mask', .4)
+        week.flag(d, L, y, row['club'], 68)
+        put(tell, d, (L+152, y+36), row['club'], 52, 290, s2.ACCENT if top else s2.WHITE)
+        for k in range(row['count']):
+            tell.layer(at+.1+.1*k, 'up', .25).rounded_rectangle((L+464+k*72, y-6, L+464+k*72+56, y+78), 9, fill=YELLOW)
+        number(tell, d, (R, y+74), row['count'], 92, s2.ACCENT if top else s2.WHITE, 'rs')
+    if one:
+        y = 398+len(many[:4])*128+16
+        d = tell.layer(3.4, 'fade', .3)
+        small(tell, d, (L, y+18), f'1人ずつの{len(one)}クラブ', 42, R-L)
+        for k, row in enumerate(one[:8]):
+            week.flag(d, L+(k % 4)*((R-L)/4), y+62+(k//4)*84, row['club'], 60)
+
+
+def cardtimes(ask, tell, v):
+    """警告を受けた試合の出番。横が0分から試合の終わりで、黄色い札が警告の時間。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 290), f"{v['name']}の警告", 84, R-L)
+    left, end = L+270, R-14
+    where = lambda t: left+(end-left)*min(t, 97)/97
+    for k, word in ((0, '0分'), (45, '45'), (90, '90')):
+        small(ask, ask.layer(.1, 'fade', .3), (where(k), 364), word, 32, 90, SOFT, 'mm')
+    for i, row in enumerate(v['rows']):
+        y = 432+i*126
+        d = ask.layer(.1+.08*i, 'fade', .3)
+        small(ask, d, (L, y+46), row['rival'], 40, 256, s2.WHITE)
+        d.rounded_rectangle((left, y+26, end, y+66), 9, fill=(255, 255, 255, 34))
+
+        def bar(d, u, y=y, row=row):
+            a, b = where(row['into']), where(row['out'])
+            d.rounded_rectangle((a, y+26, a+max(8, (b-a)*s2.ease_out(u)), y+66), 9, fill=DIM)
+        tell.live(.3+.15*i, .4, bar)
+        extra = sum(map(int, row['clock'].split('+')))
+        x = where(extra)
+        d = tell.layer(1.6+.4*i, 'up', .3)
+        d.rounded_rectangle((x-17, y+16, x+17, y+76), 7, fill=YELLOW)
+        number(tell, d, (x+16, y+8), f"{row['clock']}分"[:-1], 44, s2.ACCENT if extra >= 89 else s2.WHITE, 'rs')
+    small(tell, tell.layer(.3, 'fade', .3), (L, 956), '灰色が出ていた時間。黄色が警告を受けた分', 38, R-L)
+
+
+def banned(ask, tell, v):
+    """次の試合で警告を受けると、その次の試合が出場停止になる流れ。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 290), f"{v['limit']}枚目を受けると", 84, R-L)
+    for i, row in enumerate(v['rows']):
+        y, block, at = 372+i*300, tell if i else ask, 2.6 if i else .1
+        d = block.layer(at, 'up' if i else 'mask', .45)
+        d.rounded_rectangle((L, y, R, y+222), 22, fill=(255, 255, 255, 30), outline=RED if i else (255, 255, 255, 70), width=6 if i else 2)
+        small(block, d, (L+34, y+52), row['day'], 46, 330, SOFT)
+        week.flag(d, L+34, y+106, row['rival'], 76)
+        put(block, d, (L+196, y+146), row['rival'], 66, 330)
+        if i:
+            put(block, d, (R-34, y+112), '出場停止', 66, 280, (255, 120, 120), anchor='rm')
+        else:
+            tell.layer(1.0, 'up', .3).rounded_rectangle((R-150, y+46, R-60, y+176), 12, fill=YELLOW)
+    d = tell.layer(2.3, 'fade', .3)
+    d.polygon(((L+R)/2-34, 610, (L+R)/2+34, 610, (L+R)/2, 654), fill=s2.WHITE)
+    small(tell, tell.layer(3.4, 'fade', .3), (L, 950), '日付は日本時間。リーグ戦の1試合だけ', 40, R-L)
+
+
+SCENES = dict(reach=reach, reachclubs=reachclubs, cardtimes=cardtimes, banned=banned, winners=winners, clutch=clutch, entries=entries, swing=swing, ironrun=ironrun, everpresent=everpresent, wholegame=wholegame, bookings=bookings, versus=versus, odds=odds, stops=stops, sides=sides, ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
+CUES = dict(reach=[(2.6, 'stop', 'a', -6)], reachclubs=[(.3, 'rise', 'a', -10), (2.0, 'pop', 'a', -9)], cardtimes=[(1.6+.4*i, 'pop', 'a', -10) for i in range(4)], banned=[(1.0, 'pop', 'a', -9), (2.6, 'stop', 'a', -6)],
+            winners=[(2.8, 'pop', 'a', -9)], clutch=[(.3, 'rise', 'a', -10), (4.0, 'pop', 'a', -9)], entries=[(.2, 'rise', 'a', -11)], swing=[(.2, 'rise', 'a', -10), (4.0, 'stop', 'a', -6)],
             ironrun=[(.1, 'rise', 'a', -11)], everpresent=[(.4, 'pop', 'a', -9), (3.4, 'stop', 'a', -6)], wholegame=[(.1, 'rise', 'a', -11), (2.3, 'pop', 'a', -9)], bookings=[(1.7, 'pop', 'a', -9)],
             versus=[(.3, 'pop', 'a', -9)], odds=[(.5, 'rise', 'a', -10), (3.4, 'pop', 'a', -9)], stops=[(.6, 'rise', 'a', -10), (2.6, 'stop', 'a', -6)], sides=[(.8, 'pop', 'a', -9), (3.0, 'pop', 'a', -9)],
             ladder=[(.1, 'rise', 'a', -11)], tiers=[(.3, 'rise', 'a', -11), (3.2, 'pop', 'a', -9)], dropped=[(1.6, 'pop', 'a', -9), (3.4, 'rise', 'a', -10)], scored=[(2.4, 'pop', 'a', -9)],

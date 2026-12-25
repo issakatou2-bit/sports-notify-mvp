@@ -26,6 +26,7 @@ LOWER = 'analysis-freiburg-lower-2026'
 DUEL = 'analysis-tanaka-zion-duel-2026'
 LATE = 'analysis-goto-winners-2026'
 IRON = 'analysis-sano-iron-2026'
+REACH = 'analysis-machino-uno-reach-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -339,7 +340,7 @@ class Duel(unittest.TestCase):
         self.assertIn('12月26日の21時30分よ', said)
         m = {**self.m, 'next': {k: v for k, v in self.m['next'].items() if k != 'time'}}
         self.assertIn('12月26日よ', story.build(m)[2][1])      # 時刻が決まる前は日だけ
-        for topic in (FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON):
+        for topic in (FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH):
             doc = shared.analysis_narration(topic)
             last = [s for s in doc['segments'] if s['kind'] != 'outro'][-1]
             self.assertRegex(doc['topic_summary']['next']['time'], r'^\d\d:\d\d$')
@@ -424,6 +425,34 @@ class Iron(unittest.TestCase):
         self.assertEqual(len(games), 2)      # 順位表は今季だけ
 
 
+class Reach(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(REACH)
+        self.m = self.doc['topic_summary']
+
+    def test_words_and_length(self):
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        self.assertEqual(sum(c['count'] for c in self.m['clubs']), self.m['held'])
+        said = ' '.join(s['text'] for s in self.doc['segments'])
+        self.assertIn('1月10日のバイエルン戦で受けると、13日のアウクスブルク戦に', said)
+
+    def test_story_needs_its_facts(self):
+        cards, clubs = self.m['cards'], self.m['clubs']
+        for change in (dict(cards=[cards[0][:3], cards[1]]), dict(cards=[[cards[0][0] | dict(clock="60'"), *cards[0][1:]], cards[1]]), dict(clubs=[clubs[0], clubs[1] | dict(count=4)]),
+                       dict(me=self.m['me'] | dict(place=17)), dict(after=dict(day='2027-01-09', rival='アウクスブルク'))):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+    def test_a_second_yellow_does_not_count(self):
+        def game(ident, date, **s):
+            one = match(ident, date, (('X', 1), ('Y', 0)), [('goal', "5'", 'S'), ('substitution', "70'", 'S', 'B'), ('yellow-card', "90'+2'", 'S')], [(0, 'S', False, s), (0, 'B', True, {})])
+            return one
+        _, got = data.reach([game('2', '2026-09-06T12:30Z', yellowCards=2, redCards=1), game('1', '2026-08-30T12:30Z', yellowCards=1)], ['S'], 'X')
+        self.assertEqual(got['people'], [dict(name='S', yellow=1, club='X')])
+        self.assertEqual(got['cards'], dict(S=[dict(day='2026-08-30', rival='Y', start=False, into="70'", out=None, clock="90'+2'")]))
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -491,7 +520,7 @@ class Screen(unittest.TestCase):
             self.assertGreater(metan['ink'][0]-zunda['ink'][2], 500)
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))
