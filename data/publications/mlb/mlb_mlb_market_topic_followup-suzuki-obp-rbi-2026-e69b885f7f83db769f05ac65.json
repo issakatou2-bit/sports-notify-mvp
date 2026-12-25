@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-suzuki-obp-rbi-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-suzuki-obp-rbi-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-suzuki-obp-rbi-2026",
+      "service": "youtube",
+      "video_id": "74wgTx60cEk",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-27T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-27",
+      "run_at": "2026-12-25T07:13:01.890684+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51744672110",
+      "attempt": "1",
+      "recorded_at": "2026-12-25T07:13:01.911460+00:00",
+      "fingerprint": "bcee914ce92b3cb64033a7f80e121e00efc035f021c549f45cd63761f756ba42",
+      "event_id": "caba3bed77d5686e7f95b4fa98514144c10bca219584d0ac69d50c3b32cb11a1"
+    }
+  ]
+}
