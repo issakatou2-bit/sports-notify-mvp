@@ -30,3 +30,6 @@ mark,.ai-summary mark{background:linear-gradient(transparent 60%,var(--highlight
 .latest-videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.latest-videos a{text-decoration:none;color:var(--text)}.latest-videos img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block}.latest-videos span{display:block;font-size:12px;line-height:1.6;margin-top:6px;font-weight:600}.more-videos{display:flex;flex-wrap:wrap;gap:4px 20px;margin:14px 0 0;font-size:13px}.more-videos a{padding:6px 0}
 .link-list{list-style:none;padding:0;margin:0}.link-list li{border-top:1px solid var(--border)}.link-list a{display:flex;align-items:baseline;gap:10px;padding:13px 0;color:var(--text);font-weight:700;text-decoration:none;font-size:15px}.link-list a:after{content:"›";color:var(--text-dim);margin-left:auto}.link-list small{font-size:11px;color:var(--text-dim);font-weight:500}
 @media(min-width:900px){.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 56px}.home-grid h1{font-size:32px}.home-grid .home-side h2{margin-top:28px}.home-grid .home-side section+section h2{margin-top:38px}.club b{font-size:17px}}
+/* 見出しを語の途中で折らない。 */
+.home-grid h1,.home-grid h2{word-break:auto-phrase;text-wrap:balance}
+@media(min-width:900px) and (max-width:1150px){.home-grid h1{font-size:26px}}
