@@ -1,0 +1,67 @@
+name: 話題・分析のショートをSNSへ
+# YouTubeで公開された後に、X・Instagram・TikTok・Blueskyへ1回ずつ渡す（1時間ごとに確認）。
+on:
+  schedule:
+    - cron: '41 0-14,22,23 * * *'   # 日本時間 7:41〜23:41
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 見るだけ または投稿
+        type: choice
+        options: [validate, publish]
+        default: validate
+permissions:
+  contents: write
+  actions: read
+jobs:
+  # 渡す物が無い時は、ほかのSNS配信の順番待ちに並ばない（並ぶと、待っている別の配信が取り消されるため）。
+  look:
+    if: vars.BUFFER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      count: ${{ steps.look.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow
+      - name: Count shorts waiting for social delivery
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUFFER_CHANNELS: ${{ vars.BUFFER_CHANNELS }}
+        run: python scripts/topic_sns.py --count "$GITHUB_OUTPUT"
+  deliver:
+    needs: look
+    if: needs.look.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: buffer-daily-delivery
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Hand over public shorts once per service
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNELS: ${{ vars.BUFFER_CHANNELS }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode || 'validate' }}
+        run: |
+          args=()
+          if [ "$MODE" = publish ]; then args+=(--publish); fi
+          python scripts/topic_sns.py "${args[@]}"
