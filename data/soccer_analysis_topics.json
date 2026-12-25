@@ -1512,7 +1512,10 @@
         ],
         "assists": 3,
         "most": 1,
-        "memo": ["フランス北部の", "港町のクラブです"],
+        "memo": [
+          "フランス北部の",
+          "港町のクラブです"
+        ],
         "next": {
           "day": "2027-01-04",
           "rival": "パリFC",
@@ -1967,7 +1970,10 @@
             "goals": 1
           }
         ],
-        "memo": ["鈴木は鈴木でも", "唯人のほうです"],
+        "memo": [
+          "鈴木は鈴木でも",
+          "唯人のほうです"
+        ],
         "next": {
           "day": "2027-01-09",
           "rival": "ケルン",
@@ -2280,7 +2286,10 @@
           "points": 17,
           "place": 12
         },
-        "memo": ["兄の海舟のほう。", "弟は航大（PSV）"],
+        "memo": [
+          "兄の海舟のほう。",
+          "弟は航大（PSV）"
+        ],
         "next": {
           "day": "2027-01-09",
           "rival": "ドルトムント",
@@ -2459,7 +2468,10 @@
           "place": 4,
           "level": 0
         },
-        "memo": ["鈴木唯人と", "同じクラブです"],
+        "memo": [
+          "鈴木唯人と",
+          "同じクラブです"
+        ],
         "next": {
           "day": "2027-01-09",
           "rival": "ケルン",
@@ -2468,6 +2480,167 @@
           "points": 17
         },
         "number": "42"
+      }
+    },
+    "machino-uno-reach-2026": {
+      "checked_on": "2026-12-25",
+      "league": "ブンデスリーガ",
+      "stock_until": "2027-01-09",
+      "shots": {
+        "kind": "reach",
+        "league": "ブンデスリーガ",
+        "club": "ボルシアMG",
+        "name": "町野修斗",
+        "names": [
+          "町野修斗",
+          "宇野禅斗"
+        ],
+        "day": "2026-12-21",
+        "source": "ESPN",
+        "teams": 18,
+        "limit": 5,
+        "held": 18,
+        "clubs": [
+          {
+            "club": "ボルシアMG",
+            "count": 4
+          },
+          {
+            "club": "ハンブルク",
+            "count": 3
+          },
+          {
+            "club": "レバークーゼン",
+            "count": 3
+          },
+          {
+            "club": "アウクスブルク",
+            "count": 1
+          },
+          {
+            "club": "ウニオン",
+            "count": 1
+          },
+          {
+            "club": "エルフェアスベルク",
+            "count": 1
+          },
+          {
+            "club": "ケルン",
+            "count": 1
+          },
+          {
+            "club": "ドルトムント",
+            "count": 1
+          },
+          {
+            "club": "フライブルク",
+            "count": 1
+          },
+          {
+            "club": "ブレーメン",
+            "count": 1
+          },
+          {
+            "club": "ホッフェンハイム",
+            "count": 1
+          }
+        ],
+        "cards": [
+          [
+            {
+              "day": "2026-09-19",
+              "rival": "マインツ",
+              "start": false,
+              "into": "84'",
+              "out": null,
+              "clock": "90'+3'"
+            },
+            {
+              "day": "2026-10-11",
+              "rival": "ケルン",
+              "start": false,
+              "into": "64'",
+              "out": null,
+              "clock": "90'+6'"
+            },
+            {
+              "day": "2026-10-19",
+              "rival": "ホッフェンハイム",
+              "start": false,
+              "into": "51'",
+              "out": null,
+              "clock": "89'"
+            },
+            {
+              "day": "2026-11-28",
+              "rival": "ブレーメン",
+              "start": true,
+              "into": null,
+              "out": "89'",
+              "clock": "55'"
+            }
+          ],
+          [
+            {
+              "day": "2026-10-11",
+              "rival": "ケルン",
+              "start": false,
+              "into": "68'",
+              "out": null,
+              "clock": "81'"
+            },
+            {
+              "day": "2026-10-24",
+              "rival": "シュツットガルト",
+              "start": true,
+              "into": null,
+              "out": null,
+              "clock": "53'"
+            },
+            {
+              "day": "2026-11-21",
+              "rival": "ドルトムント",
+              "start": true,
+              "into": null,
+              "out": "45'",
+              "clock": "32'"
+            },
+            {
+              "day": "2026-12-21",
+              "rival": "シャルケ",
+              "start": true,
+              "into": null,
+              "out": null,
+              "clock": "56'"
+            }
+          ]
+        ],
+        "me": {
+          "win": 1,
+          "draw": 3,
+          "loss": 10,
+          "scored": 19,
+          "against": 36,
+          "points": 6,
+          "place": 18
+        },
+        "next": {
+          "day": "2027-01-10",
+          "rival": "バイエルン",
+          "time": "02:30",
+          "place": 4,
+          "points": 29
+        },
+        "after": {
+          "day": "2027-01-13",
+          "rival": "アウクスブルク"
+        },
+        "memo": [
+          "MGの日本人選手は",
+          "4人います"
+        ],
+        "number": "18"
       }
     }
   }

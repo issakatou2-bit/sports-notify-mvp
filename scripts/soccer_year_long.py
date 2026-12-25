@@ -200,10 +200,10 @@ def dialogue(m, kit):
     t('まずは1月から、決めた順に積んでいくわ。四角1つが1点よ。', ref)
     z(f"{year}年の最初のゴールは、{start['name']}なのだ！", ref)
     level = start['before'][0]+1 == start['before'][1]
-    t(f"{day(start['day'])}の{start['rival']}戦で、{'追いつくゴール' if level else 'ゴール'}ね。6月までの前の季節は、合わせて{f['first_half']}点だったの。", ref)
+    t(f"{day(start['day'])}の{start['rival']}戦で、{'追いつくゴール' if level else 'ゴール'}ね。昨季の分は、6月までで{f['first_half']}点よ。", ref)
     hat = f['hat']
     z('夏から一気に増えたのだ！', ref)
-    t(f"8月からの今の季節で{f['count']-f['first_half']}点よ。{day(hat['day'])}の{hat['rival']}戦では、{hat['name']}が1試合で{hat['count']}点も決めたわ。", ref)
+    t(f"8月に始まった今季だけで{f['count']-f['first_half']}点よ。{day(hat['day'])}の{hat['rival']}戦では、{hat['name']}が1試合で{hat['count']}点も決めたわ。", ref)
     club, many = f['best_club']
     t(f"クラブで見ると、いちばん多いのは{club}の{many}点。日本人のゴールが、クラブの力になっているの。", ref)
 

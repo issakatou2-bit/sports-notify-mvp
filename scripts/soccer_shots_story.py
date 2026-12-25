@@ -223,6 +223,7 @@ def duel_material(league, games, data, players, names, clubs, day):
                 me=table[clubs[0]], other=table[clubs[1]], rank=1+sum(r['against'] < table[clubs[0]]['against'] for r in table.values()), table=table)
 
 
+BAN = 5            # 警告がこの枚数になると1試合の出場停止
 LATE = 85           # 終盤と呼ぶ分
 
 
@@ -257,6 +258,17 @@ def iron_material(league, games, data, player, names, club, day):
     return dict(kind='iron', league=league, club=club, name=names[player], day=day, source=SOURCE, teams=len(table), run=run, since=mine[0]['season'], missed=len(mine)-run,
                 seasons=[dict(year=rows[0]['season'], games=len(rows), starts=sum(g['start'] for g in rows), off=sum(g['off'] for g in rows), yellow=sum(g['yellow'] for g in rows), red=sum(g['red'] for g in rows)) for rows in seasons],
                 gone={k: mine[run][k] for k in ('day', 'rival')}, offs=[i for i, g in enumerate(mine) if g['off']], people=len(data['starts']), top=[dict(p, name=names[p['name']]) for p in order], me=table[club], table=table)
+
+
+def reach_material(league, games, data, players, names, club, day):
+    """あと1枚で出場停止になる選手の材料。clubs は4枚の選手の数のクラブ別。players は英語名、names は日本語名。"""
+    table, clubs = standings(games), {}
+    held = [p for p in data['people'] if p['yellow'] == BAN-1]
+    for p in held:
+        clubs[p['club']] = clubs.get(p['club'], 0)+1
+    order = sorted(clubs.items(), key=lambda c: (-c[1], c[0]))
+    return dict(kind='reach', league=league, club=club, name=names[0], names=names, day=day, source=SOURCE, teams=len(table), limit=BAN, held=len(held), clubs=[dict(club=c, count=n) for c, n in order],
+                cards=[data['cards'][p] for p in players], me=table[club], table=table)
 
 
 def panel(question, answer, kind, m, **scene):
@@ -527,9 +539,38 @@ def iron_build(m):
     return f"{who}の連続先発は{run}試合で止まる 同じ期間に全試合先発したのはリーグで1人だけ", panels, ends
 
 
+def reach_build(m):
+    first, second = m['names']
+    mine, nxt, after, clubs = m['cards'][0], m['next'], m['after'], m['clubs']
+    into = [c for c in mine[:3] if not c['start'] and minute(c['clock']) >= 89]
+    if (len(m['cards']) != 2 or any(len(c) != m['limit']-1 for c in m['cards']) or len(into) != 3 or clubs[0]['club'] != m['club'] or clubs[0]['count'] <= clubs[1]['count'] or m['me']['place'] != m['teams']
+            or not all(c['clock'] for row in m['cards'] for c in row) or not nxt['day'] < after['day']):
+        raise shared.Unavailable('この台本は、2人とも次の警告で出場停止・そういう選手がリーグで1番多いクラブ・1人目の最初の3枚は途中から入った試合の89分から後・今は最下位の時だけです')
+    small, other = first[:2], second[:2]
+    _, month, date = map(int, nxt['day'].split('-'))
+    _, _, later = map(int, after['day'].split('-'))
+    panels = [
+        panel(f'{first}と{second}は、次の警告で出場停止なのだ！',
+              f"2人とも今季の警告が{m['limit']-1}枚。{m['league']}は{m['limit']}枚で、次の1試合に出られないの。",
+              'reach', m, limit=m['limit'], rows=[dict(name=n, yellow=len(c)) for n, c in zip(m['names'], m['cards'])]),
+        panel('ほかのクラブにも、いるのだ？',
+              f"{m['limit']-1}枚の選手は、リーグに{m['held']}人。{m['club']}は{clubs[0]['count']}人で、いちばん多いわ。",
+              'reachclubs', m, held=m['held'], rows=clubs),
+        panel(f'{small}は、いつ警告を受けたのだ？',
+              '最初の3枚は、どれも途中から入って、89分以降。試合の終わりに集まっているのよ。',
+              'cardtimes', m, name=first, rows=[dict(rival=c['rival'], into=0 if c['start'] else minute(c['into']), out=minute(c['out']) if c['out'] else 97, at=minute(c['clock']), clock=c['clock'].replace("'", '')) for c in mine]),
+        panel('次の試合で受けたら、どうなるのだ？',
+              f"{month}月{date}日の{nxt['rival']}戦で受けると、{later}日の{after['rival']}戦に出られないの。",
+              'banned', m, club=m['club'], limit=m['limit'], rows=[dict(day=f'{month}月{date}日', rival=nxt['rival']), dict(day=f"{int(after['day'][5:7])}月{later}日", rival=after['rival'])])]
+    ends = panel('2人とも、出続けてほしいのだ！',
+                 f"今は勝点{m['me']['points']}で最下位。{small}と{other}に期待するプレーを、コメントで教えてね。",
+                 'nextgame', m, name=first, day=f'{month}月{date}日', time=nxt.get('time'), rival=nxt['rival'], club=m['club'], ask='2人に期待するプレーは？　コメントで')
+    return f"{first}と{second}は次の警告で出場停止 {m['club']}は{m['limit']-1}枚の選手が{m['league']}最多の{clubs[0]['count']}人", panels, ends
+
+
 def build(m):
-    if m.get('kind') in ('late', 'iron'):
-        return dict(late=late_build, iron=iron_build)[m['kind']](m)
+    if m.get('kind') in ('late', 'iron', 'reach'):
+        return dict(late=late_build, iron=iron_build, reach=reach_build)[m['kind']](m)
     if m.get('kind') == 'duel':
         return duel_build(m)
     if m.get('kind') == 'lower':
@@ -571,6 +612,8 @@ def build(m):
 
 
 NOTES = dict(
+    reach='held は今季の警告が limit-1 枚の選手のリーグ全体の数で、clubs はそのクラブ別の数。limit 枚になると次の1試合が出場停止になる（ブンデスリーガの決まり）。cards は names の順に、警告を受けた試合。start は先発、into は途中から入った分、out は交代で退いた分、clock は警告の分。'
+          'me は club の今の順位表の行。next は次の試合、after はその次の試合。',
     late='winners は name が決めた決勝点（最後に同点から勝ち越した得点）。late は least 分から後の決勝点のリーグ全体の数で、twice はそれを2回以上決めた選手。outings は name が出た試合で、start は先発、into は途中から入った分。'
          'less は winners の試合が引き分けだった場合の勝点と順位。leader は今の首位。',
     iron='run は name が続けて先発した試合の数。seasons は year の夏に始まる季ごとの試合・先発・途中交代（off）・警告（yellow）の数。people は同じ節の数の間に1度でも先発した選手の数で、top は先発の多い順。'
@@ -606,7 +649,7 @@ def check(doc):
 def information(doc):
     if check(doc):
         raise ValueError('原稿と材料が不一致です')
-    return [dict(subject=s['meta']['head'], fact=dict(fouled='ファウルの集計', together='先発と結果の集計', starter='先発と結果の集計', lower='順位と結果の集計', duel='シュートとセーブの集計', late='得点と結果の集計', iron='先発の集計').get(doc['topic_summary'].get('kind'), 'シュートの集計'), value=s['meta']['scene'], source=doc['topic_summary']['source'], segments=[i])
+    return [dict(subject=s['meta']['head'], fact=dict(fouled='ファウルの集計', together='先発と結果の集計', starter='先発と結果の集計', lower='順位と結果の集計', duel='シュートとセーブの集計', late='得点と結果の集計', iron='先発の集計', reach='警告の集計').get(doc['topic_summary'].get('kind'), 'シュートの集計'), value=s['meta']['scene'], source=doc['topic_summary']['source'], segments=[i])
             for i, s in enumerate(doc['segments']) if s['speaker'] == shared.METAN and s['kind'] != 'outro']
 
 
@@ -646,8 +689,11 @@ def metadata(doc):
         note = (f"{m['league']}の{m['since']}年夏から{year}年{month}月{date}日までの全試合の記録を集計。比べたのは、{m['since']}-{(m['since']+1)%100}年と翌シーズンの全試合と、今季の{m['seasons'][-1]['starts']}試合目までです。"
                 f"欠場の理由は{m['club']}の発表、"
                 '出場停止の決まりはブンデスリーガの物。復帰の時期は発表されていません。')
+    if m.get('kind') == 'reach':
+        note = (f"{m['league']}の{year}年{month}月{date}日までの全試合の記録を集計。警告が{m['limit']}枚になると次の1試合が出場停止になる、ブンデスリーガの決まりで数えました（カップ戦は別です）。"
+                '警告の時間は ESPN の記録で、資料によって少し違います。試合の日は日本時間です。')
     who = m.get('names') or [m['name']]
-    word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位', together='先発', starter='先発', lower='順位表', duel='シュート', late='決勝点', iron='連続先発').get(m.get('kind'), '決定率')
+    word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位', together='先発', starter='先発', lower='順位表', duel='シュート', late='決勝点', iron='連続先発', reach='警告').get(m.get('kind'), '決定率')
     body = '\n\n'.join([said, note, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん',
                         ' '.join('#'+tag for tag in (*who, m['league'], 'サッカー', 'Shorts'))])
     return dict(snippet=dict(title=doc['title'], description=body, tags=[*who, m['club'], m['league'], word, '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
