@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-yamamoto-losses-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-yamamoto-losses-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-yamamoto-losses-2026",
+      "service": "youtube",
+      "video_id": "qE1NBCc4sec",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-28T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-28",
+      "run_at": "2026-12-25T21:42:35.824451+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51851604973",
+      "attempt": "1",
+      "recorded_at": "2026-12-25T21:42:35.849965+00:00",
+      "fingerprint": "68a3af320b2067d7e75c4e754ee01a1b98e34b7d89753dc94be2893a6a7daee5",
+      "event_id": "9277c247828c87588d424ef5a5b472569c83c968ca20d027419cb3243a0cebde"
+    }
+  ]
+}
