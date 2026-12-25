@@ -176,11 +176,12 @@ jobs:
         with:
           name: club-topic-verification
           path: |
+            build/soccer_club_topics/collespo_national_topic.mp4
             build/soccer_club_topics/*.json
             build/**/voice_manifest.json
             build/**/render_timeline.json
             !build/**/portrait/**
-          retention-days: 14
+          retention-days: 40   # 予約の公開日にSNSへ渡すまで残す（topic_sns.py）
       - name: Keep unsaved data records
         if: env.COLLESPO_CLUB_TOPICS_PUBLISH == 'true' && always() && hashFiles('build/data-save-recovery/**/FAILED') != ''
         uses: actions/upload-artifact@v4

@@ -192,7 +192,7 @@ jobs:
           path: |
             build/soccer_national_topics/
             !build/**/portrait/**
-          retention-days: 14
+          retention-days: 40   # 予約の公開日にSNSへ渡すまで残す（topic_sns.py）
       - name: Save news preview
         id: news-preview
         if: inputs.automatic_material != '' && env.PUBLISH != 'true'
