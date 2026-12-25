@@ -1,5 +1,5 @@
 {
-  "_note": "サイトに出す各チャンネルへの導線。url が空のものは表示しません。存在しないURLを踏ませないため、手元で確認できたものだけ入れてください。",
+  "_note": "サイトに出す各チャンネルへの導線。url が空のものは表示しません。存在しないURLを踏ませないため、手元で確認できたものだけ入れてください。feed（配信のファイル）か episodes（回の置き場）があるものは、最新の回が14日より古いか、1件も無い間は自動で外れ、再開すると戻ります。",
   "channels": [
     {
       "key": "youtube",
@@ -11,19 +11,21 @@
       "key": "podcast",
       "name": "ポッドキャスト",
       "url": "https://collespo.com/podcast/feed.xml",
+      "episodes": "podcast",
       "what": "注目試合の音声配信。RSS対応のアプリで購読できます"
     },
     {
       "key": "rss",
       "name": "RSS",
       "url": "https://collespo.com/feed.xml",
+      "feed": "feed.xml",
       "what": "その日の注目試合を、選んだ理由つきで配信"
     },
     {
       "key": "bluesky",
       "name": "Bluesky",
       "url": "https://bsky.app/profile/collespo.bsky.social",
-      "what": "その日の注目試合を投稿しています"
+      "what": "注目試合と、欧州サッカーの試合結果"
     },
     {
       "key": "threads",
@@ -35,19 +37,19 @@
       "key": "tiktok",
       "name": "TikTok",
       "url": "https://www.tiktok.com/@collespo",
-      "what": "YouTubeと同じ縦型の動画を出しています"
+      "what": "試合結果や日本人選手の得点を縦型の動画で"
     },
     {
       "key": "x",
       "name": "X",
       "url": "https://x.com/collespo_jp",
-      "what": "コレスポからのお知らせと動画・記事の案内"
+      "what": "試合結果と動画の案内"
     },
     {
       "key": "instagram",
       "name": "Instagram",
       "url": "https://www.instagram.com/collespo_jp/",
-      "what": "コレスポのInstagramアカウント"
+      "what": "試合結果や日本人選手の得点を縦型の動画で"
     }
   ]
 }

@@ -49,6 +49,11 @@
   .back { display: inline-block; margin-top: 2.5rem; color: var(--text-dim); text-decoration: none; font-size: 0.9rem; }
   .placeholder { color: var(--text-dim); font-style: italic; }
   .note { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2rem; }
+  .works { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem 1.25rem; margin: 1.25rem 0 2rem; padding: 0; list-style: none; }
+  .works img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+  .works a { color: var(--accent); }
+  .works .name { display: block; margin-top: 0.6rem; font-weight: 700; line-height: 1.5; }
+  .works p { margin: 0.35rem 0 0; font-size: 0.88rem; line-height: 1.7; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3009257813842371"
      crossorigin="anonymous"></script>
@@ -87,6 +92,22 @@
       <td>当サイトは第三者配信の広告サービス(Google AdSense)を利用する場合があります。詳細は<a href="privacy.html">プライバシーポリシー</a>をご確認ください。</td>
     </tr>
   </table>
+
+  <h2 id="works">制作者のほかの作品</h2>
+  <ul class="works">
+    <li>
+      <a href="https://www.youtube.com/@metan-it-zemi" target="_blank" rel="noopener"><img src="/works/zemi.jpg" width="640" height="360" alt="" loading="lazy"><span class="name">めたん先生のIT試験ゼミ</span></a>
+      <p>応用情報技術者試験と情報処理安全確保支援士試験の解説動画。<a href="https://issakatou2-bit.github.io/apsc-site/" target="_blank" rel="noopener">台本を文字で読む</a>こともできます。</p>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/@zundamon-aruku" target="_blank" rel="noopener"><img src="/works/sanpo.jpg" width="640" height="360" alt="" loading="lazy"><span class="name">ずんだもん、世界を歩く。</span></a>
+      <p>世界の町と歴史、宇宙を、ずんだもんと四国めたんがたどる動画。</p>
+    </li>
+    <li>
+      <a href="https://issakatou2-bit.github.io/pws-web/" target="_blank" rel="noopener"><img src="/works/pws.jpg" width="640" height="360" alt="" loading="lazy"><span class="name">PatchWorkSecure 体験版</span></a>
+      <p>社内のIT担当になって会社の一日を守るゲーム。開発中の体験版で、ブラウザで1年目の4月〜6月を遊べます。</p>
+    </li>
+  </ul>
 
   <h2 id="editorial">出典と掲載方針</h2>
   <p>コレスポは、MLBや各リーグ・球団の公式サイトではない独立したスポーツメディアです。試合を選ぶだけでなく、先発、日本人選手、順位争いなど「なぜ見るか」の理由を添えることを目指しています。</p>

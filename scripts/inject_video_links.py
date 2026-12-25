@@ -22,6 +22,8 @@
 """
 
 import argparse
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import json
 import pathlib
 import re
@@ -67,7 +69,33 @@ STYLE = """
 </style>
 """
 
-def load_channels(path: str = "data/channels.json") -> list:
+FEED_DAYS = 14
+
+
+def feed_is_alive(path, now=None) -> bool:
+    """配信（RSS）の最新の回が FEED_DAYS 日以内か。回が無い・読めない時は False。"""
+    try:
+        text = pathlib.Path(path).read_text(encoding="utf-8")
+        if "<item>" not in text:
+            return False
+        items = text[text.index("<item>"):]
+        dates = re.findall(r"<pubDate>([^<]+)</pubDate>", items) or re.findall(r"<lastBuildDate>([^<]+)<", text)
+        newest = max(parsedate_to_datetime(d.strip()) for d in dates)
+        return (now or datetime.now(timezone.utc)) - newest <= timedelta(days=FEED_DAYS)
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def episodes_are_alive(folder, now=None) -> bool:
+    """回の置き場（YYYY-MM-DD.mp3）の最新が FEED_DAYS 日以内か。毎日の公開では配信のファイルがこの処理より後にできるので、置き場で見る。"""
+    days = sorted(p.stem for p in pathlib.Path(folder).glob("????-??-??.mp3"))
+    if not days:
+        return False
+    newest = datetime.strptime(days[-1], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    return (now or datetime.now(timezone.utc)) - newest <= timedelta(days=FEED_DAYS)
+
+
+def load_channels(path: str = "data/channels.json", site=None, now=None, root=".") -> list:
     """
     出し先の一覧。URLが空のものは出さない。
 
@@ -79,7 +107,9 @@ def load_channels(path: str = "data/channels.json") -> list:
         d = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         return []
-    return [c for c in (d.get("channels") or []) if c.get("url")]
+    return [c for c in (d.get("channels") or []) if c.get("url")
+            and (site is None or not c.get("feed") or feed_is_alive(pathlib.Path(site) / c["feed"], now))
+            and (site is None or not c.get("episodes") or episodes_are_alive(pathlib.Path(root) / c["episodes"], now))]
 
 
 def channel_block(channels: list) -> str:
@@ -105,7 +135,9 @@ def channel_block(channels: list) -> str:
             + "  <strong>コレスポは、こちらでも出しています</strong>" + chr(10)
             + '  <ul class="ch-list">' + chr(10)
             + chr(10).join(rows) + chr(10)
-            + "  </ul>" + chr(10) + "</div>" + chr(10))
+            + "  </ul>" + chr(10)
+            + '  <p style="margin-top:.9rem"><a href="/about.html#works">制作者のほかの作品</a></p>' + chr(10)
+            + "</div>" + chr(10))
 
 
 def load_published(path: str) -> dict:
@@ -185,7 +217,7 @@ def main():
 
     published = load_published(args.published)
     print(f"[info] 投稿済みの資産動画: {len(published)}本")
-    channels = load_channels(args.channels)
+    channels = load_channels(args.channels, site)
     block = channel_block(channels)
     print(f"[info] 出し先: {', '.join(c['name'] for c in channels) or 'なし'}")
 
