@@ -286,6 +286,25 @@ def height(summaries, player, club, official=()):
     return together(rows, [player], club)[0], dict(mine=mine, league=dict(heads=total, sides=2*len(rows)))
 
 
+def without(summaries, player, club):
+    """player が出た試合と出ていない試合の、club の得点とシュート。people はリーグ全員の得点とアシスト。"""
+    import soccer_shots_story as story
+    rows = sorted(summaries, key=lambda s: s['header']['competitions'][0]['date'])
+    mine, people = [], {}
+    for summary in rows:
+        one = summary['header']['competitions'][0]
+        for team in summary['rosters']:
+            stats = {r['athlete']['id']: (r['athlete']['displayName'], {s['name']: int(s.get('value') or 0) for s in r.get('stats', [])}) for r in team.get('roster', [])}
+            for who, (name, s) in stats.items():
+                person = people.setdefault(who, dict(name=name, goals=0, assists=0))
+                person['goals'] += s.get('totalGoals', 0)
+                person['assists'] += s.get('goalAssists', 0)
+            if story.label(team['team']['displayName']) == club:
+                mine.append(dict(day=datetime.fromisoformat(one['date'].replace('Z', '+00:00')).astimezone(JST).date().isoformat(), played=any(n == player and s.get('appearances') for n, s in stats.values()),
+                                 shots=sum(s.get('totalShots', 0) for _, s in stats.values()), on_target=sum(s.get('shotsOnTarget', 0) for _, s in stats.values())))
+    return together(rows, [player], club)[0], dict(mine=mine, people=list(people.values()))
+
+
 def iron(summaries, player, club):
     """今季と、その前の季の先発の数。今季は player が続けて先発した試合の数までで、どのクラブも同じ数の試合で数える。"""
     import soccer_shots_story as story
@@ -386,12 +405,13 @@ def main(argv=None):
     ap.add_argument('--player', help='ESPN の英語名（year では要らない）')
     ap.add_argument('--club', help='クラブの日本語名（year では要らない）')
     ap.add_argument('--key', required=True)
-    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron', 'reach', 'height', 'year'), default='rate')
+    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron', 'reach', 'height', 'without', 'year'), default='rate')
     ap.add_argument('--until', help='作り置きにする時、数字が古くならない最後の日 YYYY-MM-DD（次の試合の前の日）')
     ap.add_argument('--next', help='次の試合（fouled・unbeaten・together の時）。日本時間の日と相手と開始時刻：YYYY-MM-DD:シャルケ:23:30（時刻が決まっていない時は書かない）')
     ap.add_argument('--report', help='starter と height の時。移籍を認めるという報道や、監督の話の日と媒体：YYYY-MM-DD:ビルト紙')
+    ap.add_argument('--mates', help='without の時。次の相手にいる日本人選手（日本語名、カンマ区切り）')
     ap.add_argument('--official', action='append', help='height の時。公式記録では得点で、ESPN ではオウンゴールになっているヘディング：YYYY-MM-DD:46')
-    ap.add_argument('--injury', help='iron の時。先発を外れた試合の、クラブが発表した欠場の理由')
+    ap.add_argument('--injury', help='iron と without の時。クラブが発表した欠場の理由')
     ap.add_argument('--after', help='reach の時。次の次の試合：YYYY-MM-DD:アウクスブルク')
     ap.add_argument('--memo', action='append', help='投稿者メモの行（2行まで）')
     ap.add_argument('--topics', type=Path, default=ROOT/'data/soccer_analysis_topics.json')
@@ -407,7 +427,7 @@ def main(argv=None):
     trio = args.player.split(',')
     number = jersey(args.league, trio[0])
     how = dict(fouled=fouled, **dict.fromkeys(('together', 'starter'), lambda rows: together(rows, trio, args.club)), unbeaten=lambda rows: results(rows, args.player, args.club), lower=lambda rows: lower(rows, args.player, args.club),
-               late=lambda rows: late(rows, args.player, args.club), iron=lambda rows: iron(rows, args.player, args.club), reach=lambda rows: reach(rows, trio, args.club), height=lambda rows: height(rows, args.player, args.club, [tuple(o.split(':')) for o in args.official or ()]),
+               without=lambda rows: without(rows, args.player, args.club), late=lambda rows: late(rows, args.player, args.club), iron=lambda rows: iron(rows, args.player, args.club), reach=lambda rows: reach(rows, trio, args.club), height=lambda rows: height(rows, args.player, args.club, [tuple(o.split(':')) for o in args.official or ()]),
                duel=lambda rows: duel(rows, trio[1], (args.club, args.next.split(':')[1]))).get(args.kind, totals)
     last, players, shots = collect(args.league, today, how, 2 if args.kind == 'iron' else 0)
     keys = ('x', 'y') if args.kind == 'fouled' else ('x', 'y', 'goal', 'inside')+(('on', 'head') if args.kind == 'target' else ())
@@ -419,6 +439,8 @@ def main(argv=None):
         m = story.duel_material(LEAGUES[args.league], players, shots, trio, [names[p] for p in trio], (args.club, args.next.split(':')[1]), last)
     elif args.kind == 'reach':
         m = story.reach_material(LEAGUES[args.league], players, shots, trio, [names[p] for p in trio], args.club, last)
+    elif args.kind == 'without':
+        m = story.without_material(LEAGUES[args.league], players, shots, args.player, names[args.player], args.club, last) | dict(injury=args.injury, mates=args.mates.split(','))
     elif args.kind == 'height':
         m = story.height_material(LEAGUES[args.league], players, shots, names[args.player], args.club, last, args.report.split(':'))
     elif args.kind in ('late', 'iron'):
@@ -430,7 +452,7 @@ def main(argv=None):
     else:
         mine = [{k: s[k] for k in keys} for s in shots if s['who'] == args.player]
         m = dict(target=story.target_material, fouled=story.fouled_material).get(args.kind, story.material)(LEAGUES[args.league], players, mine, names[args.player], args.club, last, names)
-    if args.kind in ('fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron', 'reach', 'height'):
+    if args.kind in ('fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron', 'reach', 'height', 'without'):
         day, rival, *time = args.next.split(':', 2)
         m['next'] = dict(day=day, rival=rival, **(dict(time=time[0]) if time else {}), **({k: m['table'][rival][k] for k in ('place', 'points')} if args.kind != 'fouled' else {}))
         m.pop('table', None)

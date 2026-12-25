@@ -3264,6 +3264,216 @@
         ],
         "number": "26"
       }
+    },
+    "bayern-without-kane-2026": {
+      "checked_on": "2026-12-25",
+      "league": "ブンデスリーガ",
+      "stock_until": "2027-01-09",
+      "shots": {
+        "kind": "without",
+        "league": "ブンデスリーガ",
+        "club": "バイエルン",
+        "name": "ハリー・ケイン",
+        "day": "2026-12-21",
+        "source": "ESPN",
+        "teams": 18,
+        "me": {
+          "win": 8,
+          "draw": 5,
+          "loss": 1,
+          "scored": 34,
+          "against": 13,
+          "points": 29,
+          "place": 4
+        },
+        "games": [
+          {
+            "day": "2026-08-29",
+            "played": true,
+            "shots": 21,
+            "on_target": 9,
+            "rival": "シュツットガルト",
+            "scored": 5,
+            "against": 1,
+            "mark": "W"
+          },
+          {
+            "day": "2026-09-06",
+            "played": true,
+            "shots": 15,
+            "on_target": 5,
+            "rival": "シャルケ",
+            "scored": 0,
+            "against": 0,
+            "mark": "D"
+          },
+          {
+            "day": "2026-09-14",
+            "played": true,
+            "shots": 28,
+            "on_target": 6,
+            "rival": "エルフェアスベルク",
+            "scored": 2,
+            "against": 1,
+            "mark": "W"
+          },
+          {
+            "day": "2026-09-19",
+            "played": true,
+            "shots": 23,
+            "on_target": 15,
+            "rival": "ウニオン",
+            "scored": 7,
+            "against": 0,
+            "mark": "W"
+          },
+          {
+            "day": "2026-10-10",
+            "played": true,
+            "shots": 30,
+            "on_target": 10,
+            "rival": "アウクスブルク",
+            "scored": 2,
+            "against": 2,
+            "mark": "D"
+          },
+          {
+            "day": "2026-10-18",
+            "played": true,
+            "shots": 29,
+            "on_target": 17,
+            "rival": "ライプツィヒ",
+            "scored": 6,
+            "against": 1,
+            "mark": "W"
+          },
+          {
+            "day": "2026-10-26",
+            "played": true,
+            "shots": 17,
+            "on_target": 9,
+            "rival": "フライブルク",
+            "scored": 3,
+            "against": 1,
+            "mark": "W"
+          },
+          {
+            "day": "2026-11-01",
+            "played": true,
+            "shots": 23,
+            "on_target": 5,
+            "rival": "ドルトムント",
+            "scored": 2,
+            "against": 2,
+            "mark": "D"
+          },
+          {
+            "day": "2026-11-07",
+            "played": true,
+            "shots": 26,
+            "on_target": 9,
+            "rival": "マインツ",
+            "scored": 2,
+            "against": 1,
+            "mark": "W"
+          },
+          {
+            "day": "2026-11-21",
+            "played": true,
+            "shots": 17,
+            "on_target": 1,
+            "rival": "ケルン",
+            "scored": 1,
+            "against": 1,
+            "mark": "D"
+          },
+          {
+            "day": "2026-11-28",
+            "played": false,
+            "shots": 11,
+            "on_target": 0,
+            "rival": "ハンブルク",
+            "scored": 0,
+            "against": 0,
+            "mark": "D"
+          },
+          {
+            "day": "2026-12-05",
+            "played": false,
+            "shots": 23,
+            "on_target": 8,
+            "rival": "パーダーボルン",
+            "scored": 1,
+            "against": 0,
+            "mark": "W"
+          },
+          {
+            "day": "2026-12-14",
+            "played": false,
+            "shots": 8,
+            "on_target": 2,
+            "rival": "ホッフェンハイム",
+            "scored": 1,
+            "against": 3,
+            "mark": "L"
+          },
+          {
+            "day": "2026-12-19",
+            "played": false,
+            "shots": 19,
+            "on_target": 9,
+            "rival": "ブレーメン",
+            "scored": 2,
+            "against": 0,
+            "mark": "W"
+          }
+        ],
+        "full": {
+          "games": 10,
+          "win": 6,
+          "draw": 4,
+          "loss": 0,
+          "scored": 30,
+          "shots": 229,
+          "on_target": 86,
+          "shots_each": 22.9,
+          "on_target_each": 8.6
+        },
+        "other": {
+          "games": 4,
+          "win": 2,
+          "draw": 1,
+          "loss": 1,
+          "scored": 4,
+          "shots": 61,
+          "on_target": 19,
+          "shots_each": 15.3,
+          "on_target_each": 4.8
+        },
+        "goals": 4,
+        "assists": 8,
+        "assists_rank": 1,
+        "assists_tied": true,
+        "injury": "足首の手術",
+        "mates": [
+          "町野修斗",
+          "板倉滉",
+          "宇野禅斗",
+          "橋岡大樹"
+        ],
+        "next": {
+          "day": "2027-01-10",
+          "rival": "ボルシアMG",
+          "time": "02:30",
+          "place": 18,
+          "points": 6
+        },
+        "memo": [
+          "ケインの復帰は",
+          "2月以降の見込み"
+        ],
+        "number": "9"
+      }
     }
   }
 }

@@ -177,6 +177,8 @@ def nextgame(ask, tell, v):
     if v.get('time'):
         small(tell, d, (R, 412), '日本時間', 40, 230, anchor='rm')
         put(tell, d, (R, 486), v['time'], 100, 230, s2.WHITE, anchor='rm')
+    if v.get('note'):
+        small(tell, tell.layer(1.6, 'fade', .3), (L, 842), v['note'], 42, R-L, s2.WHITE)
     d = tell.layer(3.0, 'up', .4)
     d.rounded_rectangle((L, 880, R, 958), 38, fill=s2.WHITE)
     put(tell, d, ((L+R)/2, 919), v.get('ask') or f"{v['name']}のどこに注目？　コメントで", 48, R-L-60, (12, 20, 48), anchor='mm')
@@ -1100,7 +1102,7 @@ def headgoals(ask, tell, v):
 
 def starts(ask, tell, v):
     """先発した試合とほかの試合の結果を丸で並べ、1試合あたりの勝点を比べる。"""
-    put(ask, ask.layer(0, 'mask', .45), (L, 290), f"{v['who']}の先発とチームの結果", 76, R-L)
+    put(ask, ask.layer(0, 'mask', .45), (L, 290), v.get('title') or f"{v['who']}の先発とチームの結果", 76, R-L)
     size = min(76, (R-L)/max(r['games'] for r in v['rows'])-10)
     for i, row in enumerate(v['rows']):
         y, mine, at = 384+i*300, i == 0, .3+3.4*i
@@ -1115,6 +1117,74 @@ def starts(ask, tell, v):
         d = tell.layer(at+.7, 'fade', .3)
         put(tell, d, (L, y+214), '1試合あたりの勝点', 48, 480, SOFT)
         number(tell, d, (R, y+252), format(row['each'], '.2f'), 100, s2.ACCENT if mine else s2.WHITE, 'rs')
+
+
+def goalline(ask, tell, v):
+    """全試合の得点を、試合ごとに四角で積む。主力が出た試合は光らせ、離脱後は赤で囲う。"""
+    put(ask, ask.layer(0, 'fade', 0), (L, 296), f"{v['club']}の得点", 92, R-L)
+    step, floor = (R-L)/len(v['games']), 862
+    size, gone = step-8, next(i for i, g in enumerate(v['games']) if not g['played'])
+    ask.layer(0, 'fade', 0).rounded_rectangle((L+gone*step-2, 556, R+6, floor+50), 16, fill=(196, 70, 84, 60), outline=RED, width=4)
+    for i, game in enumerate(v['games']):
+        x, d = L+i*step+4, ask.layer(0, 'fade', 0) if game['played'] else tell.layer(2.6+.2*(i-gone), 'fade', .3)
+        for k in range(game['scored']):
+            y = floor-(k+1)*42
+            d.rounded_rectangle((x, y, x+size, y+36), 8, fill=s2.ACCENT if game['played'] else s2.WHITE)
+        d.rounded_rectangle((x, floor+2, x+size, floor+8), 3, fill=(255, 255, 255, 120))
+        small(ask, d, (x+size/2, floor+30), str(game['scored']), 38, step, s2.WHITE, 'mm')
+    small(ask, ask.layer(0, 'fade', 0), (L, 368), f"{v['who']}が出た{gone}試合", 42, 420)
+    number(ask, ask.layer(0, 'fade', 0), (L-2, 512), v['full'], 124, s2.ACCENT)
+    put(ask, ask.layer(0, 'fade', 0), (L+146, 488), '点', 60, 70)
+    small(ask, ask.layer(0, 'fade', 0), (R, 368), f"離脱後の{len(v['games'])-gone}試合", 42, 330, s2.WHITE, 'rm')
+    d = tell.layer(2.6, 'up', .4)
+    number(tell, d, (R-80, 512), v['other'], 124, RED, 'rs')
+    put(tell, d, (R, 488), '点', 60, 70, anchor='rm')
+    small(tell, tell.layer(.3, 'fade', .3), (L, 944), '四角1つが1点。左から開幕の順', 40, R-L)
+
+
+def involved(ask, tell, v):
+    """チームの得点を1点ずつ並べ、本人の得点とアシストの分だけ色を変える。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 290), f"{v['total']}点の内わけ", 84, R-L)
+    small(ask, ask.layer(0, 'fade', .2), (L, 356), f"{v['who']}が出た試合の、チームの得点", 42, R-L)
+    wide = 10
+    step = (R-L)/wide
+    size, mine = step-12, v['goals']+v['assists']
+    for k in range(v['total']):
+        x, y = L+(k % wide)*step+6, 410+(k//wide)*(step+4)
+        ask.layer(.1+.01*k, 'fade', .3).rounded_rectangle((x, y, x+size, y+size), 12, fill=(255, 255, 255, 60))
+        if k < mine:
+            goal = k < v['goals']
+            tell.layer((.6 if goal else 3.2)+.12*(k if goal else k-v['goals']), 'up', .25).rounded_rectangle((x, y, x+size, y+size), 12, fill=s2.ACCENT if goal else s2.WHITE)
+    top = 410+-(-v['total']//wide)*(step+4)+26
+    for i, (word, count, at, fill) in enumerate((('得点', v['goals'], .6, s2.ACCENT), ('アシスト', v['assists'], 3.2, s2.WHITE))):
+        x, d = L+i*(R-L)*.42, tell.layer(at, 'up', .35)
+        d.rounded_rectangle((x, top+12, x+40, top+52), 8, fill=fill)
+        put(tell, d, (x+56, top+34), word, 56, 230)
+        number(tell, d, (x+(250 if not i else 400), top+66), count, 100, fill, 'rs')
+    d = tell.layer(6.2, 'up', .4)
+    d.rounded_rectangle((L, 850, R, 960), 26, fill=(12, 20, 48, 190))
+    put(tell, d, (L+32, 906), f"{v['who']}が関わった得点", 56, 520)
+    number(tell, d, (R-84, 948), mine, 112, s2.ACCENT, 'rs')
+    put(tell, d, (R-28, 942), '点', 50, 56, anchor='rs')
+
+
+def drop(ask, tell, v):
+    """離脱の前と後の1試合あたりの本数を、上下の棒で比べる。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 290), '1試合あたりの本数', 84, R-L)
+    for i, row in enumerate(v['rows']):
+        y, at = 372+i*300, (.3, 5.0)[i]
+        put(ask, ask.layer(.1+.1*i, 'mask', .45), (L, y+28), row['name'], 64, 500)
+        for k, (word, key) in enumerate(((f"{v['who']}が出た試合", 'before'), ('離脱後', 'after'))):
+            line, when = y+78+k*106, at+(1.6 if k else 0)
+            small(ask, ask.layer(.1+.1*i, 'fade', .3), (L, line+10), word, 38, 420, s2.ACCENT if not k else RED)
+            ask.layer(.1+.1*i, 'wipe', .4).rounded_rectangle((L, line+34, R-240, line+84), 12, fill=(255, 255, 255, 26))
+
+            def bar(d, u, row=row, key=key, line=line, k=k):
+                d.rounded_rectangle((L, line+34, L+max(28, (R-240-L)*row[key]/row['before']*s2.ease_out(u)), line+84), 12, fill=RED if k else s2.ACCENT)
+            tell.live(when, .7, bar)
+            d = tell.layer(when+.2, 'fade', .3)
+            number(tell, d, (R-62, line+86), format(row[key], '.1f'), 92, RED if k else s2.ACCENT, 'rs')
+            put(tell, d, (R, line+82), '本', 46, 56, SOFT, anchor='rs')
 
 
 def yearrace(ask, tell, v):
@@ -1185,8 +1255,9 @@ def yearworth(ask, tell, v):
     put(tell, d, ((L+R)/2, 927), v['ask'], 48, R-L-60, (12, 20, 48), anchor='mm')
 
 
-SCENES = dict(startrow=startrow, headshots=headshots, headgoals=headgoals, starts=starts, yearrace=yearrace, yearworth=yearworth, reach=reach, reachclubs=reachclubs, cardtimes=cardtimes, banned=banned, winners=winners, clutch=clutch, entries=entries, swing=swing, ironrun=ironrun, everpresent=everpresent, wholegame=wholegame, bookings=bookings, versus=versus, odds=odds, stops=stops, sides=sides, ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
-CUES = dict(startrow=[(.3, 'stop', 'a', -6), (5.2, 'pop', 'a', -9)], headshots=[(1.2, 'rise', 'a', -10), (3.6, 'rise', 'a', -10)], headgoals=[(2.8, 'pop', 'a', -9), (5.2, 'stop', 'a', -6)], starts=[(.3, 'rise', 'a', -11), (3.7, 'rise', 'a', -11)],
+SCENES = dict(goalline=goalline, involved=involved, drop=drop, startrow=startrow, headshots=headshots, headgoals=headgoals, starts=starts, yearrace=yearrace, yearworth=yearworth, reach=reach, reachclubs=reachclubs, cardtimes=cardtimes, banned=banned, winners=winners, clutch=clutch, entries=entries, swing=swing, ironrun=ironrun, everpresent=everpresent, wholegame=wholegame, bookings=bookings, versus=versus, odds=odds, stops=stops, sides=sides, ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
+CUES = dict(goalline=[(2.6, 'stop', 'a', -6)], involved=[(.6, 'pop', 'a', -9), (3.2, 'rise', 'a', -10), (6.2, 'pop', 'a', -9)], drop=[(.3, 'rise', 'a', -10), (1.9, 'stop', 'a', -6), (5.0, 'rise', 'a', -10)],
+            startrow=[(.3, 'stop', 'a', -6), (5.2, 'pop', 'a', -9)], headshots=[(1.2, 'rise', 'a', -10), (3.6, 'rise', 'a', -10)], headgoals=[(2.8, 'pop', 'a', -9), (5.2, 'stop', 'a', -6)], starts=[(.3, 'rise', 'a', -11), (3.7, 'rise', 'a', -11)],
             yearrace=[(.3, 'rise', 'a', -11)], yearworth=[(.2, 'pop', 'a', -9)], reach=[(2.6, 'stop', 'a', -6)], reachclubs=[(.3, 'rise', 'a', -10), (2.0, 'pop', 'a', -9)], cardtimes=[(1.6+.4*i, 'pop', 'a', -10) for i in range(4)], banned=[(1.0, 'pop', 'a', -9), (2.6, 'stop', 'a', -6)],
             winners=[(2.8, 'pop', 'a', -9)], clutch=[(.3, 'rise', 'a', -10), (4.0, 'pop', 'a', -9)], entries=[(.2, 'rise', 'a', -11)], swing=[(.2, 'rise', 'a', -10), (4.0, 'stop', 'a', -6)],
             ironrun=[(.1, 'rise', 'a', -11)], everpresent=[(.4, 'pop', 'a', -9), (3.4, 'stop', 'a', -6)], wholegame=[(.1, 'rise', 'a', -11), (2.3, 'pop', 'a', -9)], bookings=[(1.7, 'pop', 'a', -9)],

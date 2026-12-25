@@ -288,6 +288,25 @@ def height_material(league, games, data, name, club, day, report):
                 average=round(data['league']['heads']/data['league']['sides'], 1), report=dict(day=report[0], paper=report[1]), table=table)
 
 
+def without_material(league, games, data, player, name, club, day):
+    """主力が出た試合と、離脱した後の試合の比べの材料。"""
+    table = standings(games)
+    marks, rows = [g for g in games if club in (g['sides'][0]['club'], g['sides'][1]['club'])], []
+    for game, one in zip(marks, data['mine'], strict=True):
+        me, other = game['sides'] if game['sides'][0]['club'] == club else game['sides'][::-1]
+        if one['day'] != game['day']:
+            raise ValueError('試合の並びが合いません')
+        rows.append(one | dict(rival=other['club'], scored=me['goals'], against=other['goals'], mark='W' if me['goals'] > other['goals'] else 'D' if me['goals'] == other['goals'] else 'L'))
+
+    def side(some):
+        marks = [g['mark'] for g in some]
+        total = {k: sum(g[k] for g in some) for k in ('scored', 'shots', 'on_target')}
+        return dict(games=len(some), win=marks.count('W'), draw=marks.count('D'), loss=marks.count('L'), **total, **{k+'_each': int(10*total[k]/len(some)+.5)/10 for k in ('shots', 'on_target')})
+    who = next(p for p in data['people'] if p['name'] == player)
+    return dict(kind='without', league=league, club=club, name=name, day=day, source=SOURCE, teams=len(table), me=table[club], games=rows, full=side([g for g in rows if g['played']]), other=side([g for g in rows if not g['played']]),
+                goals=who['goals'], assists=who['assists'], assists_rank=1+sum(p['assists'] > who['assists'] for p in data['people']), assists_tied=sum(p['assists'] == who['assists'] for p in data['people']) > 1, table=table)
+
+
 def year_material(long):
     """長編「1年の日本人ゴール」の材料から、決めた日の並びと増やした勝ち点だけを取る。"""
     import soccer_year_long as year
@@ -634,6 +653,35 @@ def spoken(row):
     return ''.join(f'{row[k]}{word}' for k, word in (('win', '勝'), ('draw', '分'), ('loss', '敗')) if row[k])
 
 
+def without_build(m):
+    who, club, games, full, other, nxt = m['name'].split('・')[-1], m['club'], m['games'], m['full'], m['other'], m['next']
+    last = max(i for i, g in enumerate(games) if g['played'])
+    if (any(not g['played'] for g in games[:last]) or full['loss'] or other['loss'] != 1 or not 0 < other['scored'] <= other['games'] or full['scored'] < 2.5*full['games'] or m['assists_rank'] != 1 or not m['assists_tied']
+            or 2*m['goals'] > m['assists'] or other['shots_each'] >= full['shots_each'] or other['on_target_each'] >= full['on_target_each'] or not m.get('injury') or len(m.get('mates') or ()) < 2):
+        raise shared.Unavailable('この台本は、離脱までの全試合に出ていて負けなし・離脱後に今季の初黒星・離脱後の得点が1試合1点まで・本人の得点はアシストの半分までで、アシストはリーグ最多タイ・シュートも減った・次の相手に日本人選手が2人以上の時だけです')
+    involved = m['goals']+m['assists']
+    _, month, date = map(int, nxt['day'].split('-'))
+    row = lambda name, s, some: dict(name=name, marks=[g['mark'] for g in some], each=round((3*s['win']+s['draw'])/s['games'], 2), **{k: s[k] for k in ('games', 'win', 'draw', 'loss')})
+    mates = [n[:2] for n in m['mates']]
+    panels = [
+        panel(f'{who}がいないと、点が取れないのだ？',
+              f"{club}は、{who}が出た{full['games']}試合で{full['scored']}点。{m['injury']}で離脱してからの{other['games']}試合は、{other['scored']}点よ。",
+              'goalline', m, who=who, club=club, full=full['scored'], other=other['scored'], games=[dict(scored=g['scored'], played=g['played'], rival=g['rival']) for g in games]),
+        panel(f'{who}が、たくさん決めていたのだ？',
+              f"それがね、得点は{m['goals']}点だけ。でもアシストは{m['assists']}つで、リーグ最多タイよ。{full['scored']}点のうち{involved}点に関わったの。",
+              'involved', m, who=who, total=full['scored'], goals=m['goals'], assists=m['assists']),
+        panel('シュートは、打てているのだ？',
+              f"1試合{full['shots_each']}本から、{other['shots_each']}本に減ったわ。枠に飛ぶ数も、{full['on_target_each']}本から{other['on_target_each']}本よ。",
+              'drop', m, who=who, rows=[dict(name=n, before=full[k], after=other[k]) for n, k in (('シュート', 'shots_each'), ('枠内シュート', 'on_target_each'))]),
+        panel('それで、負けたのだ？',
+              f"離脱前は{spoken(full)}で負けなし。離脱後は{spoken(other)}で、リーグ戦で初めて負けたの。",
+              'starts', m, who=who, title=f'{club}の結果', rows=[row(f'{who}が出た試合', full, games[:last+1]), row('離脱後', other, games[last+1:])])]
+    ends = panel('次は、日本人が止めるのだ！',
+                 f"{month}月{date}日、{mates[0]}や{mates[1]}のいる{nxt['rival']}戦よ。スコアをコメントで予想してね。",
+                 'nextgame', m, name=m['name'], day=f'{month}月{date}日', time=nxt.get('time'), rival=nxt['rival'], club=club, note=f"{nxt['rival']}の日本人：{'・'.join(mates)}", ask='何対何になる？　コメントで')
+    return f"{who}がいない{club} {other['games']}試合で{other['scored']}点 出ていた{full['games']}試合は{full['scored']}点", panels, ends
+
+
 def year_build(m):
     rows, year, worth, hat = m['rows'], m['year'], m['worth'], m['hat']
     count = {month: sum(int(d[5:7]) == month for r in rows for d in r['days']) for month in range(1, 13)}
@@ -666,8 +714,8 @@ def year_build(m):
 
 
 def build(m):
-    if m.get('kind') in ('late', 'iron', 'reach', 'height', 'year'):
-        return dict(late=late_build, iron=iron_build, reach=reach_build, height=height_build, year=year_build)[m['kind']](m)
+    if m.get('kind') in ('late', 'iron', 'reach', 'height', 'without', 'year'):
+        return dict(late=late_build, iron=iron_build, reach=reach_build, height=height_build, without=without_build, year=year_build)[m['kind']](m)
     if m.get('kind') == 'duel':
         return duel_build(m)
     if m.get('kind') == 'lower':
@@ -709,6 +757,7 @@ def build(m):
 
 
 NOTES = dict(
+    without='games は club の全試合で、played は name が出た試合。full は出た試合、other は離脱後の試合の合計で、shots_each と on_target_each は1試合あたり。goals と assists は name の今季の数、assists_rank はリーグでの順位。injury はクラブが発表した離脱の理由。mates は次の相手にいる日本人選手。',
     height='games は club の全試合で、minutes は name がピッチにいた分、heads は相手がヘディングで打ったシュート（on は name がいた時、goal は得点、corner はコーナーキックから）。on と off の each は90分あたりの本数。average はリーグ全体の1試合1チームあたり。report は監督の話を伝えた報道。official は、ESPN ではオウンゴールで、公式記録ではヘディングの得点の物。next は次の試合。',
     year='rows は year の1月から12月に5大リーグで得点した日本人選手で、days は得点した日（日本時間、1点に1つ）。games は集計した試合の数。hat は1試合の最多得点。worth は、その選手の得点を引いて試合の結果を付け直した時の勝ち点との差の合計で、多い順。',
     reach='held は今季の警告が limit-1 枚の選手のリーグ全体の数で、clubs はそのクラブ別の数。limit 枚になると次の1試合が出場停止になる（ブンデスリーガの決まり）。cards は names の順に、警告を受けた試合。start は先発、into は途中から入った分、out は交代で退いた分、clock は警告の分。'
@@ -748,7 +797,7 @@ def check(doc):
 def information(doc):
     if check(doc):
         raise ValueError('原稿と材料が不一致です')
-    return [dict(subject=s['meta']['head'], fact=dict(fouled='ファウルの集計', together='先発と結果の集計', starter='先発と結果の集計', lower='順位と結果の集計', duel='シュートとセーブの集計', late='得点と結果の集計', iron='先発の集計', reach='警告の集計', height='ヘディングと結果の集計', year='得点の集計').get(doc['topic_summary'].get('kind'), 'シュートの集計'), value=s['meta']['scene'], source=doc['topic_summary']['source'], segments=[i])
+    return [dict(subject=s['meta']['head'], fact=dict(fouled='ファウルの集計', together='先発と結果の集計', starter='先発と結果の集計', lower='順位と結果の集計', duel='シュートとセーブの集計', late='得点と結果の集計', iron='先発の集計', reach='警告の集計', height='ヘディングと結果の集計', without='得点とシュートの集計', year='得点の集計').get(doc['topic_summary'].get('kind'), 'シュートの集計'), value=s['meta']['scene'], source=doc['topic_summary']['source'], segments=[i])
             for i, s in enumerate(doc['segments']) if s['speaker'] == shared.METAN and s['kind'] != 'outro']
 
 
@@ -795,11 +844,14 @@ def metadata(doc):
         note = (f"{m['league']}の{year}年{month}月{date}日までの全試合の実況の記録から、本人がヘディングで打ったシュートを集計（頭でのパスは入れていません）。打たれる前の高いボールの数や、どちらのサイドからだったかは、この記録では分かりません。"
                 f"チームの結果を分けたもので、1人の影響だけを示す数字ではありません。カップ戦は入っていません。監督の話は、ドイツの{m['report']['paper']}の取材を伝えた報道からです。"
                 + ''.join(f"{int(o['day'][5:7])}月{int(o['day'][8:])}日の{o['rival']}戦の{o['clock']}分は、ブンデスリーガの公式記録に合わせて得点に数えました。" for o in m.get('official', ())))
+    if m.get('kind') == 'without':
+        note = (f"{m['league']}の{year}年{month}月{date}日までの{m['club']}の全試合を、{m['name']}が出た試合と、離脱後の試合に分けて集計（離脱した試合は、出た試合に入れています）。得点はオウンゴールを含みます。"
+                'チームの結果を分けたもので、1人の影響だけを示す数字ではありません。カップ戦と欧州の大会は入っていません。離脱の理由はクラブの発表です。アシストの数は ESPN の記録で、資料によって少し違います。')
     if m.get('kind') == 'year':
         note = (f"{m['year']}年1月から{month}月{date}日まで（日本時間）の、プレミアリーグ・ブンデスリーガ・ラ・リーガ・セリエA・リーグ・アンの{m['games']}試合を集計。カップ戦・欧州の大会・2部は入っていません。"
                 '増やした勝ち点は、その選手の得点を引いて試合の結果を付け直した時の差です。')
-    who = m.get('names') or [m['name']]
-    word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位', together='先発', starter='先発', lower='順位表', duel='シュート', late='決勝点', iron='連続先発', reach='警告', height='ヘディング', year='日本人ゴール').get(m.get('kind'), '決定率')
+    who = m.get('names') or ([m['name'].split('・')[-1], m['club']] if m.get('kind') == 'without' else [m['name']])
+    word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位', together='先発', starter='先発', lower='順位表', duel='シュート', late='決勝点', iron='連続先発', reach='警告', height='ヘディング', without='得点力', year='日本人ゴール').get(m.get('kind'), '決定率')
     body = '\n\n'.join([said, note, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん',
                         ' '.join('#'+tag for tag in (*who, m['league'], 'サッカー', 'Shorts'))])
     return dict(snippet=dict(title=doc['title'], description=body, tags=[*who, m['club'], m['league'], word, '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
