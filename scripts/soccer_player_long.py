@@ -158,9 +158,13 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
                 matches=matches, place=table[club]['place'], next=nxt, **extra)
 
 
-# ---------------------------------------------------------------- キーパー版（材料の view が keeper）
+# ---------------------------------------------------------------- 別の組み立ての回（材料の view で選ぶ）
+VIEWS = dict(keeper='soccer_keeper_long', year='soccer_year_long')
+
+
 def keeper(m):
-    return __import__('soccer_keeper_long') if m.get('view') == 'keeper' else None
+    """keeper（キーパー1人）と year（1年の日本人ゴール）は、台本と検査が別のファイルにある。"""
+    return __import__(VIEWS[m['view']]) if m.get('view') in VIEWS else None
 
 
 class Script:
@@ -676,7 +680,8 @@ def main(argv=None):
     ap.add_argument('--club', help='--collect の時：クラブの日本語名')
     ap.add_argument('--league', default=LEAGUE)
     ap.add_argument('--memo', action='append', default=[], help='--collect の時：右上の投稿者メモ（2つまで）')
-    ap.add_argument('--view', choices=('shots', 'keeper'), default='shots', help='--collect の時：keeper はキーパーのセーブ率の回')
+    ap.add_argument('--view', choices=('shots', 'keeper', 'year'), default='shots', help='--collect の時：keeper はキーパーのセーブ率の回、year は1年の日本人ゴールの回')
+    ap.add_argument('--year', type=int, help='--view year の時：集計する年')
     ap.add_argument('--before', help='--view keeper の時：昨季そのクラブにいたキーパーの ESPN の英語名')
     ap.add_argument('--moved', default='', help='--view keeper の時：そのキーパーの移籍が発表された日 YYYY-MM-DD')
     ap.add_argument('--rich', action='store_true', help='--collect の時：1本ずつの再生・全員の図・得点の組み立てを入れる')
@@ -688,6 +693,9 @@ def main(argv=None):
         if args.view == 'keeper':
             import soccer_keeper_long
             material = soccer_keeper_long.gather(args.player, args.club, args.league, args.before, memo, moved=args.moved)
+        elif args.view == 'year':
+            import soccer_year_long
+            material = soccer_year_long.gather(args.year, memo)
         else:
             material = gather(args.player, args.club, args.league, memo, rich=args.rich)
         validate_material(material)

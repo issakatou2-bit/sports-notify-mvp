@@ -9,6 +9,7 @@ from functools import lru_cache
 import json
 import math
 import os
+from pathlib import Path
 import re
 
 from PIL import Image, ImageChops, ImageDraw
@@ -118,7 +119,9 @@ def faded(lay, alpha):
 @lru_cache(maxsize=1)
 def _clubs():
     import soccer_v4_cards
-    return soccer_v4_cards.load_clubs()
+    # 1部の外のクラブ（表の lower）は旗にだけ使う。背景のユニフォームの対象は1部の96クラブのまま。
+    lower = json.loads((Path(__file__).resolve().parent.parent/'data/club_colors.json').read_text(encoding='utf-8'))['lower']
+    return {**{key: c for c in lower for key in (c['team_en'], c['name_jp'])}, **soccer_v4_cards.load_clubs()}
 
 
 @lru_cache(maxsize=256)
@@ -1006,7 +1009,107 @@ def ask(st, v):
     text(d, ((X0+X1)//2, Y1-115), v['sub'], 40, X1-X0-440, SOFT, anchor='mm')
 
 
-LAYOUTS = dict(week_lead=lead, week_hook=hook, week_teaser=teaser, week_goal=goal, week_quiz=quiz, week_bars=bars,
+RACE_STEP = .42          # 1点ぶんの間隔
+
+
+def race(st, v):
+    """1年のゴールを決めた順に積み、多い順に並べ替わっていく図。四角1つが1点。"""
+    heading(st, v['title'])
+    rows = v['rows']
+    marks = sorted((day, i) for i, r in enumerate(rows) for day in r['days'])
+    # orders[k] は k 点目まで積んだ時の並び（多い順、同じ数なら先に届いた順）。
+    counts, reached, orders = [0]*len(rows), [0]*len(rows), [[]]
+    for k, (_, i) in enumerate(marks):
+        counts[i] += 1
+        reached[i] = k
+        orders.append(sorted((n for n in range(len(rows)) if counts[n]), key=lambda n: (-counts[n], reached[n])))
+    top, step = Y0+118, min(60, (Y1-Y0-124)/len(rows))
+    most, left = max(len(r['days']) for r in rows), X0+352
+    cell = min(96, (X1-left-90)/most)
+    end = .6+RACE_STEP*len(marks)+.3
+
+    def draw(d, u):
+        now = u*end if u < 1 else end+9
+        k = min(len(marks), max(0, int((now-.6)/RACE_STEP)+1)) if now >= .6 else 0
+        month = int((marks[k-1][0] if k else marks[0][0])[5:7]) if k < len(marks) or u < 1 else int(v['until'][5:7])
+        d.text((X1-150, Y0+66), f'{month}月', font=s2.jp(58, 'Black'), fill=s2.WHITE, anchor='rs')
+        d.text((X1-42, Y0+66), str(k), font=s2.num(84), fill=s2.ACCENT, anchor='rs')
+        d.text((X1, Y0+66), '点', font=s2.jp(34), fill=SOFT, anchor='rs')
+        if not k:
+            return
+        moved = s2.ease_out(s2.clamp((now-.6-RACE_STEP*(k-1))/(RACE_STEP*.8)))
+        before, after = orders[k-1], orders[k]
+        shown = {i: sum(m[1] == i for m in marks[:k]) for i in after}
+        for place, i in enumerate(after):
+            row, fresh = rows[i], marks[k-1][1] == i
+            was = before.index(i) if i in before else place
+            y = top+step*(was+(place-was)*moved)+step/2
+            lead_, seen = place == 0, moved if i not in before else 1
+            color = s2.ACCENT if lead_ else (176, 188, 212)
+            tall = round(step*.72)
+            if seen > .5:
+                flag(d, X0, y-tall/2, row['club'], tall)
+                text(d, (X0+82, y), row['name'], round(step*.78), left-X0-100, s2.WHITE if lead_ else (224, 230, 242), 'Black' if lead_ else 'Bold', minimum=18)
+            for n in range(shown[i]):
+                part = moved if fresh and n == shown[i]-1 else 1
+                x = left+cell*n
+                d.rounded_rectangle((x+3, y-step*.36, x+3+max(6, (cell-6)*part), y+step*.36), 7, fill=color)
+            d.text((left+cell*shown[i]+16, y+1), str(shown[i]), font=s2.num(round(step*.86)), fill=s2.ACCENT if lead_ else s2.WHITE, anchor='lm')
+    st.live(0, end, draw)
+
+
+def outcome(pair):
+    return '勝ち' if pair[0] > pair[1] else '負け' if pair[0] < pair[1] else '引き分け'
+
+
+def worth(st, v):
+    """得点した試合の結果と、その選手の得点を引いた時の結果。右端が増えた勝ち点。"""
+    heading(st, v['title'])
+    d = st.layer(.1, 'fade', .3)
+    for x, label in ((X0+760, '試合の結果'), (X0+1040, 'ゴールが無ければ'), (X1-90, '勝ち点')):
+        text(d, (x, Y0+118), label, 30, 270, SOFT, anchor='mm')
+    for i, ((y, h), row) in enumerate(zip(places(Y0+146, Y1-10, len(v['rows']), 16, 176 if len(v['rows']) > 2 else 236), v['rows'])):
+        at, cy, gain = .2+.22*i, y+h/2, row['worth'] > 0
+        d = st.layer(at, 'up')
+        glass(d, (X0, y, X1, y+h), gain, 20)
+        d.text((X0+26, cy), row['date'], font=s2.num(46), fill=s2.WHITE, anchor='lm')
+        flag(d, X0+150, round(cy-24), row['club'], 48)
+        text(d, (X0+262, y+h*.36), row['name'], min(54, round(h*.34)), 340, weight='Black')
+        text(d, (X0+262, y+h*.72), f"{row['rival']}戦"+(f"　{row['count']}得点" if row['count'] > 1 else ''), 30, 340, SOFT)
+        for x, pair, color, late in ((X0+760, row['final'], s2.WHITE, 0), (X0+1040, row['less'], (190, 200, 222), .35)):
+            lay = st.layer(at+.15+late, 'fade', .3)
+            lay.text((x, y+h*.36), f'{pair[0]}-{pair[1]}', font=s2.num(min(100, round(h*.52))), fill=color, anchor='mm')
+            text(lay, (x, y+h*.81), outcome(pair), min(32, round(h*.25)), 200, color, anchor='mm')
+        text(st.layer(at+.4, 'fade', .3), (X0+898, cy), '→', 50, 60, SOFT, anchor='mm')
+        lay = st.layer(at+.8, 'mask', .4)
+        lay.text((X1-40, cy), f"＋{row['worth']}" if gain else '0', font=s2.jp(min(84, round(h*.6)), 'Black'), fill=s2.ACCENT if gain else SOFT, anchor='rm')
+
+
+def worthrank(st, v):
+    """増やした勝ち点の順位。hidden の数だけ、上の名前を伏せておく。下の順位から出る。"""
+    held = -9 if v.get('before') else 0
+    heading(st, v['title'], held)
+    rows, top = v['rows'], max(r['value'] for r in v['rows'])
+    for i, ((y, h), row) in enumerate(zip(places(Y0+112, Y1-6, len(rows), 10, 104), rows)):
+        at, cy = held+.2+.14*(len(rows)-1-i), y+h/2
+        d = st.layer(at, 'up')
+        glass(d, (X0, y, X1, y+h), row['on'] and i >= v['hidden'], 18)
+        place = 1+sum(r['value'] > row['value'] for r in rows)
+        d.text((X0+56, cy), str(place), font=s2.num(round(h*.74)), fill=s2.ACCENT if place <= 2 else s2.WHITE, anchor='mm')
+        if i < v['hidden']:
+            text(d, (X0+260, cy), '？', round(h*.6), 90, SOFT, 'Black')
+            continue
+        flag(d, X0+112, round(cy-h*.3), row['club'], round(h*.6))
+        text(d, (X0+260, cy), f"{row['name']}（{row['goals']}）", 42, 430, s2.WHITE, 'Black' if row['on'] else 'Bold')
+
+        def bar(d, u, cy=cy, h=h, row=row):
+            x = X0+710
+            d.rounded_rectangle((x, cy-h*.27, x+max(20, 500*row['value']/top*s2.ease_out(u)), cy+h*.27), 11, fill=s2.ACCENT if row['on'] else (150, 162, 188))
+            s2.settle(d, (X1-30, cy), f"＋{row['value']}", s2.jp(round(h*.62), 'Black'), u, s2.ACCENT if row['on'] else s2.WHITE, 'rm')
+        st.live(at+.1, .6, bar)
+
+
+LAYOUTS = dict(week_race=race, week_worth=worth, week_worthrank=worthrank, week_lead=lead, week_hook=hook, week_teaser=teaser, week_goal=goal, week_quiz=quiz, week_bars=bars,
                week_games=games, week_ranks=ranks, week_fixtures=fixtures, week_people=people,
                week_replay=replay, week_field=field, week_build=build, week_timeline=timeline, week_dots=dots,
                week_shotmap=shotmap, week_rates=rates, week_choice=choice, week_matches=matches, week_ask=ask)
@@ -1036,6 +1139,13 @@ def cues(v):
         return [(at+(.2 if s['goal'] else 0), 'impact' if s['goal'] else 'pop', 'a', -7 if s['goal'] else -16) for at, s in zip(replay_times(v)[0], v['points'])]
     if v['layout'] == 'week_timeline':
         return [(.5+TIMELINE_STEP*i, 'pop', 'a', -13) for i in range(len(v['rows']))]+[(.5+TIMELINE_STEP*len(v['rows']), 'stop', 'a', -6)] if v['moving'] else []
+    if v['layout'] == 'week_race':
+        count = sum(len(r['days']) for r in v['rows'])
+        return [(.6+RACE_STEP*i, 'pop', 'a', -13) for i in range(count)]+[(.6+RACE_STEP*count, 'stop', 'a', -6)]
+    if v['layout'] == 'week_worth':
+        return [(1.0+.22*i, 'pop', 'a', -10) for i, row in enumerate(v['rows']) if row['worth']]
+    if v['layout'] == 'week_worthrank':
+        return [] if v.get('before') else [(.2, 'rise', 'a', -9)]
     if v['layout'] in ('week_field', 'week_dots'):
         return [(.15, 'rise', 'a', -6), (.85, 'impact', 'a', -9)] if v['reveal'] else [(1.2, 'rise', 'a', -9)]
     if v['layout'] == 'week_build':
