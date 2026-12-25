@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-wisdom-kbo-hanshin",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-wisdom-kbo-hanshin"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-wisdom-kbo-hanshin",
+      "service": "youtube",
+      "video_id": "I6pNd4liNnw",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-28T03:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-28",
+      "run_at": "2026-12-25T14:52:23.317184+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51801339880",
+      "attempt": "1",
+      "recorded_at": "2026-12-25T14:52:23.352087+00:00",
+      "fingerprint": "797eb7772dbe9cd4799912123e2f3a952f7aa7f97e4ff87e81c2d3fbc2e58304",
+      "event_id": "148fff2ee405fcfb6f912191b3d6e45657cfcf6d1e69c88cfb09d3d70c16be84"
+    }
+  ]
+}
