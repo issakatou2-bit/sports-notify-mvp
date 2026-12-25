@@ -2832,6 +2832,438 @@
           "公開しています"
         ]
       }
+    },
+    "kosugi-height-2026": {
+      "checked_on": "2026-12-25",
+      "league": "ブンデスリーガ",
+      "stock_until": "2027-01-08",
+      "shots": {
+        "kind": "height",
+        "league": "ブンデスリーガ",
+        "club": "フランクフルト",
+        "name": "小杉啓太",
+        "day": "2026-12-21",
+        "source": "ESPN",
+        "teams": 18,
+        "me": {
+          "win": 5,
+          "draw": 5,
+          "loss": 4,
+          "scored": 23,
+          "against": 29,
+          "points": 20,
+          "place": 8
+        },
+        "games": [
+          {
+            "day": "2026-08-29",
+            "rival": "ウニオン",
+            "start": true,
+            "minutes": 90,
+            "heads": [
+              {
+                "clock": "3",
+                "on": true,
+                "goal": true,
+                "corner": true
+              },
+              {
+                "clock": "49",
+                "on": true,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "76",
+                "on": true,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "77",
+                "on": true,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "78",
+                "on": true,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "79",
+                "on": true,
+                "goal": true,
+                "corner": true
+              },
+              {
+                "clock": "90+2",
+                "on": true,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "D",
+            "against": 3
+          },
+          {
+            "day": "2026-09-07",
+            "rival": "アウクスブルク",
+            "start": true,
+            "minutes": 90,
+            "heads": [
+              {
+                "clock": "46",
+                "on": true,
+                "goal": true,
+                "corner": false
+              },
+              {
+                "clock": "59",
+                "on": true,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "L",
+            "against": 4
+          },
+          {
+            "day": "2026-09-12",
+            "rival": "マインツ",
+            "start": true,
+            "minutes": 90,
+            "heads": [
+              {
+                "clock": "40",
+                "on": true,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "62",
+                "on": true,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "90+2",
+                "on": true,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "W",
+            "against": 1
+          },
+          {
+            "day": "2026-09-19",
+            "rival": "フライブルク",
+            "start": true,
+            "minutes": 90,
+            "heads": [
+              {
+                "clock": "2",
+                "on": true,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "30",
+                "on": true,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "40",
+                "on": true,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "86",
+                "on": true,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "D",
+            "against": 2
+          },
+          {
+            "day": "2026-10-11",
+            "rival": "ライプツィヒ",
+            "start": true,
+            "minutes": 45,
+            "heads": [
+              {
+                "clock": "80",
+                "on": false,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "L",
+            "against": 6
+          },
+          {
+            "day": "2026-10-17",
+            "rival": "ケルン",
+            "start": true,
+            "minutes": 90,
+            "heads": [],
+            "mark": "W",
+            "against": 0
+          },
+          {
+            "day": "2026-10-25",
+            "rival": "ドルトムント",
+            "start": false,
+            "minutes": 0,
+            "heads": [
+              {
+                "clock": "9",
+                "on": false,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "31",
+                "on": false,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "32",
+                "on": false,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "53",
+                "on": false,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "70",
+                "on": false,
+                "goal": false,
+                "corner": true
+              }
+            ],
+            "mark": "L",
+            "against": 1
+          },
+          {
+            "day": "2026-11-02",
+            "rival": "ハンブルク",
+            "start": true,
+            "minutes": 45,
+            "heads": [
+              {
+                "clock": "27",
+                "on": true,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "87",
+                "on": false,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "89",
+                "on": false,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "90+9",
+                "on": false,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "W",
+            "against": 1
+          },
+          {
+            "day": "2026-11-07",
+            "rival": "パーダーボルン",
+            "start": false,
+            "minutes": 0,
+            "heads": [
+              {
+                "clock": "69",
+                "on": false,
+                "goal": false,
+                "corner": true
+              }
+            ],
+            "mark": "D",
+            "against": 2
+          },
+          {
+            "day": "2026-11-21",
+            "rival": "ホッフェンハイム",
+            "start": true,
+            "minutes": 90,
+            "heads": [
+              {
+                "clock": "6",
+                "on": true,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "60",
+                "on": true,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "77",
+                "on": true,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "85",
+                "on": true,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "W",
+            "against": 0
+          },
+          {
+            "day": "2026-11-29",
+            "rival": "シュツットガルト",
+            "start": false,
+            "minutes": 0,
+            "heads": [
+              {
+                "clock": "48",
+                "on": false,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "53",
+                "on": false,
+                "goal": true,
+                "corner": true
+              },
+              {
+                "clock": "70",
+                "on": false,
+                "goal": false,
+                "corner": true
+              },
+              {
+                "clock": "72",
+                "on": false,
+                "goal": false,
+                "corner": true
+              }
+            ],
+            "mark": "D",
+            "against": 2
+          },
+          {
+            "day": "2026-12-06",
+            "rival": "ブレーメン",
+            "start": false,
+            "minutes": 0,
+            "heads": [
+              {
+                "clock": "7",
+                "on": false,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "W",
+            "against": 1
+          },
+          {
+            "day": "2026-12-13",
+            "rival": "ボルシアMG",
+            "start": false,
+            "minutes": 0,
+            "heads": [
+              {
+                "clock": "84",
+                "on": false,
+                "goal": false,
+                "corner": false
+              }
+            ],
+            "mark": "D",
+            "against": 2
+          },
+          {
+            "day": "2026-12-19",
+            "rival": "レバークーゼン",
+            "start": false,
+            "minutes": 19,
+            "heads": [
+              {
+                "clock": "4",
+                "on": false,
+                "goal": false,
+                "corner": false
+              },
+              {
+                "clock": "5",
+                "on": false,
+                "goal": false,
+                "corner": true
+              }
+            ],
+            "mark": "L",
+            "against": 4
+          }
+        ],
+        "on": {
+          "heads": 21,
+          "minutes": 649,
+          "each": 2.9
+        },
+        "off": {
+          "heads": 18,
+          "minutes": 611,
+          "each": 2.7
+        },
+        "average": 2.7,
+        "report": {
+          "day": "2026-12-22",
+          "paper": "ビルト紙"
+        },
+        "next": {
+          "day": "2027-01-09",
+          "rival": "シャルケ",
+          "time": "23:30",
+          "place": 16,
+          "points": 13
+        },
+        "memo": [
+          "シャルケには",
+          "田中聡がいます"
+        ],
+        "official": [
+          {
+            "day": "2026-09-07",
+            "clock": "46",
+            "rival": "アウクスブルク"
+          }
+        ],
+        "number": "26"
+      }
     }
   }
 }
