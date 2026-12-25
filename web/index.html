@@ -72,9 +72,9 @@
 <link rel="stylesheet" href="/site-theme.css">
 </head>
 <body>
-<a class="skip-link" href="#today">注目試合へ進む</a>
+<a class="skip-link" href="#today">試合へ進む</a>
 <header class="site-header">
-  <a class="brand" href="/" aria-label="コレスポ ホーム"><img src="icons/icon-192.png" width="52" height="52" alt=""><div><span class="brand-name">コレスポ</span><small>MLB / EUROPEAN FOOTBALL</small></div></a>
+  <a class="brand" href="/" aria-label="コレスポ ホーム"><img src="icons/icon-192.png" width="52" height="52" alt=""><div><span class="brand-name">コレスポ</span></div></a>
   <nav class="header-nav" aria-label="主なページ"><a href="archive/">試合を振り返る</a><a href="players/">日本人選手</a><a href="about.html">コレスポについて</a></nav>
   <button id="menuBtn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 </header>
@@ -85,6 +85,7 @@
   <a href="services.html?from=home">チームの画像制作<span>試合告知・結果など3枚 / 税込3,000円</span></a>
   <a href="score.html">勝利貢献スコアとは<span>日本人選手を採点している計算式</span></a>
   <a href="soccer.html">欧州サッカー 開幕ガイド<span>開幕日程・注目カード・日本人選手</span></a>
+  <a href="football-competitions.html">国内リーグとCLの違い<span>勝ち点・出場枠・大会の関係</span></a>
   <a href="standings.html">MLB順位表<span>地区順位・ワイルドカード争い・残り試合</span></a>
   <a href="quiz.html">球団クイズ<span>略称・球場・州から球団を当てる</span></a>
   <a href="lineup.html">マイ・ベストナイン<span>最新成績で自分だけの9人を編成</span></a>
@@ -97,24 +98,19 @@
   </div>
 </nav>
 <main>
-<section class="edition-hero" aria-labelledby="homeTitle">
-  <div><p class="kicker">THE GAME, WITH A REASON.</p><h1 id="homeTitle">今日の一戦を、<br><span>もっと面白く。</span></h1><p>先発は誰か。順位争いはどう動くか。<br>MLBと欧州サッカーの「見る理由」を、数字とともに。</p></div>
-  <div class="edition-note"><strong>今夜、何を見る？</strong><p>注目試合の見どころを毎日更新。<br>選手の記録や用語をたどれば、<br>次の試合も少し違って見えてくる。</p><a href="#today">注目試合を読む ↓</a></div>
-  <a class="mobile-today-link" href="#today">今日の注目試合を見る ↓</a>
-</section>
-<nav class="browse-nav" aria-label="コンテンツを探す"><a href="standings.html">MLB順位表</a><a href="players/">日本人選手の記録</a><a href="glossary.html">観戦のための用語集</a><a href="football-competitions.html">国内リーグとCLの違い</a><a href="watch-champions-league.html">CL・EL視聴ガイド</a></nav>
-<div class="today-layout" id="today">
-<section class="daily-main" aria-label="注目試合と試合一覧">
+<div class="home-grid" id="today">
+<section class="matches" aria-labelledby="homeTitle">
+<h1 id="homeTitle">日本人選手がいるクラブの試合</h1>
+<!--home:fixtures-->
+<p class="sub">日程を用意しています。<a href="soccer.html">欧州サッカーのページ</a>もご覧ください。</p>
+<!--/home:fixtures-->
+<section id="dayGames" class="day-games" aria-labelledby="dayGamesTitle" hidden>
+<h2 id="dayGamesTitle">注目試合の見どころ</h2>
 <div class="tabs" id="tabs" role="tablist" aria-label="競技">
   <button type="button" class="tab active" id="tab-mlb" role="tab" aria-selected="true" aria-controls="gamePanel" data-league="MLB">MLB</button>
   <button type="button" class="tab" id="tab-soccer" role="tab" aria-selected="false" aria-controls="gamePanel" tabindex="-1" data-league="SOCCER">欧州サッカー</button>
 </div>
 
-<div class="section" id="newsSection" hidden>
-  <p class="eyebrow">最近の動き</p>
-  <ul class="news-list" id="newsList"></ul>
-  <p class="news-note">MLB公式データの変化から自動検出し、内容を確認できたものだけを掲載しています。</p>
-</div>
 
 <div id="gamePanel" role="tabpanel" aria-labelledby="tab-mlb" tabindex="0">
 <p id="gamesStatus" class="sub" role="status">試合情報を読み込み中…</p>
@@ -137,22 +133,28 @@
 
 <p class="board-legend">時刻は日本時間。先発・出場予定は変更される場合があります。<a href="about.html#editorial">出典と掲載方針</a></p>
 </section>
-<aside class="daily-side" aria-label="動画と読みもの">
-  <section class="side-panel video-section"><h2 class="side-heading">動画でも、コレスポ。</h2>
-    <a class="video-link" href="https://www.youtube.com/@collespo_jp/shorts" target="_blank" rel="noopener"><img src="icons/og-image.png" width="1200" height="630" alt="コレスポ 今日の一戦を、もっと面白く。"><span>ショート動画を見る ↗</span></a>
-    <p>日本人選手の活躍や注目試合を短い動画で。じっくり見たい日は、ずんだもんとめたんの解説も。</p>
-    <a href="https://www.youtube.com/@collespo_jp/videos" target="_blank" rel="noopener">解説動画の一覧へ ↗</a>
-  </section>
-  <section class="side-panel"><h2 class="side-heading">次の観戦が楽しみになる</h2><ul class="side-links">
-    <li><a href="standings.html">ポストシーズンへの距離<span>地区順位とワイルドカード争いを確かめる</span></a></li>
-    <li><a href="players/">あの選手の試合をたどる<span>日本人選手ごとの記録と見どころ</span></a></li>
-    <li><a href="glossary.html">OPSって、何が分かる？<span>よく見る数字や略語を解説</span></a></li>
-  </ul></section>
-  <section class="side-panel"><h2 class="side-heading">少し遊んで、詳しくなる</h2><ul class="side-links">
-    <li><a href="quiz.html">球団クイズ<span>略称・球場・州から当ててみよう</span></a></li>
-    <li><a href="lineup.html">マイ・ベストナイン<span>成績を見ながら自分の9人を選ぶ</span></a></li>
-  </ul></section>
-</aside>
+<div class="section" id="newsSection" hidden>
+  <p class="eyebrow">最近の動き</p>
+  <ul class="news-list" id="newsList"></ul>
+  <p class="news-note">MLB公式データの変化から自動検出し、内容を確認できたものだけを掲載しています。</p>
+</div>
+</section>
+<div class="home-side">
+<section><h2>最新の動画</h2>
+<!--home:videos-->
+<p class="sub">日本人選手の活躍や注目試合を短い動画で。</p>
+<!--/home:videos-->
+<p class="more-videos"><a href="https://www.youtube.com/@collespo_jp/shorts" target="_blank" rel="noopener">ショート動画をもっと見る</a><a href="https://www.youtube.com/@collespo_jp/videos" target="_blank" rel="noopener">長い解説を見る</a></p>
+</section>
+<section><h2>調べる・遊ぶ</h2><ul class="link-list">
+<li><a href="players/">日本人選手の記録</a></li>
+<li><a href="watch-champions-league.html">CL・ELを見る方法と料金<small>広告を含みます</small></a></li>
+<li><a href="glossary.html">用語集</a></li>
+<li><a href="quiz.html">球団クイズ</a></li>
+<li><a href="lineup.html">マイ・ベストナイン</a></li>
+<li><a href="standings.html">MLBの順位表</a></li>
+</ul></section>
+</div>
 </div>
 <div class="utility-grid">
 <div class="section">
@@ -578,7 +580,13 @@
           }, 12000);
         });
         allGamesCache = await Promise.race([fetchGames(controller.signal), timeout]);
-        renderTab();
+        // 試合がある競技だけを出す。両方とも無い日は、この欄ごと隠す。
+        const has = (soccer) => allGamesCache.some((g) => isSoccer(g) === soccer);
+        document.getElementById('dayGames').hidden = !allGamesCache.length;
+        document.getElementById('tab-mlb').hidden = !has(false);
+        document.getElementById('tab-soccer').hidden = !has(true);
+        if (allGamesCache.length && !has(activeLeague !== 'MLB')) selectLeagueTab(document.querySelector('.tab:not([hidden])'));
+        else renderTab();
         hasLoadedGames = true;
         statusEl.textContent = '';
         const date = new Date();
@@ -596,6 +604,7 @@
           allEl.textContent = '';
         }
         retry.hidden = false;
+        document.getElementById('dayGames').hidden = false;
       } finally {
         clearTimeout(timer);
         retry.disabled = false;
@@ -810,12 +819,29 @@
     setStatus('コピーしました。');
   });
 
+  // 終わった試合を消し、先の試合は12試合まで。残りはボタンで開く。
+  function trimMatches() {
+    const more = document.getElementById('moreMatches');
+    if (!more) return;
+    const rows = [...document.querySelectorAll('.match-day li')];
+    const coming = rows.filter((row) => new Date(row.querySelector('time').dateTime).getTime() + 2 * 3600000 > Date.now());
+    const limit = more.dataset.open ? coming.length : 12;
+    rows.forEach((row) => { row.hidden = !coming.slice(0, limit).includes(row); });
+    document.querySelectorAll('.match-day').forEach((day) => { day.hidden = !day.querySelector('li:not([hidden])'); });
+    more.hidden = coming.length <= limit;
+  }
+  document.getElementById('moreMatches')?.addEventListener('click', (e) => {
+    e.currentTarget.dataset.open = '1';
+    trimMatches();
+  });
+  trimMatches();
   renderGames();
 
   // ホーム画面のPWAはSafariの「引っ張って更新」が無いため、アプリが
   // フォアグラウンドに戻ってきたタイミングで自動的に再取得する
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
+      trimMatches();
       renderGames();
     }
   });

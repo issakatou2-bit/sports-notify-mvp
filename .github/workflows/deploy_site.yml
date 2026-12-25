@@ -169,6 +169,10 @@ jobs:
         continue-on-error: true
         run: python scripts/inject_video_links.py --site public
 
+      - name: Fill the home page with fixtures and videos
+        continue-on-error: true
+        run: python scripts/generate_home.py --site public
+
       # 置いたファイルが実際にPagesへ渡るか、ここで見えるようにする。
       # ドメイン所有権の確認ファイルは、名前が1文字違うだけで通らない。
       - name: List what will be published

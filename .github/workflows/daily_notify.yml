@@ -282,6 +282,10 @@ jobs:
         continue-on-error: true
         run: python scripts/inject_video_links.py --site public
 
+      - name: Fill the home page with fixtures and videos
+        continue-on-error: true
+        run: python scripts/generate_home.py --site public
+
       # ---- 動画の生成と投稿 ----
       # サイト更新・通知が全て終わってから実行する。
       # ここで失敗しても、その日の配信自体は既に完了している状態にするため。
