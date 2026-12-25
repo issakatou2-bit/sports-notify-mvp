@@ -3286,6 +3286,139 @@
           ]
         }
       ]
+    },
+    "yamamoto-losses-2026": {
+      "checked_on": "2026-12-26",
+      "title": "山本由伸 走者を出さない率はメジャー2位なのに9敗 負けた試合の援護は合計11点",
+      "sub": "数字で読む",
+      "readings": {
+        "山本由伸": "ヤマモトヨシノブ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2023/stats/idp1_b.html",
+        "https://ja.wikipedia.org/wiki/山本由伸"
+      ],
+      "hook": {
+        "score": "山本由伸",
+        "result": "走者の少なさはメジャー2位",
+        "subject": "2026年のWHIP",
+        "big": "0.87",
+        "unit": "",
+        "note": "それでも9敗"
+      },
+      "opening": "山本由伸は、走者をほとんど出さなかったのだ！",
+      "ending": [
+        "点を取ってもらえない日は、つらいのだ…",
+        "ええ。援護の少なさと、ホームラン。この2つが、2026年の9敗の中身だったわ。"
+      ],
+      "items": [
+        {
+          "ask": "山本由伸は、走者をほとんど出さなかったのだ！",
+          "text": "1回あたりに安打と四球で出した走者、WHIPは0.87。規定投球回の投手で、メジャー2位の少なさよ。",
+          "head": "山本由伸のWHIP",
+          "rows": [
+            [
+              "2024年",
+              "1.11"
+            ],
+            [
+              "2025年",
+              "0.99"
+            ],
+            [
+              "2026年",
+              "0.87"
+            ]
+          ],
+          "big": {
+            "label": "2026年のWHIP",
+            "value": "0.87",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=yearByYear&group=pitching&gameType=R",
+            "https://statsapi.mlb.com/api/v1/stats/leaders?leaderCategories=walksAndHitsPerInningPitched&season=2026&sportId=1&statGroup=pitching",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "それなら、ほとんど勝てそうなのだ！",
+          "text": "成績は14勝9敗。負けた9試合で、ドジャースが取った点は、合わせて11点だけなの。",
+          "head": "味方が取った点の合計",
+          "rows": [
+            [
+              "勝った14試合",
+              "101点"
+            ],
+            [
+              "負けた9試合",
+              "11点"
+            ]
+          ],
+          "big": {
+            "label": "負けた9試合の援護",
+            "value": "11",
+            "unit": "点"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "それは、投手だけではどうにもならないのだ…",
+          "text": "0対1の負けが2回あるわ。5月のパドレス戦と8月のブレーブス戦で、どちらも1失点だったの。",
+          "head": "0対1で負けた試合",
+          "rows": [
+            [
+              "5月 パドレス戦",
+              "7回1失点"
+            ],
+            [
+              "8月 ブレーブス戦",
+              "6回1/3 1失点"
+            ]
+          ],
+          "big": {
+            "label": "0対1の負け",
+            "value": "2",
+            "unit": "回"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "打線がもう少し打っていれば、なのだ！",
+          "text": "でも、援護だけでもないの。打たれたホームランは前の年の14本から20本に増えて、半分の10本が負けた試合よ。",
+          "head": "打たれたホームラン",
+          "rows": [
+            [
+              "2025年",
+              "14本"
+            ],
+            [
+              "2026年",
+              "20本"
+            ]
+          ],
+          "big": {
+            "label": "負けた9試合で",
+            "value": "10",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=yearByYear&group=pitching&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        }
+      ]
     }
   }
 }
