@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-imai-walks-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-imai-walks-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-imai-walks-2026",
+      "service": "youtube",
+      "video_id": "Qh0iMCmEMjM",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-27T03:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-27",
+      "run_at": "2026-12-25T07:06:01.777723+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51743292652",
+      "attempt": "1",
+      "recorded_at": "2026-12-25T07:06:01.811703+00:00",
+      "fingerprint": "e17a9338c826c572f2a3b53761753e292aafa9f5c34fcc44ebe3d041054f0e13",
+      "event_id": "55002d560bd047e3168060a958f88b28142374589ec256feb2f92c019ae410c2"
+    }
+  ]
+}
