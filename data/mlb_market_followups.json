@@ -2851,6 +2851,300 @@
           ]
         }
       ]
+    },
+    "imai-walks-2026": {
+      "checked_on": "2026-12-25",
+      "title": "今井達也 被打率.207なのに防御率4.93 9回あたりの四球5.99個は213人で最多",
+      "sub": "数字で読む",
+      "readings": {
+        "今井達也": "イマイタツヤ",
+        "今井": "イマイ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2025/stats/idp1_l.html",
+        "https://ja.wikipedia.org/wiki/今井達也"
+      ],
+      "hook": {
+        "score": "今井達也",
+        "result": "被打率は.207",
+        "subject": "2026年の防御率",
+        "big": "4.93",
+        "unit": "",
+        "note": "四球は51個"
+      },
+      "opening": "今井達也の球は、メジャーでもなかなか打たれないのだ！",
+      "ending": [
+        "打たれにくい球はあるのだから、もったいないのだ！",
+        "ええ。2027年もアストロズよ。初回の四球を減らせるかが、見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "今井達也の球は、メジャーでもなかなか打たれないのだ！",
+          "text": "2026年の被打率は.207で、大リーグ全体より低いの。でも、防御率は4.93よ。",
+          "head": "今井達也の1年目",
+          "rows": [
+            [
+              "被打率",
+              ".207"
+            ],
+            [
+              "大リーグ全体の被打率",
+              ".244"
+            ],
+            [
+              "奪三振",
+              "97"
+            ]
+          ],
+          "big": {
+            "label": "2026年の防御率",
+            "value": "4.93",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=yearByYear&group=pitching",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5330833/tatsuya-imai"
+          ]
+        },
+        {
+          "ask": "打たれないのに点を取られるなんて、不思議なのだ。",
+          "text": "大きいのは四球よ。9回あたり5.99個は、70回以上を投げた213人で最も多いの。",
+          "head": "9回あたりの四球",
+          "rows": [
+            [
+              "2025年 西武",
+              "2.47個"
+            ],
+            [
+              "大リーグ全体",
+              "3.41個"
+            ]
+          ],
+          "big": {
+            "label": "2026年 アストロズ",
+            "value": "5.99",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・NPB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2026&gameType=R&playerPool=All&limit=2000&sportId=1",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://npb.jp/bis/2025/stats/idp1_l.html",
+            "https://www.espn.com/mlb/player/splits/_/id/5330833/tatsuya-imai"
+          ]
+        },
+        {
+          "ask": "四球で、自分から苦しくなっていたのだ…",
+          "text": "初回で降りた先発が3試合。そこだけで10点を失ったわ。",
+          "head": "1回をもたなかった先発",
+          "rows": [
+            [
+              "現地4月10日",
+              "3失点"
+            ],
+            [
+              "現地6月12日",
+              "5失点"
+            ],
+            [
+              "現地7月27日",
+              "2失点"
+            ]
+          ],
+          "big": {
+            "label": "3試合の失点",
+            "value": "10",
+            "unit": "点"
+          },
+          "source_names": "MLB公式・ESPN・MLB.com",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=statSplits&sitCodes=sp,rp,i01&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/5330833",
+            "https://www.mlb.com/news/tatsuya-imai-moved-to-astros-bullpen"
+          ]
+        },
+        {
+          "ask": "それなら、短い回で投げるのはどうなのだ？",
+          "text": "8月からの救援8試合は、防御率2.00。大差の場面が中心だけど、本塁打は0本よ。",
+          "head": "先発と救援の比べ",
+          "rows": [
+            [
+              "先発15試合の防御率",
+              "5.83"
+            ],
+            [
+              "先発で打たれた本塁打",
+              "9本"
+            ],
+            [
+              "2027年の年俸",
+              "1800万ドル"
+            ]
+          ],
+          "big": {
+            "label": "救援8試合の防御率",
+            "value": "2.00",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN・MLB.com・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=statSplits&sitCodes=sp,rp,i01&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/5330833",
+            "https://www.mlb.com/mets/news/tatsuya-imai-declines-opt-out-will-return-to-astros-in-2027",
+            "https://www.mlbtraderumors.com/players/tatsuya-imai"
+          ]
+        }
+      ]
+    },
+    "suzuki-obp-rbi-2026": {
+      "checked_on": "2026-12-25",
+      "title": "鈴木誠也 出塁率.368は自己最高なのに打点は103から86へ 得点圏の打率は.309から.213",
+      "sub": "数字で読む",
+      "readings": {
+        "鈴木誠也": "スズキセイヤ",
+        "鈴木": "スズキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2021/stats/bat_c.html",
+        "https://ja.wikipedia.org/wiki/鈴木誠也"
+      ],
+      "hook": {
+        "score": "鈴木誠也",
+        "result": "出塁率は自己最高",
+        "subject": "2026年の四球",
+        "big": "81",
+        "unit": "個",
+        "note": "でも打点は17減った"
+      },
+      "opening": "鈴木誠也は、塁に出る力がすごかったのだ！",
+      "ending": [
+        "チャンスを作る側でも、頼もしいのだ！",
+        "ええ。得点圏の打率を戻せるか。パドレスでの1年目の、見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "鈴木誠也は、塁に出る力がすごかったのだ！",
+          "text": "2026年の出塁率は.368。メジャー5年間でいちばん高かったの。四球も81個で最多よ。",
+          "head": "鈴木誠也の出塁率",
+          "rows": [
+            [
+              "2024年",
+              ".366"
+            ],
+            [
+              "2025年",
+              ".326"
+            ],
+            [
+              "2026年",
+              ".368"
+            ]
+          ],
+          "big": {
+            "label": "2026年の四球",
+            "value": "81",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=yearByYear&group=hitting&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        },
+        {
+          "ask": "それなら、打点もたくさん増えたはずなのだ。",
+          "text": "それが、逆なの。2025年は103打点で、2026年は86打点。17減ったわ。",
+          "head": "打点の比べ",
+          "rows": [
+            [
+              "2025年の打点",
+              "103打点"
+            ],
+            [
+              "2025年の本塁打",
+              "32本"
+            ],
+            [
+              "2026年の本塁打",
+              "26本"
+            ]
+          ],
+          "big": {
+            "label": "2026年の打点",
+            "value": "86",
+            "unit": "打点"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=yearByYear&group=hitting&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        },
+        {
+          "ask": "塁に出ているのに減るなんて、おかしいのだ…",
+          "text": "大きいのは得点圏ね。打率は.213で、前の年は.309よ。得点圏の本塁打も、12本から6本になったわ。",
+          "head": "得点圏の打率",
+          "rows": [
+            [
+              "2024年",
+              ".256"
+            ],
+            [
+              "2025年",
+              ".309"
+            ],
+            [
+              "2026年",
+              ".213"
+            ]
+          ],
+          "big": {
+            "label": "2026年 得点圏の本塁打",
+            "value": "6",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        },
+        {
+          "ask": "チャンスで打てなかったのは、くやしいのだ…",
+          "text": "でも、自分がホームに返った得点は96。前の年の75から増えて、これも自己最多よ。",
+          "head": "鈴木誠也の得点",
+          "rows": [
+            [
+              "2024年",
+              "74"
+            ],
+            [
+              "2025年",
+              "75"
+            ],
+            [
+              "2027年の所属",
+              "パドレス"
+            ]
+          ],
+          "big": {
+            "label": "2026年の得点",
+            "value": "96",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN・MLB.com",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=yearByYear&group=hitting&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.mlb.com/padres/news/seiya-suzuki-padres-free-agent-contract"
+          ]
+        }
+      ]
     }
   }
 }
