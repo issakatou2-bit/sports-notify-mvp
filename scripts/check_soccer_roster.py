@@ -37,7 +37,10 @@ def japanese(league, fetch=get):
     """そのリーグの日本国籍の選手。"""
     teams = [t['team'] for t in fetch(f'{API}{league}/teams')['sports'][0]['leagues'][0]['teams']]
     with ThreadPoolExecutor(4) as pool:
-        squads = pool.map(lambda t: fetch(f"{API}{league}/teams/{t['id']}/roster").get('athletes', []), teams)
+        squads = list(pool.map(lambda t: fetch(f"{API}{league}/teams/{t['id']}/roster").get('athletes') or [], teams))
+        empty = [t['displayName'] for t, squad in zip(teams, squads) if not squad]
+        if empty or not teams:       # 一部だけ取り損ねた時に「抜けなし」と言わない
+            raise ValueError(f"{league} の選手登録が取れていません: {'・'.join(empty) or 'クラブ0件'}")
         return [dict(name=a['displayName'], club=t['displayName'], games=appearances(a))
                 for t, squad in zip(teams, squads) for a in squad if a.get('citizenship') == 'Japan']
 
