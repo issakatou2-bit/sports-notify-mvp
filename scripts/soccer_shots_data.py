@@ -313,13 +313,24 @@ def jersey(league, player):
     return ''
 
 
+def save_topic(args, m, today):
+    import soccer_shots_story as story
+    data = json.loads(args.topics.read_text(encoding='utf8'))
+    data['events'][args.key] = dict(checked_on=today.isoformat(), league=m['league'], **(dict(stock_until=args.until) if args.until else {}), shots=m)
+    doc = story.narration(m, f'analysis-{args.key}', data['events'][args.key])
+    args.topics.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
+    print(doc['title'])
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--league', choices=LEAGUES, required=True)
-    ap.add_argument('--player', required=True, help='ESPN の英語名')
-    ap.add_argument('--club', required=True, help='クラブの日本語名')
+    ap.add_argument('--league', choices=LEAGUES)
+    ap.add_argument('--source-key', help='year の時。長編の材料（data/soccer_player_long.json）の鍵')
+    ap.add_argument('--player', help='ESPN の英語名（year では要らない）')
+    ap.add_argument('--club', help='クラブの日本語名（year では要らない）')
     ap.add_argument('--key', required=True)
-    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron', 'reach'), default='rate')
+    ap.add_argument('--kind', choices=('rate', 'target', 'fouled', 'unbeaten', 'together', 'starter', 'lower', 'duel', 'late', 'iron', 'reach', 'year'), default='rate')
     ap.add_argument('--until', help='作り置きにする時、数字が古くならない最後の日 YYYY-MM-DD（次の試合の前の日）')
     ap.add_argument('--next', help='次の試合（fouled・unbeaten・together の時）。日本時間の日と相手と開始時刻：YYYY-MM-DD:シャルケ:23:30（時刻が決まっていない時は書かない）')
     ap.add_argument('--report', help='starter の時。移籍を認めるという報道の日と媒体：YYYY-MM-DD:ビルト紙')
@@ -330,6 +341,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     import soccer_shots_story as story
     today = datetime.now(JST).date()
+    if args.kind == 'year':
+        long = json.loads((ROOT/'data/soccer_player_long.json').read_text(encoding='utf8'))['players'][args.source_key]
+        return save_topic(args, story.year_material(long) | (dict(memo=args.memo) if args.memo else {}), today)
+    if not (args.league and args.player and args.club):
+        ap.error('--league・--player・--club が要ります')
     names = japanese_names()
     trio = args.player.split(',')
     number = jersey(args.league, trio[0])
@@ -368,12 +384,7 @@ def main(argv=None):
         m['injury'] = args.injury
     if number:
         m['number'] = number
-    data = json.loads(args.topics.read_text(encoding='utf8'))
-    data['events'][args.key] = dict(checked_on=today.isoformat(), league=m['league'], **(dict(stock_until=args.until) if args.until else {}), shots=m)
-    doc = story.narration(m, f'analysis-{args.key}', data['events'][args.key])
-    args.topics.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
-    print(doc['title'])
-    return 0
+    return save_topic(args, m, today)
 
 
 if __name__ == '__main__':

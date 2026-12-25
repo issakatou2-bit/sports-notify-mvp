@@ -972,9 +972,10 @@ def reachclubs(ask, tell, v):
     many, one = [r for r in v['rows'] if r['count'] > 1], [r for r in v['rows'] if r['count'] == 1]
     for i, row in enumerate(many[:4]):
         y, at, top = 398+i*128, 2.0+.35*i, not i
-        d = tell.layer(at, 'mask', .4)
+        d = ask.layer(.1+.1*i, 'fade', .3)          # 問いの間はクラブだけ見せる
         week.flag(d, L, y, row['club'], 68)
-        put(tell, d, (L+152, y+36), row['club'], 52, 290, s2.ACCENT if top else s2.WHITE)
+        put(ask, d, (L+152, y+36), row['club'], 52, 290)
+        d = tell.layer(at, 'mask', .4)
         for k in range(row['count']):
             tell.layer(at+.1+.1*k, 'up', .25).rounded_rectangle((L+464+k*72, y-6, L+464+k*72+56, y+78), 9, fill=YELLOW)
         number(tell, d, (R, y+74), row['count'], 92, s2.ACCENT if top else s2.WHITE, 'rs')
@@ -1030,8 +1031,79 @@ def banned(ask, tell, v):
     small(tell, tell.layer(3.4, 'fade', .3), (L, 950), '日付は日本時間。リーグ戦の1試合だけ', 40, R-L)
 
 
-SCENES = dict(reach=reach, reachclubs=reachclubs, cardtimes=cardtimes, banned=banned, winners=winners, clutch=clutch, entries=entries, swing=swing, ironrun=ironrun, everpresent=everpresent, wholegame=wholegame, bookings=bookings, versus=versus, odds=odds, stops=stops, sides=sides, ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
-CUES = dict(reach=[(2.6, 'stop', 'a', -6)], reachclubs=[(.3, 'rise', 'a', -10), (2.0, 'pop', 'a', -9)], cardtimes=[(1.6+.4*i, 'pop', 'a', -10) for i in range(4)], banned=[(1.0, 'pop', 'a', -9), (2.6, 'stop', 'a', -6)],
+YEAR_ROWS, YEAR_STEP = 8, .36
+
+
+def yearrace(ask, tell, v):
+    """1年のゴールを決めた順に積む。start 点目の次から stop 点目までを、問いの頭から動かす。上から8人だけ出す。"""
+    rows, start, stop = v['rows'], v['start'], v['stop']
+    marks, orders = week.race_orders(rows)
+    put(ask, ask.layer(0, 'fade', 0), (L, 290), f"{v['year']}年の日本人ゴール", 68, R-L)
+    left, top, step = L+404, 424, 65
+    cell = min(78, (R-left-64)/max(len(r['days']) for r in rows))
+    pace = min(YEAR_STEP, 4/(stop-start))
+    lag = .5 if start else 0          # 最初の画面を空にしない
+    end = lag+pace*(stop-start)+.2
+    font, digits = s2.jp(44, 'Black'), s2.num(56)
+
+    def draw(d, u):
+        now = u*end
+        k = stop if u >= 1 else start+min(stop-start, max(0, int((now-lag)/pace)+1)) if now >= lag else start
+        month = int(marks[max(0, k-1)][0][5:7])
+        d.text((L, 374), f'{month}月', font=s2.jp(56, 'Black'), fill=s2.WHITE, anchor='lm')
+        d.text((R-52, 398), str(k), font=s2.num(92), fill=s2.ACCENT, anchor='rs')
+        d.text((R, 392), '点', font=s2.jp(44, 'Black'), fill=SOFT, anchor='rs')
+        if not k:
+            return
+        moved = 1 if u >= 1 or k == start else s2.ease_out(s2.clamp((now-lag-pace*(k-start-1))/(pace*.8)))
+        before, after = orders[k-1], orders[k]
+        for place, i in enumerate(after):
+            row, was = rows[i], before.index(i) if i in before else place
+            at = was+(place-was)*moved
+            if at > YEAR_ROWS-.5:
+                continue
+            y, lead = top+step*at+step/2, not place
+            count = sum(m[1] == i for m in marks[:k])
+            week.flag(d, L, round(y-20), row['club'], 40)
+            size = font
+            while d.textlength(row['name'], font=size) > left-L-104:
+                size = s2.jp(size.size-2, 'Black')
+            d.text((L+92, y), row['name'], font=size, fill=s2.ACCENT if lead else s2.WHITE, anchor='lm')
+            for n in range(count):
+                part = moved if marks[k-1][1] == i and n == count-1 else 1
+                x = left+cell*n
+                d.rounded_rectangle((x, y-22, x+max(6, (cell-6)*part), y+22), 8, fill=s2.ACCENT if lead else DIM)
+            d.text((left+cell*count+10, y+1), str(count), font=digits, fill=s2.ACCENT if lead else s2.WHITE, anchor='lm')
+    ask.live(0, end, draw)
+    for place, i in enumerate(orders[stop][:YEAR_ROWS]):
+        ask.note(ruler(), (L+92, top+step*place+step/2), rows[i]['name'][:4], s2.jp(40, 'Black'), 'lm', 'national_fact')
+    ask.note(ruler(), (R-52, 398), str(stop), s2.num(92), 'rs', 'national_fact')
+    rest = len(orders[stop])-YEAR_ROWS
+    small(ask, ask.layer(0, 'fade', 0), (L, 966), f'四角1つが1点。5大リーグの全{len(marks)}点'+(f'（ほか{rest}人）' if rest > 0 else ''), 36, R-L)
+
+
+def yearworth(ask, tell, v):
+    """ゴールで増やした勝ち点の上から5人。下の順位から出し、1位は答えの中で出す。"""
+    put(ask, ask.layer(0, 'mask', .45), (L, 290), '増やした勝ち点', 88, R-L)
+    top = v['rows'][0]['worth']
+    for i, row in enumerate(v['rows']):
+        y, block, at = 408+i*98, ask if i else tell, .1+.12*(len(v['rows'])-i) if i else .9
+        color = s2.WHITE if i else s2.ACCENT
+        d = block.layer(at, 'mask', .4)
+        week.flag(d, L, y-30, row['club'], 60)
+        put(block, d, (L+136, y), row['name'], 52, 330, color)
+        number(block, d, (R, y+32), f"+{row['worth']}", 86, color, 'rs')
+
+        def bar(d, u, y=y, row=row, i=i):
+            d.rounded_rectangle((L+486, y-24, L+486+max(20, 200*row['worth']/top*s2.ease_out(u)), y+24), 10, fill=DIM if i else s2.ACCENT)
+        block.live(at, .5, bar)
+    d = tell.layer(3.2, 'up', .4)
+    d.rounded_rectangle((L, 888, R, 966), 38, fill=s2.WHITE)
+    put(tell, d, ((L+R)/2, 927), v['ask'], 48, R-L-60, (12, 20, 48), anchor='mm')
+
+
+SCENES = dict(yearrace=yearrace, yearworth=yearworth, reach=reach, reachclubs=reachclubs, cardtimes=cardtimes, banned=banned, winners=winners, clutch=clutch, entries=entries, swing=swing, ironrun=ironrun, everpresent=everpresent, wholegame=wholegame, bookings=bookings, versus=versus, odds=odds, stops=stops, sides=sides, ladder=ladder, tiers=tiers, dropped=dropped, scored=scored, earned=earned, rivals=rivals, report=report, lineup=lineup, compare=compare, wins=wins, faced=faced, streak=streak, split=split, draws=draws, keeper=keeper, count=count, field=field, team=team, nextgame=nextgame, rate=rate, half=half, each=each, average=average, pitch=pitch, dots=dots, more=more)
+CUES = dict(yearrace=[(.3, 'rise', 'a', -11)], yearworth=[(.9, 'pop', 'a', -9)], reach=[(2.6, 'stop', 'a', -6)], reachclubs=[(.3, 'rise', 'a', -10), (2.0, 'pop', 'a', -9)], cardtimes=[(1.6+.4*i, 'pop', 'a', -10) for i in range(4)], banned=[(1.0, 'pop', 'a', -9), (2.6, 'stop', 'a', -6)],
             winners=[(2.8, 'pop', 'a', -9)], clutch=[(.3, 'rise', 'a', -10), (4.0, 'pop', 'a', -9)], entries=[(.2, 'rise', 'a', -11)], swing=[(.2, 'rise', 'a', -10), (4.0, 'stop', 'a', -6)],
             ironrun=[(.1, 'rise', 'a', -11)], everpresent=[(.4, 'pop', 'a', -9), (3.4, 'stop', 'a', -6)], wholegame=[(.1, 'rise', 'a', -11), (2.3, 'pop', 'a', -9)], bookings=[(1.7, 'pop', 'a', -9)],
             versus=[(.3, 'pop', 'a', -9)], odds=[(.5, 'rise', 'a', -10), (3.4, 'pop', 'a', -9)], stops=[(.6, 'rise', 'a', -10), (2.6, 'stop', 'a', -6)], sides=[(.8, 'pop', 'a', -9), (3.0, 'pop', 'a', -9)],
