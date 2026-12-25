@@ -418,7 +418,16 @@ def frame(name, seconds, one, two, shot=0):
     """色を付けた1コマ（素材の大きさ、0〜255 の実数）。name は素材の名前か、場面の並び。"""
     more = [getattr(one, k, None) or one for k in ('shorts', 'socks', 'other')]
     panel = abs(_light(more[2])-_light(number_color(one))) < 110
-    scene, *parts = _play([name] if isinstance(name, str) else name, seconds, shot, getattr(one, 'bands', ()), panel)
+    return _color(_play([name] if isinstance(name, str) else name, seconds, shot, getattr(one, 'bands', ()), panel), one, two, more)
+
+
+def paint(name, seconds, one, two):
+    """1つの素材の、頭から seconds 秒の1コマ（場面のつなぎなし）。サイトの背景のループを作る時に使う。"""
+    return _color(_layers(name, seconds), one, two, (one, one, one))
+
+
+def _color(layers, one, two, more):
+    scene, *parts = layers
     for part, color in zip(parts, (kit(one), kit(two), number_color(one), *map(kit, more))):
         if part.any():
             scene = scene+part[..., None]*color/160

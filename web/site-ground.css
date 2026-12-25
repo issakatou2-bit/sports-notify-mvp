@@ -1,0 +1,14 @@
+/* 背景の試合の映像。文字を読む面は地の色を濃く重ね、映像は端と余白で見せる。 */
+.site-ground{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg) url(/bg/wide.jpg) center/cover;pointer-events:none}
+@media(max-aspect-ratio:1/1){.site-ground{background-image:url(/bg/tall.jpg)}}
+.site-ground video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.site-ground video.on{opacity:1}
+.site-ground::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--ground-veil)}
+:root{--ground-veil:.93}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground-veil:.79}}
+:root[data-theme="dark"]{--ground-veil:.79}
+.has-ground body{background:transparent}
+.ground-toggle{flex:none;width:auto;margin:0;white-space:nowrap;min-height:36px;padding:6px 12px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.site-ground video{transition:none}}
+@media print{.site-ground,.ground-toggle{display:none}}
+.has-ground .theme-tools label{white-space:nowrap}
