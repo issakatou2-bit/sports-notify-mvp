@@ -16,3 +16,5 @@ button.primary,.button:not(.secondary),.wrap button{color:var(--on-accent)}
 :root[data-theme="dark"]{--good:#78d5a8;--bad:#ff9898}
 #nextBtn,#retryBtn{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:13px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;cursor:pointer}
 .choices button.correct,.choices button.wrong{opacity:1}
+/* 本文の中の名前から、選手・クラブ・用語のページへのリンク（link_names.py が付ける）。 */
+.named{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--jp);text-underline-offset:.25em}
