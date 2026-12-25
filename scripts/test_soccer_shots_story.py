@@ -27,6 +27,7 @@ DUEL = 'analysis-tanaka-zion-duel-2026'
 LATE = 'analysis-goto-winners-2026'
 IRON = 'analysis-sano-iron-2026'
 REACH = 'analysis-machino-uno-reach-2026'
+YEAR = 'analysis-japan-goals-year-2026'
 
 
 def play(ident, kind, who='A', x=90, text='from the centre of the box'):
@@ -453,6 +454,33 @@ class Reach(unittest.TestCase):
         self.assertEqual(got['cards'], dict(S=[dict(day='2026-08-30', rival='Y', start=False, into="70'", out=None, clock="90'+2'")]))
 
 
+class Year(unittest.TestCase):
+    def setUp(self):
+        self.doc = shared.analysis_narration(YEAR)
+        self.m = self.doc['topic_summary']
+
+    def test_words_length_and_the_same_numbers_as_the_long(self):
+        import soccer_player_long as long
+        self.assertEqual((shared.check(self.doc), story.check(self.doc)), ([], []))
+        self.assertLessEqual(shared.estimate(self.doc), shared.LIMIT)
+        made = story.year_material(long.load(long.DATA)['players']['japan-goals-2026'])
+        self.assertEqual({k: self.m[k] for k in made}, made)
+
+    def test_the_race_runs_through_every_goal_once(self):
+        scenes = [s['meta']['scene'] for s in self.doc['segments'] if s['speaker'] == shared.METAN and s['meta'].get('scene', {}).get('kind') == 'yearrace']
+        self.assertEqual([s['start'] for s in scenes], [0, *[s['stop'] for s in scenes[:-1]]])
+        self.assertEqual(scenes[-1]['stop'], sum(len(r['days']) for r in self.m['rows']))
+        marks, orders = motion.week.race_orders(self.m['rows'])
+        self.assertEqual([d for d, _ in marks], sorted(d for d, _ in marks))
+        self.assertEqual(orders[-1][0], 0)
+
+    def test_story_needs_its_facts(self):
+        rows, worth = self.m['rows'], self.m['worth']
+        for change in (dict(rows=[rows[0], rows[1], rows[2] | dict(days=rows[1]['days']), *rows[3:]]), dict(worth=worth[1:]), dict(hat=self.m['hat'] | dict(count=2)), dict(year=2025)):
+            with self.assertRaises(shared.Unavailable):
+                story.build(self.m | change)
+
+
 class Screen(unittest.TestCase):
     def test_dots_sit_on_the_right_side_of_the_line(self):
         line = motion.GOAL_Y+16.5*motion.SCALE
@@ -520,7 +548,7 @@ class Screen(unittest.TestCase):
             self.assertGreater(metan['ink'][0]-zunda['ink'][2], 500)
 
     def test_every_scene_passes_the_frame_check(self):
-        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH):
+        for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, YEAR):
             doc = shared.analysis_narration(topic)
             clubs = render.clubs_for(doc)
             self.assertIn('ESPN', render.credit(doc))

@@ -1012,17 +1012,22 @@ def ask(st, v):
 RACE_STEP = .42          # 1点ぶんの間隔
 
 
-def race(st, v):
-    """1年のゴールを決めた順に積み、多い順に並べ替わっていく図。四角1つが1点。"""
-    heading(st, v['title'])
-    rows = v['rows']
+def race_orders(rows):
+    """決めた日の順の (日, 行の番号) と、k 点目まで積んだ時の並び（多い順、同じ数なら先に届いた順）。"""
     marks = sorted((day, i) for i, r in enumerate(rows) for day in r['days'])
-    # orders[k] は k 点目まで積んだ時の並び（多い順、同じ数なら先に届いた順）。
     counts, reached, orders = [0]*len(rows), [0]*len(rows), [[]]
     for k, (_, i) in enumerate(marks):
         counts[i] += 1
         reached[i] = k
         orders.append(sorted((n for n in range(len(rows)) if counts[n]), key=lambda n: (-counts[n], reached[n])))
+    return marks, orders
+
+
+def race(st, v):
+    """1年のゴールを決めた順に積み、多い順に並べ替わっていく図。四角1つが1点。"""
+    heading(st, v['title'])
+    rows = v['rows']
+    marks, orders = race_orders(rows)
     top, step = Y0+118, min(60, (Y1-Y0-124)/len(rows))
     most, left = max(len(r['days']) for r in rows), X0+352
     cell = min(96, (X1-left-90)/most)
