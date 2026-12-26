@@ -3859,6 +3859,143 @@
           ]
         }
       ]
+    },
+    "ohtani-cy-young-2027": {
+      "checked_on": "2026-12-26",
+      "title": "大谷翔平は何試合投げればサイ・ヤング賞に届く？ 防御率1.79は受賞者より上、投げた回は半分",
+      "sub": "数字で読む",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/大谷翔平",
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "サイ・ヤング賞に届く？",
+        "subject": "2026年の防御率",
+        "big": "1.79",
+        "unit": "",
+        "note": "足りないのは投げた回"
+      },
+      "opening": "大谷翔平の投球なら、大きな賞も狙えそうなのだ！",
+      "ending": [
+        "元気に投げる大谷を、たくさん見たいのだ！",
+        "ええ。本人は、賞は第一の目標ではないと話しているわ。まずは投げ続けられるかね。"
+      ],
+      "items": [
+        {
+          "ask": "大谷翔平の投球なら、大きな賞も狙えそうなのだ！",
+          "text": "2026年の防御率は1.79。ナ・リーグでサイ・ヤング賞を取った投手の1.80より、わずかに良かったの。",
+          "head": "2026年の防御率",
+          "rows": [
+            [
+              "大谷翔平",
+              "1.79"
+            ],
+            [
+              "ナ・リーグ受賞者",
+              "1.80"
+            ]
+          ],
+          "big": {
+            "label": "大谷翔平の防御率",
+            "value": "1.79",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear&group=pitching&sportId=1",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://statsapi.mlb.com/api/v1/awards/NLCY/recipients",
+            "https://www.espn.com/mlb/player/stats/_/id/5080761/jacob-misiorowski"
+          ]
+        },
+        {
+          "ask": "それでも選ばれないのは、くやしいのだ…",
+          "text": "違うのは投げた回で、差は89回。大谷はけがで7月3日が最後の登板。受賞者の半分ほどだったの。",
+          "head": "2026年に投げた回",
+          "rows": [
+            [
+              "大谷翔平",
+              "85回2/3"
+            ],
+            [
+              "ナ・リーグ受賞者",
+              "174回2/3"
+            ]
+          ],
+          "big": {
+            "label": "投げた回の差",
+            "value": "89",
+            "unit": "回"
+          },
+          "source_names": "MLB公式・ESPN・theScore",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear&group=pitching&sportId=1",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.thescore.com/mlb/news/3690245/ohtani-winning-cy-young-no-longer-top-priority-still-planning-to-pitch",
+            "https://www.espn.com/mlb/player/stats/_/id/5080761/jacob-misiorowski"
+          ]
+        },
+        {
+          "ask": "もっと投げていたら、分からなかったのだ。",
+          "text": "短縮の2020年を除くと、過去10年の受賞者は全員167回以上。大谷の自己最多は、2022年の166回よ。",
+          "head": "受賞に要る回の目安",
+          "rows": [
+            [
+              "受賞者の最少",
+              "167回（2021年）"
+            ],
+            [
+              "大谷の自己最多",
+              "166回（2022年）"
+            ]
+          ],
+          "big": {
+            "label": "過去10年の受賞者の最少",
+            "value": "167",
+            "unit": "回"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/awards/NLCY/recipients",
+            "https://statsapi.mlb.com/api/v1/awards/ALCY/recipients",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear&group=pitching&sportId=1",
+            "https://www.espn.com/mlb/player/stats/_/id/39878/corbin-burnes"
+          ]
+        },
+        {
+          "ask": "並ぶ所まで、本当にあと少しなのだ！",
+          "text": "2026年は、1試合で平均6回あまり投げたの。同じペースなら、28試合の先発で167回を超える計算よ。",
+          "head": "大谷の先発の数",
+          "rows": [
+            [
+              "2026年",
+              "14試合"
+            ],
+            [
+              "2022年",
+              "28試合"
+            ]
+          ],
+          "big": {
+            "label": "167回に要る先発（計算）",
+            "value": "28",
+            "unit": "試合"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear&group=pitching&sportId=1",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani"
+          ]
+        }
+      ]
     }
   }
 }
