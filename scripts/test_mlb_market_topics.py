@@ -18,6 +18,13 @@ from synthesize_narration import baseball_average_reading
 
 
 class MarketTopics(unittest.TestCase):
+    def test_material_can_choose_the_reaction(self):
+        # けがの話の前に「ヤバすぎ」は合わない（12/26）。
+        doc = topics.mlb_narration('followup-murakami-50-2027')
+        text = ''.join(s['text'] for s in doc['segments'])
+        self.assertIn('おおっ、すごいのだ！', text)
+        self.assertNotIn('ヤバすぎ', text)
+
     def test_both_scripts_keep_material_and_switch_sport(self):
         materials = topics.national.read(topics.MLB_FOLLOWUPS)['events']
         self.assertLessEqual({'sato-cubs', 'taira-bluejays'}, set(materials))
