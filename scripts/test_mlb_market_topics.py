@@ -18,6 +18,13 @@ from synthesize_narration import baseball_average_reading
 
 
 class MarketTopics(unittest.TestCase):
+    def test_two_topics_do_not_share_a_slot(self):
+        at = topics.national.instant('2026-12-29T18:00:00+09:00')
+        ledger = {'followup-a': dict(publish_at='2026-12-29T18:00:00+09:00')}
+        self.assertIn('followup-a', topics.same_slot(ledger, 'followup-b', at))
+        self.assertEqual(topics.same_slot(ledger, 'followup-a', at), '')
+        self.assertEqual(topics.same_slot(ledger, 'followup-b', topics.national.instant('2026-12-29T18:30:00+09:00')), '')
+
     def test_material_can_choose_the_reaction(self):
         # けがの話の前に「ヤバすぎ」は合わない（12/26）。
         doc = topics.mlb_narration('followup-murakami-50-2027')
