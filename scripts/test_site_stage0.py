@@ -18,7 +18,8 @@ def test_empty_day_is_noindex_and_left_out_of_sitemap():
     assert '<meta name="robots" content="noindex,follow" />' in empty
     assert 'noindex' not in full
     assert archive.is_thin_day({"games": []}) and not archive.is_thin_day({"games": [GAME]})
-    assert not archive.is_thin_day({"games": []}, [{"video_id": "x"}])
+    # 動画へのリンクだけの日も出さない（12/26、本文141字のページが検索に出ていた）。
+    assert archive.is_thin_day({"games": []}, [{"video_id": "x"}])
 
     sitemap = archive.render_sitemap([("2026-12-17", None), ("2026-09-11", None)], thin={"2026-12-17"})
     assert "archive/2026-09-11.html" in sitemap

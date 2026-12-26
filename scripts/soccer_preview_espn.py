@@ -5,6 +5,7 @@ import re
 
 import club_display_names as clubs
 import soccer_match_interest as interest
+import soccer_points
 
 BASE = 'https://site.api.espn.com/apis/v2/sports/soccer'
 LEAGUES = {
@@ -63,7 +64,7 @@ def fetch_tables(games, fetcher=None):
     for code in requested(games):
         slug = LEAGUES[code][0]; url = BASE+'/'+slug+'/standings'
         try:
-            payload = fetcher(url)
+            payload = soccer_points.fix(fetcher(url))
         except Exception:
             continue  # 再要求せず、取得不能を0位・0点へ変換しない。
         saved[code] = dict(source=url, slug=slug, retrieved_at=datetime.now(timezone.utc).isoformat(), payload=payload)

@@ -1,20 +1,28 @@
 {
-  "updated_at": "2026-12-25T06:01:50.349007+00:00",
+  "updated_at": "2026-12-26T06:02:07.423611+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 19
+      "items": 20
     }
   ],
-  "titles_count": 19,
+  "titles_count": 20,
   "teams": [
+    {
+      "team_id": "146",
+      "name": "マーリンズ",
+      "name_en": "Miami Marlins",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "南フロリダの家族にホリデーの喜びを届ける"
+    },
     {
       "team_id": "113",
       "name": "レッズ",
       "name_en": "Cincinnati Reds",
-      "mentions": 2,
+      "mentions": 1,
       "tone": "話題",
-      "gist": "3投手とマイナー契約、ウィットグレンはコーチ補佐"
+      "gist": "投手3人とマイナー契約"
     }
   ],
   "players": []
