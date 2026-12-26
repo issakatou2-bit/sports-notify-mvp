@@ -81,6 +81,9 @@ def record(c, name, athlete, squad, overview, log):
         for k in ['appearances', *(KEEPER if keeper else ())]:
             if k in me:
                 totals[k] = me[k]
+    # 出ているのに全部0で返る選手がいる（遠藤航 12/26）。0と「記録なし」を見分けられないので出さない。
+    rows = {code: row for code, row in rows.items() if any(row.values())}
+    totals = rows.get(league, {})
     rank = None
     goals = totals.get('totalGoals')
     if not keeper and goals and goals == me.get('totalGoals') and not moved:
@@ -99,7 +102,7 @@ def record(c, name, athlete, squad, overview, log):
 
 
 def table(head, rows):
-    """文字の列は呼び出し側でエスケープする。欠けた数値は空欄。"""
+    """文字の列は呼び出し側でエスケープする。欠けた数値は呼び出し側で「–」にする。"""
     labels = ''.join(f'<th scope="col">{v}</th>' for v in head)
     body = ''.join('<tr>'+''.join(f'<td>{v}</td>' for v in row)+'</tr>' for row in rows)
     return f'<div class="scroll"><table><thead><tr>{labels}</tr></thead><tbody>{body}</tbody></table></div>'
@@ -117,11 +120,13 @@ def render(info, league, names):
     keys = [k for k in cols if any(k in row for row in rows.values())]
     if not keys:
         return []
-    data = [[escape(names.get(code, code)), *(rows[code].get(k, '') for k in keys)]
+    data = [[escape(names.get(code, code)), *(rows[code].get(k, '–') for k in keys)]
             for code in sorted(rows, key=lambda code: code != league)]
     if len(data) > 1 and all(k in row for k in cols for row in rows.values()):
         data.append(['合計', *(sum(row[k] for row in rows.values()) for k in keys)])
     body = ['<h2>今季の成績</h2>', table(['大会']+[cols[k] for k in keys], data)]
+    if any(k not in row for k in keys for row in rows.values()):
+        body.append('<p>「–」は、元の資料に数がない所です。</p>')
     if info['rank']:
         body.append(f'<p>リーグ戦の得点はチームで{info["rank"]}番目です。</p>')
     if info['games']:

@@ -169,6 +169,22 @@ class Season(unittest.TestCase):
         self.log['filters'][0]['value'] = '2'
         self.assertEqual(self.record()['games'], [])
 
+    def test_all_zero_rows_are_not_shown(self):
+        # 8試合に出た遠藤航が、元の資料では全部0で返っていた（12/26）。
+        zero = ['0', '0', '0']
+        self.overview['statistics']['splits'][0]['stats'] = zero
+        self.log['seasonTypes'][0]['categories'][0]['events'][0]['stats'] = zero
+        self.squad['7'].update(totalGoals=0, appearances=0)
+        info = self.record()
+        self.assertEqual((info['rows'], info['games'], info['rank']), ({}, [], None))
+        self.assertEqual(season.render(info, 'eng.1', p.NAMES), [])
+
+    def test_unknown_cell_is_a_dash_with_a_note(self):
+        info = dict(rows={'eng.1': dict(appearances=1, starts=1), 'eng.fa': dict(starts=1)}, keeper=False, rank=None, games=[])
+        html = ''.join(season.render(info, 'eng.1', p.NAMES))
+        self.assertIn('<td>–</td>', html)
+        self.assertIn('元の資料に数がない', html)
+
 
 class Links(unittest.TestCase):
     URLS = {'鎌田大地': '/players/daichi-kamada.html', 'リーズ': '/clubs/leeds-united.html', 'リール': '/clubs/lille.html', 'OPS': '/glossary.html#ops'}
