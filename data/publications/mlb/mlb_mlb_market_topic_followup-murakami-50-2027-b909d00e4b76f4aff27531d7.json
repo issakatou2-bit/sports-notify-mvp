@@ -25,6 +25,26 @@
       "recorded_at": "2026-12-26T07:38:29.502524+00:00",
       "fingerprint": "f64bdeb81a840f6b5b0c91419bb3f234d996823acbc8acf470d098f9cbdf2147",
       "event_id": "e2bc09cf8729affd197e7cb6e38c9999c5815f1f9661f7bbb4d446e5337a0e2b"
+    },
+    {
+      "source": "published_videos/mlb_market_topic/followup-murakami-50-2027",
+      "service": "youtube",
+      "video_id": "IWEYImfZOo8",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-30T03:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-30",
+      "run_at": "2026-12-26T07:38:29.476842+00:00",
+      "details": {
+        "privacy": "private",
+        "held": false
+      },
+      "run_id": "51916817740",
+      "attempt": "1",
+      "recorded_at": "2026-12-26T07:40:51.224944+00:00",
+      "fingerprint": "e09994ed04caf5e141d0448681b70c6ad0fba17b3e62f461acf6cb0d46823be5",
+      "event_id": "8c63bf78c6f10b7ecdf4b0d88f2445134f1e9a4848a3fdc9055bb29928effc6d"
     }
   ]
 }
