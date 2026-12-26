@@ -675,8 +675,6 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
     frame_counts = [math.ceil(t * FPS) for t in measured]
     times = [count / FPS for count in frame_counts]
     limit = topics.MLB_LIMIT if narr.get('program') == topics.MLB_PROGRAM else topics.LIMIT
-    if narr.get('long_material', {}).get('player') and sum(times) < 30:
-        raise ValueError('見どころが30秒未満です')
     if sum(times) > limit:
         raise ValueError(f'{limit}秒を超えます: {sum(times):.2f}秒')
     short_content.require(source_doc, times, out, None, maximum=limit, video_name=video_name,
