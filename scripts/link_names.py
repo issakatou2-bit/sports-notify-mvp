@@ -16,6 +16,8 @@ TERMS = {'OPS': 'ops', '防御率': 'era', 'WHIP': 'whip', 'ゲーム差': 'game
 SKIP = ('a', 'h1', 'h2', 'h3', 'head', 'title', 'script', 'style', 'button', 'select', 'label', 'nav', 'iframe', 'noscript', 'summary', 'svg')
 FOLDERS = ('topics', 'archive', 'players', 'clubs')
 PAGES = ('index.html', 'soccer.html')
+FOOTER = ('<footer class="site-policy" style="margin:40px auto 24px;max-width:960px;padding:16px 0 0;border-top:1px solid rgba(128,148,184,.35);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px">'
+          '<a href="/about.html">運営者情報・掲載方針</a><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a><a href="/contact.html">お問い合わせ・訂正</a><span>© コレスポ</span></footer>\n')
 TOKEN = re.compile(r'(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', re.S | re.I)
 
 
@@ -73,6 +75,20 @@ def topic_list(rows):
     return ('<h2>この選手が出てくる話題</h2>\n<ul class="playerlist">'+''.join(f'<li><a href="/topics/{name}">{escape(title)}</a></li>' for name, title in rows)+'</ul>\n')
 
 
+def add_footer(site):
+    """足元に運営者情報・プライバシーポリシーへの入口が無いページへ足す。"""
+    added = 0
+    for page in sorted(Path(site).rglob('*.html')):
+        text = page.read_text(encoding='utf-8')
+        last = text.rfind('</body>')
+        footers = ''.join(re.findall(r'<footer\b.*?</footer>', text, re.S))
+        if last >= 0 and 'privacy.html' not in footers:
+            page.write_text(text[:last]+FOOTER+text[last:], encoding='utf-8')
+            added += 1
+    print(f'[info] 足元の案内：{added}ページに足しました')
+    return added
+
+
 def run(site):
     site = Path(site)
     urls = targets(site)
@@ -105,4 +121,6 @@ def run(site):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site', default='public')
-    run(parser.parse_args().site)
+    folder = parser.parse_args().site
+    run(folder)
+    add_footer(folder)
