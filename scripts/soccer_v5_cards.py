@@ -671,6 +671,7 @@ def check_frame(im,clubs):
             a,b,c,d=e['box']
             if not (y<=b<=d<=bottom and a>=x+(bottom-b)*SLANT-2 and c<=right-(d-y)*SLANT+2):
                 errors.append(dict(outside_quote_panel=e))
+    faces={p['who']:p['face'][3] for p in im.info.get('duo_portraits') or [] if p.get('face')}
     # 安全域内でも右下の立ち絵に数字/字が隠れる配置は止める。実際のアルファで判定。
     for item in im.info.get('duo_layer',[]):
         art=characters.bust(item['who'],item['face'],item['height'],item['dim'],item.get('side'),item.get('full',False))
@@ -683,6 +684,8 @@ def check_frame(im,clubs):
             if e['role']=='team_badge' and not any(b.get('inline') and b['box']==e['box'] for b in im.info.get('v4_badges',[])):continue
             x,y,right,bottom=e['box']
             if bottom> BOTTOM and e['role'] not in ('ticker','source'):continue
+            # 実況席の締めは、出典を二人の胸の上に後から重ねる（加藤さん 12/24）。顔より下だけ許し、投稿前の check_sample と同じ線でみる。
+            if e['role']=='source' and im.info.get('short_cast') and not item.get('corner') and y>=faces.get(item['who'],bottom)-4:continue
             region=(max(0,round(x-px)),max(0,round(y-py)),min(alpha.width,round(right-px)),min(alpha.height,round(bottom-py)))
             if region[2]<=region[0] or region[3]<=region[1]:continue
             crop=alpha.crop(region)
