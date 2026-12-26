@@ -38,7 +38,15 @@
     // 次のページでも同じ映像を続きから流す（読み直しも減る）。
     let kept = {};
     try { kept = JSON.parse(sessionStorage.getItem(key)) || {}; } catch (_) { /* 最初から流す。 */ }
-    const pick = ['a', 'b'].includes(kept.pick) ? kept.pick : Math.random() < .5 ? 'a' : 'b';
+    // a は野球を1場面まぜた物、b と c はサッカーだけ。ページの種目に合う物から選ぶ。
+    const path = location.pathname;
+    const one = /^\/players\/./.test(path) && !/\/index\.html$/.test(path);
+    const club = document.querySelector('a[href^="/clubs/"]');
+    const picks = /^\/(soccer|clubs|football-competitions|watch-champions-league)/.test(path) || (one && club) ? ['b', 'c']
+      : /^\/(standings|topics)/.test(path) || one ? ['a'] : ['a', 'b', 'c'];
+    const same = picks.includes(kept.pick);
+    const pick = same ? kept.pick : picks[Math.floor(Math.random()*picks.length)];
+    if (!same) kept = {};
     window.addEventListener('pagehide', () => {
       try { sessionStorage.setItem(key, JSON.stringify({pick, shape, at: video.currentTime})); } catch (_) { /* 次は最初から。 */ }
     });
