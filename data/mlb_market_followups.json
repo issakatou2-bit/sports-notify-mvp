@@ -3560,6 +3560,168 @@
           ]
         }
       ]
+    },
+    "oda-age-mlb": {
+      "checked_on": "2026-12-26",
+      "title": "織田翔希 メジャーへ行く年齢で契約はどれだけ違う？ 佐々木朗希は650万ドル 山本由伸は3億2500万ドル",
+      "sub": "数字で読む",
+      "readings": {
+        "織田翔希": "オダショウキ",
+        "織田": "オダ",
+        "佐々木朗希": "ササキロウキ",
+        "佐々木": "ササキ",
+        "山本由伸": "ヤマモトヨシノブ",
+        "山本": "ヤマモト"
+      },
+      "reading_sources": [
+        "https://npb.jp/draft/2026/draftlist_g.html",
+        "https://www.espn.com/mlb/story/_/id/50816115/mlb-hopeful-shoki-oda-pitch-npb-yomiuri-giants"
+      ],
+      "hook": {
+        "score": "織田翔希",
+        "result": "巨人からメジャーへ？",
+        "subject": "巨人の契約金",
+        "big": "1",
+        "unit": "億円",
+        "note": "行く年齢で契約は大きく変わる"
+      },
+      "opening": "織田翔希は、メジャーも目指しているのだ！",
+      "ending": [
+        "まずは日本で、しっかり力をつけるのだ！",
+        "ええ。25歳より前か、後か。そこが分かれ道ね。"
+      ],
+      "items": [
+        {
+          "ask": "織田翔希は、メジャーも目指しているのだ！",
+          "text": "巨人の契約金は1億円。でもメジャーでの契約は、渡る年齢で大きく変わるの。",
+          "head": "巨人のドラフト1位",
+          "rows": [
+            [
+              "年齢",
+              "18歳"
+            ],
+            [
+              "球速",
+              "最速157キロ"
+            ],
+            [
+              "移籍",
+              "時期を問わず容認と報道"
+            ]
+          ],
+          "big": {
+            "label": "契約金（報道）",
+            "value": "1",
+            "unit": "億円"
+          },
+          "source_names": "デイリー・テレビ朝日・ドラフト会議",
+          "sources": [
+            "https://www.daily.co.jp/baseball/2026/12/23/0021163400.shtml",
+            "https://news.yahoo.co.jp/articles/04038ba8d508f51e1965563c7fa72b24297c6866",
+            "https://www.draft-kaigi.jp/draftnews/npb-draftnews/giants-draftnews/90773/"
+          ]
+        },
+        {
+          "ask": "早く行った方が、得な気もするのだ！",
+          "text": "佐々木朗希は23歳で渡って、契約金は650万ドル。25歳より前だと、額に上限があるの。",
+          "head": "佐々木朗希の契約",
+          "rows": [
+            [
+              "渡った年齢",
+              "23歳"
+            ],
+            [
+              "契約",
+              "マイナー契約から"
+            ]
+          ],
+          "big": {
+            "label": "契約金",
+            "value": "650",
+            "unit": "万ドル"
+          },
+          "source_names": "MLB公式・NBCスポーツ（AP）",
+          "sources": [
+            "https://www.mlb.com/news/roki-sasaki-contract-with-dodgers",
+            "https://www.nbcsports.com/mlb/news/dodgers-announce-deal-with-prized-japanese-pitcher-roki-sasaki-who-gets-6-5-million-signing-bonus",
+            "https://www.mlb.com/glossary/transactions/japanese-posting-system"
+          ]
+        },
+        {
+          "ask": "それなら、待つと増えるのだ！",
+          "text": "山本由伸は25歳で渡って、12年3億2500万ドル。投手では当時の最高額よ。",
+          "head": "山本由伸の契約",
+          "rows": [
+            [
+              "渡った年齢",
+              "25歳"
+            ],
+            [
+              "契約",
+              "12年"
+            ]
+          ],
+          "big": {
+            "label": "契約の総額",
+            "value": "3億2500",
+            "unit": "万ドル"
+          },
+          "source_names": "MLB公式・FOXスポーツ（AP）",
+          "sources": [
+            "https://www.mlb.com/news/roki-sasaki-contract-with-dodgers",
+            "https://www.mlb.com/news/yoshinobu-yamamoto-dodgers-free-agent-deal",
+            "https://www.foxsports.com/articles/mlb/yamamotos-contract-with-dodgers-includes-2-opt-outs-but-timing-depends-on-elbow-health"
+          ]
+        },
+        {
+          "ask": "送り出す球団にも、関係ありそうなのだ！",
+          "text": "山本のオリックスは5062万5000ドル。佐々木のロッテの、およそ31倍よ。",
+          "head": "球団が受け取った額",
+          "rows": [
+            [
+              "佐々木（ロッテ）",
+              "162万5000ドル"
+            ]
+          ],
+          "big": {
+            "label": "山本（オリックス）",
+            "value": "5062.5",
+            "unit": "万ドル"
+          },
+          "source_names": "NBCスポーツ・FOXスポーツ（AP）・MLB公式",
+          "sources": [
+            "https://www.nbcsports.com/mlb/news/dodgers-announce-deal-with-prized-japanese-pitcher-roki-sasaki-who-gets-6-5-million-signing-bonus",
+            "https://www.foxsports.com/articles/mlb/yamamotos-contract-with-dodgers-includes-2-opt-outs-but-timing-depends-on-elbow-health",
+            "https://www.mlb.com/glossary/transactions/japanese-posting-system"
+          ]
+        },
+        {
+          "ask": "巨人にとっても、大きな話なのだ…",
+          "text": "織田が25歳になるのは2033年。ただ、労使の交渉で決まりが変わる可能性もあるの。",
+          "head": "織田翔希と25歳",
+          "rows": [
+            [
+              "生まれ",
+              "2008年6月"
+            ],
+            [
+              "いまの決まり",
+              "25歳から上限なし（6年の経験も要る）"
+            ]
+          ],
+          "big": {
+            "label": "25歳になる年",
+            "value": "2033",
+            "unit": "年"
+          },
+          "source_names": "SPA!・ドジャーブルー・MLB公式",
+          "sources": [
+            "https://www.excite.co.jp/news/article/Spa_2197371/",
+            "https://dodgerblue.com/dodgers-target-japanese-phenom-shoki-oda-officially-signs-with-yomiuri-giants/2026/12/18/",
+            "https://www.mlb.com/glossary/transactions/japanese-posting-system"
+          ]
+        }
+      ]
     }
   }
 }
