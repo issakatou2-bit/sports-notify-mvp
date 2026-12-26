@@ -125,6 +125,18 @@ class Links(unittest.TestCase):
             link_names.run(site)
             self.assertEqual(topic.read_text(encoding='utf-8'), once)
 
+    def test_every_page_gets_one_way_to_the_policies(self):
+        with tempfile.TemporaryDirectory() as folder:
+            site = Path(folder); (site/'players').mkdir()
+            (site/'players/a.html').write_text('<body><p>広告は<a href="/privacy.html">こちら</a></p></body>', encoding='utf-8')
+            (site/'index.html').write_text('<body><footer><a href="privacy.html">方針</a></footer></body>', encoding='utf-8')
+            self.assertEqual(link_names.add_footer(site), 1)
+            self.assertEqual(link_names.add_footer(site), 0)
+            page = (site/'players/a.html').read_text(encoding='utf-8')
+            for name in ('about', 'privacy', 'terms', 'contact'):
+                self.assertIn(f'href="/{name}.html"', page)
+            self.assertTrue(page.endswith('</footer>\n</body>'))
+
     def test_glossary_has_every_anchor(self):
         text = (home.ROOT/'web/glossary.html').read_text(encoding='utf-8')
         for anchor in link_names.TERMS.values():

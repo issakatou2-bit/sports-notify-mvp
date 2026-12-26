@@ -444,17 +444,17 @@ def render_game(g: dict) -> str:
 
 
 def is_thin_day(data: dict, day_videos=()) -> bool:
-    """注目試合も動画も無い日。ページは1行だけになるので、検索には出さない。
+    """注目試合が無い日。読む文が無い（動画があってもリンクだけ）ので、検索には出さない。
 
     12/17 の点検で、sitemap の 190 URL のうち 21 がこの1行だけのページだった。
     中身の無いページが多いと、サイト全体の評価（AdSense の審査も）を下げる。
     URL は残す（前後の日のリンクが切れないように）が、noindex にして sitemap から外す。
     """
-    return not [g for g in data.get("games", []) if g.get("is_notable")] and not list(day_videos)
+    return not [g for g in data.get("games", []) if g.get("is_notable")]
 
 
 def thin_robots(games, day_videos) -> str:
-    return '<meta name="robots" content="noindex,follow" />\n' if not games and not day_videos else ""
+    return '<meta name="robots" content="noindex,follow" />\n' if not games else ""
 
 
 def render_day_page(archive_date: str, data: dict, prev_date, next_date, videos=None) -> str:
@@ -496,14 +496,14 @@ def render_day_page(archive_date: str, data: dict, prev_date, next_date, videos=
     body.append(site_videos.render_videos(day_videos))
 
     body.append(
-        f'<p class="lead">コレスポが選んだこの日の注目カードです。'
+        f'<p class="lead">{"コレスポが選んだこの日の注目カードです。" if games else "この日に公開した動画です。" if day_videos else ""}'
         f'<a href="./">アーカイブ一覧へ</a></p>'
     )
 
     if games:
         for g in games:
             body.append(render_game(g))
-    else:
+    elif not day_videos:
         body.append('<p class="lead">この日は注目試合がありませんでした。</p>')
 
     # 前後の日へのリンク。クローラーが日付ページを辿れるようにする狙いもある
