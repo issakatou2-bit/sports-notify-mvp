@@ -17,6 +17,7 @@ import generate_home as home
 from generate_home import API, COMPETITIONS, JST, ROOT, fetch, ne
 from generate_player_pages import HEAD, SITE_URL, STYLE, analytics_script
 import site_videos
+import soccer_points
 import soccer_season as season
 import soccer_league_pages as leagues
 from soccer_league_pages import jp, when
@@ -238,6 +239,7 @@ def collect(now, get=fetch):
     games_by_date = sorted(events.values(), key=lambda r: r['start'])
     for league, table in zip(LEAGUES, ask_all([TABLE.format(x) for x in LEAGUES], get, 0)):
         entries = []
+        soccer_points.fix(table)
         label = season.season(table)
         for entry in (e for group in table.get('children') or [] for e in (group.get('standings') or {}).get('entries') or []):
             if not entry.get('stats') or not (record := standing(entry)):
