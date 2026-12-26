@@ -611,7 +611,7 @@ def mlb_narration(topic):
     return tone_gate(short_common.prepare(dict(
         program=MLB_PROGRAM, date_jst=data['checked_on'], title=title+' #Shorts',
         topic=topic, event_id=event, topic_key=topic,
-        segments=dialogue_segments(topic, panels, hook, ending=topic_dialogue.market_ending(data), limit=MLB_DRAW_LIMIT),
+        segments=dialogue_segments(topic, panels, hook, ending=topic_dialogue.market_ending(data), limit=MLB_DRAW_LIMIT, reactions=data.get('reactions')),
         followup_material=data, team_id=team_id, screen_title='MLB',
         duration_budget=dict(limit=MLB_LIMIT,grace=0), baseball_average_voice=True,
         sanity_materials=[dict(source='MLB移籍報道（確認済み）',sport='mlb',facts=data)],

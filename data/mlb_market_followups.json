@@ -3722,6 +3722,143 @@
           ]
         }
       ]
+    },
+    "murakami-50-2027": {
+      "checked_on": "2026-12-26",
+      "title": "村上宗隆は2027年に50本打てる？ 5月までに20本、けがの後は70試合で15本",
+      "sub": "数字で読む",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "村上": "ムラカミ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://ja.wikipedia.org/wiki/村上宗隆"
+      ],
+      "hook": {
+        "score": "村上宗隆",
+        "result": "50本は打てる？",
+        "subject": "162試合に直した本塁打",
+        "big": "45",
+        "unit": "本",
+        "note": "鍵は夏からの打ち方"
+      },
+      "opening": "村上宗隆なら、来年はもっと打てると思うのだ！",
+      "ending": [
+        "それでも、村上なら届くと信じているのだ！",
+        "ええ。鍵は夏からの打ち方ね。5月までのペースが続けば、届く計算よ。"
+      ],
+      "items": [
+        {
+          "ask": "村上宗隆なら、来年はもっと打てると思うのだ！",
+          "text": "2026年は127試合で35本。同じ割合で162試合に出たと計算すると、45本くらいになるわ。",
+          "head": "村上宗隆の2026年",
+          "rows": [
+            [
+              "出場",
+              "127試合"
+            ],
+            [
+              "本塁打",
+              "35本"
+            ]
+          ],
+          "big": {
+            "label": "162試合に直すと",
+            "value": "45",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "けがで休んだ分が、もったいないのだ…",
+          "text": "5月までは57試合で20本。右の太もも裏のけがから7月に戻ると、70試合で15本だったの。",
+          "head": "本塁打の数",
+          "rows": [
+            [
+              "5月まで",
+              "57試合で20本"
+            ],
+            [
+              "7月から",
+              "70試合で15本"
+            ]
+          ],
+          "big": {
+            "label": "5月までの本塁打",
+            "value": "20",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.mlb.com/news/munetaka-murakami-to-injured-list-with-right-hamstring-strain"
+          ]
+        },
+        {
+          "ask": "戻ってからのほうが、苦しんでいたのだ。",
+          "text": "苦しんだのは8月と9月ね。三振が2か月で92個。打率も、7月の.258から8月は.147に下がったわ。",
+          "head": "月ごとの打率",
+          "rows": [
+            [
+              "7月",
+              ".258"
+            ],
+            [
+              "8月",
+              ".147"
+            ],
+            [
+              "9月",
+              ".167"
+            ]
+          ],
+          "big": {
+            "label": "8月と9月の三振",
+            "value": "92",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "そこを乗りこえたら、大台が見えるのだ！",
+          "text": "50本には、3.2試合に1本のペースが要るの。2026年は、メジャー全体でも50本に届いた選手はいなかったわ。",
+          "head": "本塁打1本にかかる試合",
+          "rows": [
+            [
+              "2026年の村上",
+              "3.6試合"
+            ],
+            [
+              "50本に要るペース",
+              "3.2試合"
+            ]
+          ],
+          "big": {
+            "label": "50本に要るペース",
+            "value": "3.2",
+            "unit": "試合に1本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=2026&gameType=R&sortStat=homeRuns&order=desc",
+            "https://www.espn.com/mlb/stats/player/_/season/2026/seasontype/2/table/batting/sort/homeRuns/dir/desc"
+          ]
+        }
+      ]
     }
   }
 }
