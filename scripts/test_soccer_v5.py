@@ -167,6 +167,23 @@ class V5(unittest.TestCase):
         self.assertTrue(any('covered_by_presenter' in e for e in slots.check_frame(bad,plan) if isinstance(e,dict)))
         r3.set_caption('',0,0);r3.set_program_clock(None)
 
+    def test_closing_credit_may_cover_only_the_chest(self):
+        """12/25 の順位争いが、締めの出典（二人の胸の上に重ねる。加藤さん 12/24）を隠れた字とみなして止まった。"""
+        from PIL import Image
+        import soccer_v5_cards as c
+        layer=dict(who='zundamon',face='normal',height=300,dim=False,at=[14,1220],cut=300)
+        def errors(role,top,**more):
+            im=Image.new('RGB',(1080,1920))
+            im.info.update(short_cast=True,duo_layer=[dict(layer,**more)],duo_portraits=[dict(who='zundamon',face=[64,1299,160,1394])],
+                           v3_layout=[dict(role=role,text='出典',box=[72,top,754,top+23])])
+            art=Image.new('RGBA',(200,300),(0,0,0,255))
+            with patch.object(c.original,'check_club_badges',return_value=[]),patch('characters.bust',return_value=art):
+                return [e for e in c.check_frame(im,{}) if isinstance(e,dict) and 'covered_by_presenter' in e]
+        self.assertEqual(errors('source',1413),[])
+        self.assertEqual(len(errors('source',1370)),1)
+        self.assertEqual(len(errors('ticker',1413)),1)
+        self.assertEqual(len(errors('source',1413,corner=True)),1)
+
     def test_protected_v4_modules_and_common_functions_unchanged(self):
         frozen=read(FIX/'v5-protected-source.json')
         for path,want in frozen['files'].items():
