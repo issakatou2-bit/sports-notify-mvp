@@ -294,9 +294,9 @@ def average(ask, tell, v):
         side.live(.3 if mine else .1, .9, bar)
         side.note(ruler(), (R, y+38), f'{value:.1f}%', s2.num(88), 'rs', 'national_fact')
     ask.layer(.35, 'fade', .3).line((L, 690, R, 690), fill=(255, 255, 255, 56), width=2)
-    if 'rank' in v:
-        put(tell, tell.layer(.4, 'fade', .3), (L, 812), f"{v['least']}試合以上の{v['among']}人中", 54, 500)
-        put(tell, tell.layer(.4, 'fade', .3), (R, 812), f"{v['rank']}位", 128, 300, s2.ACCENT, anchor='rm')
+    if 'gap' in v:      # 差をポイントで言う回（順位は次の画面で答えるので、ここでは出さない）
+        put(tell, tell.layer(2.3, 'fade', .3), (L, 812), '平均との差', 62, 420)
+        put(tell, tell.layer(2.3, 'fade', .3), (R, 812), f"{v['gap']:+.1f}", 128, 420, s2.ACCENT, anchor='rm')
         return
     put(tell, tell.layer(2.3, 'mask', .45), (L, 850), '平均のおよそ', 66, 420)
     d = tell.layer(2.4, 'mask', .5)

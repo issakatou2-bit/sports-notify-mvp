@@ -274,10 +274,10 @@ def highlights(data):
             panel('みんなの数字と並べて見たいのだ。',
                   f"オウンゴールを除いて、リーグ全体は{f['average']}パーセント。{name}は{compare}。",
                   'リーグと比較', [('平均', f['average']), (name, f['rate'])], 'average',
-                  name=name, rate=f['rate'], average=f['average'], rank=f['rank'], among=f['among'], least=m['least']),
+                  name=name, rate=f['rate'], average=f['average'], gap=gap),
             panel('ほかのキーパーの中では、どのあたりなのだ？' if gap <= 0 or f['rank'] == 1 else '平均より上でも、上にはまだいるのだ。',
                   f"{m['least']}試合以上に出たキーパー{f['among']}人のうち、{name}は{f['rank']}位。{place}。",
-                  m['league'], [('出場条件', f"{m['least']}試合以上"), ('対象', f"{f['among']}人"), (name, f"{f['rank']}位")])])
+                  'セーブ率の順位', [('出場条件', f"{m['least']}試合以上"), ('対象', f"{f['among']}人"), (name, f"{f['rank']}位")])])
         worst = f['worst']
         if not worst:
             return [rank]

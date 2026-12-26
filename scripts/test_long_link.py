@@ -96,7 +96,9 @@ class LongLinkTest(unittest.TestCase):
                     self.assertEqual(sum(g['goal'] for g in scene['points']), m['goals'])
                     self.assertEqual(len(data['flow']), m['goals'])
                 if h['key'] == 'save-rank':
-                    self.assertEqual((scene['rate'], scene['rank']), (facts['rate'], facts['rank']))
+                    self.assertEqual((scene['rate'], scene['gap']), (facts['rate'], round(facts['rate']-facts['average'], 1)))
+                    self.assertIn(f"{facts['rank']}位", str(doc['segments'][4]['meta']['scene']['rows']))
+                    self.assertNotIn('rank', scene)      # 答えの順位を先に見せない
                 doc['segments'][1]['text'] = '別の数字'
                 self.assertTrue(phase2_shorts.check(doc))
         m = self.materials['japan-goals-2026']
