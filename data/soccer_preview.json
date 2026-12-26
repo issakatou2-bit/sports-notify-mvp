@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T06:08:13.389549+00:00",
+  "generated_at": "2026-12-26T13:05:18.138970+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -14,7 +14,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2026-12-26T06:05:55.962014+00:00",
+          "retrieved_at": "2026-12-26T13:03:01.785034+00:00",
           "payload": {
             "matches": [
               {
@@ -10582,7 +10582,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2026-12-26T06:05:56.423405+00:00",
+          "retrieved_at": "2026-12-26T13:03:02.259978+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -10692,24 +10692,43 @@
                   {
                     "position": 5,
                     "team": {
+                      "id": 58,
+                      "name": "Aston Villa FC",
+                      "shortName": "Aston Villa",
+                      "tla": "AVL",
+                      "crest": "https://crests.football-data.org/58.png"
+                    },
+                    "playedGames": 17,
+                    "form": null,
+                    "won": 7,
+                    "draw": 7,
+                    "lost": 3,
+                    "points": 28,
+                    "goalsFor": 31,
+                    "goalsAgainst": 23,
+                    "goalDifference": 8
+                  },
+                  {
+                    "position": 6,
+                    "team": {
                       "id": 341,
                       "name": "Leeds United FC",
                       "shortName": "Leeds United",
                       "tla": "LEE",
                       "crest": "https://crests.football-data.org/341.png"
                     },
-                    "playedGames": 16,
+                    "playedGames": 17,
                     "form": null,
                     "won": 7,
                     "draw": 6,
-                    "lost": 3,
+                    "lost": 4,
                     "points": 27,
                     "goalsFor": 22,
-                    "goalsAgainst": 12,
-                    "goalDifference": 10
+                    "goalsAgainst": 14,
+                    "goalDifference": 8
                   },
                   {
-                    "position": 6,
+                    "position": 7,
                     "team": {
                       "id": 402,
                       "name": "Brentford FC",
@@ -10726,25 +10745,6 @@
                     "goalsFor": 29,
                     "goalsAgainst": 17,
                     "goalDifference": 12
-                  },
-                  {
-                    "position": 7,
-                    "team": {
-                      "id": 58,
-                      "name": "Aston Villa FC",
-                      "shortName": "Aston Villa",
-                      "tla": "AVL",
-                      "crest": "https://crests.football-data.org/58.png"
-                    },
-                    "playedGames": 16,
-                    "form": null,
-                    "won": 6,
-                    "draw": 7,
-                    "lost": 3,
-                    "points": 25,
-                    "goalsFor": 29,
-                    "goalsAgainst": 23,
-                    "goalDifference": 6
                   },
                   {
                     "position": 8,
@@ -11000,15 +11000,6 @@
         }
       },
       "next": [
-        {
-          "matchday": 17,
-          "utc": "2026-12-26T12:30:00Z",
-          "home": "Aston Villa FC",
-          "away": "Leeds United FC",
-          "home_short": "Aston Villa",
-          "away_short": "Leeds United",
-          "timed": true
-        },
         {
           "matchday": 17,
           "utc": "2026-12-26T15:00:00Z",
@@ -11903,17 +11894,28 @@
         },
         {
           "position": 5,
-          "team": "Leeds United FC",
-          "played": 16,
+          "team": "Aston Villa FC",
+          "played": 17,
           "won": 7,
-          "draw": 6,
+          "draw": 7,
           "lost": 3,
-          "points": 27,
-          "gf": 22,
-          "ga": 12
+          "points": 28,
+          "gf": 31,
+          "ga": 23
         },
         {
           "position": 6,
+          "team": "Leeds United FC",
+          "played": 17,
+          "won": 7,
+          "draw": 6,
+          "lost": 4,
+          "points": 27,
+          "gf": 22,
+          "ga": 14
+        },
+        {
+          "position": 7,
           "team": "Brentford FC",
           "played": 16,
           "won": 6,
@@ -11922,17 +11924,6 @@
           "points": 25,
           "gf": 29,
           "ga": 17
-        },
-        {
-          "position": 7,
-          "team": "Aston Villa FC",
-          "played": 16,
-          "won": 6,
-          "draw": 7,
-          "lost": 3,
-          "points": 25,
-          "gf": 29,
-          "ga": 23
         },
         {
           "position": 8,
@@ -12380,7 +12371,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2026-12-26T06:05:58.098267+00:00",
+          "retrieved_at": "2026-12-26T13:03:03.923882+00:00",
           "payload": {
             "matches": [
               {
@@ -23621,7 +23612,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2026-12-26T06:05:58.636230+00:00",
+          "retrieved_at": "2026-12-26T13:03:04.397248+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -25249,7 +25240,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2026-12-26T06:06:02.255854+00:00",
+          "retrieved_at": "2026-12-26T13:03:08.031236+00:00",
           "payload": {
             "matches": [
               {
@@ -35810,7 +35801,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2026-12-26T06:07:03.500440+00:00",
+          "retrieved_at": "2026-12-26T13:04:08.980574+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -37515,7 +37506,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2026-12-26T06:07:05.196193+00:00",
+          "retrieved_at": "2026-12-26T13:04:10.659978+00:00",
           "payload": {
             "matches": [
               {
@@ -45851,7 +45842,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2026-12-26T06:07:05.968379+00:00",
+          "retrieved_at": "2026-12-26T13:04:11.131435+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -47330,7 +47321,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2026-12-26T06:07:07.571139+00:00",
+          "retrieved_at": "2026-12-26T13:04:12.735804+00:00",
           "payload": {
             "matches": [
               {
@@ -55654,7 +55645,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2026-12-26T06:07:09.089023+00:00",
+          "retrieved_at": "2026-12-26T13:04:14.209225+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -55920,7 +55911,7 @@
                       "name": "Le Mans FC",
                       "shortName": "Le Mans",
                       "tla": "LMF",
-                      "crest": "https://crests.football-data.org/535.png"
+                      "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
                     },
                     "playedGames": 14,
                     "form": null,
@@ -57052,7 +57043,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2026-12-26T06:08:12.431236+00:00",
+          "retrieved_at": "2026-12-26T13:05:17.156179+00:00",
           "payload": {
             "matches": [
               {
@@ -64188,7 +64179,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2026-12-26T06:08:12.893373+00:00",
+          "retrieved_at": "2026-12-26T13:05:17.629700+00:00",
           "payload": {
             "filters": {
               "season": "2026"
