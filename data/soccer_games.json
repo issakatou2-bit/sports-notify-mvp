@@ -1,1006 +1,469 @@
 {
-  "generated_at": "2026-12-25T09:53:56.247084+00:00",
+  "generated_at": "2026-12-26T09:53:58.610815+00:00",
   "games": [
     {
-      "game_id": "espn-401878737",
-      "espn_event_id": "401878737",
-      "competition_code": "PL",
+      "game_id": "560710",
       "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-26T12:30:00+00:00",
-      "start_time_jst": "12/26 21:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Aston Villa FC",
-      "home_team_id": "espn-362",
-      "away_team_name": "Leeds United FC",
-      "away_team_id": "espn-357",
-      "espn_team_ids": {
-        "home": "espn-362",
-        "away": "espn-357"
-      },
-      "jp_by_side": {
-        "home": [
-          "鈴木彩艶"
-        ],
-        "away": [
-          "田中碧"
-        ]
-      },
-      "home_has_jp": true,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "鈴木彩艶",
-          "club": "アストンヴィラ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 1350,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        },
-        {
-          "name": "田中碧",
-          "club": "リーズ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 2,
-          "minutes": 1047,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879197",
-      "espn_event_id": "401879197",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-26T15:00:00+00:00",
-      "start_time_jst": "12/27 00:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Everton FC",
-      "home_team_id": "espn-368",
-      "away_team_name": "Sunderland AFC",
-      "away_team_id": "espn-366",
-      "espn_team_ids": {
-        "home": "espn-368",
-        "away": "espn-366"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401878734",
-      "espn_event_id": "401878734",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-26T15:00:00+00:00",
-      "start_time_jst": "12/27 00:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Fulham FC",
-      "home_team_id": "espn-370",
-      "away_team_name": "Brighton & Hove Albion FC",
-      "away_team_id": "espn-331",
-      "espn_team_ids": {
-        "home": "espn-370",
-        "away": "espn-331"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "三笘薫"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "三笘薫",
-          "club": "ブライトン",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0,
-          "out": true,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879196",
-      "espn_event_id": "401879196",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-26T15:00:00+00:00",
-      "start_time_jst": "12/27 00:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Ipswich Town FC",
-      "home_team_id": "espn-373",
-      "away_team_name": "Brentford FC",
-      "away_team_id": "espn-337",
-      "espn_team_ids": {
-        "home": "espn-373",
-        "away": "espn-337"
-      },
-      "jp_by_side": {
-        "home": [
-          "前田大然"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
-        {
-          "name": "前田大然",
-          "club": "イプスウィッチ",
-          "scope": "season",
-          "goals": 1,
-          "assists": 0,
-          "minutes": 652,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401878731",
-      "espn_event_id": "401878731",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-26T15:00:00+00:00",
-      "start_time_jst": "12/27 00:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Tottenham Hotspur FC",
-      "home_team_id": "espn-367",
-      "away_team_name": "AFC Bournemouth",
-      "away_team_id": "espn-349",
-      "espn_team_ids": {
-        "home": "espn-367",
-        "away": "espn-349"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401878733",
-      "espn_event_id": "401878733",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-26T17:30:00+00:00",
+      "home_team_id": "PL-322",
+      "away_team_id": "PL-64",
+      "home_team_name": "ハル・シティ",
+      "away_team_name": "リバプール",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "リバプール vs ハル・シティ",
+      "abbr_matchup": null,
       "start_time_jst": "12/27 02:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Hull City AFC",
-      "home_team_id": "espn-306",
-      "away_team_name": "Liverpool FC",
-      "away_team_id": "espn-364",
-      "espn_team_ids": {
-        "home": "espn-306",
-        "away": "espn-364"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 9,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
       },
-      "jp_by_side": {
-        "home": [
-          "守田英正"
-        ],
-        "away": [
-          "遠藤航"
-        ]
+      "away_standing": {
+        "rank": 4,
+        "games_back": 2.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 8.0
       },
-      "home_has_jp": true,
-      "away_has_jp": true,
-      "season_players": [
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 5,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
         {
-          "name": "遠藤航",
-          "club": "リバプール",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0,
-          "out": true,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "jp_team",
+          "text": "ハル・シティには守田英正が所属",
+          "weight": 1
         },
         {
-          "name": "守田英正",
-          "club": "ハル・シティ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 106,
-          "out": true,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "jp_team",
+          "text": "リバプールには遠藤航が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リバプール の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リバプール（昨季プレミアリーグ5位）",
+          "weight": 2
         }
-      ]
+      ],
+      "log_notes": [],
+      "ai_summary": "【出力1】\nこの一戦は、プレミアリーグの順位争いという観点から注目に値する。ハル・シティは現在リーグ9位で、首位との勝ち点差は13。一方のリバプールは4位で、首位との勝ち点差は8である。両チームとも16試合を消化した時点での位置であり、上位進出を目指す立場にある。加えてリバプールは昨季プレミアリーグ5位のチームであり、今季の立て直しの度合いが問われる。さらに、ハル・シティには守田英正、リバプールには遠藤航と、日本代表選手が所属しており、日本のファンにとっても関心の高い対戦となっている。見どころとして、両者の攻守の切り替えの速さや、中盤での守田英正と遠藤航の攻防がどのように展開されるかに注目したい。",
+      "notification_hook": "守田英正と遠藤航が中盤で激突する一戦"
     },
     {
-      "game_id": "espn-401878732",
-      "espn_event_id": "401878732",
-      "competition_code": "PL",
+      "game_id": "560702",
       "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-26T20:00:00+00:00",
+      "home_team_id": "PL-58",
+      "away_team_id": "PL-341",
+      "home_team_name": "アストンヴィラ",
+      "away_team_name": "リーズ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "リーズ vs アストンヴィラ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/26 21:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 7,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "away_standing": {
+        "rank": 5,
+        "games_back": 3.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 10.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "アストンヴィラには鈴木彩艶が所属",
+          "weight": 1
+        },
+        {
+          "tag": "jp_team",
+          "text": "リーズには田中碧が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "アストンヴィラ（昨季プレミアリーグ4位）とリーズ（昨季プレミアリーグ14位）の対戦",
+          "weight": 0
+        },
+        {
+          "tag": "quality",
+          "text": "アストンヴィラ7位 と リーズ5位",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "アストンヴィラとリーズはそれぞれ首位と勝ち点12差・10差の5位、7位につけており、両チームとも上位争いに加わりたい立場にある。アストンヴィラは昨季プレミアリーグ4位、リーズは昨季14位と、前季の立ち位置が大きく異なる両者の対戦は、今季どこまで順位を押し上げられるかを測る一戦といえる。さらに、アストンヴィラには鈴木彩艶、リーズには田中碧という日本代表選手が在籍しており、日本のファンにとっても見どころが多い。試合を見ながら、【鈴木彩艶のゴールを守る姿】と田中碧の中盤での役割に注目したい。",
+      "notification_hook": "鈴木彩艶と田中碧、日本人対決はどちらに軍配が上がるか"
+    },
+    {
+      "game_id": "560707",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-67",
+      "away_team_id": "PL-65",
+      "home_team_name": "ニューカッスル",
+      "away_team_name": "マンチェスター・シティ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "マンチェスター・シティ vs ニューカッスル",
+      "abbr_matchup": null,
       "start_time_jst": "12/27 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Newcastle United FC",
-      "home_team_id": "espn-361",
-      "away_team_name": "Manchester City FC",
-      "away_team_id": "espn-382",
-      "espn_team_ids": {
-        "home": "espn-361",
-        "away": "espn-382"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 8,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
       },
-      "jp_by_side": {
-        "home": [],
-        "away": []
+      "away_standing": {
+        "rank": 2,
+        "games_back": 2.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 6.0
       },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
       "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401878736",
-      "espn_event_id": "401878736",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-27T14:00:00+00:00",
-      "start_time_jst": "12/27 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Coventry City FC",
-      "home_team_id": "espn-388",
-      "away_team_name": "Chelsea FC",
-      "away_team_id": "espn-363",
-      "espn_team_ids": {
-        "home": "espn-388",
-        "away": "espn-363"
-      },
-      "jp_by_side": {
-        "home": [
-          "坂元達裕"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
         {
-          "name": "坂元達裕",
-          "club": "コベントリー",
-          "scope": "season",
-          "goals": 3,
-          "assists": 0,
-          "minutes": 829,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879195",
-      "espn_event_id": "401879195",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-27T16:30:00+00:00",
-      "start_time_jst": "12/28 01:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Manchester United FC",
-      "home_team_id": "espn-360",
-      "away_team_name": "Nottingham Forest FC",
-      "away_team_id": "espn-393",
-      "espn_team_ids": {
-        "home": "espn-360",
-        "away": "espn-393"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401878735",
-      "espn_event_id": "401878735",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-27T19:00:00+00:00",
-      "start_time_jst": "12/28 04:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Crystal Palace FC",
-      "home_team_id": "espn-384",
-      "away_team_name": "Arsenal FC",
-      "away_team_id": "espn-359",
-      "espn_team_ids": {
-        "home": "espn-384",
-        "away": "espn-359"
-      },
-      "jp_by_side": {
-        "home": [
-          "鎌田大地",
-          "冨安健洋"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
-        {
-          "name": "鎌田大地",
-          "club": "クリスタル・パレス",
-          "scope": "season",
-          "goals": 1,
-          "assists": 3,
-          "minutes": 1398,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "quality",
+          "text": "マンチェスター・シティ の試合",
+          "weight": 1
         },
         {
-          "name": "冨安健洋",
-          "club": "クリスタル・パレス",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 189,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879190",
-      "espn_event_id": "401879190",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-29T19:30:00+00:00",
-      "start_time_jst": "12/30 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Hull City AFC",
-      "home_team_id": "espn-306",
-      "away_team_name": "Leeds United FC",
-      "away_team_id": "espn-357",
-      "espn_team_ids": {
-        "home": "espn-306",
-        "away": "espn-357"
-      },
-      "jp_by_side": {
-        "home": [
-          "守田英正"
-        ],
-        "away": [
-          "田中碧"
-        ]
-      },
-      "home_has_jp": true,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "田中碧",
-          "club": "リーズ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 2,
-          "minutes": 1047,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "quality",
+          "text": "ニューカッスル（昨季プレミアリーグ12位）とマンチェスター・シティ（昨季プレミアリーグ2位）の対戦",
+          "weight": 0
         },
         {
-          "name": "守田英正",
-          "club": "ハル・シティ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 106,
-          "out": true,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "quality",
+          "text": "ニューカッスル8位 と マンチェスター・シティ2位",
+          "weight": 1
         }
-      ]
+      ],
+      "log_notes": [],
+      "ai_summary": "マンチェスター・シティとニューカッスルの一戦は、首位を追う両チームの立場が重なる点で注目に値する。シティは16試合を終えて2位につけ、首位との勝ち点差は6。一方のニューカッスルは8位で、首位との勝ち点差は12となっている。昨季はニューカッスルが12位、シティが2位と、両者の位置関係は今季とは大きく異なっていた。【首位との勝ち点差6】のシティが、ここで勝ち点を積み重ねられるかどうかは優勝争いの行方を左右しうる。試合を見る際は、シティが相手陣地でどのように攻撃を組み立てるか、そしてニューカッスルが序盤の主導権をどこまで握れるかに注目したい。",
+      "notification_hook": "首位追うシティ、ニューカッスルで勝ち点は積めるか"
     },
     {
-      "game_id": "espn-401879186",
-      "espn_event_id": "401879186",
-      "competition_code": "PL",
+      "game_id": "560708",
       "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-29T19:30:00+00:00",
-      "start_time_jst": "12/30 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Tottenham Hotspur FC",
-      "home_team_id": "espn-367",
-      "away_team_name": "Brighton & Hove Albion FC",
-      "away_team_id": "espn-331",
-      "espn_team_ids": {
-        "home": "espn-367",
-        "away": "espn-331"
+      "home_team_id": "PL-63",
+      "away_team_id": "PL-397",
+      "home_team_name": "フラム",
+      "away_team_name": "ブライトン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ブライトン vs フラム",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 17,
+        "games_back": 8.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 24.0
       },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "三笘薫"
-        ]
+      "away_standing": {
+        "rank": 3,
+        "games_back": 2.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 7.0
       },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "三笘薫",
-          "club": "ブライトン",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0,
-          "out": true,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879192",
-      "espn_event_id": "401879192",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-29T20:15:00+00:00",
-      "start_time_jst": "12/30 05:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Everton FC",
-      "home_team_id": "espn-368",
-      "away_team_name": "Manchester City FC",
-      "away_team_id": "espn-382",
-      "espn_team_ids": {
-        "home": "espn-368",
-        "away": "espn-382"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
       "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401878730",
-      "espn_event_id": "401878730",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-30T19:30:00+00:00",
-      "start_time_jst": "12/31 04:30",
+      "score": 1,
+      "game_type": "R",
       "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Coventry City FC",
-      "home_team_id": "espn-388",
-      "away_team_name": "Brentford FC",
-      "away_team_id": "espn-337",
-      "espn_team_ids": {
-        "home": "espn-388",
-        "away": "espn-337"
-      },
-      "jp_by_side": {
-        "home": [
-          "坂元達裕"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
+      "reasons": [
         {
-          "name": "坂元達裕",
-          "club": "コベントリー",
-          "scope": "season",
-          "goals": 3,
-          "assists": 0,
-          "minutes": 829,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879193",
-      "espn_event_id": "401879193",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-30T19:30:00+00:00",
-      "start_time_jst": "12/31 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Crystal Palace FC",
-      "home_team_id": "espn-384",
-      "away_team_name": "AFC Bournemouth",
-      "away_team_id": "espn-349",
-      "espn_team_ids": {
-        "home": "espn-384",
-        "away": "espn-349"
-      },
-      "jp_by_side": {
-        "home": [
-          "鎌田大地",
-          "冨安健洋"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
-        {
-          "name": "鎌田大地",
-          "club": "クリスタル・パレス",
-          "scope": "season",
-          "goals": 1,
-          "assists": 3,
-          "minutes": 1398,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "jp_team",
+          "text": "ブライトンには三笘薫が所属",
+          "weight": 1
         },
         {
-          "name": "冨安健洋",
-          "club": "クリスタル・パレス",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 189,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "quality",
+          "text": "フラム（昨季プレミアリーグ11位）とブライトン（昨季プレミアリーグ8位）の対戦",
+          "weight": 0
         }
       ]
     },
     {
-      "game_id": "espn-401879191",
-      "espn_event_id": "401879191",
-      "competition_code": "PL",
+      "game_id": "560709",
       "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-30T19:30:00+00:00",
-      "start_time_jst": "12/31 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Fulham FC",
-      "home_team_id": "espn-370",
-      "away_team_name": "Arsenal FC",
-      "away_team_id": "espn-359",
-      "espn_team_ids": {
-        "home": "espn-370",
-        "away": "espn-359"
+      "home_team_id": "PL-73",
+      "away_team_id": "PL-1044",
+      "home_team_name": "トッテナム",
+      "away_team_name": "ボーンマス",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ボーンマス vs トッテナム",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 12,
+        "games_back": 5.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 17.0
       },
-      "jp_by_side": {
-        "home": [],
-        "away": []
+      "away_standing": {
+        "rank": 11,
+        "games_back": 4.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 14.0
       },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
       "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401879188",
-      "espn_event_id": "401879188",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-30T19:30:00+00:00",
-      "start_time_jst": "12/31 04:30",
+      "score": 1,
+      "game_type": "R",
       "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Manchester United FC",
-      "home_team_id": "espn-360",
-      "away_team_name": "Sunderland AFC",
-      "away_team_id": "espn-366",
-      "espn_team_ids": {
-        "home": "espn-360",
-        "away": "espn-366"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401879187",
-      "espn_event_id": "401879187",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-30T19:30:00+00:00",
-      "start_time_jst": "12/31 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Newcastle United FC",
-      "home_team_id": "espn-361",
-      "away_team_name": "Nottingham Forest FC",
-      "away_team_id": "espn-393",
-      "espn_team_ids": {
-        "home": "espn-361",
-        "away": "espn-393"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401879194",
-      "espn_event_id": "401879194",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-30T20:15:00+00:00",
-      "start_time_jst": "12/31 05:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Aston Villa FC",
-      "home_team_id": "espn-362",
-      "away_team_name": "Liverpool FC",
-      "away_team_id": "espn-364",
-      "espn_team_ids": {
-        "home": "espn-362",
-        "away": "espn-364"
-      },
-      "jp_by_side": {
-        "home": [
-          "鈴木彩艶"
-        ],
-        "away": [
-          "遠藤航"
-        ]
-      },
-      "home_has_jp": true,
-      "away_has_jp": true,
-      "season_players": [
+      "reasons": [
         {
-          "name": "鈴木彩艶",
-          "club": "アストンヴィラ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 1350,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "quality",
+          "text": "トッテナム の試合",
+          "weight": 1
         },
         {
-          "name": "遠藤航",
-          "club": "リバプール",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0,
-          "out": true,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "quality",
+          "text": "トッテナム（昨季プレミアリーグ17位）とボーンマス（昨季プレミアリーグ6位）の対戦",
+          "weight": 0
         }
       ]
     },
     {
-      "game_id": "espn-401879189",
-      "espn_event_id": "401879189",
-      "competition_code": "PL",
+      "game_id": "560711",
       "league": "プレミアリーグ",
-      "start_time_utc": "2026-12-30T20:15:00+00:00",
-      "start_time_jst": "12/31 05:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Ipswich Town FC",
-      "home_team_id": "espn-373",
-      "away_team_name": "Chelsea FC",
-      "away_team_id": "espn-363",
-      "espn_team_ids": {
-        "home": "espn-373",
-        "away": "espn-363"
+      "home_team_id": "PL-349",
+      "away_team_id": "PL-402",
+      "home_team_name": "イプスウィッチ",
+      "away_team_name": "ブレントフォード",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ブレントフォード vs イプスウィッチ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 19,
+        "games_back": 8.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 25.0
       },
-      "jp_by_side": {
-        "home": [
-          "前田大然"
-        ],
-        "away": []
+      "away_standing": {
+        "rank": 6,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
       },
-      "home_has_jp": true,
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": [
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
         {
-          "name": "前田大然",
-          "club": "イプスウィッチ",
-          "scope": "season",
-          "goals": 1,
-          "assists": 0,
-          "minutes": 652,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "jp_team",
+          "text": "イプスウィッチには前田大然が所属",
+          "weight": 1
         }
       ]
     },
     {
-      "game_id": "espn-401879182",
-      "espn_event_id": "401879182",
-      "competition_code": "PL",
+      "game_id": "560705",
       "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-01T20:00:00+00:00",
-      "start_time_jst": "01/02 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Leeds United FC",
-      "home_team_id": "espn-357",
-      "away_team_name": "Everton FC",
-      "away_team_id": "espn-368",
-      "espn_team_ids": {
-        "home": "espn-357",
-        "away": "espn-368"
+      "home_team_id": "PL-62",
+      "away_team_id": "PL-71",
+      "home_team_name": "エバートン",
+      "away_team_name": "サンダーランド",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "サンダーランド vs エバートン",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 14,
+        "games_back": 6.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 19.0
       },
-      "jp_by_side": {
-        "home": [
-          "田中碧"
-        ],
-        "away": []
+      "away_standing": {
+        "rank": 16,
+        "games_back": 7.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 23.0
       },
-      "home_has_jp": true,
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": [
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
         {
-          "name": "田中碧",
-          "club": "リーズ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 2,
-          "minutes": 1047,
-          "out": false,
-          "as_of": "2026-12-25T10:02:08.897037+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "quality",
+          "text": "エバートン（昨季プレミアリーグ13位）とサンダーランド（昨季プレミアリーグ7位）の対戦",
+          "weight": 0
         }
       ]
     }
   ],
+  "schedule_date": "2026-12-26",
   "ai_status": {
-    "targets": 0,
-    "succeeded": 0,
-    "cost_usd": 0.0
-  },
-  "source_errors": [],
-  "fixture_coverage": [
-    {
-      "competition": "PL",
-      "status": "success",
-      "events": 21,
-      "label": "取得成功"
-    },
-    {
-      "competition": "PD",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "BL1",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "SA",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "FL1",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "EL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "UECL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "FAC",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "EFL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CDR",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "DFB",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CI",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CDF",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    }
-  ],
-  "club_registration_check": {
-    "days": 7,
-    "checked_at": "2026-12-25T19:02:16.482784+09:00",
-    "missing": [],
-    "source_errors": []
-  },
-  "source": "ESPN・football-data.org",
-  "preview_selection": {
-    "day": "2026-12-25",
-    "threshold": 30,
-    "max_games": 4,
-    "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
-    "selected_ids": [],
-    "count": 0,
-    "reason": "対象時間帯の試合なし",
-    "rejected": [],
-    "source_errors": [],
-    "rescued": []
-  },
-  "schedule_date": "2026-12-25",
-  "preview_angles_version": 1
+    "targets": 3,
+    "succeeded": 3,
+    "cost_usd": 0.00168
+  }
 }
