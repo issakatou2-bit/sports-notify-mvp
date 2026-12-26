@@ -35,6 +35,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  COLLESPO_OUTRO_LONG: ${{ vars.COLLESPO_OUTRO_LONG || 'off' }}
   PYTHONUTF8: '1'
   COLLESPO_CLUB_TOPICS_PUBLISH: ${{ vars.COLLESPO_CLUB_TOPICS_PUBLISH == 'true' && !inputs.sample_only && 'true' || 'false' }}
   COLLESPO_SAMPLE_ONLY: ${{ (vars.COLLESPO_CLUB_TOPICS_PUBLISH != 'true' || inputs.sample_only) && 'true' || 'false' }}
@@ -91,6 +92,13 @@ jobs:
         run: |
           pip install -r scripts/requirements.txt
           pip install imageio_ffmpeg pyyaml
+      - name: 案内する長編の公開確認
+        if: env.COLLESPO_OUTRO_LONG == 'on'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/long_link.py
       - name: Select one story
         if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
         id: select

@@ -30,6 +30,8 @@ CLUB_PROGRAMS = ('soccer_club_topic', 'soccer_goal_story', 'soccer_preview_story
 
 def credit(doc, panel=None):
     """画面の出典。試合後の声は記事の媒体を先に出す（ESPN は試合結果だけ）。"""
+    if doc.get('long_material', {}).get('player'):
+        return CREDIT
     if doc.get('program') in MOTION:
         return doc['credit']      # 自分で動く画面を持つ回は、台本が出典を持つ
     if doc.get('analysis_material'):
@@ -111,17 +113,19 @@ def club_cast(*args, **kwargs):
 def club_outro(t, doc, looks=None):
     import review_render_v3 as r3
     import short_cast
-    return short_cast.closing(lambda: r3.outro(t, credit=credit(doc), cta=doc.get('outro_cta') or CTA), looks)
+    return short_cast.closing(lambda: __import__('long_link').card(r3.outro(t, credit=credit(doc), cta=doc.get('outro_cta') or CTA), doc.get('long_link')), looks)
 
 
 def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
     """index 番目の区間の時刻 t の絵。問い（ずんだもん）と答え（めたん）の組は同じ画面。"""
     club_topic = doc.get('program') in CLUB_PROGRAMS
     if seg['kind'] == 'outro':
-        if club_topic:
+        if club_topic or doc.get('long_link'):
             return club_outro(t, doc, __import__('cast_looks').OUTRO)
         import review_render_v3 as r3
         return r3.outro(t, credit=credit(doc), cta=CTA)
+    if doc.get('long_material', {}).get('player'):
+        return __import__('soccer_shots_motion').frame(t, seg, doc, clubs, cast=club_cast, source=CREDIT)
     if doc.get('program') in MOTION:
         return __import__(MOTION[doc['program']]).frame(t, seg, doc, clubs, cast=club_cast, source=credit(doc))
     import soccer_readable as readable
@@ -661,12 +665,22 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
         raise ValueError('話題ショートは新しい見た目 COLLESPO_STYLE=v2 だけを使います')
     out = Path(out); out.mkdir(parents=True, exist_ok=True); common.ensure_ffmpeg(out)
     segments = narr['segments']
-    frame_counts = [math.ceil(t * FPS) for t in common.durations(segments, audio)]
+    measured = common.durations(segments, audio)
+    source_doc = narr
+    if not sample and narr.get('program') in CLUB_PROGRAMS:
+        # 材料からの再生成検査には元原稿を渡し、実際に読んだ台詞は音声記録と一緒に残す。
+        segments = [*segments[:-1], dict(segments[-1])]
+        narr = dict(narr, segments=segments)
+        __import__('long_link').prepare(narr, audio, measured, FPS)
+    frame_counts = [math.ceil(t * FPS) for t in measured]
     times = [count / FPS for count in frame_counts]
     limit = topics.MLB_LIMIT if narr.get('program') == topics.MLB_PROGRAM else topics.LIMIT
     if sum(times) > limit:
         raise ValueError(f'{limit}秒を超えます: {sum(times):.2f}秒')
-    short_content.require(narr, times, out, None, maximum=limit, video_name=video_name)
+    short_content.require(source_doc, times, out, None, maximum=limit, video_name=video_name,
+                          long_outro=bool(audio[-1].get('long_link')))
+    if narr.get('long_link'):
+        national.save(out / 'rendered_narration.json', narr)
     track = vc.build_narration_track(audio, times, out)
     if not track:
         raise ValueError('実音声なし')
@@ -674,6 +688,8 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
     cues = topic_transition_cues(segments, frame_counts, hook_end)
     if narr.get('program') in MOTION:
         cues = __import__(MOTION[narr['program']]).track_cues(segments, times)
+    if narr.get('long_material', {}).get('player'):
+        cues = __import__('soccer_shots_motion').track_cues(segments, times)
     track = short_common.add_audio(track, audio, times, out, cues=cues)
     clubs = clubs_for(narr); video = out / video_name; clock = 0; layouts = []
     timeline = render_timeline.Recorder(FPS, audio, narr)

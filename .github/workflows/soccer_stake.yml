@@ -43,6 +43,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  COLLESPO_OUTRO_LONG: ${{ vars.COLLESPO_OUTRO_LONG || 'off' }}
   PYTHONUTF8: '1'
   COLLESPO_SAMPLE_ONLY: ${{ (github.event_name == 'workflow_dispatch' && inputs.sample_only) && 'true' || 'false' }}
 
@@ -103,6 +104,13 @@ jobs:
         run: |
           pip install -r scripts/requirements.txt
           pip install imageio_ffmpeg pyyaml google-api-python-client google-auth
+      - name: 案内する長編の公開確認
+        if: env.COLLESPO_OUTRO_LONG == 'on'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/long_link.py
       - name: Pick the match and build the script
         id: pick
         if: steps.mode.outputs.run == 'true'
