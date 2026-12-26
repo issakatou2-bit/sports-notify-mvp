@@ -3419,6 +3419,147 @@
           ]
         }
       ]
+    },
+    "yoshida-role-2027": {
+      "checked_on": "2026-12-26",
+      "title": "吉田正尚 四球は10個から28個へ増えたのに2027年の席がない？ 同じ左打ちのバウアーズが加入",
+      "sub": "数字で読む",
+      "readings": {
+        "吉田正尚": "ヨシダマサタカ",
+        "吉田": "ヨシダ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2022/stats/bat_p.html",
+        "https://ja.wikipedia.org/wiki/吉田正尚"
+      ],
+      "hook": {
+        "score": "吉田正尚",
+        "result": "四球が大きく増えた",
+        "subject": "2026年の四球",
+        "big": "28",
+        "unit": "個",
+        "note": "でも2027年の席は？"
+      },
+      "opening": "吉田正尚は、四球がぐっと増えたのだ！",
+      "ending": [
+        "打てるのに席がないのは、もどかしいのだ…",
+        "ええ。契約は2027年が最後の年。ロックアウトが明けたら、どう動くか注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "吉田正尚は、四球がぐっと増えたのだ！",
+          "text": "2025年は10個で、2026年は28個。出塁率も、.307から.347に上がったわ。",
+          "head": "吉田正尚の出塁率",
+          "rows": [
+            [
+              "2024年",
+              ".349"
+            ],
+            [
+              "2025年",
+              ".307"
+            ],
+            [
+              "2026年",
+              ".347"
+            ]
+          ],
+          "big": {
+            "label": "2026年の四球",
+            "value": "28",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=yearByYear&group=hitting&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida"
+          ]
+        },
+        {
+          "ask": "打つ方も、調子が戻っていたのだ！",
+          "text": "7月と8月は32安打で、打率.311。でも8月に左の太ももの裏を痛めて、そのままシーズンを終えたの。",
+          "head": "夏の打率",
+          "rows": [
+            [
+              "6月",
+              ".229"
+            ],
+            [
+              "7月",
+              ".300"
+            ],
+            [
+              "8月",
+              ".326"
+            ]
+          ],
+          "big": {
+            "label": "7月と8月の安打",
+            "value": "32",
+            "unit": "安打"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/4872598/masataka-yoshida",
+            "https://www.espn.com/mlb/story/_/id/49629221/red-sox-place-masataka-yoshida-il-hamstring-strain"
+          ]
+        },
+        {
+          "ask": "くやしいけど、次の年に取り返すのだ！",
+          "text": "でも、球団は同じ左打ちのバウアーズと契約。2026年に26本塁打の選手で、指名打者に入る見込みなの。",
+          "head": "バウアーズの加入",
+          "rows": [
+            [
+              "契約",
+              "4年5800万ドル"
+            ],
+            [
+              "吉田の本塁打",
+              "5本"
+            ]
+          ],
+          "big": {
+            "label": "バウアーズの2026年",
+            "value": "26",
+            "unit": "本塁打"
+          },
+          "source_names": "MLB公式・MLBTR・デイリー",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/641343/stats?stats=yearByYear&group=hitting&gameType=R",
+            "https://www.mlbtraderumors.com/players/jake-bauers",
+            "https://www.daily.co.jp/mlb/2026/11/14/0021033534.shtml",
+            "https://spread-sports.jp/archives/404029"
+          ]
+        },
+        {
+          "ask": "それなら、外野で出番がほしいのだ…",
+          "text": "2026年に左翼を守ったのは、7試合だけ。控えで残るほか、トレードや契約解除の可能性も報じられているわ。",
+          "head": "吉田正尚の立場",
+          "rows": [
+            [
+              "2023年の左翼",
+              "87試合"
+            ],
+            [
+              "2027年の年俸",
+              "1860万ドル"
+            ]
+          ],
+          "big": {
+            "label": "2026年の左翼",
+            "value": "7",
+            "unit": "試合"
+          },
+          "source_names": "MLB公式・MLBTR・デイリー",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=yearByYear&group=fielding&gameType=R",
+            "https://www.mlbtraderumors.com/players/masataka-yoshida",
+            "https://www.daily.co.jp/mlb/2026/11/14/0021033534.shtml",
+            "https://spread-sports.jp/archives/404029"
+          ]
+        }
+      ]
     }
   }
 }
