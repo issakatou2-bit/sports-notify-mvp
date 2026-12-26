@@ -10,6 +10,8 @@ import generate_home as home
 import generate_player_pages as mlb
 import generate_soccer_profiles as p
 import link_names
+import soccer_season as season
+import generate_archive_pages as archive
 
 NOW = datetime(2026, 12, 25, 6, tzinfo=timezone.utc)
 
@@ -37,6 +39,8 @@ LINEUP = {'1': [man('7', True, totalGoals=1), man('8')], '2': [man('7', came=Tru
 
 
 def answer(url):
+    if url.endswith(('/statistics', '/overview', '/gamelog')):
+        return b'{}'
     if 'scoreboard' in url:
         return json.dumps(BOARD if 'eng.1' in url and '202612' in url else {'events': []}).encode()
     if 'standings' in url:
@@ -92,6 +96,78 @@ class Pages(unittest.TestCase):
     def test_extra_club_names_never_bring_in_a_player(self):
         for name in home.CLUBS:
             self.assertEqual(home.club(name)[1], [], name)
+
+
+    def test_league_links_and_empty_leagues(self):
+        (self.site/'soccer.html').write_text('本文<!--league-menu-->', encoding='utf-8')
+        p.write(self.clubs, self.site, {}, NOW)
+        league = self.site/'soccer/premier-league.html'
+        text = league.read_text(encoding='utf-8')
+        self.assertIn('BreadcrumbList', text)
+        self.assertIn('12/28（月）', text)
+        self.assertIn('◆', text)
+        self.assertIn('daichi-kamada.html', text)
+        self.assertFalse((self.site/'soccer/la-liga.html').exists())
+        self.assertIn('soccer/premier-league.html', archive.render_sitemap([], self.site))
+        self.assertIn('本文<nav', (self.site/'soccer.html').read_text(encoding='utf-8'))
+
+    def test_notes_and_unknown_time(self):
+        data = self.clubs.leagues['eng.1']
+        en, stats, _ = data['entries'][0]
+        data['entries'] = [(en, stats, 'Europa League qualifying')]
+        data['games'][-1]['fixed'] = False
+        text = ''.join(p.leagues.render(data, [], {}, {'鎌田大地': 'a', '冨安健洋': 'b'}, NOW, p.past_rows))
+        self.assertIn('EL予選', text)
+        self.assertIn('時刻未定', text)
+        self.assertNotIn('12/10', text)
+
+
+class Season(unittest.TestCase):
+    def setUp(self):
+        self.club = dict(id='1', league='eng.1', season='2026-27')
+        self.squad = {'7': dict(totalGoals=2, keeper=False, appearances=6),
+                      '8': dict(totalGoals=2), '9': dict(totalGoals=3)}
+        split = dict(displayName='2026-27 League', leagueSlug='eng.1', teamId='1', stats=['2', '0', '3'])
+        self.overview = dict(statistics=dict(names=list(season.FIELD), splits=[
+            split, dict(split, teamId='2', leagueSlug='friendly'), dict(split, displayName='2025-26 League')]))
+        event = dict(team=dict(id='1'), opponent=dict(displayName='Arsenal'), gameDate='2026-12-25T20:00Z',
+                     score='2-0', gameResult='W')
+        self.log = dict(names=list(season.FIELD), events={'a': event},
+                        filters=[dict(name=k, value=v) for k, v in dict(team='1', season='2026', league='eng.1').items()],
+                        seasonTypes=[dict(categories=[dict(events=[dict(eventId='a', stats=['2', '0', '3'])])])])
+
+    def record(self):
+        return season.record(self.club, '選手', '7', self.squad, self.overview, self.log)
+
+    def test_current_team_tie_and_midnight(self):
+        info = self.record()
+        self.assertEqual(info['rank'], 2)
+        self.assertEqual(list(info['rows']), ['eng.1'])
+        self.assertEqual(info['check'], '一致')
+        info['games'] *= 6
+        html = ''.join(season.render(info, 'eng.1', p.NAMES))
+        self.assertEqual(html.split('<details>')[0].count('12/26'), 5)
+        self.assertEqual(html.count('12/26'), 6)
+        self.assertNotIn('合計', html)
+
+    def test_score_is_always_from_the_players_side(self):
+        event = dict(homeTeamId='9', awayTeamId='1', homeTeamScore='2', awayTeamScore='0', score='2-0', gameResult='L')
+        self.assertEqual(season.result(event, '1'), '敗 0-2')
+
+    def test_transfer_and_mismatch(self):
+        splits = self.overview['statistics']['splits']
+        splits.append(dict(splits[0], teamId='9'))
+        splits[0]['stats'] = ['1', '0', '3']
+        info = self.record()
+        self.assertEqual(info['check'], '不一致')
+        self.assertEqual(info['games'], [])
+        self.assertNotIn('appearances', info['rows']['eng.1'])
+        self.assertIsNone(info['rank'])
+
+    def test_missing_values_are_not_zero(self):
+        self.assertEqual(season.numbers(['a', 'b', 'c'], [None, '-', '0']), {'c': 0})
+        self.log['filters'][0]['value'] = '2'
+        self.assertEqual(self.record()['games'], [])
 
 
 class Links(unittest.TestCase):
