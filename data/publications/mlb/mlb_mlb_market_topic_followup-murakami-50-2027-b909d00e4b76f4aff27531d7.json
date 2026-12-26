@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-murakami-50-2027",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-murakami-50-2027"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-murakami-50-2027",
+      "service": "youtube",
+      "video_id": "IWEYImfZOo8",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-29T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-29",
+      "run_at": "2026-12-26T07:38:29.476842+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51915958225",
+      "attempt": "1",
+      "recorded_at": "2026-12-26T07:38:29.502524+00:00",
+      "fingerprint": "f64bdeb81a840f6b5b0c91419bb3f234d996823acbc8acf470d098f9cbdf2147",
+      "event_id": "e2bc09cf8729affd197e7cb6e38c9999c5815f1f9661f7bbb4d446e5337a0e2b"
+    }
+  ]
+}
