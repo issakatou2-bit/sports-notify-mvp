@@ -852,6 +852,14 @@ def reservation(now, ledger):
     raise ValueError('当日の予約枠がありません。翌日に手で実行してください')
 
 
+def same_slot(ledger, key, at):
+    """同じ台帳の別の回が30分以内に予約されていれば、その説明を返す（12/26 に12/29 18:00へ2本入った）。"""
+    for other,row in ledger.items():
+        if other!=key and row.get('publish_at') and abs(national.instant(row['publish_at'])-at)<timedelta(minutes=30):
+            return f"予約が近すぎます: {other} が {row['publish_at']}。別の時刻にしてください"
+    return ''
+
+
 def validate_upload(args, now=None):
     doc=national.read(args.narration)
     kind=getattr(args,'kind',PROGRAM)
@@ -889,6 +897,7 @@ def validate_upload(args, now=None):
     if not args.publish_at:raise ValueError('未来の予約時刻が必要です')
     at=national.instant(args.publish_at);now=now or datetime.now(timezone.utc)
     if at<=now:raise ValueError('未来の予約時刻が必要です')
+    if not news and (clash:=same_slot(ledger,doc['topic_key'],at)):raise ValueError(clash)
     if mlb and news:
         import mlb_news_fast
         reason = mlb_news_fast.publication_block(news, doc['topic_key'], ledger, at)
