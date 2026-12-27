@@ -1,0 +1,209 @@
+{
+  "generated_at": "2026-12-27T09:53:58.280706+00:00",
+  "games": [
+    {
+      "game_id": "560706",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-1076",
+      "away_team_id": "PL-61",
+      "home_team_name": "コベントリー",
+      "away_team_name": "チェルシー",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "チェルシー vs コベントリー",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 23:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 16,
+        "games_back": 7.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 21.0
+      },
+      "away_standing": {
+        "rank": 10,
+        "games_back": 4.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 14.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "コベントリーには坂元達裕が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "チェルシー の試合",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "チェルシーとコベントリーの一戦は、両チームともにリーグ上位との差を詰めたい立場にあるという点で注目される。チェルシーは現在リーグ10位で首位との勝ち点差は14、コベントリーは16位で首位との勝ち点差は21と、ともに16試合を消化した時点でタイトル争いからは距離がある。それでも【残り22試合で順位を押し上げられるか】が両者にとって今季の大きなテーマになる。見どころは、コベントリーに所属する坂元達裕がどの局面でボールに絡むかに注目したいという点である。",
+      "notification_hook": "坂元達裕は強豪チェルシー相手にどんな役割を担うか"
+    },
+    {
+      "game_id": "560703",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-66",
+      "away_team_id": "PL-351",
+      "home_team_name": "マンチェスター・ユナイテッド",
+      "away_team_name": "ノッティンガム・フォレスト",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ノッティンガム・フォレスト vs マンチェスター・ユナイテッド",
+      "abbr_matchup": null,
+      "start_time_jst": "12/28 01:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 20,
+        "games_back": 8.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 26.0
+      },
+      "away_standing": {
+        "rank": 13,
+        "games_back": 6.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 19.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "マンチェスター・ユナイテッド の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "マンチェスター・ユナイテッド（昨季プレミアリーグ3位）とノッティンガム・フォレスト（昨季プレミアリーグ16位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "マンチェスター・ユナイテッドとノッティンガム・フォレストの一戦は、プレミアリーグ全体で見ると上位と中位・下位の位置関係をどう捉えるかという意味で注目に値する。ユナイテッドは現在リーグ20位で首位との勝ち点差は26、フォレストは13位で首位との勝ち点差は19と、両チームともに優勝争いからは大きく離れた位置にいる。一方で、ユナイテッドは昨季リーグ3位、フォレストは昨季16位と、前シーズンの成績からは立場が大きく入れ替わっていることがわかる。そのため、この試合は昨季の評価と今季の現実がどう結びつくのかを測る一戦とも言える。【昨季3位のユナイテッドが今季20位に沈んでいる】点は、チームの立て直しの行方を映す材料になる。見どころとしては、ユナイテッドの攻撃陣がフォレストの守備をどう崩すのか、そして順位の低迷を抱えるチーム同士の戦いで、ミスを恐れない姿勢を見せられるかに注目したい。",
+      "notification_hook": "昨季3位のユナイテッドは立て直せるか"
+    },
+    {
+      "game_id": "560704",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-354",
+      "away_team_id": "PL-57",
+      "home_team_name": "クリスタル・パレス",
+      "away_team_name": "アーセナル",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "アーセナル vs クリスタル・パレス",
+      "abbr_matchup": null,
+      "start_time_jst": "12/28 04:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 19,
+        "games_back": 8.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 25.0
+      },
+      "away_standing": {
+        "rank": 1,
+        "games_back": 0.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 0.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "クリスタル・パレスには鎌田大地・冨安健洋が所属",
+          "weight": 2
+        },
+        {
+          "tag": "quality",
+          "text": "アーセナル の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "クリスタル・パレス（昨季プレミアリーグ15位）とアーセナル（昨季プレミアリーグ1位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": []
+    }
+  ],
+  "schedule_date": "2026-12-27",
+  "ai_status": {
+    "targets": 3,
+    "succeeded": 2,
+    "cost_usd": 0.00216
+  }
+}

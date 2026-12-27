@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-26T10:13:35.288934+00:00",
-  "date_jst": "2026-12-26",
-  "source_at": "2026-12-26T06:08:13.389549+00:00",
+  "updated_at": "2026-12-27T10:14:52.723181+00:00",
+  "date_jst": "2026-12-27",
+  "source_at": "2026-12-27T06:08:13.560297+00:00",
   "competitions": [
     {
       "code": "PL",
       "round": 16,
-      "round_complete": true,
+      "round_complete": false,
       "name_jp": "プレミアリーグ",
-      "played": 16,
+      "played": 17,
       "clubs": 20,
       "ready": true,
       "jp": [
@@ -16,7 +16,7 @@
           "name": "三笘薫",
           "club_jp": "ブライトン",
           "position": 3,
-          "points": 30,
+          "points": 33,
           "out": true,
           "out_note": "Hamstring injury - Unknown return date",
           "lines": [
@@ -24,17 +24,17 @@
               "line": 4,
               "position": 3,
               "side": "inside",
-              "diff": 3,
+              "diff": 5,
               "label": "CL圏内",
-              "text": "CL圏内。落ちるまで勝点3"
+              "text": "CL圏内。落ちるまで勝点5"
             },
             {
               "line": 5,
               "position": 3,
               "side": "inside",
-              "diff": 5,
+              "diff": 6,
               "label": "EL圏内",
-              "text": "EL圏内。落ちるまで勝点5"
+              "text": "EL圏内。落ちるまで勝点6"
             }
           ]
         },
@@ -42,7 +42,7 @@
           "name": "遠藤航",
           "club_jp": "リバプール",
           "position": 4,
-          "points": 29,
+          "points": 30,
           "out": true,
           "out_note": "Muscular injury - Expected back 30 Jan",
           "lines": [
@@ -58,20 +58,28 @@
               "line": 5,
               "position": 4,
               "side": "inside",
-              "diff": 4,
+              "diff": 3,
               "label": "EL圏内",
-              "text": "EL圏内。落ちるまで勝点4"
+              "text": "EL圏内。落ちるまで勝点3"
             }
           ]
         },
         {
-          "name": "田中碧",
-          "club_jp": "リーズ",
+          "name": "鈴木彩艶",
+          "club_jp": "アストンヴィラ",
           "position": 5,
-          "points": 27,
+          "points": 28,
           "out": false,
           "out_note": "",
           "lines": [
+            {
+              "line": 5,
+              "position": 5,
+              "side": "inside",
+              "diff": 1,
+              "label": "EL圏内",
+              "text": "EL圏内。落ちるまで勝点1"
+            },
             {
               "line": 4,
               "position": 5,
@@ -79,54 +87,46 @@
               "diff": 2,
               "label": "CL圏内",
               "text": "CL圏内まで勝点2"
-            },
-            {
-              "line": 5,
-              "position": 5,
-              "side": "inside",
-              "diff": 2,
-              "label": "EL圏内",
-              "text": "EL圏内。落ちるまで勝点2"
             }
           ]
         },
         {
-          "name": "鈴木彩艶",
-          "club_jp": "アストンヴィラ",
-          "position": 7,
-          "points": 25,
+          "name": "田中碧",
+          "club_jp": "リーズ",
+          "position": 6,
+          "points": 27,
           "out": false,
           "out_note": "",
           "lines": [
             {
               "line": 5,
-              "position": 7,
+              "position": 6,
               "side": "outside",
-              "diff": 2,
+              "diff": 1,
               "label": "EL圏内",
-              "text": "EL圏内まで勝点2"
+              "text": "EL圏内まで勝点1"
             },
             {
               "line": 4,
-              "position": 7,
+              "position": 6,
               "side": "outside",
-              "diff": 4,
+              "diff": 3,
               "label": "CL圏内",
-              "text": "CL圏内まで勝点4"
+              "text": "CL圏内まで勝点3"
             }
           ]
         },
         {
           "name": "守田英正",
           "club_jp": "ハル・シティ",
-          "position": 9,
-          "points": 24,
+          "position": 8,
+          "points": 25,
           "out": true,
           "out_note": "Groin injury - Unknown return date",
           "lines": [
             {
               "line": 5,
-              "position": 9,
+              "position": 8,
               "side": "outside",
               "diff": 3,
               "label": "EL圏内",
@@ -134,7 +134,7 @@
             },
             {
               "line": 4,
-              "position": 9,
+              "position": 8,
               "side": "outside",
               "diff": 5,
               "label": "CL圏内",
@@ -145,8 +145,17 @@
         {
           "name": "坂元達裕",
           "club_jp": "コベントリー",
-          "position": 15,
+          "position": 16,
           "points": 16,
+          "out": false,
+          "out_note": "",
+          "lines": []
+        },
+        {
+          "name": "前田大然",
+          "club_jp": "イプスウィッチ",
+          "position": 18,
+          "points": 13,
           "out": false,
           "out_note": "",
           "lines": []
@@ -154,7 +163,7 @@
         {
           "name": "鎌田大地",
           "club_jp": "クリスタル・パレス",
-          "position": 18,
+          "position": 19,
           "points": 12,
           "out": false,
           "out_note": "",
@@ -163,15 +172,6 @@
         {
           "name": "冨安健洋",
           "club_jp": "クリスタル・パレス",
-          "position": 18,
-          "points": 12,
-          "out": false,
-          "out_note": "",
-          "lines": []
-        },
-        {
-          "name": "前田大然",
-          "club_jp": "イプスウィッチ",
           "position": 19,
           "points": 12,
           "out": false,
@@ -188,9 +188,9 @@
               "position": 3,
               "team": "ブライトン",
               "team_en": "Brighton & Hove Albion FC",
-              "played": 16,
-              "points": 30,
-              "gf": 32,
+              "played": 17,
+              "points": 33,
+              "gf": 36,
               "ga": 11,
               "jp": [
                 "三笘薫"
@@ -200,10 +200,10 @@
               "position": 4,
               "team": "リバプール",
               "team_en": "Liverpool FC",
-              "played": 16,
-              "points": 29,
-              "gf": 23,
-              "ga": 16,
+              "played": 17,
+              "points": 30,
+              "gf": 24,
+              "ga": 17,
               "jp": [
                 "遠藤航"
               ]
@@ -212,25 +212,27 @@
           "outside": [
             {
               "position": 5,
-              "team": "リーズ",
-              "team_en": "Leeds United FC",
-              "played": 16,
-              "points": 27,
-              "gf": 22,
-              "ga": 12,
+              "team": "アストンヴィラ",
+              "team_en": "Aston Villa FC",
+              "played": 17,
+              "points": 28,
+              "gf": 31,
+              "ga": 23,
               "jp": [
-                "田中碧"
+                "鈴木彩艶"
               ]
             },
             {
               "position": 6,
-              "team": "ブレントフォード",
-              "team_en": "Brentford FC",
-              "played": 16,
-              "points": 25,
-              "gf": 29,
-              "ga": 17,
-              "jp": []
+              "team": "リーズ",
+              "team_en": "Leeds United FC",
+              "played": 17,
+              "points": 27,
+              "gf": 22,
+              "ga": 14,
+              "jp": [
+                "田中碧"
+              ]
             }
           ],
           "diff": 2,
@@ -242,7 +244,8 @@
           "jp": [
             "三笘薫",
             "田中碧",
-            "遠藤航"
+            "遠藤航",
+            "鈴木彩艶"
           ]
         },
         {
@@ -253,52 +256,52 @@
               "position": 4,
               "team": "リバプール",
               "team_en": "Liverpool FC",
-              "played": 16,
-              "points": 29,
-              "gf": 23,
-              "ga": 16,
+              "played": 17,
+              "points": 30,
+              "gf": 24,
+              "ga": 17,
               "jp": [
                 "遠藤航"
               ]
             },
             {
               "position": 5,
-              "team": "リーズ",
-              "team_en": "Leeds United FC",
-              "played": 16,
-              "points": 27,
-              "gf": 22,
-              "ga": 12,
-              "jp": [
-                "田中碧"
-              ]
-            }
-          ],
-          "outside": [
-            {
-              "position": 6,
-              "team": "ブレントフォード",
-              "team_en": "Brentford FC",
-              "played": 16,
-              "points": 25,
-              "gf": 29,
-              "ga": 17,
-              "jp": []
-            },
-            {
-              "position": 7,
               "team": "アストンヴィラ",
               "team_en": "Aston Villa FC",
-              "played": 16,
-              "points": 25,
-              "gf": 29,
+              "played": 17,
+              "points": 28,
+              "gf": 31,
               "ga": 23,
               "jp": [
                 "鈴木彩艶"
               ]
             }
           ],
-          "diff": 2,
+          "outside": [
+            {
+              "position": 6,
+              "team": "リーズ",
+              "team_en": "Leeds United FC",
+              "played": 17,
+              "points": 27,
+              "gf": 22,
+              "ga": 14,
+              "jp": [
+                "田中碧"
+              ]
+            },
+            {
+              "position": 7,
+              "team": "ブレントフォード",
+              "team_en": "Brentford FC",
+              "played": 17,
+              "points": 26,
+              "gf": 29,
+              "ga": 17,
+              "jp": []
+            }
+          ],
+          "diff": 1,
           "moved": {
             "line": 5,
             "in": [],
@@ -1275,7 +1278,7 @@
     }
   ],
   "picked": [
-    "SA"
+    "BL1"
   ],
   "moved_count": 0,
   "have_before": true,

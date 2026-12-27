@@ -159,7 +159,7 @@ def assemble(league_name, summaries, events, player, names, club, day, label, me
 
 
 # ---------------------------------------------------------------- 別の組み立ての回（材料の view で選ぶ）
-VIEWS = dict(keeper='soccer_keeper_long', year='soccer_year_long')
+VIEWS = dict(ueda='soccer_ueda_long', keeper='soccer_keeper_long', year='soccer_year_long')
 
 
 def keeper(m):
@@ -219,7 +219,7 @@ class Script:
 
 # ---------------------------------------------------------------- 材料の検査
 def validate_material(m):
-    if keeper(m):
+    if keeper(m) and m['view'] != 'ueda':
         return keeper(m).validate_material(m)
     """材料の数字どうしが合うこと。合わなければ台本を作らない。"""
     def need(ok, what):
@@ -253,6 +253,8 @@ def validate_material(m):
         need([p['day'] for p in m['points']] == sorted(p['day'] for p in m['points']), 'シュートの順番')
         need(all(sum(p['day'] == g['day'] for p in m['points']) == g['shots']
                  and sum(p['day'] == g['day'] and p['goal'] for p in m['points']) == g['goals'] for g in m['matches']), '試合ごとのシュート')
+    if m.get('view') == 'ueda':
+        return keeper(m).validate_material(m)
     if not (m['shots'] >= m['least'] and m['rank'] <= 3 and m['shots_rank'] > 10
             and percent(m['goals'], m['shots']) > percent(league['goals'], league['shots'])
             and m['scorers'][0]['name'] != m['name'] and m['scorers'][0]['goals'] > m['goals']):
@@ -631,8 +633,39 @@ def estimate(doc):
     return sum(len(s['text'])/7.5+.4 if s['kind'] != 'outro' else short_common.OUTRO_SECONDS for s in doc['segments'])
 
 
+def fit_closing(segments, durations):
+    """同時発声の合成後に測る。短ければ最後のコマを保ち、長い声は切らない。"""
+    start = len(segments)
+    while start and segments[start-1].get('panel') == 'closing':
+        start -= 1
+    seconds = sum(durations[start:])
+    if not seconds or seconds > 20:
+        raise ValueError(f'長編の締めが範囲外です: {seconds:.2f}秒')
+    if seconds < 12:
+        durations[-1] += 12 - seconds
+
+
+def check_turns(doc):
+    from itertools import groupby
+    import warnings
+    talk = [s for s in doc['segments'] if s['kind'] == 'talk']
+    total = sum(len(s['text']) for s in talk)
+    share = sum(len(s['text']) for s in talk if s['speaker'] == 3) / max(total, 1)
+    run = max((len(list(group)) for _, group in groupby(talk, lambda s: s['speaker'])), default=0)
+    m = doc['soccer_player_long_material']
+    if share < .33 or (m.get('view') == 'ueda' and share > .42) or run > 3:
+        message = f'ずんだもんの割合 {share:.1%}、同じ人の連続 {run}行'
+        if (m['name'], m['day']) in {('鈴木唯人', '2026-12-21'), ('鈴木彩艶', '2026-12-22'),
+                                     ('日本人選手', '2026-12-22')}:
+            warnings.warn(message)
+        else:
+            raise ValueError(message)
+    return share, run
+
+
 def validate_document(doc):
     """材料から全文と全札を作り直し、書換え・材料外の数字を止める。"""
+    check_turns(doc)
     expected = dialogue(doc['soccer_player_long_material'])
     for key in ('title', 'panels', 'segments', 'top', 'chapters', 'label', 'sanity_materials'):
         if doc.get(key) != expected.get(key):

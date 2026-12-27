@@ -10640,6 +10640,34 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-27": {
+      "video_id": "M3oknX4ve4w",
+      "url": "https://youtu.be/M3oknX4ve4w",
+      "title": "鎌田大地は今季1得点3アシスト クリスタルパレスがアーセナルと対戦 #Shorts",
+      "published_at": "2026-12-27T10:13:45.480871+00:00",
+      "publish_at": "2026-12-27T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "00286fb46470947a4894a55debe67c3e9b130769a6256e76cafb12828f2164ae",
+        "narration_sha256": "f948186a92ac6c519bfe9e6b48ce23e74d3d29ac0939af79f221ef7612640fc2"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-27",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-28",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 37.4,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "weekly": {
@@ -20779,6 +20807,30 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-27": {
+      "video_id": "HXMO3lYUPws",
+      "url": "https://youtu.be/HXMO3lYUPws",
+      "title": "ブンデスリーガ 順位争い｜堂安律のフランクフルトはEL圏内まで勝点1 #Shorts",
+      "published_at": "2026-12-27T10:24:24.374288+00:00",
+      "publish_at": "2026-12-27T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-27",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-28",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 41.77,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_week": {
@@ -28037,6 +28089,26 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "analysis-lehavre-trio-2026": {
+      "video_id": "BZKpShCD0hU",
+      "url": "https://youtu.be/BZKpShCD0hU",
+      "title": "ルアーブルの日本人3人 そろって先発すると2勝1分け無失点 ほかは勝ちなし #Shorts",
+      "published_at": "2026-12-27T07:49:13.260793+00:00",
+      "publish_at": "2026-12-27T08:10:02Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-27",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 44.6,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "mlb_market_long": {
@@ -28248,6 +28320,23 @@
       "outro_next": {
         "test": "outro-next-20261101",
         "day": "2026-12-26",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "privacy": "public"
+    },
+    "2026-12-14": {
+      "video_id": "HUBEteufB7E",
+      "url": "https://youtu.be/HUBEteufB7E",
+      "title": "上田綺世が決めてもリールが勝てないのはなぜか 得点した4試合で1勝1分2敗",
+      "published_at": "2026-12-27T08:20:28.008138+00:00",
+      "publish_at": "2027-01-03T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-03",
         "enabled": false,
         "assigned": "next",
         "variant": "other",

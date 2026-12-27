@@ -158,6 +158,8 @@ def dialogue_scope(dialogue):
     elif dialogue.get('program')=='soccer_national_long':
         import soccer_national_long
         extra=soccer_national_long.speech_readings(dialogue)
+    if 'story_material' in dialogue:
+        extra={name:('player',kana) for name,kana in dialogue['story_material']['readings'].items()}
     token=scoped_readings.set(extra)
     try:
         yield
