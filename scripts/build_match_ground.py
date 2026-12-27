@@ -14,9 +14,9 @@ import numpy as np
 import match_ground as ground
 
 
-def read(path, w, h, start, end, at=.5, lift=0.0):
+def read(path, w, h, start, end, at=.5, lift=0.0, top=.5):
     cmd = [ground._ffmpeg(), '-v', 'error', '-ss', str(start), '-i', path, *(['-t', str(end-start)] if end else []),
-           '-vf', f'scale={round(w*(1+lift))*2}:{round(h*(1+lift))*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w*2}:{h*2}:(iw-ow)*{at}:(ih-oh){"" if lift else "/2"}',
+           '-vf', f'scale={round(w*(1+lift))*2}:{round(h*(1+lift))*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w*2}:{h*2}:(iw-ow)*{at}:(ih-oh)*{1 if lift else top}',
            '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
     raw = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, h*2, w*2, 3)
@@ -192,6 +192,7 @@ def main():
     p.add_argument('--start', type=float, default=0)
     p.add_argument('--end', type=float, default=0)
     p.add_argument('--erase', default='', help='消す場所 左,上,右,下（素材の2倍の大きさ＝1280x720 での位置）')
+    p.add_argument('--top', type=float, default=.5, help='縦長の元から横を切り出す位置（0＝上端、1＝下端）')
     p.add_argument('--at', type=float, default=.5, help='横長の元から縦を切り出す位置（0＝左端、1＝右端）')
     p.add_argument('--lift', type=float, default=0, help='絵を上へずらす割合（.04＝縦横を1.04倍に広げて下端をそろえる。番号が字幕の帯にかかる素材）')
     p.add_argument('--back', action='store_true', help='中央の選手の無地の背中に番号を置く場所も書き出す（<名前>.json）')
@@ -205,7 +206,7 @@ def main():
     p.add_argument('--tracks', action='store_true', help='映像は書き出さず、番号・裾・膝の場所だけ測り直す')
     a = p.parse_args()
     w, h = ground.SIZES[ground.shape_of(a.name)]
-    frames = read(a.source, w, h, a.start, a.end, a.at, a.lift)
+    frames = read(a.source, w, h, a.start, a.end, a.at, a.lift, a.top)
     if a.erase:
         box = [int(v) for v in a.erase.split(',')]
         frames = [erase(rgb, box) for rgb in frames]

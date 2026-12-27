@@ -108,6 +108,9 @@ def feed_entries() -> list:
 
 
 def kind_of(title: str) -> str:
+    from playlist_classification import story_titles
+    if title in story_titles():
+        return 'story_long'
     for kind, pat in PATTERNS:
         if re.search(pat, title):
             return kind

@@ -1124,7 +1124,11 @@ LAYOUTS = dict(week_race=race, week_worth=worth, week_worthrank=worthrank, week_
 def _stage(key):
     v = json.loads(key)
     st = Stage()
-    LAYOUTS[v['layout']](st, v)
+    if v['layout'] == 'week_story':
+        from story_panels import draw
+        draw(st, v)
+    else:
+        LAYOUTS[v['layout']](st, v)
     if v.get('aside'):
         aside(st, v['aside'])
     return st.seal()
@@ -1207,7 +1211,13 @@ def match(panel, clock):
     if os.environ.get('COLLESPO_LONG_GROUND', 'match') != 'match' or not panel.get('ground'):
         return background(clock)
     import match_ground
-    im = match_ground.plate(clock, *kit_colors(*panel['ground']['clubs']), (W, H), panel['ground']['shot'])
+    ground = panel['ground']
+    if ground.get('sport') == 'mlb':
+        clubs = match_ground.mlb_story(dict(title=ground['team']))
+        names = tuple('mlb/wide_'+k for k in ground['shots'])
+        im = match_ground.plate(clock, *match_ground.kits_of(clubs), (W, H), sport='mlb', sequence=names)
+    else:
+        im = match_ground.plate(clock, *kit_colors(*ground['clubs']), (W, H), ground['shot'])
     return im if im is not None else background(clock)
 
 
@@ -1272,7 +1282,7 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     index = v3.chapter_index(seg, chapters)
     opening = index and abs(chapter_t-panel_t) < .001
     held = WIPE_HOLD if opening else 0
-    im = match(panel, clock)
+    im = match(panel, panel_t if v['layout'] == 'week_story' else clock)
     is_card = seg.get('kind') in ('intro', 'outro')
     v2.portraits(im, who['name'], is_card, seg.get('text', ''), t, clock, (seg.get('meta') or {}).get('looks'))
     # 動画の1コマ目を空の画面にしない。
