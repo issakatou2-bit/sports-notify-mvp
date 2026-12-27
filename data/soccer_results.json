@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date_jst": "2026-12-26",
-  "generated_at": "2026-12-26T22:22:06.382421+00:00",
+  "generated_at": "2026-12-27T01:36:57.925620+00:00",
   "source": "ESPN・football-data.org",
   "games": [
     {
@@ -104,7 +104,7 @@
         }
       },
       "goals_complete": true,
-      "score_crosscheck": "not_found"
+      "score_crosscheck": "matched"
     },
     {
       "id": "401879196",
@@ -170,7 +170,7 @@
         }
       },
       "goals_complete": true,
-      "score_crosscheck": "not_found"
+      "score_crosscheck": "matched"
     }
   ],
   "players": [
