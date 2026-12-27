@@ -19,6 +19,14 @@ import synthesize_narration as synth
 
 
 class RequiredFit(unittest.TestCase):
+    def test_short_voice_limits_goal_pages(self):
+        goals = [dict(japanese_goal=False),dict(japanese_goal=True),dict(japanese_goal=False)]
+        seg = dict(kind='followup',meta=dict(compact_goals=True,goals=goals))
+        voice = dict(duration=5)
+        story.fit_goal_pages(seg,voice)
+        self.assertEqual(voice['meta']['goals'], [goals[1]])
+        self.assertEqual(layout.minimum_seconds(seg), 4)
+
     def setUp(self):
         self.env=patch.dict(os.environ,COLLESPO_SOCCER_LOOK='v6',COLLESPO_SHORT_LOOK='v4',COLLESPO_HOST_SPLIT='off')
         self.env.start();self.addCleanup(self.env.stop)

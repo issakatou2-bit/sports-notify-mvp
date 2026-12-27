@@ -334,7 +334,10 @@ def durations(segments,audio,check_limit=True):
         if not path.is_file():raise ValueError('実音声がありません')
         actual=sn.audio_duration(path)
         if actual<=0 or abs(actual-float(voice.get('duration') or 0))>.05:raise ValueError('音声の尺が実測と違う')
-        times.append(short_common.duration(voice, max(actual,(TIGHT_PREVIEW if voice.get('tight_preview') else 10.0) if seg['kind']=='preview' and seg['meta'].get('preview_duration_limit') else 3.0 if seg['kind']=='jp_roster' else 2.6 if seg['kind']=='outro' else 2.0)))
+        floor = 3.0 if seg['kind']=='jp_roster' else 2.6 if seg['kind']=='outro' else 2.0
+        if seg['kind']=='preview' and seg['meta'].get('preview_duration_limit'):
+            floor = 4.0 if voice.get('compact_preview') else TIGHT_PREVIEW if voice.get('tight_preview') else 10.0
+        times.append(short_common.duration(voice, max(actual, floor)))
     limit=55 if any(s['meta'].get('preview_duration_limit') for s in segments) else 40
     if check_limit and sum(times)>limit:raise ValueError(f'{limit}秒を超えます: {sum(times):.3f}。声の設定は変えず原稿を短くしてください')
     return times
@@ -402,6 +405,10 @@ def fit_preview(plan,audio):
     limit=plan['narration']['duration_budget']['limit']
     original_ids=[s['meta'].get('game_id') for s in segments if s['kind']=='preview']
     def fits():return sum(video_times(segments,audio))<=limit
+    # 予算に余裕があっても、短い声の後に10秒札の待ちを残さない。
+    for seg,row in zip(segments,audio):
+        if seg['kind']=='preview' and row['duration'] < 7.5:
+            row['tight_preview']=True
     if fits():return
 
     # 言葉を削る前に、声が終わった後の待ちを詰める。
@@ -411,7 +418,7 @@ def fit_preview(plan,audio):
         print('[shorten] 声の後の待ちだけを詰める')
         return
 
-    def rewrite(index,text):
+    def rewrite(index,text,*,compact=False):
         seg=segments[index];row=audio[index]
         # 元音声は保持。音声を切ったり速度を上げたりせず、同じ話者で再合成する。
         path=Path(row['file']).with_name(Path(row['file']).stem+'_short.wav')
@@ -422,9 +429,17 @@ def fit_preview(plan,audio):
         if not ok:raise ValueError('短縮原稿の音声合成に失敗しました')
         actual=sn.audio_duration(path)
         if actual<=0:raise ValueError('短縮音声の実測尺がありません')
+        if not compact and actual < TIGHT_PREVIEW:
+            # synth_one は試作の時点で音声記録も更新するため、採用中の声へ戻す。
+            if (path.parent/'voice_manifest.json').is_file():
+                import voice_manifest
+                voice_manifest.record_file(Path(row['file']),seg['text'],'voicevox',seg['speaker'],
+                                           index=row.get('index',index))
+            return False
         seg['text']=text
         row.update(text=text,file=str(path),duration=actual)
         print(f"[shorten] 試合{seg['meta'].get('game_id','')}: 補足を削除、音声{actual:.3f}秒")
+        return True
 
     # 対戦・時刻の最初の文を必ず残し、補足を文単位で後ろから落とす。
     for index in reversed(range(len(segments))):
@@ -436,7 +451,8 @@ def fit_preview(plan,audio):
             for i,sentence in enumerate(sentences):
                 if sentence.startswith('期待選手は'):required=min(len(sentences),i+2)
         while len(sentences)>required and video_times([segments[index]],[audio[index]])[0]>TIGHT_PREVIEW:
-            sentences.pop();rewrite(index,''.join(sentences))
+            sentences.pop()
+            if not rewrite(index,''.join(sentences)):break
             if fits():return
             # 表示の下限まで縮んだら、それ以上削っても全尺は減らず、無音が増えるだけ。
             if video_times([segments[index]],[audio[index]])[0]<=TIGHT_PREVIEW:break
@@ -465,10 +481,12 @@ def fit_preview(plan,audio):
         if fits():return
     # 対戦名が極端に長い場合は画面に残し、音声は短い導入にする。
     index=next(i for i,s in enumerate(segments) if s['kind']=='preview')
-    rewrite(index,'注目の一戦です。')
+    rewrite(index,'注目の一戦です。',compact=True)
+    audio[index]['compact_preview']=True
     meta=segments[index]['meta']
     if meta.get('interest'):
         meta['interest']['player']=None
+        meta['interest']['reasons']=[]
         meta.pop('expectation_name',None)
         audio[index]['meta']=json.loads(json.dumps(meta))
 

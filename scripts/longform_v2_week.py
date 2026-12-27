@@ -985,28 +985,23 @@ def matches(st, v):
                 d.ellipse((cx-15, cy-15, cx+15, cy+15), fill=s2.ACCENT)
         elif not row['played']:
             text(d, (x+width-16, cy), '出場なし', 24, 110, color, 'Medium', 'rm', 18)
+    if v.get('summary'):
+        d = st.layer(.85, 'up')
+        glass(d, (X0, Y0+380, X1, Y1-100))
+        text(d, ((X0+X1)//2, Y0+515), v['summary'], 68, X1-X0-80, s2.WHITE, 'Black', 'mm')
     d = st.layer(.5, 'fade', .3)
     d.ellipse((X0+4, Y1-30, X0+32, Y1-2), fill=s2.ACCENT)
     text(d, (X0+46, Y1-16), f"{v['name']}の得点。左の列から日付順。スコアは{v['club']}の点が先", 30, X1-X0-60, SOFT, 'Medium')
 
 
 def ask(st, v):
-    """終わりの問い1つ。"""
-    heading(st, v['title'])
-    d = st.layer(.2, 'up')
-    box = (X0, Y0+150, X1, Y1-40)
-    glass(d, box, True)
-    f = s2.jp(84, 'Black')
-    lines = [r for r in caption_breaks.wrap(v['question'], lambda s: d.textlength(s, font=f), X1-X0-120, splitter=short_phrases) if r]
-    if len(lines) > 3:
-        raise ValueError('問いが札に入りません: '+v['question'])
-    y = Y0+350-(len(lines)-1)*55
-    for i, value in enumerate(lines):
-        d.text(((X0+X1)//2, y+110*i), value, font=f, fill=s2.WHITE, anchor='mm')
-    d = st.layer(.45, 'fade', .3)
-    for x, side in ((X0+60, 'home'), (X1-60-133, 'away')):
-        flag(d, x, Y1-150, v[side]['name'], 70)
-    text(d, ((X0+X1)//2, Y1-115), v['sub'], 40, X1-X0-440, SOFT, anchor='mm')
+    """字幕の上に次の動画、右上の人物の頭上に登録ボタンの場所を残す。"""
+    d = st.layer(0, 'fade', .2)
+    text(d, (X0+32, 170), v['title'], 38, 1150, s2.ACCENT)
+    text(d, (X0+32, 264), v['question'], 64, X1-X0-64, weight='Black')
+    text(d, (X0+32, 354), v['sub'], 36, X1-X0-64, SOFT, 'Medium')
+    d.rounded_rectangle((112, 475, 726, 821), radius=18, outline=(255, 255, 255, 75), width=2)
+    text(d, (419, 648), '次に見る', 36, 500, SOFT, anchor='mm')
 
 
 RACE_STEP = .42          # 1点ぶんの間隔
@@ -1124,7 +1119,11 @@ LAYOUTS = dict(week_race=race, week_worth=worth, week_worthrank=worthrank, week_
 def _stage(key):
     v = json.loads(key)
     st = Stage()
-    LAYOUTS[v['layout']](st, v)
+    if v['layout'] == 'week_story':
+        from story_panels import draw
+        draw(st, v)
+    else:
+        LAYOUTS[v['layout']](st, v)
     if v.get('aside'):
         aside(st, v['aside'])
     return st.seal()
@@ -1207,7 +1206,13 @@ def match(panel, clock):
     if os.environ.get('COLLESPO_LONG_GROUND', 'match') != 'match' or not panel.get('ground'):
         return background(clock)
     import match_ground
-    im = match_ground.plate(clock, *kit_colors(*panel['ground']['clubs']), (W, H), panel['ground']['shot'])
+    ground = panel['ground']
+    if ground.get('sport') == 'mlb':
+        clubs = match_ground.mlb_story(dict(title=ground['team']))
+        names = tuple('mlb/wide_'+k for k in ground['shots'])
+        im = match_ground.plate(clock, *match_ground.kits_of(clubs), (W, H), sport='mlb', sequence=names)
+    else:
+        im = match_ground.plate(clock, *kit_colors(*ground['clubs']), (W, H), ground['shot'])
     return im if im is not None else background(clock)
 
 
@@ -1272,7 +1277,7 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     index = v3.chapter_index(seg, chapters)
     opening = index and abs(chapter_t-panel_t) < .001
     held = WIPE_HOLD if opening else 0
-    im = match(panel, clock)
+    im = match(panel, panel_t if v['layout'] == 'week_story' else clock)
     is_card = seg.get('kind') in ('intro', 'outro')
     v2.portraits(im, who['name'], is_card, seg.get('text', ''), t, clock, (seg.get('meta') or {}).get('looks'))
     # 動画の1コマ目を空の画面にしない。

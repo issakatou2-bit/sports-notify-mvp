@@ -190,11 +190,11 @@ def used(doc, soccer_short=False):
     """この台本の動画にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
     if doc.get('program') in MLB_SHORTS:
         return short_on('mlb')
-    if doc.get('program') in SHORTS or (soccer_short and doc.get('program') not in OTHER_LOOK):
+    if (doc.get('long_material') or {}).get('player') or doc.get('program') in SHORTS or (soccer_short and doc.get('program') not in OTHER_LOOK):
         return short_on()
     panels = doc.get('panels')
     grounds = isinstance(panels, dict) and any(p.get('ground') for p in panels.values() if isinstance(p, dict))
-    return bool(grounds and os.environ.get('COLLESPO_LONG_GROUND', 'match') == 'match' and shots('wide'))
+    return bool(grounds and os.environ.get('COLLESPO_LONG_GROUND', 'match') == 'match' and shots('wide', (doc.get('story_material') or {}).get('sport', 'soccer')))
 
 
 def _ffmpeg():
@@ -457,14 +457,17 @@ def _veil(shape, w, h):
     return np.clip(v, 0, .94).astype(np.float32)[..., None]
 
 
-def plate(clock, one, two, size, shot=0, veil=0.0, sport='soccer', seed=0):
+def plate(clock, one, two, size, shot=0, veil=0.0, sport='soccer', seed=0, sequence=None):
     """画面の大きさの1コマ。one が主役、two が相手の服の色。素材が無ければ None。
 
     場面は13秒ごとに次へ移り、shot（何枚目の画面か）が進んでも次へ移る。seed は並びを変える番号。"""
     shape = 'tall' if size[1] > size[0] else 'wide'
-    names = order(shape, sport, seed)
+    names = order(shape, sport, seed) if sequence is None else sequence
     if not names:
         return None
+    # 野球の横素材は背中が大きく映る。白に近い上着だけ、色相を保って光を抑える。
+    if sport == 'mlb' and shape == 'wide' and _light(one) > 200:
+        one = tuple(c * 200 / _light(one) for c in one)
     im = frame(names, max(0.0, clock), one, two, shot)
     dark = np.clip(_veil(shape, im.shape[1], im.shape[0])+veil, 0, .96)
     im = Image.fromarray((im*(1-dark)+NAVY[shape]*dark).astype(np.uint8))

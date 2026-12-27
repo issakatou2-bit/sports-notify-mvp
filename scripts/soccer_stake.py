@@ -387,7 +387,8 @@ def espn_table(code, fetch=None):
         def fetch(url):
             with urllib.request.urlopen(url, timeout=30) as response:
                 return json.loads(response.read().decode('utf8'))
-    data = fetch(ESPN_STANDINGS.format(slug=ESPN_SLUG[code]))
+    import soccer_points
+    data = soccer_points.fix(fetch(ESPN_STANDINGS.format(slug=ESPN_SLUG[code])))
     standings = ((data.get('children') or [data])[0]).get('standings') or {}
     rows = []
     for entry in standings.get('entries') or []:

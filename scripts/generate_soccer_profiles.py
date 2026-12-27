@@ -17,6 +17,10 @@ import generate_home as home
 from generate_home import API, COMPETITIONS, JST, ROOT, fetch, ne
 from generate_player_pages import HEAD, SITE_URL, STYLE, analytics_script
 import site_videos
+import soccer_points
+import soccer_season as season
+import soccer_league_pages as leagues
+from soccer_league_pages import jp, when
 
 BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
 TABLE = 'https://site.api.espn.com/apis/v2/sports/soccer/{}/standings'
@@ -76,12 +80,20 @@ def matches(boards):
     """大会ごとの日程から、クラブの番号→試合の一覧。"""
     found = {}
     for league, board in boards:
-        for event in (board or {}).get('events', []):
+        for event in (board or {}).get('events') or []:
+            if not event.get('competitions') or not event.get('date'):
+                continue
             match = event['competitions'][0]
+            if len(match.get('competitors', [])) != 2:
+                continue
             sides = sorted(match['competitors'], key=lambda s: s['homeAway'] != 'home')
+            status = event['status']['type']['name']
+            if status in PLAYED and any(side.get('score') is None for side in sides):
+                continue
             found[event['id']] = dict(
                 id=event['id'], league=league, start=datetime.fromisoformat(event['date'].replace('Z', '+00:00')).astimezone(JST), fixed=match.get('timeValid', True),
-                status=event['status']['type']['name'], sides=[dict(id=s['team']['id'], name=s['team']['displayName'], score=s.get('score'), pens=s.get('shootoutScore')) for s in sides])
+                played=status in PLAYED, status=status,
+                sides=[dict(id=s['team']['id'], name=s['team']['displayName'], score=s.get('score'), pens=s.get('shootoutScore')) for s in sides])
     by_club = defaultdict(list)
     for row in sorted(found.values(), key=lambda r: r['start']):
         for side in row['sides']:
@@ -116,19 +128,11 @@ def appearance(summary, club, athlete):
 
 def standing(entry):
     s = {x['name']: x for x in entry['stats']}
-    number = {k: int(s[k]['value']) for k in ('rank', 'gamesPlayed', 'wins', 'ties', 'losses', 'points')}
-    return dict(number, difference=s['pointDifferential']['displayValue'])
-
-
-def when(row, clock=True):
-    d = row['start']
-    return f'{d.month}/{d.day}（{"月火水木金土日"[d.weekday()]}）' + ('<small>'+(f'{d.hour}:{d.minute:02}' if row['fixed'] else '時刻未定')+'</small>' if clock else '')
-
-
-def jp(name, clubs=None):
-    label = escape(home.club(name)[0])
-    page = (clubs or {}).get(name)
-    return f'<a href="/clubs/{page}.html">{label}</a>' if page else label
+    keys = ('rank', 'gamesPlayed', 'wins', 'ties', 'losses', 'points')
+    if any(s.get(k, {}).get('value') is None for k in keys):
+        return None
+    number = {k: int(s[k]['value']) for k in keys}
+    return dict(number, difference=escape(str(s.get('pointDifferential', {}).get('displayValue') or '')))
 
 
 def next_rows(rows, clubs):
@@ -139,7 +143,7 @@ def next_rows(rows, clubs):
 def score(row):
     a, b = row['sides']
     pens = f'<small>PK {a["pens"]}-{b["pens"]}</small>' if row['status'] == 'STATUS_FINAL_PEN' and a['pens'] is not None and b['pens'] is not None else ''
-    return f'<span class="score">{a["score"]}-{b["score"]}</span>', pens
+    return f'<span class="score">{escape(str(a["score"]))}-{escape(str(b["score"]))}</span>', pens
 
 
 def past_rows(rows, clubs, did=None):
@@ -155,7 +159,9 @@ def page(path, title, description, crumbs, body, videos=(), schema=None):
     extra = site_videos.video_jsonld(videos)+analytics_script()
     if schema:
         extra += '<script type="application/ld+json">'+json.dumps({'@context': 'https://schema.org', **schema}, ensure_ascii=False).replace('<', '\\u003c')+'</script>'
-    head = HEAD.format(title=escape(title), description=escape(description), canonical=SITE_URL+path, style=STYLE+LOOK+site_videos.VIDEO_STYLE, extra_head=extra)
+    head = HEAD.format(title=escape(title), description=escape(description), canonical=SITE_URL+path, style=STYLE+LOOK+leagues.STYLE+site_videos.VIDEO_STYLE, extra_head=extra)
+    if path.startswith('soccer/'):
+        head = head.replace('content="profile"', 'content="website"')
     return head+f'<p class="crumbs">{crumbs}</p>\n'+'\n'.join(body)+'\n</body></html>'
 
 
@@ -171,6 +177,8 @@ def club_videos(name, ledger):
 def club_page(c, clubs, slugs, ledger, today):
     t, name, league = c['table'], c['name'], LEAGUES[c['league']]
     body = [f'<h1>{escape(name)}<small>{league}</small></h1>']
+    if c.get('league_link'):
+        body.append(c['league_link'])
     if t:
         body.append('<dl class="facts">'+''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in (
             ('順位', f'{t["rank"]}位'), ('勝点', t['points']), ('試合', t['gamesPlayed']), ('勝-分-敗', f'{t["wins"]}-{t["ties"]}-{t["losses"]}'), ('得失点差', t['difference'])))+'</dl>')
@@ -195,6 +203,9 @@ def player_page(p, c, clubs, slugs, ledger, today, out):
     body = [f'<h1>{escape(name)}<small>{escape(p["name_en"])}</small></h1>',
             f'<p class="team-line">所属：<a href="/clubs/{c["slug"]}.html"><strong>{escape(c["name"])}</strong></a>（{league}'+(f' {c["table"]["rank"]}位' if c['table'] else '')+'）'
             + ('<br>プレミアリーグの公式発表で離脱中' if name in out else '')+'</p>']
+    if c.get('league_link'):
+        body.append(c['league_link'])
+    body += season.render(c.get('records', {}).get(name, {}), c['league'], NAMES)
     did = c['did'].get(name)
     if did:
         body += [f'<h2>クラブの直近{len(did)}試合での出場</h2>', past_rows([r for r in c['past'] if r['id'] in did], clubs, did)]
@@ -211,18 +222,38 @@ def player_page(p, c, clubs, slugs, ledger, today, out):
                 {'@type': 'Person', 'name': name, 'alternateName': p['name_en'], 'memberOf': {'@type': 'SportsTeam', 'name': c['name']}, 'url': f'{SITE_URL}players/{slugs[name]}.html'})
 
 
+class Clubs(dict):
+    """クラブ番号で引ける形を保ち、日本人選手がいないリーグの資料も持つ。"""
+    def __init__(self):
+        super().__init__()
+        self.leagues = {}
+
+
 def collect(now, get=fetch):
     """名簿の選手がいるクラブごとに、順位・これからの試合・終わった試合・出場をまとめる。"""
     months = month_list(now)
     asks = [(c, m) for c in COMPETITIONS for m in months]
     by_club = matches([(c, b) for (c, _), b in zip(asks, ask_all([API.format(*a) for a in asks], get))])
-    clubs = {}
+    clubs = Clubs()
+    events = {r['id']: r for rows in by_club.values() for r in rows}
+    games_by_date = sorted(events.values(), key=lambda r: r['start'])
     for league, table in zip(LEAGUES, ask_all([TABLE.format(x) for x in LEAGUES], get, 0)):
-        for entry in (e for group in table['children'] for e in group['standings']['entries']):
+        entries = []
+        soccer_points.fix(table)
+        label = season.season(table)
+        for entry in (e for group in table.get('children') or [] for e in (group.get('standings') or {}).get('entries') or []):
+            if not entry.get('stats') or not (record := standing(entry)):
+                continue
             team = entry['team']
             name, players = home.club(team['displayName'])
+            entries.append((team['displayName'], record, (entry.get('note') or {}).get('description')))
             if players:
-                clubs[team['id']] = dict(id=team['id'], league=league, en=team['displayName'], name=name, slug=slug(team['displayName']), players=players, table=standing(entry), did={}, latest={})
+                clubs[team['id']] = dict(id=team['id'], league=league, en=team['displayName'], name=name, slug=slug(team['displayName']), players=players, table=record,
+                                         did={}, latest={}, records={}, season=label)
+        if league in leagues.PATHS:
+            entries.sort(key=lambda row: row[1]['rank'])
+            clubs.leagues[league] = dict(label=LEAGUES[league], season=label, entries=entries, leaders={},
+                                         games=[r for r in games_by_date if r['league'] == league])
     roster = {p['name_jp']: p for p in ne.JP_PLAYERS_SOCCER}
     lost = set(roster)-{p for c in clubs.values() for p in c['players']}
     if lost:
@@ -231,20 +262,39 @@ def collect(now, get=fetch):
     for c in clubs.values():
         rows = by_club.get(c['id'], [])
         c['next'] = [r for r in rows if r['start'] > now-timedelta(hours=2) and r['status'] not in PLAYED and r['status'].startswith(('STATUS_SCHEDULED', 'STATUS_FIRST', 'STATUS_HALF', 'STATUS_SECOND'))][:NEXT]
-        c['past'] = [r for r in rows if r['status'] in PLAYED][-LAST:][::-1]
+        c['past'] = [r for r in rows if r['played']][-LAST:][::-1]
     games = {r['id']: r['league'] for c in clubs.values() for r in c['past']}
     summaries = dict(zip(games, ask_all([f'{BASE}{x}/summary?event={i}' for i, x in games.items()], get)))
+    requests = {}
     for c, squad in zip(clubs.values(), squads):
+        squad = squad or {}
+        numbers = season.squad_stats(squad) if season.season(squad) == c['season'] else {}
         for name in c['players']:
             athlete = person(roster[name], (squad or {}).get('athletes') or [])
             if not athlete:
                 print(f'[info] {name} は ESPN の{c["name"]}の名簿に見つからないので、出場の表を出しません')
                 continue
+            if athlete in numbers and c['season']:
+                requests[season.API.format(c['league'], athlete)] = (c, name, athlete, numbers)
             did = {r['id']: appearance(summaries[r['id']], c['id'], athlete) for r in c['past'] if summaries.get(r['id'])}
             c['did'][name] = {k: v for k, v in did.items() if v}
             last = next((r for r in c['past'] if c['did'][name].get(r['id'])), None)
             if last:
                 c['latest'][name] = dict(day=f'{last["start"].month}/{last["start"].day}', did=c['did'][name][last['id']])
+    urls = [f'{BASE}{code}/statistics' for code in clubs.leagues]
+    urls += [base+path for base in requests for path in ('overview', 'gamelog')]
+    # 未出場の選手は400になるため、追加分の失敗はその欄だけ省く。
+    answers = iter(ask_all(urls, get, allow=1))
+    for data in clubs.leagues.values():
+        raw = next(answers) or {}
+        if data['season'] and season.season(raw) == data['season']:
+            data['leaders'] = raw
+    for c, name, athlete, numbers in requests.values():
+        overview, log = next(answers), next(answers)
+        if overview and log:
+            c['records'][name] = season.record(c, name, athlete, numbers, overview, log)
+        else:
+            c['records'][name] = dict(roster=numbers[athlete])
     return clubs
 
 
@@ -265,6 +315,35 @@ def write(clubs, site, ledger, now, out=()):
     roster = {p['name_jp']: p for p in ne.JP_PLAYERS_SOCCER}
     for folder in ('clubs', 'players'):
         (site/folder).mkdir(parents=True, exist_ok=True)
+    menu = []
+    for code, data in getattr(clubs, 'leagues', {}).items():
+        members = [c for c in clubs.values() if c['league'] == code]
+        body = leagues.render(data, members, links, slugs, today, past_rows)
+        if not body:
+            continue
+        label = data['label']
+        title = f'{label} 順位表・日程（日本時間）{data["season"]}'
+        path = f'soccer/{leagues.PATHS[code]}.html'
+        (site/'soccer').mkdir(exist_ok=True)
+        crumbs = '<a href="/">コレスポ</a> › <a href="/soccer/">欧州サッカー</a> › '+label
+        (site/path).write_text(page(path, title+' | コレスポ', title+'。日本人選手の成績と直近の結果。', crumbs,
+                                    body, schema=leagues.crumbs(path, label)), encoding='utf-8')
+        menu.append(leagues.link(code, label))
+        for c in members:
+            c['league_link'] = leagues.link(code, label+'の順位表・日程')
+    if menu:
+        title = '欧州サッカーの順位表・日程（日本時間）'
+        body = [f'<h1>{title}</h1>', '<ul class="playerlist">'+''.join(f'<li>{item}</li>' for item in menu)+'</ul>',
+                '<a href="/soccer.html">今節の見どころ</a>　<a href="/clubs/">クラブ一覧</a>　<a href="/players/">選手一覧</a>']
+        (site/'soccer/index.html').write_text(page('soccer/', title+' | コレスポ', title, '<a href="/">コレスポ</a> › 欧州サッカー',
+                                                   body, schema=leagues.crumbs('soccer/', title)), encoding='utf-8')
+        for filename in ('index.html', 'soccer.html'):
+            target = site/filename
+            if target.exists():
+                text = target.read_text(encoding='utf-8')
+                nav = '<nav aria-label="リーグ"><a href="/soccer/">リーグ別の順位表・日程</a>　'+'　'.join(menu)+'</nav>'
+                text = text.replace('<!--league-menu-->', nav)
+                target.write_text(text, encoding='utf-8')
     made = 0
     for c in clubs.values():
         (site/'clubs'/f'{c["slug"]}.html').write_text(club_page(c, links, slugs, ledger, today), encoding='utf-8')
@@ -272,6 +351,8 @@ def write(clubs, site, ledger, now, out=()):
             (site/'players'/f'{slugs[name]}.html').write_text(player_page(roster[name], c, links, slugs, ledger, today, out), encoding='utf-8')
             made += 1
     sub = lambda c: f'{c["table"]["rank"]}位 / '+'・'.join(c['players'])  # noqa: E731
+    if not clubs:
+        return
     (site/'clubs/index.html').write_text(page('clubs/', '日本人選手がいる欧州サッカーのクラブ | コレスポ', '日本人選手が所属する欧州のクラブごとに、順位・次の試合の日本時間・直近の結果をまとめています。',
                                               '<a href="/">コレスポ</a> › クラブ', ['<h1>日本人選手がいるクラブ</h1>', by_league(
                                                   clubs, lambda c: f'<li><a href="{c["slug"]}.html">{escape(c["name"])}</a><span class="sub">{escape(sub(c))}</span></li>')]), encoding='utf-8')
@@ -293,7 +374,7 @@ def main():
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     out = home.injured(json.loads((ROOT/'data/soccer_availability.json').read_text(encoding='utf-8')))
-    write(collect(now), args.site, site_videos.load_published_videos(ROOT/'data/published_videos.json'), now, out)
+    write(collect(now, lambda url: fetch(url, tries=1)), args.site, site_videos.load_published_videos(ROOT/'data/published_videos.json'), now, out)
 
 
 if __name__ == '__main__':

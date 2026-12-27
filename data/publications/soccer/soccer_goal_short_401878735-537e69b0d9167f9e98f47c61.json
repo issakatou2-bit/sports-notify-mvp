@@ -1,0 +1,68 @@
+{
+  "publication_id": "soccer:goal_short:401878735",
+  "domain": "soccer",
+  "kind": "goal_short",
+  "key_parts": {
+    "game_id": "401878735"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "soccer_flash_receipts/401878735",
+      "service": "youtube",
+      "video_id": null,
+      "state": "upload_pending",
+      "scheduled_at": null,
+      "event_day": null,
+      "material_day": null,
+      "edition_day": null,
+      "run_at": "2026-12-27T21:13:11.260807+00:00",
+      "details": {
+        "status": "pending"
+      },
+      "run_id": "52171011249",
+      "attempt": "1",
+      "recorded_at": "2026-12-27T21:13:11.269187+00:00",
+      "fingerprint": "0a19bd1a9dd6d6f1a28b7709a423eee3f1cda54983ad003137204d7ea0cdb03b",
+      "event_id": "4de49401fc74e1846c8b16bb856623b632ffc2990ed0384752ce4265213f58de"
+    },
+    {
+      "source": "published_videos/soccer_goal_short/2026-12-28:401878735",
+      "service": "youtube",
+      "video_id": "3MScYBy9Hms",
+      "state": "uploaded",
+      "scheduled_at": null,
+      "event_day": null,
+      "material_day": null,
+      "edition_day": null,
+      "run_at": "2026-12-27T21:13:45.919848+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52171011249",
+      "attempt": "1",
+      "recorded_at": "2026-12-27T21:13:45.947672+00:00",
+      "fingerprint": "b390849faf4a31345362ca1a1ce68004523adf234ec7b1518bbca5af85e5a10b",
+      "event_id": "65c5f3bc1d30854694446a5628d68e7999e1b61dd560b3173a1e02d5ea2b71f4"
+    },
+    {
+      "source": "soccer_flash_receipts/401878735",
+      "service": "youtube",
+      "video_id": "3MScYBy9Hms",
+      "state": "uploaded",
+      "scheduled_at": null,
+      "event_day": null,
+      "material_day": null,
+      "edition_day": null,
+      "run_at": "2026-12-27T21:13:11.260807+00:00",
+      "details": {
+        "status": "uploaded"
+      },
+      "run_id": "52171011249",
+      "attempt": "1",
+      "recorded_at": "2026-12-27T21:13:45.950970+00:00",
+      "fingerprint": "658475edbd15170c263837dafa9677a474035bf266bae3f739738bd006ffd819",
+      "event_id": "26c7dcc9c168b22c6c9eac5ebcd18b4a5e9dc8083cc85be834b1f366c54ae03c"
+    }
+  ]
+}

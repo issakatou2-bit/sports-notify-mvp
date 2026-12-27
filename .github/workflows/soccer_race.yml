@@ -75,6 +75,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  COLLESPO_OUTRO_LONG: ${{ vars.COLLESPO_OUTRO_LONG || 'off' }}
   COLLESPO_SAMPLE_ONLY: ${{ inputs.sample_only && 'true' || 'false' }}
   COLLESPO_HOST_SPLIT: ${{ vars.COLLESPO_HOST_SPLIT || '' }}
   COLLESPO_UI_VOICE_STOCK: ${{ vars.COLLESPO_UI_VOICE_STOCK || '' }}
@@ -118,6 +119,13 @@ jobs:
 
       # 今季の順位表。日次（19時）も取っているが、この枠を手で回す日は
       # そちらが走っていないことがある。古ければ取り直す。
+      - name: 案内する長編の公開確認
+        if: env.COLLESPO_OUTRO_LONG == 'on'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/long_link.py
       - name: Refresh standings
         if: (github.event_name != 'workflow_run' || steps.sample_source.outputs.allowed == 'true')
         continue-on-error: true

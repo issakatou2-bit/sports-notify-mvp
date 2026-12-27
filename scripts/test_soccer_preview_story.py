@@ -15,6 +15,7 @@ os.environ.update(COLLESPO_SOLO_HOST='metan', COLLESPO_HOST_SPLIT='off', COLLESP
                   COLLESPO_SOCCER_LOOK='v6', COLLESPO_SOCCER_FOCUS='on', COLLESPO_SHORT_LOOK='v4')
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT/'scripts')]
+import opening_alignment
 import short_content
 import soccer_national_topics as shared
 import soccer_national_topics_render as render
@@ -37,6 +38,37 @@ def made(ident):
 
 
 class Story(unittest.TestCase):
+    def check_opening(self, doc, *names):
+        first = doc['segments'][0]
+        self.assertEqual(first['speaker'], shared.ZUNDA)
+        self.assertNotRegex(first['text'], r'\d')
+        rows = motion.stages(first['meta']['scene'])[0].texts
+        for name in names:
+            self.assertIn(name, first['text'])
+            self.assertIn(name, [row['text'] for row in rows])
+        report = opening_alignment.inspect(doc['title'], doc, layout=[dict(scene=0, layout=rows)])
+        self.assertEqual(report['missing'], [])
+        self.assertEqual(report['warnings'], [])
+
+    def test_saved_openings_with_one_or_no_player(self):
+        for ident, line, names in (
+            ('560697', '鎌田大地のチームの試合がくるのだ！', ['鎌田大地']),
+            ('560699', 'マンチェスターU、いったいどうしたのだ…', []),
+        ):
+            doc = story.narration(made(ident))
+            self.assertEqual(doc['segments'][0]['text'], line)
+            self.check_opening(doc, *names)
+
+    def test_both_names_in_player_and_close_openings(self):
+        m = made('560697')
+        m['home']['japanese'] = '鈴木彩艶'
+        self.check_opening(story.narration(m), '鎌田大地', '鈴木彩艶')
+        m.update(player=None, gap=1)
+        for side, rank, points in (('home', 8, 24), ('away', 10, 23)):
+            m[side].update(rank=rank, points=points, previous=rank)
+        self.assertEqual(story.lead(m)[1], 'close')
+        self.check_opening(story.narration(m), '鈴木彩艶', '鎌田大地')
+
     def test_a_losing_record_is_not_read_with_a_smile(self):
         import cast_looks
         for text, mood in (('直近5試合は、マンチェスターUが1勝4敗。', 'sad'), ('勝点は11しかないの。', 'sad'),
@@ -95,7 +127,12 @@ class Story(unittest.TestCase):
         m.update(gap=2, h2h=None)
         doc = story.narration(m)
         self.assertEqual(doc['title'], '田中碧のリーズは昨季14位から5位 鈴木彩艶のアストンヴィラと対戦 #Shorts')
-        self.assertIn('田中碧のリーズ', doc['segments'][0]['text'])
+        self.check_opening(doc, '田中碧', '鈴木彩艶')
+        self.assertIn('リーズが絶好調', doc['segments'][0]['text'])
+        self.assertIn('昨季は14位だったけれど、今は5位', doc['segments'][1]['text'])
+        old = copy.deepcopy(doc)
+        old['segments'][0]['text'] = '田中碧のリーズが絶好調なのだ！'
+        self.assertLessEqual(shared.estimate(doc) - shared.estimate(old), 2)
         self.assertIn('鈴木彩艶がいるアストンヴィラ', ''.join(s['text'] for s in doc['segments']))
         self.assertEqual(shared.check(doc), [])
         out = game('560697')

@@ -13,7 +13,7 @@ def wrap_row(d, text, font, width, atomic=()):
     protected.update(s for s in atomic if s)
     protected.update(re.findall(r'(?:枠内シュート|シュート|セーブ)\d+本|(?:警告|退場)\d+回|約?\d+分出場|\d+(?:得点|アシスト)|\d+月\d+日', str(text)))
     terms = sorted(protected, key=len, reverse=True)
-    pattern = '(?:'+'|'.join(re.escape(s) for s in terms)+r')[、。）」』]?|.'
+    pattern = '(?:'+'|'.join(re.escape(s) for s in terms)+r'|.)[、。！？!?）」』]*'
     lines = []
     for paragraph in str(text).split('\n'):
         line = ''
@@ -92,6 +92,8 @@ def preflight(doc):
 
 
 def document_rules(doc):
+    if 'story_material' in doc:
+        return __import__('story_long')
     if 'soccer_player_long_material' in doc:
         return __import__('soccer_player_long')
     return __import__('scheduled_longs') if 'scheduled_long_material' in doc else weekly
@@ -111,6 +113,7 @@ def frames(doc, directory):
     candidates += [k for k in doc['panels'] if k.startswith('ranks_')][:1]
     if any('v2' in p for p in doc['panels'].values()):
         candidates = list(doc['panels'])
+    seen = set()
     for key in candidates:
         if key not in doc['panels']:
             continue
@@ -119,6 +122,17 @@ def frames(doc, directory):
         image = v3.render_line(8, page, topic=doc['top'], panel=doc['panels'][key],
                                panel_t=8, chapters=doc['chapters'], chapter_t=8, progress=.3, dur=10)
         image.save(directory/(key+'.png'))
+        if 'story_material' in doc:
+            ground = doc['panels'][key]['ground']
+            shot = ground['shots'][0] if 'shots' in ground else ground['shot']
+            if shot not in seen and len(seen) < 4:
+                seen.add(shot)
+                moving = directory.parent/'frames_move'
+                moving.mkdir(exist_ok=True)
+                for t in (3, 7, 11):
+                    still = v3.render_line(t, page, topic=doc['top'], panel=doc['panels'][key],
+                                           panel_t=t, chapters=doc['chapters'], chapter_t=t, progress=.3, dur=12)
+                    still.save(moving/f'{key}_{t:02}s.png')
 
 
 def main():

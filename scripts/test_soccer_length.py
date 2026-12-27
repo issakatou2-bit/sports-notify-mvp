@@ -50,6 +50,26 @@ def material(day, folder):
 
 
 class SoccerLength(unittest.TestCase):
+    def test_reject_voice_below_reading_floor(self):
+        with tempfile.TemporaryDirectory() as folder:
+            segments, audio = [], []
+            for i in range(2):
+                seg = dict(kind='preview', speaker=2, text='対戦。補足。', meta=dict(preview_duration_limit=55))
+                path = Path(folder)/f'seg_{i:03d}.wav'
+                wav(path, 9)
+                segments.append(seg)
+                audio.append(dict(seg, file=str(path), duration=9))
+            plan = dict(narration=dict(segments=segments, duration_budget=dict(limit=17)))
+            def synth(text,speaker,path):
+                wav(path, 3.957 if '001' in path.name else 7)
+                return True
+            with patch.object(sn,'synth_one',side_effect=synth), patch.object(sn,'audio_duration',side_effect=wave_seconds), \
+                    patch.object(slots.motion,'enabled',return_value=False):
+                slots.fit_preview(plan,audio)
+                self.assertEqual(slots.video_times(segments,audio),[7,9])
+                self.assertEqual(segments[1]['text'],'対戦。補足。')
+                self.assertEqual(Path(audio[1]['file']).name,'seg_001.wav')
+
     def snapshot(self, plan):
         record = dict(video_id='test-video', preview_binding=history.binding(plan['data'], plan['narration']))
         day = plan['data']['generated_at'][:10]

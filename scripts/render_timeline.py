@@ -70,11 +70,13 @@ class Recorder:
         return self.expression_plan.at(index)
 
     def select(self, segment, index, page=None):
+        self.current_index = index
         self.previous_subtitle = self.last_subtitle
         ids = segment.get('_source_line_ids') or [self.object_ids.get(id(segment), segment.get('index', index) + 1)]
         meta = segment.get('meta') or {}
         self.current = dict(source_line_ids=ids, text='\n'.join(dict.fromkeys(self.sources.get(i, {}).get('text', '') for i in ids)),
-                            screen=meta.get('screen', index), kind=segment.get('kind'), page=page)
+                            screen=meta.get('screen', index), kind=segment.get('kind'), page=page,
+                            voice_duration=segment.get('duration'))
 
     def write(self, stream, raw, image, overlap=False):
         """成功したwriteだけ数える。キャッシュ画像も同じmetadataを持つ。"""
@@ -118,7 +120,9 @@ class Recorder:
             self.first_source = tuple(ids)
         if not self.opening_card and tuple(ids) == self.first_source:
             self.opening_card = opening_card_lines(info.get('v3_layout', []))
-        _append(self.lines, tuple(ids), self.frames, dict(source_line_ids=ids, text=current['text']))
+        # 短縮や並べ替えで同じ元行から複数の音声を作る場合も、採用した音声ごとに記録する。
+        _append(self.lines, (tuple(ids), self.current_index), self.frames,
+                dict(source_line_ids=ids, text=current['text'], voice_duration=current['voice_duration']))
         card = (info.get('timeline_scene') or info.get('press_hook') or info.get('asset_v4')
                 or info.get('v4_quote') or {})
         if isinstance(card, dict):
@@ -160,7 +164,8 @@ class Recorder:
         return self.write(stream, raw, self.last_image, overlap=overlap)
 
     def save(self, video, audio_dir):
-        """記録を保存する。失敗しても警告だけにし、動画の書き出しは成功のまま。"""
+        """記録を保存する。記録の失敗は警告だけ。測れた声の空きが長すぎるショートだけ止める。"""
+        video = Path(video)
         if (Path(video).parent / 'audio_mix.json').exists():
             # 音量不合格は時刻表の警告処理へ飲み込ませない。
             __import__('sound_mix').verify_short_video(video)
@@ -168,14 +173,17 @@ class Recorder:
             print(f'::warning::字幕とカットの時刻の記録を保存しませんでした（{self.broken}）')
             return None
         try:
-            video = Path(video)
             frames = self._video_frames(video)
             if self.sample_last or self.sample_error:
                 self._save_sample(video, frames)
-            return self._save(video, audio_dir, frames)
+            payload = self._save(video, audio_dir, frames)
         except Exception as exc:
             print(f'::warning::字幕とカットの時刻の記録を保存できませんでした（{type(exc).__name__}: {exc}）')
             return None
+        if 'voice_gaps' in payload:
+            import short_voice_gaps
+            short_voice_gaps.check(payload['voice_gaps'])
+        return payload
 
     def _video_frames(self, video):
         result = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
@@ -250,6 +258,12 @@ class Recorder:
                        voice_manifest_sha256=sha256(record_dir / 'voice_manifest.json'),
                        provenance_review='未実施。素材の送信許可を意味しない',
                        observation='描画metadataと実writeのフレーム。字幕本文は描画したページの文。フェード中は両画面が重なる')
+        if video.with_name(video.name+'.short_content.json').is_file():
+            import short_voice_gaps
+            try:
+                payload['voice_gaps'] = short_voice_gaps.measure(payload, saved_voice)
+            except (KeyError, TypeError, ValueError) as exc:
+                print(f'::warning::声の空きを測れませんでした（{type(exc).__name__}: {exc}）')
         # 共用のoutでも前の動画の記録を失わない。すべてJSONだけ。
         write_json(record_dir / 'render_timeline.json', payload)
         write_json(video.parent / 'render_timeline.json', payload)

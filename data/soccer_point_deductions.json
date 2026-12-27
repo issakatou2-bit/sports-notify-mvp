@@ -1,0 +1,9 @@
+{
+ "about": "ESPN の順位表に入っていない勝ち点の減点。発表と報道で確かめた物だけ。scripts/soccer_points.py が使う。",
+ "deductions": [
+  {"club": "マルセイユ", "espn_id": "176", "league": "fra.1", "points": 1, "from": "2026-12-18", "until": "2027-06-30",
+   "reason": "財務の監督機関（DNCG）の処分。クラブは異議を申し立てない",
+   "sources": ["https://www.espn.co.uk/football/story/_/id/50817775/marseille-docked-one-point-financial-watchdog-ruling",
+               "https://sports.yahoo.com/soccer/articles/official-marseille-not-appeal-1-202500970.html"], "checked": "2026-12-26"}
+ ]
+}
