@@ -10640,6 +10640,34 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-27": {
+      "video_id": "M3oknX4ve4w",
+      "url": "https://youtu.be/M3oknX4ve4w",
+      "title": "鎌田大地は今季1得点3アシスト クリスタルパレスがアーセナルと対戦 #Shorts",
+      "published_at": "2026-12-27T10:13:45.480871+00:00",
+      "publish_at": "2026-12-27T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "00286fb46470947a4894a55debe67c3e9b130769a6256e76cafb12828f2164ae",
+        "narration_sha256": "f948186a92ac6c519bfe9e6b48ce23e74d3d29ac0939af79f221ef7612640fc2"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-27",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-28",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 37.4,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "weekly": {
