@@ -74,3 +74,7 @@ class VoiceGaps(unittest.TestCase):
                     with self.assertRaises(ValueError):gaps.check(report)
                 else:gaps.check(report)
                 self.assertEqual(log.called,level!='ok')
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[__file__])
