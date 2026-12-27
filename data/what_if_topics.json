@@ -1,0 +1,1177 @@
+{
+  "all-murakami-vs-all-okamoto": {
+    "key": "all-murakami-vs-all-okamoto",
+    "sport": "mlb",
+    "screen": "全員村上と全員岡本｜この条件で回すと？",
+    "spoken": "打線だけを入れ替えて、この条件で回すと、どうなるでしょう？",
+    "footer": "MLB公式の2026年までの成績を使用。けが・移籍・守備・日本での成績は計算に含めず。",
+    "assumptions": [
+      "2026年の打席結果の割合を各打順に固定。投手力・球場・守備の差なし。",
+      "得点は両軍とも9回分。勝敗は同点なら無死二塁から延長。サヨナラによる打ち切りなし。",
+      "盗塁成功率はリーグ実績。進塁・併殺は仮定。安打以外の打球で出塁する確率は平均得点に合わせた仮の値。"
+    ],
+    "facts": {
+      "seasons": {
+        "label": "反復数",
+        "value": "1000",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "seed": {
+        "label": "乱数の種",
+        "value": "1226",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "games": {
+        "label": "試合数",
+        "value": "162",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "wins": {
+        "label": "村上の平均勝数＝岡本の平均敗数",
+        "value": "94.96",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "losses": {
+        "label": "岡本の平均勝数＝村上の平均敗数",
+        "value": "67.04",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "low": {
+        "label": "村上勝数の中央8割下端",
+        "value": "87",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "high": {
+        "label": "村上勝数の中央8割上端",
+        "value": "103",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "runs_a": {
+        "label": "村上の1試合平均得点",
+        "value": "6.1",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "runs_b": {
+        "label": "岡本の1試合平均得点",
+        "value": "4.995",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "murakami_baseOnBalls": {
+        "label": "村上の打席あたり四球（%）",
+        "value": "16.64",
+        "source": "MLB公式 build/hitting_2026.json id=808959 baseOnBalls/plateAppearances ×100"
+      },
+      "murakami_homeRuns": {
+        "label": "村上の打席あたり本塁打（%）",
+        "value": "6.33",
+        "source": "MLB公式 build/hitting_2026.json id=808959 homeRuns/plateAppearances ×100"
+      },
+      "okamoto_baseOnBalls": {
+        "label": "岡本の打席あたり四球（%）",
+        "value": "9.28",
+        "source": "MLB公式 build/hitting_2026.json id=672960 baseOnBalls/plateAppearances ×100"
+      },
+      "okamoto_homeRuns": {
+        "label": "岡本の打席あたり本塁打（%）",
+        "value": "5.19",
+        "source": "MLB公式 build/hitting_2026.json id=672960 homeRuns/plateAppearances ×100"
+      },
+      "actual": {
+        "label": "リーグ実得点",
+        "value": "4.481062",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "model": {
+        "label": "調整後得点",
+        "value": "4.480902",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      },
+      "reach": {
+        "label": "安打以外の凡打相当の打球で出塁する仮の確率",
+        "value": "0.032397",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py"
+      }
+    }
+  },
+  "ohtani-2027": {
+    "key": "ohtani-2027",
+    "sport": "mlb",
+    "screen": "大谷翔平の2027年本塁打｜計算した予想",
+    "spoken": "大谷選手の本塁打を、過去の成績から計算した予想よ。",
+    "footer": "MLB公式の2026年までの成績を使用。けが・移籍・守備・日本での成績は計算に含めず。",
+    "assumptions": [
+      "直近3年を新しい順に5、4、3で重み付けし、リーグ平均と年齢で補正。",
+      "pointは計算式の予想値。medianは過去の誤差を加えた中央値。low〜highは中央8割の目安。",
+      "2025・2026年の出場量と予想値が近い延べ60例を指標ごとに選択。出場なしは合計ゼロ、率は分母がある場合のみ。"
+    ],
+    "facts": {
+      "ohtani_pa": {
+        "label": "大谷翔平 打席",
+        "value": "582",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 582,
+        "median": 590,
+        "low": 367,
+        "high": 688,
+        "n": 60
+      },
+      "ohtani_hr": {
+        "label": "大谷翔平 本塁打",
+        "value": "34.9",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 34.9,
+        "median": 31.7,
+        "low": 19.2,
+        "high": 46.3,
+        "n": 60,
+        "ge40": 28.3,
+        "ge50": 8.3
+      },
+      "ohtani_hr_ge40": {
+        "label": "大谷翔平 本塁打40本以上（%）",
+        "value": "28.3",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "spoken": "10回に約3回"
+      },
+      "ohtani_hr_ge50": {
+        "label": "大谷翔平 本塁打50本以上（%）",
+        "value": "8.3",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "spoken": "10回に約1回"
+      },
+      "ohtani_obp": {
+        "label": "大谷翔平 出塁率",
+        "value": "0.374",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.374,
+        "median": 0.369,
+        "low": 0.332,
+        "high": 0.396,
+        "n": 60
+      },
+      "ohtani_avg": {
+        "label": "大谷翔平 打率",
+        "value": "0.279",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.279,
+        "median": 0.267,
+        "low": 0.241,
+        "high": 0.29,
+        "n": 60
+      },
+      "ohtani_slg": {
+        "label": "大谷翔平 長打率",
+        "value": "0.558",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.558,
+        "median": 0.534,
+        "low": 0.44,
+        "high": 0.597,
+        "n": 60
+      },
+      "ohtani_ops": {
+        "label": "大谷翔平 OPS",
+        "value": "0.932",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.932,
+        "median": 0.914,
+        "low": 0.786,
+        "high": 0.996,
+        "n": 60
+      }
+    },
+    "players": {
+      "ohtani": {
+        "name": "大谷翔平",
+        "id": 660271,
+        "years": 3,
+        "league_weight_pct": 12.8,
+        "note": ""
+      }
+    }
+  },
+  "jp-hitters-2027": {
+    "key": "jp-hitters-2027",
+    "sport": "mlb",
+    "screen": "日本人打者の2027年成績｜計算した予想",
+    "spoken": "過去の成績から計算した予想よ。打席数が変わると本数も変わるわ。",
+    "footer": "MLB公式の2026年までの成績を使用。けが・移籍・守備・日本での成績は計算に含めず。",
+    "assumptions": [
+      "直近3年を新しい順に5、4、3で重み付けし、リーグ平均と年齢で補正。",
+      "pointは計算式の予想値。medianは過去の誤差を加えた中央値。low〜highは中央8割の目安。",
+      "2025・2026年の出場量と予想値が近い延べ60例を指標ごとに選択。出場なしは合計ゼロ、率は分母がある場合のみ。"
+    ],
+    "facts": {
+      "ohtani_pa": {
+        "label": "大谷翔平 打席",
+        "value": "582",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 582,
+        "median": 590,
+        "low": 367,
+        "high": 688,
+        "n": 60
+      },
+      "ohtani_hr": {
+        "label": "大谷翔平 本塁打",
+        "value": "34.9",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 34.9,
+        "median": 31.7,
+        "low": 19.2,
+        "high": 46.3,
+        "n": 60,
+        "ge40": 28.3,
+        "ge50": 8.3
+      },
+      "ohtani_hr_ge40": {
+        "label": "大谷翔平 本塁打40本以上（%）",
+        "value": "28.3",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "spoken": "10回に約3回"
+      },
+      "ohtani_hr_ge50": {
+        "label": "大谷翔平 本塁打50本以上（%）",
+        "value": "8.3",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "spoken": "10回に約1回"
+      },
+      "ohtani_obp": {
+        "label": "大谷翔平 出塁率",
+        "value": "0.374",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.374,
+        "median": 0.369,
+        "low": 0.332,
+        "high": 0.396,
+        "n": 60
+      },
+      "ohtani_avg": {
+        "label": "大谷翔平 打率",
+        "value": "0.279",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.279,
+        "median": 0.267,
+        "low": 0.241,
+        "high": 0.29,
+        "n": 60
+      },
+      "ohtani_slg": {
+        "label": "大谷翔平 長打率",
+        "value": "0.558",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.558,
+        "median": 0.534,
+        "low": 0.44,
+        "high": 0.597,
+        "n": 60
+      },
+      "ohtani_ops": {
+        "label": "大谷翔平 OPS",
+        "value": "0.932",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.932,
+        "median": 0.914,
+        "low": 0.786,
+        "high": 0.996,
+        "n": 60
+      },
+      "suzuki_pa": {
+        "label": "鈴木誠也 打席",
+        "value": "582",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 582,
+        "median": 590,
+        "low": 373,
+        "high": 688,
+        "n": 60
+      },
+      "suzuki_hr": {
+        "label": "鈴木誠也 本塁打",
+        "value": "23.7",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 23.7,
+        "median": 21.1,
+        "low": 12.0,
+        "high": 31.4,
+        "n": 60
+      },
+      "suzuki_obp": {
+        "label": "鈴木誠也 出塁率",
+        "value": "0.345",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.345,
+        "median": 0.34,
+        "low": 0.305,
+        "high": 0.372,
+        "n": 60
+      },
+      "suzuki_avg": {
+        "label": "鈴木誠也 打率",
+        "value": "0.259",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.259,
+        "median": 0.256,
+        "low": 0.218,
+        "high": 0.281,
+        "n": 60
+      },
+      "suzuki_slg": {
+        "label": "鈴木誠也 長打率",
+        "value": "0.463",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.463,
+        "median": 0.446,
+        "low": 0.388,
+        "high": 0.505,
+        "n": 60
+      },
+      "suzuki_ops": {
+        "label": "鈴木誠也 OPS",
+        "value": "0.808",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.808,
+        "median": 0.777,
+        "low": 0.68,
+        "high": 0.872,
+        "n": 60
+      },
+      "murakami_pa": {
+        "label": "村上宗隆 打席",
+        "value": "476",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 476,
+        "median": 400,
+        "low": 120,
+        "high": 626,
+        "n": 60
+      },
+      "murakami_hr": {
+        "label": "村上宗隆 本塁打",
+        "value": "25.8",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 25.8,
+        "median": 21.9,
+        "low": 10.6,
+        "high": 33.5,
+        "n": 60
+      },
+      "murakami_obp": {
+        "label": "村上宗隆 出塁率",
+        "value": "0.343",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.343,
+        "median": 0.34,
+        "low": 0.281,
+        "high": 0.369,
+        "n": 60
+      },
+      "murakami_avg": {
+        "label": "村上宗隆 打率",
+        "value": "0.222",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.222,
+        "median": 0.216,
+        "low": 0.159,
+        "high": 0.25,
+        "n": 60
+      },
+      "murakami_slg": {
+        "label": "村上宗隆 長打率",
+        "value": "0.46",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.46,
+        "median": 0.431,
+        "low": 0.372,
+        "high": 0.5,
+        "n": 60
+      },
+      "murakami_ops": {
+        "label": "村上宗隆 OPS",
+        "value": "0.803",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.803,
+        "median": 0.784,
+        "low": 0.695,
+        "high": 0.855,
+        "n": 60
+      },
+      "okamoto_pa": {
+        "label": "岡本和真 打席",
+        "value": "518",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 518,
+        "median": 462,
+        "low": 154,
+        "high": 646,
+        "n": 60
+      },
+      "okamoto_hr": {
+        "label": "岡本和真 本塁打",
+        "value": "23.8",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 23.8,
+        "median": 21.5,
+        "low": 12.3,
+        "high": 32.1,
+        "n": 60
+      },
+      "okamoto_obp": {
+        "label": "岡本和真 出塁率",
+        "value": "0.311",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.311,
+        "median": 0.303,
+        "low": 0.247,
+        "high": 0.339,
+        "n": 60
+      },
+      "okamoto_avg": {
+        "label": "岡本和真 打率",
+        "value": "0.235",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.235,
+        "median": 0.225,
+        "low": 0.159,
+        "high": 0.256,
+        "n": 60
+      },
+      "okamoto_slg": {
+        "label": "岡本和真 長打率",
+        "value": "0.437",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.437,
+        "median": 0.424,
+        "low": 0.366,
+        "high": 0.479,
+        "n": 60
+      },
+      "okamoto_ops": {
+        "label": "岡本和真 OPS",
+        "value": "0.748",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.748,
+        "median": 0.739,
+        "low": 0.652,
+        "high": 0.804,
+        "n": 60
+      },
+      "yoshida_pa": {
+        "label": "吉田正尚 打席",
+        "value": "369",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 369,
+        "median": 137,
+        "low": 0,
+        "high": 484,
+        "n": 60
+      },
+      "yoshida_hr": {
+        "label": "吉田正尚 本塁打",
+        "value": "8.3",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 8.3,
+        "median": 2.8,
+        "low": 0,
+        "high": 10.5,
+        "n": 60
+      },
+      "yoshida_obp": {
+        "label": "吉田正尚 出塁率",
+        "value": "0.33",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.33,
+        "median": 0.303,
+        "low": 0.262,
+        "high": 0.351,
+        "n": 60
+      },
+      "yoshida_avg": {
+        "label": "吉田正尚 打率",
+        "value": "0.264",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.264,
+        "median": 0.242,
+        "low": 0.19,
+        "high": 0.289,
+        "n": 60
+      },
+      "yoshida_slg": {
+        "label": "吉田正尚 長打率",
+        "value": "0.398",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.398,
+        "median": 0.363,
+        "low": 0.266,
+        "high": 0.48,
+        "n": 60
+      },
+      "yoshida_ops": {
+        "label": "吉田正尚 OPS",
+        "value": "0.728",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 0.728,
+        "median": 0.66,
+        "low": 0.536,
+        "high": 0.802,
+        "n": 60
+      }
+    },
+    "players": {
+      "ohtani": {
+        "name": "大谷翔平",
+        "id": 660271,
+        "years": 3,
+        "league_weight_pct": 12.8,
+        "note": ""
+      },
+      "suzuki": {
+        "name": "鈴木誠也",
+        "id": 673548,
+        "years": 3,
+        "league_weight_pct": 13.7,
+        "note": ""
+      },
+      "murakami": {
+        "name": "村上宗隆",
+        "id": 808959,
+        "years": 1,
+        "league_weight_pct": 30.3,
+        "note": "MLBの成績は1年分だけ。日本での成績は入れず、リーグ平均に強く寄せた予想。"
+      },
+      "okamoto": {
+        "name": "岡本和真",
+        "id": 672960,
+        "years": 1,
+        "league_weight_pct": 27.4,
+        "note": "MLBの成績は1年分だけ。日本での成績は入れず、リーグ平均に強く寄せた予想。"
+      },
+      "yoshida": {
+        "name": "吉田正尚",
+        "id": 807799,
+        "years": 3,
+        "league_weight_pct": 25.2,
+        "note": ""
+      }
+    }
+  },
+  "jp-pitchers-2027": {
+    "key": "jp-pitchers-2027",
+    "sport": "mlb",
+    "screen": "日本人投手の2027年成績｜計算した予想",
+    "spoken": "過去の成績から計算した予想よ。投球回は登板機会で変わるから、投げた場合の防御率と奪三振のペースを見ましょう。",
+    "footer": "MLB公式の2026年までの成績を使用。けが・移籍・守備・日本での成績は計算に含めず。",
+    "assumptions": [
+      "直近3年を新しい順に3、2、1で重み付けし、リーグ平均と年齢で補正。",
+      "pointは計算式の予想値。medianは過去の誤差を加えた中央値。low〜highは中央8割の目安。",
+      "2025・2026年の出場量と予想値が近い延べ60例を指標ごとに選択。出場なしは合計ゼロ、率は分母がある場合のみ。"
+    ],
+    "facts": {
+      "ohtani_ip": {
+        "label": "大谷翔平 投球回（十進数）",
+        "value": "107.5",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 107.5,
+        "median": 71.1,
+        "low": 0,
+        "high": 166.0,
+        "n": 60
+      },
+      "ohtani_era": {
+        "label": "大谷翔平 防御率",
+        "value": "2.68",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 2.68,
+        "median": 2.98,
+        "low": 1.81,
+        "high": 5.39,
+        "n": 60
+      },
+      "ohtani_k9": {
+        "label": "大谷翔平 9回あたり奪三振",
+        "value": "9.85",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 9.85,
+        "median": 9.28,
+        "low": 7.76,
+        "high": 11.64,
+        "n": 60
+      },
+      "ohtani_k": {
+        "label": "大谷翔平 奪三振",
+        "value": "118",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 118,
+        "median": 83,
+        "low": 0,
+        "high": 168,
+        "n": 60
+      },
+      "ohtani_hr": {
+        "label": "大谷翔平 被本塁打",
+        "value": "7.9",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 7.9,
+        "median": 5.7,
+        "low": 0,
+        "high": 18.6,
+        "n": 60
+      },
+      "ohtani_bb": {
+        "label": "大谷翔平 四球",
+        "value": "33",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 33,
+        "median": 22,
+        "low": 0,
+        "high": 57,
+        "n": 60
+      },
+      "yamamoto_ip": {
+        "label": "山本由伸 投球回（十進数）",
+        "value": "169.9",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 169.9,
+        "median": 156.2,
+        "low": 67.9,
+        "high": 193.9,
+        "n": 60
+      },
+      "yamamoto_era": {
+        "label": "山本由伸 防御率",
+        "value": "2.73",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 2.73,
+        "median": 3.1,
+        "low": 2.14,
+        "high": 4.94,
+        "n": 60
+      },
+      "yamamoto_k9": {
+        "label": "山本由伸 9回あたり奪三振",
+        "value": "9.48",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 9.48,
+        "median": 9.17,
+        "low": 7.6,
+        "high": 10.81,
+        "n": 60
+      },
+      "yamamoto_k": {
+        "label": "山本由伸 奪三振",
+        "value": "179",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 179,
+        "median": 164,
+        "low": 75,
+        "high": 210,
+        "n": 60
+      },
+      "yamamoto_hr": {
+        "label": "山本由伸 被本塁打",
+        "value": "16.8",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 16.8,
+        "median": 16.4,
+        "low": 8.8,
+        "high": 25.4,
+        "n": 60
+      },
+      "yamamoto_bb": {
+        "label": "山本由伸 四球",
+        "value": "47",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 47,
+        "median": 45,
+        "low": 14,
+        "high": 63,
+        "n": 60
+      },
+      "sasaki_ip": {
+        "label": "佐々木朗希 投球回（十進数）",
+        "value": "124.8",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808963 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 124.8,
+        "median": 70.3,
+        "low": 0,
+        "high": 167.2,
+        "n": 60
+      },
+      "sasaki_era": {
+        "label": "佐々木朗希 防御率",
+        "value": "4.31",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808963 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 4.31,
+        "median": 4.33,
+        "low": 3.27,
+        "high": 7.03,
+        "n": 60
+      },
+      "sasaki_k9": {
+        "label": "佐々木朗希 9回あたり奪三振",
+        "value": "8.86",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808963 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 8.86,
+        "median": 8.43,
+        "low": 6.42,
+        "high": 9.79,
+        "n": 60
+      },
+      "sasaki_k": {
+        "label": "佐々木朗希 奪三振",
+        "value": "123",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808963 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 123,
+        "median": 78,
+        "low": 0,
+        "high": 169,
+        "n": 60
+      },
+      "sasaki_hr": {
+        "label": "佐々木朗希 被本塁打",
+        "value": "20.3",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808963 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 20.3,
+        "median": 15.3,
+        "low": 0,
+        "high": 24.2,
+        "n": 60
+      },
+      "sasaki_bb": {
+        "label": "佐々木朗希 四球",
+        "value": "51",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808963 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 51,
+        "median": 32,
+        "low": 0,
+        "high": 64,
+        "n": 60
+      },
+      "imai_ip": {
+        "label": "今井達也 投球回（十進数）",
+        "value": "98.3",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=837227 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 98.3,
+        "median": 55.4,
+        "low": 0,
+        "high": 152.4,
+        "n": 60
+      },
+      "imai_era": {
+        "label": "今井達也 防御率",
+        "value": "4.65",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=837227 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 4.65,
+        "median": 4.46,
+        "low": 3.43,
+        "high": 6.43,
+        "n": 60
+      },
+      "imai_k9": {
+        "label": "今井達也 9回あたり奪三振",
+        "value": "10.33",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=837227 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 10.33,
+        "median": 9.81,
+        "low": 8.32,
+        "high": 11.39,
+        "n": 60
+      },
+      "imai_k": {
+        "label": "今井達也 奪三振",
+        "value": "113",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=837227 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 113,
+        "median": 74,
+        "low": 0,
+        "high": 177,
+        "n": 60
+      },
+      "imai_hr": {
+        "label": "今井達也 被本塁打",
+        "value": "12.0",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=837227 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 12.0,
+        "median": 9.2,
+        "low": 0,
+        "high": 22.3,
+        "n": 60
+      },
+      "imai_bb": {
+        "label": "今井達也 四球",
+        "value": "55",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=837227 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 55,
+        "median": 34,
+        "low": 0,
+        "high": 68,
+        "n": 60
+      },
+      "imanaga_ip": {
+        "label": "今永昇太 投球回（十進数）",
+        "value": "161.6",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 161.6,
+        "median": 149.5,
+        "low": 45.4,
+        "high": 182.8,
+        "n": 60
+      },
+      "imanaga_era": {
+        "label": "今永昇太 防御率",
+        "value": "3.72",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 3.72,
+        "median": 4.05,
+        "low": 2.65,
+        "high": 5.34,
+        "n": 60
+      },
+      "imanaga_k9": {
+        "label": "今永昇太 9回あたり奪三振",
+        "value": "8.39",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 8.39,
+        "median": 7.61,
+        "low": 6.51,
+        "high": 8.91,
+        "n": 60
+      },
+      "imanaga_k": {
+        "label": "今永昇太 奪三振",
+        "value": "151",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 151,
+        "median": 123,
+        "low": 32,
+        "high": 175,
+        "n": 60
+      },
+      "imanaga_hr": {
+        "label": "今永昇太 被本塁打",
+        "value": "30.9",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 30.9,
+        "median": 27.2,
+        "low": 0,
+        "high": 36.6,
+        "n": 60
+      },
+      "imanaga_bb": {
+        "label": "今永昇太 四球",
+        "value": "35",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 35,
+        "median": 34,
+        "low": 11,
+        "high": 43,
+        "n": 60
+      },
+      "sugano_ip": {
+        "label": "菅野智之 投球回（十進数）",
+        "value": "152.9",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 152.9,
+        "median": 145.4,
+        "low": 40.9,
+        "high": 185.8,
+        "n": 60
+      },
+      "sugano_era": {
+        "label": "菅野智之 防御率",
+        "value": "5.06",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 5.06,
+        "median": 5.15,
+        "low": 3.96,
+        "high": 7.67,
+        "n": 60
+      },
+      "sugano_k9": {
+        "label": "菅野智之 9回あたり奪三振",
+        "value": "6.04",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 6.04,
+        "median": 5.49,
+        "low": 4.48,
+        "high": 6.86,
+        "n": 60
+      },
+      "sugano_k": {
+        "label": "菅野智之 奪三振",
+        "value": "103",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 103,
+        "median": 63,
+        "low": 0,
+        "high": 121,
+        "n": 60
+      },
+      "sugano_hr": {
+        "label": "菅野智之 被本塁打",
+        "value": "31.4",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 31.4,
+        "median": 27.1,
+        "low": 0,
+        "high": 37.1,
+        "n": 60
+      },
+      "sugano_bb": {
+        "label": "菅野智之 四球",
+        "value": "39",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 39,
+        "median": 38,
+        "low": 9,
+        "high": 48,
+        "n": 60
+      },
+      "senga_ip": {
+        "label": "千賀滉大 投球回（十進数）",
+        "value": "67.0",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 67.0,
+        "median": 60.7,
+        "low": 8.7,
+        "high": 79.6,
+        "n": 60
+      },
+      "senga_era": {
+        "label": "千賀滉大 防御率",
+        "value": "4.82",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 4.82,
+        "median": 4.62,
+        "low": 3.33,
+        "high": 9.51,
+        "n": 60
+      },
+      "senga_k9": {
+        "label": "千賀滉大 9回あたり奪三振",
+        "value": "9.32",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 9.32,
+        "median": 8.89,
+        "low": 6.48,
+        "high": 11.43,
+        "n": 60
+      },
+      "senga_k": {
+        "label": "千賀滉大 奪三振",
+        "value": "69",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 69,
+        "median": 55,
+        "low": 9,
+        "high": 92,
+        "n": 60
+      },
+      "senga_hr": {
+        "label": "千賀滉大 被本塁打",
+        "value": "10.4",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 10.4,
+        "median": 4.7,
+        "low": 0,
+        "high": 13.3,
+        "n": 60
+      },
+      "senga_bb": {
+        "label": "千賀滉大 四球",
+        "value": "35",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 35,
+        "median": 18,
+        "low": 0,
+        "high": 47,
+        "n": 60
+      },
+      "matsui_ip": {
+        "label": "松井裕樹 投球回（十進数）",
+        "value": "63.3",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 63.3,
+        "median": 52.6,
+        "low": 2.2,
+        "high": 70.6,
+        "n": 60
+      },
+      "matsui_era": {
+        "label": "松井裕樹 防御率",
+        "value": "3.21",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 3.21,
+        "median": 3.47,
+        "low": 2.01,
+        "high": 7.0,
+        "n": 60
+      },
+      "matsui_k9": {
+        "label": "松井裕樹 9回あたり奪三振",
+        "value": "9.06",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 9.06,
+        "median": 8.66,
+        "low": 6.68,
+        "high": 10.32,
+        "n": 60
+      },
+      "matsui_k": {
+        "label": "松井裕樹 奪三振",
+        "value": "64",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 64,
+        "median": 52,
+        "low": 7,
+        "high": 85,
+        "n": 60
+      },
+      "matsui_hr": {
+        "label": "松井裕樹 被本塁打",
+        "value": "8.2",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 8.2,
+        "median": 5.3,
+        "low": 0,
+        "high": 11.0,
+        "n": 60
+      },
+      "matsui_bb": {
+        "label": "松井裕樹 四球",
+        "value": "31",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 31,
+        "median": 22,
+        "low": 0,
+        "high": 41,
+        "n": 60
+      },
+      "kikuchi_ip": {
+        "label": "菊池雄星 投球回（十進数）",
+        "value": "111.7",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=579328 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 111.7,
+        "median": 70.5,
+        "low": 0,
+        "high": 170.1,
+        "n": 60
+      },
+      "kikuchi_era": {
+        "label": "菊池雄星 防御率",
+        "value": "4.33",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=579328 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 4.33,
+        "median": 4.42,
+        "low": 3.18,
+        "high": 6.89,
+        "n": 60
+      },
+      "kikuchi_k9": {
+        "label": "菊池雄星 9回あたり奪三振",
+        "value": "8.94",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=579328 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 8.94,
+        "median": 8.55,
+        "low": 6.85,
+        "high": 10.49,
+        "n": 60
+      },
+      "kikuchi_k": {
+        "label": "菊池雄星 奪三振",
+        "value": "111",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=579328 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 111,
+        "median": 76,
+        "low": 0,
+        "high": 154,
+        "n": 60
+      },
+      "kikuchi_hr": {
+        "label": "菊池雄星 被本塁打",
+        "value": "14.6",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=579328 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 14.6,
+        "median": 9.4,
+        "low": 0,
+        "high": 22.8,
+        "n": 60
+      },
+      "kikuchi_bb": {
+        "label": "菊池雄星 四球",
+        "value": "43",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=579328 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から",
+        "point": 43,
+        "median": 29,
+        "low": 0,
+        "high": 58,
+        "n": 60
+      }
+    },
+    "players": {
+      "ohtani": {
+        "name": "大谷翔平",
+        "id": 660271,
+        "years": 2,
+        "league_weight_pct": 27.6,
+        "note": ""
+      },
+      "yamamoto": {
+        "name": "山本由伸",
+        "id": 808967,
+        "years": 3,
+        "league_weight_pct": 11.9,
+        "note": ""
+      },
+      "sasaki": {
+        "name": "佐々木朗希",
+        "id": 808963,
+        "years": 2,
+        "league_weight_pct": 23.4,
+        "note": ""
+      },
+      "imai": {
+        "name": "今井達也",
+        "id": 837227,
+        "years": 1,
+        "league_weight_pct": 36.8,
+        "note": "MLBの成績は1年分だけ。日本での成績は入れず、リーグ平均に強く寄せた予想。"
+      },
+      "imanaga": {
+        "name": "今永昇太",
+        "id": 684007,
+        "years": 3,
+        "league_weight_pct": 12.0,
+        "note": ""
+      },
+      "sugano": {
+        "name": "菅野智之",
+        "id": 608372,
+        "years": 2,
+        "league_weight_pct": 14.7,
+        "note": ""
+      },
+      "senga": {
+        "name": "千賀滉大",
+        "id": 673540,
+        "years": 3,
+        "league_weight_pct": 24.4,
+        "note": ""
+      },
+      "matsui": {
+        "name": "松井裕樹",
+        "id": 673513,
+        "years": 3,
+        "league_weight_pct": 26.0,
+        "note": ""
+      },
+      "kikuchi": {
+        "name": "菊池雄星",
+        "id": 579328,
+        "years": 3,
+        "league_weight_pct": 15.4,
+        "note": ""
+      }
+    }
+  }
+}
