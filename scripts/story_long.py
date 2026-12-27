@@ -16,7 +16,7 @@ from soccer_player_long import Script, JST, ROOT, estimate, load, save, weekly
 DATA = ROOT/'data/story_longs.json'
 PLAN = ROOT/'data/long_plan.json'
 CARD_COUNTS = {'big':1, 'pair':2, 'triple':3}
-KINDS = set(CARD_COUNTS) | {'bars', 'dots', 'months', 'games', 'table'}
+KINDS = set(CARD_COUNTS) | {'bars', 'dots', 'months', 'games', 'table', 'ask'}
 TOKEN = re.compile(r'\{([a-zA-Z_]\w*)\}')
 
 
@@ -83,6 +83,8 @@ def dialogue(m, audit=None):
         if kind in CARD_COUNTS and (len(rows) != CARD_COUNTS[kind]
                                        or any(len(row)!=3 for row in rows)):
             raise ValueError('数字札の行数・項目数')
+        if (kind == 'ask') != (i == len(a['scenes'])-1) or (kind == 'ask' and (len(rows) != 1 or len(rows[0]) != 2)):
+            raise ValueError('締めは ask（問いと添え書きの1行）')
         if kind in ('bars','dots','games') and any(len(row)!=2 for row in rows):
             raise ValueError('名前と値が必要')
         if kind=='bars' and rows != sorted(rows, key=lambda r: -float(r[1])):
@@ -98,8 +100,10 @@ def dialogue(m, audit=None):
         elif scene.get('chapter'):
             chapter = kit.chapter(panel, scene['chapter'])
         memo = kit.note('投稿者メモ', scene.get('memo'))
-        ref = kit.card(panel, chapter, head, ['　'.join(row) for row in rows], atomic,
-                       layout='week_story', chart=kind, title=head, data=rows, aside=memo)
+        # 締めは選手の長編と同じ「次に見る」の枠つき。終了画面の要素を、札の数字に重ねない。
+        look = (dict(layout='week_ask', chart=kind, question=rows[0][0], sub=rows[0][1]) if last
+                else dict(layout='week_story', chart=kind, data=rows, aside=memo))
+        ref = kit.card(panel, chapter, head, ['　'.join(row) for row in rows], atomic, title=head, **look)
         if m['sport'] == 'mlb':
             # 次の札の先頭を候補から外すと、台詞の長さによらず同じ映像が続かない。
             first = scene['shot']

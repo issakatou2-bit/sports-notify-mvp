@@ -640,7 +640,7 @@ def fit_closing(segments, durations):
         start -= 1
     seconds = sum(durations[start:])
     if not seconds or seconds > 20:
-        raise ValueError(f'選手の長編の締めが範囲外です: {seconds:.2f}秒')
+        raise ValueError(f'長編の締めが範囲外です: {seconds:.2f}秒')
     if seconds < 12:
         durations[-1] += 12 - seconds
 

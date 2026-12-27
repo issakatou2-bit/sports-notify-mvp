@@ -690,13 +690,12 @@
           "team": "カブス"
         },
         {
-          "kind": "big",
-          "heading": "四球と失点を分けて見る",
+          "kind": "ask",
+          "heading": "コメントで教えてほしい",
           "rows": [
             [
-              "松井裕樹の防御率",
-              "{matsui_era}",
-              "四球 {matsui_bb}個　自責点 {matsui_earned_runs}点"
+              "どの投手の数字が意外だった？",
+              "日本人投手{count}人　{year}年レギュラーシーズン"
             ]
           ],
           "chapter": "",
@@ -1368,13 +1367,12 @@
           "team": "ブルージェイズ"
         },
         {
-          "kind": "big",
-          "heading": "安打と出塁率で答えが変わる",
+          "kind": "ask",
+          "heading": "コメントで教えてほしい",
           "rows": [
             [
-              "村上宗隆の四球",
-              "{murakami_bb}個",
-              "安打は {murakami_hits}本"
+              "村上と岡本、どっちを選ぶ？",
+              "メジャー{first}年目　{year}年レギュラーシーズン"
             ]
           ],
           "chapter": "",
@@ -2446,13 +2444,12 @@
           "team": "ドジャース"
         },
         {
-          "kind": "big",
-          "heading": "打者として立った打席",
+          "kind": "ask",
+          "heading": "コメントで教えてほしい",
           "rows": [
             [
-              "大谷翔平",
-              "{bat_pa}打席",
-              "投手としては {pitch_games}登板"
+              "投手と打者、どっちの大谷を選ぶ？",
+              "{year}年レギュラーシーズン"
             ]
           ],
           "chapter": "",
