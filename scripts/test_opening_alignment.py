@@ -11,6 +11,15 @@ import render_timeline
 
 
 class OpeningAlignmentTests(unittest.TestCase):
+    def test_preview_needs_both_names_on_the_card_even_when_spoken(self):
+        title = '田中碧のリーズは昨季14位から5位 鈴木彩艶のアストンヴィラと対戦'
+        doc = dict(segments=[dict(text='田中碧と鈴木彩艶に注目なのだ！リーズが絶好調なのだ！'),
+                             dict(text='昨季は14位だったけれど、今は5位。')])
+        card = ['田中碧', 'リーズ', '昨季は14位', '対 アストンヴィラ']
+        self.assertEqual(alignment.inspect(title, doc, recorded=card)['warnings'], [
+            dict(code='subject_missing_from_opening', value='鈴木彩艶')])
+        self.assertEqual(alignment.inspect(title, doc, recorded=card + ['鈴木彩艶'])['warnings'], [])
+
     def test_hook_overrules_layout_and_voice_can_supply_a_number(self):
         doc = {'segments': [
             {'meta': {'opening_hook': {'subject': '大谷翔平', 'value': 2, 'unit': '本塁打'}},
