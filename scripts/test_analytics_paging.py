@@ -21,6 +21,24 @@ def page(start, count):
 
 
 class CoverageTests(unittest.TestCase):
+    def test_engaged_views_including_real_zero(self):
+        response = page(0, 2)
+        response['columnHeaders'].append({'name': 'engagedViews'})
+        for i, row in enumerate(response['rows']):
+            row.append(i)
+        rows, calls = self.read([response])
+        self.assertIn('engagedViews', calls[0].kwargs['metrics'].split(','))
+        self.assertEqual([r['engagedViews'] for r in rows], [0, 1])
+
+    def test_engaged_rejection_keeps_missing_distinct_from_zero(self):
+        with patch.object(analytics, 'HttpError', RuntimeError):
+            rows, calls = self.read([RuntimeError(), page(0, 1), page(1, 1)], [vid(1)])
+            self.assertEqual([c.kwargs['metrics'] for c in calls],
+                             [analytics.METRICS + ',engagedViews', analytics.METRICS, analytics.METRICS])
+            self.assertEqual([r['engagedViews'] for r in rows], [None, None])
+            with self.assertRaises(RuntimeError):
+                self.read([RuntimeError(), RuntimeError()])
+
     def read(self, pages, known=()):
         api = MagicMock()
         api.reports.return_value.query.return_value.execute.side_effect = pages

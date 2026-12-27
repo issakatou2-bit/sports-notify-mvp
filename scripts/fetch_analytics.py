@@ -462,13 +462,22 @@ def video_rows(yta, start, end, video_ids=()):
     extends that report's ranking limit. Missing activity is not a zero.
     """
     rows, seen = [], set()
+    metrics = METRICS + ",engagedViews"
+
     def fetch(wanted=None):
+        nonlocal metrics
         filters = {"filters": "video==" + ",".join(wanted)} if wanted else {}
-        res = yta.reports().query(
-            ids="channel==MINE", startDate=start.isoformat(),
-            endDate=end.isoformat(), metrics=METRICS, dimensions="video",
-            sort="-views", maxResults=200, **filters,
-        ).execute()
+        options = dict(ids="channel==MINE", startDate=start.isoformat(),
+                       endDate=end.isoformat(), dimensions="video",
+                       sort="-views", maxResults=200, **filters)
+        try:
+            res = yta.reports().query(metrics=metrics, **options).execute()
+        except HttpError:
+            if metrics == METRICS:
+                raise
+            metrics = METRICS
+            print("[info] engagedViews は欠測。従来の指標で再取得します")
+            res = yta.reports().query(metrics=metrics, **options).execute()
         batch = res.get("rows") or []
         if not batch:
             return
@@ -479,6 +488,8 @@ def video_rows(yta, start, end, video_ids=()):
             if len(values) != len(cols):
                 raise ValueError("Analytics row has incomplete columns")
             row = dict(zip(cols, values))
+            if metrics == METRICS:
+                row["engagedViews"] = None
             video = row["video"]
             if not video or video in seen:
                 raise ValueError("Analytics pages contain missing or repeated video IDs")
