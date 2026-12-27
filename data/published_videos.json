@@ -20807,6 +20807,30 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-27": {
+      "video_id": "HXMO3lYUPws",
+      "url": "https://youtu.be/HXMO3lYUPws",
+      "title": "ブンデスリーガ 順位争い｜堂安律のフランクフルトはEL圏内まで勝点1 #Shorts",
+      "published_at": "2026-12-27T10:24:24.374288+00:00",
+      "publish_at": "2026-12-27T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-27",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-28",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 41.77,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_week": {
