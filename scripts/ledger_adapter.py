@@ -18,6 +18,7 @@ DATE_RULES = {
 }
 DATE_RULES.update({
     'soccer_weekly': ('edition_day', 'soccer_weekly_long: 対象期間を締めた月曜日。公開日とは別'),
+    'story_long': ('edition_day', 'story_long: 日本時間の公開予定日'),
     'soccer_player_long': ('material_day', 'soccer_player_long: 材料の最後の試合の日。公開日ではない'),
     'soccer_national': ('edition_day', 'soccer_national: as_ofのJST日。予告・結果・招集を1日1本で記録'),
     'daily_soccer': ('material_day', 'upload_youtube.material_date_key: generated_atのJST日。試合日ではない'),

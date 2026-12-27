@@ -902,7 +902,7 @@ def main() -> int:
     # 台詞ごとの尺。読み終わりに息継ぎを足す。
     durations = [max(1.6, float(s.get("duration") or 0)
                      + video_common.SEGMENT_TAIL) for s in segs]
-    if 'soccer_player_long_material' in dia:
+    if 'soccer_player_long_material' in dia or 'story_material' in dia:
         import soccer_player_long
         soccer_player_long.fit_closing(segs, durations)
     total = sum(durations)

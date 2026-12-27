@@ -1,5 +1,17 @@
 """公開記録の動画IDを優先し、題名だけで不明な動画を用語集に入れない。"""
 
+from functools import lru_cache
+import json
+from pathlib import Path
+
+
+@lru_cache(maxsize=1)
+def story_titles():
+    plan = Path(__file__).resolve().parents[1]/'data/long_plan.json'
+    return {row['title'] for row in json.loads(plan.read_text(encoding='utf8'))
+            if row.get('title') and row.get('status') == 'reviewed'}
+
+
 KIND_ALIASES = {"morning_postseason": "postseason", "verdict": "weekly",
                 # 同じ試合・同じ話の別の型は、同じ再生リストへ（11/25）。
                 "soccer_national_topic": "soccer_national",
@@ -27,6 +39,8 @@ TITLE_RULES = [
 
 
 def classify(title: str) -> str | None:
+    if title in story_titles():
+        return 'story_long'
     for kind, needles in TITLE_RULES:
         if any(needle in title for needle in needles):
             return kind
