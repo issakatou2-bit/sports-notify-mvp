@@ -73,6 +73,17 @@ def rival(scene):
     return 'away' if scene['hero'] == 'home' else 'home'
 
 
+def opponent(ask, d, v, y, width, name_y, name_width):
+    """最初の札の右側。元の文字を縮めず、空いている所だけ使う。"""
+    side = rival(v)
+    club = '対 ' + v['teams'][side]
+    name = v['people'].get(side)
+    if d.textlength(club, font=s2.jp(34, 'Bold')) <= width:
+        small(ask, d, (R, y), club, 34, width, anchor='rm')
+    if name and d.textlength(name, font=s2.jp(46, 'Bold')) <= name_width:
+        person(ask, d, v, side, (R, name_y), width=name_width)
+
+
 # ---------------------------------------------------------------- 画面（ask＝問いの間に出す物、tell＝答えで入る物）
 def table(ask, tell, v):
     """節ごとの順位の折れ線。線の先と大きな数字が、同じ速さで今の順位まで動く。"""
@@ -93,6 +104,8 @@ def table(ask, tell, v):
     for x, word, side in ((x0, '昨季', 'lm'), (x1+20, '今', 'rm')):
         small(ask, d, (x, 962), word, 30, 100, anchor=side)
     small(ask, d, (R, 420), f"昨季は{v['previous']}位", 48, 380, s2.WHITE, 'rm')
+    if v.get('opening'):
+        opponent(ask, d, v, 500, 438, 562, 438)
     tone, hold, run = s2.ACCENT, .2, 1.3
 
     def draw(d, u):
@@ -134,7 +147,7 @@ def gap(ask, tell, v):
     full = R-L-150
     for i, side in enumerate(order):
         y = 268+i*204
-        d = ask.layer(.08+.08*i, 'mask', .45)
+        d = ask.layer(0, 'fade', 0) if v.get('opening') else ask.layer(.08+.08*i, 'mask', .45)
         x = L
         if v['ranks'][side]:
             rank = f"{v['ranks'][side]}位"
@@ -205,8 +218,10 @@ def player(ask, tell, v):
     """日本人選手の今季。得点とアシストの板。"""
     tones = colors(v)
     d = ask.layer(0, 'fade', 0)
-    small(ask, d, (L, 278), v['teams'][v['hero']], 44)
-    put(ask, d, (L, 372), v['name'], 140, R-L)
+    club_width = small(ask, d, (L, 278), v['teams'][v['hero']], 44)
+    name_width = put(ask, d, (L, 372), v['name'], 140, R-L)
+    if v.get('opening'):
+        opponent(ask, d, v, 278, R-L-club_width-24, 372, R-L-name_width-24)
     tiles = [(k, u) for k, u in ((v['goals'], '得点'), (v['assists'], 'アシスト')) if k]
     wide = (R-L-24*(len(tiles)-1))/len(tiles)
     for i, (value, unit) in enumerate(tiles):

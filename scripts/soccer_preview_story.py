@@ -210,12 +210,19 @@ def build(m):
     panels = []
     versus = dict(teams=pair, hero=hero, people={s: m[s].get('japanese') for s in SIDES})
     gap = dict(versus, ranks={s: m[s]['rank'] for s in SIDES}, points={s: m[s]['points'] for s in SIDES}, gap=m['gap'])
+    # 出場は未定。対決を断言せず、題の順で期待を伝える。
+    names = f"{mine['japanese']}と{them['japanese']}" if mine.get('japanese') and them.get('japanese') else ''
+
+    def opening(first, second):
+        if names:
+            return pick(m, 'open', f'{names}、楽しみなのだ！', f'{names}、見逃せないのだ！')
+        return pick(m, 'open', first, second)
 
     if kind == 'player':
         star_ = m['player']
         facts = ''.join([f"{star_['goals']}得点" if star_['goals'] else '', f"{star_['assists']}アシスト" if star_['assists'] else ''])
         title = f"{star_['name']}は今季{facts} {mine['name']}が{owned(them)}と対戦"
-        panels.append(panel(pick(m, 'open', f"{star_['name']}のチームの試合がくるのだ！", f"{star_['name']}、今季は頼もしいのだ！"),
+        panels.append(panel(opening(f"{star_['name']}のチームの試合がくるのだ！", f"{star_['name']}、今季は頼もしいのだ！"),
                             f"{star_['name']}は今季のリーグ戦で{facts}。所属する{mine['name']}の試合よ。", 'player',
                             **versus, name=star_['name'], goals=star_['goals'], assists=star_['assists']))
     elif kind == 'table':
@@ -224,8 +231,9 @@ def build(m):
                  else f"{owned(mine)}は昨季{mine['previous']}位から{place(mine)} {owned(them)}と対戦")
         said = (f"昨季は{mine['previous']}位だったのに、今は{place(mine)}。勝点は{mine['points']}しかないの。" if down
                 else f"昨季は{mine['previous']}位だったけれど、今は{place(mine)}。勝点は{mine['points']}よ。")
-        ask = (pick(m, 'open', f"{owned(mine)}、いったいどうしたのだ…", f"{owned(mine)}がこんなに下にいるのだ…") if down
-               else pick(m, 'open', f"{owned(mine)}が絶好調なのだ！", f"{owned(mine)}、去年と別のチームみたいなのだ！"))
+        subject = f"{names}に注目なのだ！{mine['name']}" if names else owned(mine)
+        ask = (pick(m, 'open', f"{subject}、いったいどうしたのだ…", f"{subject}がこんなに下にいるのだ…") if down
+               else pick(m, 'open', f"{subject}が絶好調なのだ！", f"{subject}、去年と別のチームみたいなのだ！"))
         path = mine['history'] or [mine['rank']]
         panels.append(panel(ask, said, 'table', **versus, previous=mine['previous'], history=path, rank=mine['rank'],
                             points=mine['points'], teams_count=m['teams'] or 20))
@@ -234,7 +242,7 @@ def build(m):
         title = ' '.join((f"{place(mine)}の{mine['name']}と{place(them)}の{them['name']}が対戦" if not (mine.get('japanese') or them.get('japanese'))
                           else f"{place(mine)} {owned(mine)}と{place(them)} {owned(them)}が対戦", f"勝点差は{m['gap']}"))
         size = '勝点は並んでいるの。' if not m['gap'] else f"勝点の差は{'わずか' if m['gap'] <= 3 else ''}{m['gap']}よ。"
-        panels.append(panel(pick(m, 'open', f'{ends}がぶつかるのだ！', f'これは見逃せない{ends}の試合なのだ！'),
+        panels.append(panel(opening(f'{ends}がぶつかるのだ！', f'これは見逃せない{ends}の試合なのだ！'),
                             f"{standing(mine)}と、{standing(them)}ね。{size}", 'gap', **gap))
     if panels[0][2] != 'gap':
         panels.append(panel(pick(m, 'gap', f"{them['name']}はどんなチームなのだ？", f"{them['name']}は強いのだ？"), gap_words(m, hero), 'gap', **gap))
@@ -279,6 +287,9 @@ def narration(m):
     # 尺が足りる範囲で見せる。先に落とすのは直近5試合（前回の対戦は話の山なので残す）。
     for keep in (panels, [p for p in panels if p[2] != 'form'], panels[:2]):
         segments = cast_looks.dress(shared.dialogue_segments(TOPIC, [*keep, ends], None, reactions=()))
+        # 問いの間だけ、答えの数字が入る前の余白を使う。
+        first = segments[0]['meta']
+        first['scene'] = dict(first['scene'], opening=True)
         doc = short_common.prepare(dict(
             program=PROGRAM, date_jst=at.date().isoformat(), topic=TOPIC, event_id=m['id'], title=f'{title} #Shorts',
             segments=segments, topic_summary=m, clubs=names, screen_title=m['league'], outro_cta=OUTRO_CTA,
