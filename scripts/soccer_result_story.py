@@ -355,6 +355,22 @@ def rebuild_ui(narr, segments, directory, stage):
     return json.loads((directory/'manifest.json').read_text(encoding='utf8'))['segments']
 
 
+def fit_goal_pages(seg, voice):
+    """短縮後も1得点4秒を守り、声の長さに収まる枚数に絞る。"""
+    meta = seg['meta']
+    if seg['kind'] != 'followup' or not meta.get('compact_goals'):
+        return
+    goals = meta['goals']
+    from soccer_readable import minimum_seconds
+    if goals and minimum_seconds(seg) > voice['duration']:
+        per_page = minimum_seconds(seg) / len(goals)
+        count = int(voice['duration'] // per_page)
+        # 日本人の得点を優先し、表示順は時系列を保つ。台詞は全て残す。
+        order = sorted(range(len(goals)), key=lambda i: not goals[i].get('japanese_goal'))
+        meta['goals'] = [goals[i] for i in sorted(order[:count])]
+        voice['meta'] = meta
+
+
 def fit_to_audio(narration,audio, *, data=None, audio_dir=None, resynthesize=None):
     """実音声とフレーム丸めで60秒を超えたら、後ろの試合の補足から省く。"""
     import soccer_results_render as render
@@ -426,6 +442,7 @@ def fit_to_audio(narration,audio, *, data=None, audio_dir=None, resynthesize=Non
                 if ui_audio is not None:voice=next(ui_audio)
                 elif resynthesize:voice=resynthesize(seg,previous,stage)
                 else:voice=rebuild_voice(seg,previous,audio_dir or Path(previous['file']).parent,stage)
+                fit_goal_pages(seg,voice)
                 revised.append(voice)
             narr['segments']=shortened;voices=revised
             continue

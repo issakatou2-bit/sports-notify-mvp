@@ -324,6 +324,11 @@ def validate_upload(video):
     if (seconds is None or seconds < minimum-SHORT_GRACE-.01 or seconds > report.get('maximum_seconds', 60)+.05
             or abs(seconds-report.get('planned_seconds', 0)) > .15):
         raise ValueError('完成ショートの尺が下限・既存上限・検査時の計画を満たしません')
+    import short_voice_gaps
+    gaps = short_voice_gaps.saved_report(video)
+    if gaps is not None:
+        report['voice_gaps'] = gaps
+        short_voice_gaps.check(gaps)
     report['actual_seconds'] = seconds
     return report
 
