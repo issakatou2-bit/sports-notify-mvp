@@ -288,12 +288,16 @@ def average(ask, tell, v):
         d.rounded_rectangle((L, y+56, R, y+136), 16, fill=(255, 255, 255, 26))
 
         def bar(d, u, y=y, value=value, mine=mine):
-            d.rounded_rectangle((L, y+56, L+max(32, full*value/v['rate']*s2.ease_out(u)), y+136), 16, fill=s2.ACCENT if mine else DIM)
+            d.rounded_rectangle((L, y+56, L+max(32, full*value/max(v['rate'], v['average'])*s2.ease_out(u)), y+136), 16, fill=s2.ACCENT if mine else DIM)
             s2.settle(d, (R, y+38), f'{value:.1f}%', s2.num(88), u, s2.WHITE, 'rs')
         side = ask if mine else tell      # 本人の値は前の画面で出ているので、問いの間から見せる（空の棒だけにしない）
         side.live(.3 if mine else .1, .9, bar)
         side.note(ruler(), (R, y+38), f'{value:.1f}%', s2.num(88), 'rs', 'national_fact')
     ask.layer(.35, 'fade', .3).line((L, 690, R, 690), fill=(255, 255, 255, 56), width=2)
+    if 'gap' in v:      # 差をポイントで言う回（順位は次の画面で答えるので、ここでは出さない）
+        put(tell, tell.layer(2.3, 'fade', .3), (L, 812), '平均との差', 62, 420)
+        put(tell, tell.layer(2.3, 'fade', .3), (R, 812), f"{v['gap']:+.1f}", 128, 420, s2.ACCENT, anchor='rm')
+        return
     put(tell, tell.layer(2.3, 'mask', .45), (L, 850), '平均のおよそ', 66, 420)
     d = tell.layer(2.4, 'mask', .5)
     put(tell, d, (R, 912), '倍', 80, 90, anchor='rs')
@@ -331,7 +335,8 @@ def pitch(ask, tell, v):
     d.rectangle((CENTER-3.66*SCALE, GOAL_Y-34, CENTER+3.66*SCALE, GOAL_Y), outline=s2.WHITE, width=6)
     d.arc((CENTER-9.15*SCALE, GOAL_Y+(11-9.15)*SCALE, CENTER+9.15*SCALE, GOAL_Y+(11+9.15)*SCALE), 37, 143, fill=line, width=4)
     d.ellipse((CENTER-5, GOAL_Y+11*SCALE-5, CENTER+5, GOAL_Y+11*SCALE+5), fill=line)
-    small(ask, ask.layer(.2, 'fade', .3), (L, 262), 'ゴール前を上から見た図', 34, 340)
+    first = v.get('opening')      # 動画の最初の画面。誰の何の図かと、決まらなかったシュートを問いの間から出す
+    small(ask, ask.layer(0 if first else .2, 'fade', .3), (L, 262), f'{first}のシュート' if first else 'ゴール前を上から見た図', 34, 340)
     order = [s for s in v['points'] if not s['goal']]+[s for s in v['points'] if s['goal']]
     misses = sum(not s['goal'] for s in order)
     for i, shot in enumerate(order):
@@ -339,7 +344,7 @@ def pitch(ask, tell, v):
         at = .1+i*.09 if not shot['goal'] else 3.3+(i-misses)*.2
 
         def dot(d, u, x=x, y=y, goal=shot['goal'], on=shot.get('on'), away=v.get('away') and not shot['inside']):
-            if v.get('away') and not goal:
+            if v.get('away') and (v.get('plain') or not goal):      # plain＝黄緑を「外」だけに使い、得点と混ざらないようにする
                 d.ellipse((x-15, y-15, x+15, y+15), fill=s2.ACCENT[:3]+(round(255*u),) if away else (255, 255, 255, round(70*u)), outline=(12, 20, 48, round(255*u)) if away else (255, 255, 255, round(230*u)), width=3)
                 return
             if on and not goal:
@@ -350,7 +355,10 @@ def pitch(ask, tell, v):
                 d.ellipse((x-r, y-r, x+r, y+r), fill=s2.ACCENT, outline=(12, 20, 48), width=3)
             else:
                 d.ellipse((x-13, y-13, x+13, y+13), fill=(255, 255, 255, round(70*u)), outline=(255, 255, 255, round(230*u)), width=3)
-        tell.live(at, .3, dot)
+        if first and not shot['goal']:
+            ask.live(i*.03, .2, dot)
+        else:
+            tell.live(at, .3, dot)
     if v.get('on_target'):
         for x, name, count, fill, ink, at in ((L+4, '枠の外', v['shots']-v['on_target'], (255, 255, 255, 70), SOFT, .1),
                                               (L+290, '止められた', v['on_target']-v['goals'], s2.WHITE, s2.WHITE, .1), (L+650, '得点', v['goals'], s2.ACCENT, s2.ACCENT, 3.3)):
@@ -1270,6 +1278,7 @@ CUES = dict(goalline=[(2.6, 'stop', 'a', -6)], involved=[(.6, 'pop', 'a', -9), (
             half=[(.3, 'rise', 'a', -10)], each=[(1.5, 'pop', 'a', -9)], rate=[(2.4+.25*i, 'pop', 'a', -10) for i in range(3)], average=[(.1, 'rise', 'a', -10), (2.4, 'stop', 'a', -4)],
             pitch=[(3.3+.2*i, 'pop', 'a', -9) for i in range(4)], dots=[(2.6, 'rise', 'a', -11), (5.2, 'rise', 'a', -9)],
             more=[(3.2, 'pop', 'a', -8)])
+SCENES['numbers'] = __import__('long_link').numbers
 base.SCENES.update(SCENES)
 base.CUES.update(CUES)
 frame = base.frame

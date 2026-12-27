@@ -41,6 +41,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  COLLESPO_OUTRO_LONG: ${{ vars.COLLESPO_OUTRO_LONG || 'off' }}
   COLLESPO_SAMPLE_ONLY: ${{ inputs.sample_only && 'true' || 'false' }}
   COLLESPO_HOST_SPLIT: ${{ vars.COLLESPO_HOST_SPLIT || '' }}
   COLLESPO_UI_VOICE_STOCK: ${{ vars.COLLESPO_UI_VOICE_STOCK || '' }}
@@ -74,6 +75,13 @@ jobs:
         run: |
           pip install -r scripts/requirements.txt
           pip install imageio_ffmpeg pyyaml
+      - name: 案内する長編の公開確認
+        if: env.COLLESPO_OUTRO_LONG == 'on'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/long_link.py
       - name: Fetch results
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}

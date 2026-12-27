@@ -190,7 +190,7 @@ def used(doc, soccer_short=False):
     """この台本の動画にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
     if doc.get('program') in MLB_SHORTS:
         return short_on('mlb')
-    if doc.get('program') in SHORTS or (soccer_short and doc.get('program') not in OTHER_LOOK):
+    if (doc.get('long_material') or {}).get('player') or doc.get('program') in SHORTS or (soccer_short and doc.get('program') not in OTHER_LOOK):
         return short_on()
     panels = doc.get('panels')
     grounds = isinstance(panels, dict) and any(p.get('ground') for p in panels.values() if isinstance(p, dict))

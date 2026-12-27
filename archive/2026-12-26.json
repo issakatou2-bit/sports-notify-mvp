@@ -1,0 +1,469 @@
+{
+  "generated_at": "2026-12-26T09:53:58.610815+00:00",
+  "games": [
+    {
+      "game_id": "560702",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-58",
+      "away_team_id": "PL-341",
+      "home_team_name": "アストンヴィラ",
+      "away_team_name": "リーズ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "リーズ vs アストンヴィラ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/26 21:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 7,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "away_standing": {
+        "rank": 5,
+        "games_back": 3.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 10.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "アストンヴィラには鈴木彩艶が所属",
+          "weight": 1
+        },
+        {
+          "tag": "jp_team",
+          "text": "リーズには田中碧が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "アストンヴィラ（昨季プレミアリーグ4位）とリーズ（昨季プレミアリーグ14位）の対戦",
+          "weight": 0
+        },
+        {
+          "tag": "quality",
+          "text": "アストンヴィラ7位 と リーズ5位",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "アストンヴィラとリーズはそれぞれ首位と勝ち点12差・10差の5位、7位につけており、両チームとも上位争いに加わりたい立場にある。アストンヴィラは昨季プレミアリーグ4位、リーズは昨季14位と、前季の立ち位置が大きく異なる両者の対戦は、今季どこまで順位を押し上げられるかを測る一戦といえる。さらに、アストンヴィラには鈴木彩艶、リーズには田中碧という日本代表選手が在籍しており、日本のファンにとっても見どころが多い。試合を見ながら、【鈴木彩艶のゴールを守る姿】と田中碧の中盤での役割に注目したい。",
+      "notification_hook": "鈴木彩艶と田中碧、日本人対決はどちらに軍配が上がるか"
+    },
+    {
+      "game_id": "560708",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-63",
+      "away_team_id": "PL-397",
+      "home_team_name": "フラム",
+      "away_team_name": "ブライトン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ブライトン vs フラム",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 17,
+        "games_back": 8.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 24.0
+      },
+      "away_standing": {
+        "rank": 3,
+        "games_back": 2.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 7.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "ブライトンには三笘薫が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "フラム（昨季プレミアリーグ11位）とブライトン（昨季プレミアリーグ8位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "560709",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-73",
+      "away_team_id": "PL-1044",
+      "home_team_name": "トッテナム",
+      "away_team_name": "ボーンマス",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ボーンマス vs トッテナム",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 12,
+        "games_back": 5.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 17.0
+      },
+      "away_standing": {
+        "rank": 11,
+        "games_back": 4.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 14.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "トッテナム の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "トッテナム（昨季プレミアリーグ17位）とボーンマス（昨季プレミアリーグ6位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "560711",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-349",
+      "away_team_id": "PL-402",
+      "home_team_name": "イプスウィッチ",
+      "away_team_name": "ブレントフォード",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ブレントフォード vs イプスウィッチ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 19,
+        "games_back": 8.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 25.0
+      },
+      "away_standing": {
+        "rank": 6,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "イプスウィッチには前田大然が所属",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "game_id": "560705",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-62",
+      "away_team_id": "PL-71",
+      "home_team_name": "エバートン",
+      "away_team_name": "サンダーランド",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "サンダーランド vs エバートン",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 14,
+        "games_back": 6.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 19.0
+      },
+      "away_standing": {
+        "rank": 16,
+        "games_back": 7.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 23.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "エバートン（昨季プレミアリーグ13位）とサンダーランド（昨季プレミアリーグ7位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "560710",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-322",
+      "away_team_id": "PL-64",
+      "home_team_name": "ハル・シティ",
+      "away_team_name": "リバプール",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "リバプール vs ハル・シティ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 02:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 9,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
+      },
+      "away_standing": {
+        "rank": 4,
+        "games_back": 2.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 8.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 5,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "ハル・シティには守田英正が所属",
+          "weight": 1
+        },
+        {
+          "tag": "jp_team",
+          "text": "リバプールには遠藤航が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リバプール の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リバプール（昨季プレミアリーグ5位）",
+          "weight": 2
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "【出力1】\nこの一戦は、プレミアリーグの順位争いという観点から注目に値する。ハル・シティは現在リーグ9位で、首位との勝ち点差は13。一方のリバプールは4位で、首位との勝ち点差は8である。両チームとも16試合を消化した時点での位置であり、上位進出を目指す立場にある。加えてリバプールは昨季プレミアリーグ5位のチームであり、今季の立て直しの度合いが問われる。さらに、ハル・シティには守田英正、リバプールには遠藤航と、日本代表選手が所属しており、日本のファンにとっても関心の高い対戦となっている。見どころとして、両者の攻守の切り替えの速さや、中盤での守田英正と遠藤航の攻防がどのように展開されるかに注目したい。",
+      "notification_hook": "守田英正と遠藤航が中盤で激突する一戦"
+    },
+    {
+      "game_id": "560707",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-67",
+      "away_team_id": "PL-65",
+      "home_team_name": "ニューカッスル",
+      "away_team_name": "マンチェスター・シティ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "マンチェスター・シティ vs ニューカッスル",
+      "abbr_matchup": null,
+      "start_time_jst": "12/27 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 8,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "away_standing": {
+        "rank": 2,
+        "games_back": 2.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 6.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "マンチェスター・シティ の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ニューカッスル（昨季プレミアリーグ12位）とマンチェスター・シティ（昨季プレミアリーグ2位）の対戦",
+          "weight": 0
+        },
+        {
+          "tag": "quality",
+          "text": "ニューカッスル8位 と マンチェスター・シティ2位",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "マンチェスター・シティとニューカッスルの一戦は、首位を追う両チームの立場が重なる点で注目に値する。シティは16試合を終えて2位につけ、首位との勝ち点差は6。一方のニューカッスルは8位で、首位との勝ち点差は12となっている。昨季はニューカッスルが12位、シティが2位と、両者の位置関係は今季とは大きく異なっていた。【首位との勝ち点差6】のシティが、ここで勝ち点を積み重ねられるかどうかは優勝争いの行方を左右しうる。試合を見る際は、シティが相手陣地でどのように攻撃を組み立てるか、そしてニューカッスルが序盤の主導権をどこまで握れるかに注目したい。",
+      "notification_hook": "首位追うシティ、ニューカッスルで勝ち点は積めるか"
+    }
+  ],
+  "schedule_date": "2026-12-26",
+  "ai_status": {
+    "targets": 3,
+    "succeeded": 3,
+    "cost_usd": 0.00168
+  }
+}

@@ -10610,6 +10610,36 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-26": {
+      "video_id": "B3RYOmxcw4U",
+      "url": "https://youtu.be/B3RYOmxcw4U",
+      "title": "田中碧のリーズは昨季14位から5位 鈴木彩艶のアストンヴィラと対戦 #Shorts",
+      "published_at": "2026-12-26T10:12:22.546535+00:00",
+      "publish_at": "2026-12-26T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "e99755e4ff819d551a13728f6a69f59d895a2267b7ffc88fd7deefcf911745b5",
+        "narration_sha256": "019b342e044f79dfe4f7d4853bb98c7e4a8c3724574f3e03d5647828e21f8d57"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-26",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-27",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月27日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/27 19:30の欧州サッカー"
+      },
+      "duration_seconds": 36.63,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "weekly": {
@@ -20704,6 +20734,51 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-26": {
+      "video_id": "OmSGgzMZ7Nk",
+      "url": "https://youtu.be/OmSGgzMZ7Nk",
+      "title": "セリエA 順位争い｜CL圏内・EL圏内の境目【欧州サッカー】#Shorts",
+      "published_at": "2026-12-26T10:17:37.599582+00:00",
+      "publish_at": "2026-12-26T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-26",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-27",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月27日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/27 19:30の欧州サッカー"
+      },
+      "duration_seconds": 23.2,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "host_assignment": {
+        "day": "2026-12-26",
+        "kind": "soccer_race",
+        "phase": 1,
+        "planned_host": "metan",
+        "rule": "half-jst-week-v1",
+        "week": 50,
+        "weekday": 5
+      },
+      "planned_host": "metan",
+      "actual_host": "metan",
+      "host_delivery": {
+        "checked_at": "2026-12-26T19:14:32.207779+09:00",
+        "comparison_eligible": true,
+        "planned_host": "metan",
+        "reason": null,
+        "version": 1
+      },
+      "host_fallback_reason": null,
+      "privacy": "public"
     }
   },
   "soccer_week": {
@@ -27656,6 +27731,67 @@
         "eligible": false
       },
       "duration_seconds": 55.7,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-oda-age-mlb": {
+      "video_id": "R_JaJRn3j68",
+      "url": "https://youtu.be/R_JaJRn3j68",
+      "title": "織田翔希 メジャーへ行く年齢で契約はどれだけ違う？ 佐々木朗希は650万ドル 山本由伸は3億2500万ドル #Shorts",
+      "published_at": "2026-12-26T06:43:52.296922+00:00",
+      "publish_at": "2026-12-29T09:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-29",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 56.2,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-murakami-50-2027": {
+      "video_id": "IWEYImfZOo8",
+      "url": "https://youtu.be/IWEYImfZOo8",
+      "title": "村上宗隆は2027年に50本打てる？ 5月までに20本、けがの後は70試合で15本 #Shorts",
+      "published_at": "2026-12-26T07:38:29.476842+00:00",
+      "publish_at": "2026-12-30T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-29",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 55.63,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "private",
+      "held": false
+    },
+    "followup-ohtani-cy-young-2027": {
+      "video_id": "fZCujDH16yM",
+      "url": "https://youtu.be/fZCujDH16yM",
+      "title": "大谷翔平は何試合投げればサイ・ヤング賞に届く？ 防御率1.79は受賞者より上、投げた回は半分 #Shorts",
+      "published_at": "2026-12-26T14:48:14.949635+00:00",
+      "publish_at": "2026-12-30T09:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-30",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 56.93,
       "short_information_count": 4,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"

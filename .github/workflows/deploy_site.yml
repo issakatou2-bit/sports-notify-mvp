@@ -137,8 +137,8 @@ jobs:
             --archive-dir archive \
             --out-dir public/players
 
-      # 日本人サッカー選手と所属クラブのページ（12/25〜）。選手一覧に足すので選手ページの後、sitemap より前。
-      - name: Generate soccer player and club pages
+      # リーグ・日本人選手・所属クラブのページ。選手一覧に足すので選手ページの後、sitemap より前。
+      - name: 欧州サッカーのリーグ・選手・クラブのページを作る
         continue-on-error: true
         run: python scripts/generate_soccer_profiles.py --site public
 
