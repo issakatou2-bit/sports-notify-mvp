@@ -59,3 +59,7 @@ class UedaTests(unittest.TestCase):
             self.assertEqual(sum(durations[1:]), want)
         with self.assertRaises(ValueError):
             player.fit_closing(segments, [25, 19, 2])
+
+
+if __name__ == '__main__':
+    unittest.main(argv=[__file__])
