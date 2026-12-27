@@ -407,6 +407,7 @@ def render(preview: dict, games: list = None) -> str:
 <body>
   <a class="back" href="index.html">&larr; コレスポ トップへ</a>
   <h1>{head}</h1>
+<!--league-menu-->
   <p class="lead">{lede}、日本人選手の所属クラブ、
   そして中継で出てくる指標の見方をまとめています。</p>
 

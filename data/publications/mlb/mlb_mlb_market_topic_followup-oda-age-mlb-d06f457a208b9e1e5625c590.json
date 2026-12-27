@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-oda-age-mlb",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-oda-age-mlb"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-oda-age-mlb",
+      "service": "youtube",
+      "video_id": "R_JaJRn3j68",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-29T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-29",
+      "run_at": "2026-12-26T06:43:52.296922+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "51909902186",
+      "attempt": "1",
+      "recorded_at": "2026-12-26T06:43:52.330648+00:00",
+      "fingerprint": "3c49162309539944c0d36c6f964ad904d8c2c7b290c3f4354247d404ddfa84c2",
+      "event_id": "2d4e1fe98a5eeeb52dfa97ba8c8b160423fee5d7e1973800ea83d1643be854a8"
+    }
+  ]
+}

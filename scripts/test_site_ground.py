@@ -28,6 +28,12 @@ class SiteGround(unittest.TestCase):
         for name in re.findall(r'/bg/(\w+\.jpg)', (WEB/'site-ground.css').read_text(encoding='utf-8')):
             self.assertLess((WEB/'bg'/name).stat().st_size, 40_000, name)
 
+    def test_soccer_pages_only_get_soccer(self):
+        script = (WEB/'site-ground.js').read_text(encoding='utf-8')
+        self.assertIn("? ['b', 'c']", script)
+        for name in ('wide_b', 'wide_c', 'tall_b', 'tall_c'):
+            self.assertFalse([s for s, *_ in build.LOOPS[name] if s.startswith('mlb/')], name)
+
     def test_loop_has_no_jump_at_the_seam(self):
         for name in build.LOOPS:
             last, first = edge(name, '-sseof', '-0.2')[-1], edge(name, '-t', '0.2')[0]

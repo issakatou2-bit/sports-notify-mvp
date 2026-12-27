@@ -8,6 +8,11 @@ on:
     - cron: '45 3 * * *' # 毎日12:45 JST
     - cron: '15 6 * * *' # 毎日15:15 JST
   workflow_dispatch:
+    inputs:
+      sample_only:
+        description: 選手の見どころの見本だけを作る
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -17,8 +22,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  COLLESPO_OUTRO_LONG: ${{ vars.COLLESPO_OUTRO_LONG || 'off' }}
   PYTHONUTF8: '1'
   ANTHROPIC_API_KEY: ''
+  COLLESPO_PLAYER_HIGHLIGHT: ${{ vars.COLLESPO_PLAYER_HIGHLIGHT || 'false' }}
+  COLLESPO_SAMPLE_ONLY: ${{ inputs.sample_only && 'true' || 'false' }}
   COLLESPO_STYLE: v2
   COLLESPO_MOTION: ${{ vars.COLLESPO_MOTION || '' }}
   COLLESPO_BUBBLE: ${{ vars.COLLESPO_BUBBLE || '' }}
@@ -42,6 +50,12 @@ jobs:
       - run: |
           pip install -r scripts/requirements.txt
           pip install imageio_ffmpeg
+      - name: 案内する長編の公開確認
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/long_link.py
       - name: 公開済み長編から短編の要所を選ぶ
         id: shortlist
         run: python scripts/scheduled_longs.py highlights --out build/long_highlights
@@ -69,7 +83,7 @@ jobs:
           done
       - name: 長編の公開を照合して短編を予約
         id: publish
-        if: steps.shortlist.outputs.count != '0'
+        if: steps.shortlist.outputs.ready == 'true' && !inputs.sample_only
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -78,6 +92,10 @@ jobs:
           for p in build/long_highlights/*; do
             read -r KEY SPORT <<< "$(python -c "import json; d=json.load(open('$p/narration.json')); k=d['topic_key']; print(k,'soccer' if k.startswith('soccer_') else 'mlb')")"
             AT=$(python -c "from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)+timedelta(minutes=25+20*int('$p'.split('/')[-1]))).isoformat(timespec='seconds'))")
+            if [ -f "$p/player_slot.txt" ]; then
+              AT=$(cat "$p/player_slot.txt")
+              if [ "$AT" = sample ]; then continue; fi
+            fi
             python scripts/upload_youtube.py --video "$p/collespo_national_topic.mp4" --games "$p/material.json" --narration "$p/narration.json" \
               --kind long_highlight --sport "$SPORT" --video-date "$KEY" --thumbnail "$p/short.png" --privacy public --publish-at "$AT"
             python scripts/verify_published.py --kind long_highlight --video-date "$KEY" --hold-record "$p/sanity_hold.json"

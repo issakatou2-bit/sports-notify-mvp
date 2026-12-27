@@ -668,11 +668,12 @@ def render_sitemap(entries: list, site_root: pathlib.Path = None, thin=()) -> st
         for f in sorted(players_dir.glob("*.html")):
             if f.name != "index.html":
                 urls.append((f"{SITE_URL}players/{f.name}", None))
-    # クラブのページ（generate_soccer_profiles.py、12/25〜）。
-    clubs_dir = (site_root or pathlib.Path("public")) / "clubs"
-    if (clubs_dir / "index.html").exists():
-        urls.append((f"{SITE_URL}clubs/", None))
-        urls += [(f"{SITE_URL}clubs/{f.name}", None) for f in sorted(clubs_dir.glob("*.html")) if f.name != "index.html"]
+    # クラブとリーグのページ。
+    for folder in ('clubs', 'soccer'):
+        directory = (site_root or pathlib.Path("public")) / folder
+        if (directory / "index.html").exists():
+            urls.append((f"{SITE_URL}{folder}/", None))
+            urls += [(f"{SITE_URL}{folder}/{f.name}", None) for f in sorted(directory.glob("*.html")) if f.name != "index.html"]
     # 話題のページ（generate_topic_pages.py、12/4〜）。公開済みの回だけが public/topics にある。
     topics_dir = (site_root or pathlib.Path("public")) / "topics"
     if (topics_dir / "index.html").exists():
