@@ -25654,6 +25654,66 @@
       },
       "host_fallback_reason": null,
       "privacy": "public"
+    },
+    "2026-12-27": {
+      "video_id": "pg3dTAHnxYQ",
+      "url": "https://youtu.be/pg3dTAHnxYQ",
+      "title": "鎌田大地がアシスト｜12月27日の日本人選手2人の結果 #Shorts",
+      "published_at": "2026-12-27T22:27:40.009850+00:00",
+      "publish_at": "2026-12-27T23:00:00Z",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401878735",
+          "league": "PL",
+          "match": "クリスタル・パレス 1-1 アーセナル",
+          "players": [
+            {
+              "athlete_id": "219362",
+              "name": "鎌田大地",
+              "name_en": "Daichi Kamada",
+              "goals": 0,
+              "assists": 1
+            }
+          ]
+        },
+        {
+          "event_id": "401878736",
+          "league": "PL",
+          "match": "コベントリー 1-3 チェルシー",
+          "players": [
+            {
+              "athlete_id": "302002",
+              "name": "坂元達裕",
+              "name_en": "Tatsuhiro Sakamoto",
+              "goals": 0,
+              "assists": 0
+            }
+          ]
+        }
+      ],
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-28",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-29",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月29日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/29 19:30の欧州サッカー"
+      },
+      "event_ids": [
+        "401878735",
+        "401878736"
+      ],
+      "duration_seconds": 25.2,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {
