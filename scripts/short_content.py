@@ -243,7 +243,7 @@ def information(document, material=None):
     return list(found.values())
 
 
-def assess(document, durations, material=None, *, maximum=60):
+def assess(document, durations, material=None, *, maximum=60, long_outro=False):
     if (document.get('offseason') or {}).get('kind') == 'market':
         maximum = min(maximum, 60)
     reasons = []
@@ -257,7 +257,9 @@ def assess(document, durations, material=None, *, maximum=60):
     total = sum(durations) if valid else None
     short_outro = any(s.get('kind') == 'outro' and (s.get('meta') or {}).get('short_outro') for s in document.get('segments', []))
     minimum = SHORT_MIN_SECONDS if short_outro else MIN_SECONDS
-    if valid and short_outro and any(t > 2.5 for s, t in zip(document['segments'], durations) if s.get('kind') == 'outro'):
+    if long_outro or (document.get('long_material') or {}).get('player'):
+        maximum = min(maximum, 45)
+    elif valid and short_outro and any(t > 2.5 for s, t in zip(document['segments'], durations) if s.get('kind') == 'outro'):
         reasons.append('ショートの締めが2.5秒を超えます')
     if not valid:
         reasons.append('区間数または長さが不明・不正です')
@@ -275,9 +277,9 @@ def assess(document, durations, material=None, *, maximum=60):
                 action='材料を増やして再作成・他の回とまとめる・見送り。言い換えや無音で延ばさない' if reasons else '')
 
 
-def require(document, durations, out, material=None, *, maximum=60, video_name=None):
+def require(document, durations, out, material=None, *, maximum=60, video_name=None, long_outro=False):
     """音声結合・フレーム描画より先。失敗理由を保存して必ず停止する。"""
-    report = assess(document, durations, material, maximum=maximum)
+    report = assess(document, durations, material, maximum=maximum, long_outro=long_outro)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     report['segments_sha256'] = hashlib.sha256(json.dumps(document.get('segments'), ensure_ascii=False,

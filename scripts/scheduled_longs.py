@@ -247,6 +247,8 @@ def market_week_highlight(data):
 
 
 def highlights(data):
+    if data.get('player'):
+        return __import__('long_link').highlights(data)
     builder = cup_highlights if data['kind'] == CUP else market_highlights
     found = [h for row in data['rows'] for h in builder(row)]
     if data['kind'] == MARKET:
@@ -259,6 +261,8 @@ def highlight_narration(data, key, long_video_id):
     if not data['can_make'] or not re.fullmatch(r'[A-Za-z0-9_-]{11}', long_video_id):
         raise ValueError('長編または公開の動画IDが不明です')
     h = next(h for h in highlights(data) if h['key'] == key)
+    if data.get('player'):
+        return __import__('long_link').narration(data, h, long_video_id)
     if any('長編で' in line for panel in h['panels'] for line in panel[:2]):
         raise ValueError('短編の答えは本編で完結させます')
     doc = phase2_shorts.dialogue(HIGHLIGHT, f'{data["kind"]}:{data["key"]}:{key}',
@@ -451,9 +455,11 @@ def public_parents(ledger, receipts, now):
                 yield kind, key, current, saved['material']
 
 
-def related_rows(ledger, receipts, now):
+def related_rows(ledger, receipts, now, limit=10):
     matched = {}
     for kind, key, parent, material in public_parents(ledger, receipts, now):
+        if not __import__('long_link').published(parent, now, 60):
+            continue
         parent_id = parent['video_id']
         refs = {str(r['id'] if kind == CUP else r['key']) for r in material['rows']}
         kinds = ('soccer_goal_short', 'soccer_club_topic', 'soccer_results') if kind == CUP else ('mlb_market_topic',)
@@ -465,14 +471,14 @@ def related_rows(ledger, receipts, now):
                     same = bool(refs & (set(topic.split(':')) | {str(x) for x in child.get('event_ids', [])}))
                 if same and video_visibility.is_public(child, now) and child['video_id'] != parent_id:
                     matched[(child['video_id'], parent_id)] = (child['title'], parent['title'])
-    return matched
+    return __import__("long_link").related(ledger, now, matched, limit)
 
 
 def write_related(out, ledger, receipts, now):
     path = out / f'related_videos_{now.astimezone(JST):%Y%m%d}.md'
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = ['# 関連動画の設定先', '']
-    for (child, parent), (short_title, long_title) in sorted(related_rows(ledger, receipts, now).items()):
+    for (child, parent), (short_title, long_title) in related_rows(ledger, receipts, now).items():
         lines.append(f'- [{short_title}](https://youtu.be/{child}) → [{long_title}](https://youtu.be/{parent})')
     if len(lines) == 2:
         lines.append('この時点で台帳に公開済みの組み合わせはありません。')
@@ -515,6 +521,8 @@ def validate_upload(args, now=None):
         raise ValueError('誘導ショートの答え・根拠を照合できません')
     if args.video_date != doc['topic_key'] or not args.publish_at or national.instant(args.publish_at) <= now:
         raise ValueError('誘導ショートの題材と予約時刻を確認してください')
+    if data.get('player'):
+        return __import__('long_link').validate_slot(doc, national.instant(args.publish_at), load(LEDGER), now)
     parents = public_parents(load(LEDGER), load(RECEIPTS), now)
     if (os.getenv(SWITCH[data['kind']]) != 'true' or not any(
             current['video_id'] == doc['long_video_id'] and material == data
@@ -558,7 +566,9 @@ def prepare_long(kind, day, out):
 
 def prepare_highlights(out, now):
     ledger, receipts = load(LEDGER), load(RECEIPTS)
-    count = 0
+    count = __import__('long_link').shortlist(out, ledger, now, 0)
+    if os.getenv('COLLESPO_SAMPLE_ONLY') == 'true':
+        return count
     for kind, key, parent, data in public_parents(ledger, receipts, now):
         if os.getenv(SWITCH[kind]) != 'true' or not 0 <= (now.date() - date.fromisoformat(key)).days <= 7:
             continue
@@ -588,7 +598,11 @@ def main():
         print(write_related(args.out, load(LEDGER), load(RECEIPTS), now))
         return
     if args.kind == 'highlights':
-        outputs = dict(count=prepare_highlights(args.out, now))
+        count = prepare_highlights(args.out, now)
+        ready = any(not (args.out/str(i)/'player_slot.txt').exists() or
+                    (args.out/str(i)/'player_slot.txt').read_text(encoding='utf8').strip() != 'sample'
+                    for i in range(1, count + 1))
+        outputs = dict(count=count, ready=str(ready).lower())
     else:
         skip = (scheduled_skip(args.kind, now, load(LEDGER))
                 if os.getenv('GITHUB_EVENT_NAME') in ('schedule', 'workflow_run') and not args.date else None)

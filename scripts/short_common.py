@@ -53,6 +53,8 @@ def duration(segment, normal):
     speech = float(segment.get('duration') or 0)
     if not math.isfinite(speech) or speech < 0:
         raise ValueError('ショートの締めの実音声の長さが不正です')
+    if (segment.get('meta') or {}).get('long_question') or segment.get('long_link'):
+        return max(OUTRO_SECONDS, speech + .12)
     seconds = max(OUTRO_SECONDS, min(OUTRO_MAX_SECONDS, speech + .12))
     if speech > OUTRO_MAX_SECONDS:
         raise ValueError(f'ショートの締めが{OUTRO_MAX_SECONDS}秒を超えます: {speech:.3f}秒。短い締めの声を作り直してください')

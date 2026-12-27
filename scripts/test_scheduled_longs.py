@@ -128,9 +128,9 @@ def test_highlight_answer_and_related_list(tmp_path):
     now = datetime(2026, 11, 27, 10, tzinfo=long.JST)
     stamp = '2026-11-26T20:30:00+09:00'
     ledger = {'soccer_goal_short': {'2026-11-26:401915377': {
-        'video_id': '_vrMkLaqMws', 'title': '上田綺世がゴール', 'privacy': 'public'}}}
+        'video_id': '_vrMkLaqMws', 'title': '上田綺世がゴール', 'privacy': 'public', 'publish_at': stamp}}}
     ledger[long.CUP] = {cup['key']: dict(video_id='longFixture', title='欧州カップ長編', publish_at=stamp)}
-    ledger[long.HIGHLIGHT] = {doc['topic_key']: dict(video_id='highlight00', title='誘導ショート')}
+    ledger[long.HIGHLIGHT] = {doc['topic_key']: dict(video_id='highlight00', title='誘導ショート', publish_at=stamp)}
     receipts = {long.CUP: {cup['key']: dict(video_id='longFixture', material=cup)}}
     path = long.write_related(tmp_path, ledger, receipts, now)
     assert path.name == 'related_videos_20261127.md'
