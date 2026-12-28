@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T10:15:07.491897+00:00",
+  "updated_at": "2026-12-28T10:03:20.063873+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -51,7 +51,7 @@
           "value": 8,
           "matches": 17,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 3
         },
         {
           "rank": 4,
@@ -62,10 +62,21 @@
           "value": 8,
           "matches": 15,
           "jp": false,
-          "rank_size": 2
+          "rank_size": 3
         },
         {
-          "rank": 6,
+          "rank": 4,
+          "name": "João Pedro",
+          "name_jp": null,
+          "team": "Chelsea",
+          "team_jp": "チェルシー",
+          "value": 8,
+          "matches": 8,
+          "jp": false,
+          "rank_size": 3
+        },
+        {
+          "rank": 7,
           "name": "Thierno Barry",
           "name_jp": "ティエルノ・バリー",
           "team": "Everton",
@@ -73,10 +84,32 @@
           "value": 7,
           "matches": 17,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 5
         },
         {
-          "rank": 6,
+          "rank": 7,
+          "name": "Kai Havertz",
+          "name_jp": null,
+          "team": "Arsenal",
+          "team_jp": "アーセナル",
+          "value": 7,
+          "matches": 17,
+          "jp": false,
+          "rank_size": 5
+        },
+        {
+          "rank": 7,
+          "name": "Bruno Fernandes",
+          "name_jp": null,
+          "team": "Manchester United",
+          "team_jp": "マンチェスター・ユナイテッド",
+          "value": 7,
+          "matches": 16,
+          "jp": false,
+          "rank_size": 5
+        },
+        {
+          "rank": 7,
           "name": "Alexander Isak",
           "name_jp": "イサク",
           "team": "Liverpool",
@@ -84,44 +117,11 @@
           "value": 7,
           "matches": 16,
           "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 6,
-          "name": "Bruno Fernandes",
-          "name_jp": null,
-          "team": "Manchester United",
-          "team_jp": "マンチェスター・ユナイテッド",
-          "value": 7,
-          "matches": 15,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 6,
-          "name": "Oliver McBurnie",
-          "name_jp": null,
-          "team": "Hull City",
-          "team_jp": "ハル・シティ",
-          "value": 7,
-          "matches": 14,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 10,
-          "name": "Pascal Gross",
-          "name_jp": "パスカル・グロス",
-          "team": "Brighton & Hove Albion",
-          "team_jp": "ブライトン",
-          "value": 6,
-          "matches": 17,
-          "jp": false,
           "rank_size": 5
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
@@ -242,7 +242,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "ger.1:goals": {
       "leader": "Patrik Schick",
@@ -371,7 +371,7 @@
           "value": 7
         }
       ],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
@@ -492,7 +492,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "fra.1:goals": {
       "leader": "Esteban Lepaul",
@@ -613,7 +613,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "eng.1:assists": {
       "leader": "Johan Manzambi",
@@ -673,7 +673,7 @@
           "team": "Arsenal",
           "team_jp": "アーセナル",
           "value": 6,
-          "matches": 15,
+          "matches": 16,
           "jp": false,
           "rank_size": 4
         },
@@ -686,7 +686,7 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 5
+          "rank_size": 6
         },
         {
           "rank": 6,
@@ -697,7 +697,7 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 5
+          "rank_size": 6
         },
         {
           "rank": 6,
@@ -706,9 +706,20 @@
           "team": "Chelsea",
           "team_jp": "チェルシー",
           "value": 5,
+          "matches": 17,
+          "jp": false,
+          "rank_size": 6
+        },
+        {
+          "rank": 6,
+          "name": "Bruno Fernandes",
+          "name_jp": null,
+          "team": "Manchester United",
+          "team_jp": "マンチェスター・ユナイテッド",
+          "value": 5,
           "matches": 16,
           "jp": false,
-          "rank_size": 5
+          "rank_size": 6
         },
         {
           "rank": 6,
@@ -719,22 +730,11 @@
           "value": 5,
           "matches": 13,
           "jp": false,
-          "rank_size": 5
-        },
-        {
-          "rank": 6,
-          "name": "Ben White",
-          "name_jp": null,
-          "team": "Arsenal",
-          "team_jp": "アーセナル",
-          "value": 5,
-          "matches": 10,
-          "jp": false,
-          "rank_size": 5
+          "rank_size": 6
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
@@ -855,7 +855,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "ger.1:assists": {
       "leader": "Antonio Nusa",
@@ -976,7 +976,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "ita.1:assists": {
       "leader": "Nicola Zalewski",
@@ -1097,7 +1097,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1218,7 +1218,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-27"
+      "snapshot_date": "2026-12-28"
     }
   }
 }
