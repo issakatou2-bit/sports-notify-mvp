@@ -1805,7 +1805,6 @@
       "season_players": []
     }
   ],
-  "schedule_date": "2026-12-28",
   "ai_status": {
     "targets": 0,
     "succeeded": 0,
@@ -1904,6 +1903,7 @@
     "missing": [],
     "source_errors": []
   },
+  "source": "ESPN・football-data.org・FPL",
   "preview_selection": {
     "day": "2026-12-29",
     "threshold": 30,
@@ -1913,8 +1913,9 @@
     "count": 0,
     "reason": "注目度がしきい値以上の試合なし",
     "rejected": [],
-    "rescued": [],
-    "source_errors": []
+    "source_errors": [],
+    "rescued": []
   },
+  "schedule_date": "2026-12-28",
   "preview_angles_version": 1
 }
