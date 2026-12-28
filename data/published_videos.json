@@ -20831,6 +20831,32 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-28": {
+      "video_id": "VgMCLMZvCgg",
+      "url": "https://youtu.be/VgMCLMZvCgg",
+      "title": "リーグ・アン 順位争い｜中村敬斗のリヨンはEL圏内だが、すぐ下と勝点で並んでいる #Shorts",
+      "published_at": "2026-12-28T10:09:54.204008+00:00",
+      "publish_at": "2026-12-28T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-28",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-29",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月29日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/29 19:30の欧州サッカー"
+      },
+      "duration_seconds": 36.37,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_week": {
