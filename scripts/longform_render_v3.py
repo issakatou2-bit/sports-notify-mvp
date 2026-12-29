@@ -1255,6 +1255,12 @@ def all_cues(pages, cards, topic="", chapters=None, fps=FPS):
 DEFAULT_BGM = None   # sound_mix.DEFAULT_BGM（ショートと同じ曲）
 
 
+def closing_start(rows):
+    """締めの画面（最後に出る札）の始まり。札が1枚も無ければ None。"""
+    last = next((r["seg"]["panel"] for r in reversed(rows) if r["seg"].get("panel")), None)
+    return next((r["start"] for r in rows if last and r["seg"].get("panel") == last), None)
+
+
 def add_sound(audio_path, pages, cards, out_dir, topic="", chapters=None, bgm=None, fps=FPS):
     """読み上げに BGM と効果音を重ねる（手本は generate_asset_video.add_sound）。
 
@@ -1269,7 +1275,8 @@ def add_sound(audio_path, pages, cards, out_dir, topic="", chapters=None, bgm=No
                                          or os.environ.get("COLLESPO_BGM") or DEFAULT_BGM)
     rows = timeline(pages, cards, fps)
     sections = [] if named is not None or not rows else sound_mix.long_sections(
-        [r["start"] for r in rows if r["chapter_start"]], rows[-1]["start"] + rows[-1]["dur"])
+        [r["start"] for r in rows if r["chapter_start"]], rows[-1]["start"] + rows[-1]["dur"],
+        closing=closing_start(rows))
     name = named if named is not None else sound_mix.DEFAULT_BGM
     path = ROOT / "assets" / "bgm" / f"{name}.mp3" if name else None
     try:

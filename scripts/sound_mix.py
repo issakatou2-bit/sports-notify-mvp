@@ -171,9 +171,15 @@ LONG_FRAME, LONG_MIDDLE = "morning_tea", ("briefing", "thinking", "outlook")
 SECTION_FADE = 1.4
 
 
-def long_sections(starts, total):
-    """章の始まりの秒から [(曲名, 始まり, 終わり)]。間の章を3つまでの続きの組に分け、組ごとに曲を替える。"""
-    starts = sorted({0.0, *(float(x) for x in starts if 0 < x < total)})
+FIRST_SONG_MIN = 12.0        # 題名の一声のすぐ後で曲を替えない
+
+
+def long_sections(starts, total, closing=None):
+    """章の始まりの秒から [(曲名, 始まり, 終わり)]。間の章を3つまでの続きの組に分け、組ごとに曲を替える。
+
+    closing は締めの画面の始まり。渡せば、最後の章は間の曲のまま、締めだけがいつもの曲に戻る。
+    """
+    starts = sorted({0.0, *(float(x) for x in (*starts, *([closing] if closing else [])) if FIRST_SONG_MIN <= x < total)})
     ends = starts[1:] + [float(total)]
     if len(starts) < 3:
         return [(LONG_FRAME, 0.0, float(total))]

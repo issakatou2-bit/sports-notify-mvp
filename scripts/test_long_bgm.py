@@ -1,4 +1,5 @@
 """長編の曲を章ごとに替える（12/29）。通信なし、ffmpeg で曲を読む。"""
+import shutil
 import sys
 import unittest
 from pathlib import Path
@@ -26,6 +27,18 @@ class LongBgm(unittest.TestCase):
             self.assertIn(b[1], starts)
         self.assertLessEqual(max(b - a for _, a, b in s), 70)      # 1曲が長く続きすぎない
 
+    def test_the_name_call_does_not_change_the_song(self):
+        s = sm.long_sections([1.6, 40, 89, 130, 175, 220, 256], 299, closing=280)
+        self.assertEqual([x[0] for x in s], ['morning_tea', 'briefing', 'thinking', 'outlook', 'morning_tea'])
+        self.assertEqual((s[0][2], s[-1][1]), (40, 280))
+        self.assertLessEqual(s[3][1], 256)                        # 最後の章は見通しの曲のまま
+
+    def test_closing_is_the_last_card(self):
+        import longform_render_v3 as v3
+        rows = [dict(start=i * 10., seg={'panel': p} if p else {}) for i, p in enumerate(['a', 'b', None, 'c', 'c'])]
+        self.assertEqual(v3.closing_start(rows), 30)
+        self.assertIsNone(v3.closing_start([dict(start=0, seg={})]))
+
     def test_a_short_video_keeps_one_song(self):
         self.assertEqual(sm.long_sections([0, 20], 50), [(sm.LONG_FRAME, 0.0, 50.0)])
 
@@ -34,6 +47,7 @@ class LongBgm(unittest.TestCase):
             self.assertTrue(sm.bgm_path(name).is_file(), name)
             self.assertIn(name, sm.LYRIA_BGM)
 
+    @unittest.skipUnless(shutil.which('ffmpeg'), 'FFmpegが必要')
     def test_songs_are_level_and_never_drop_out(self):
         n = 60 * sm.SR
         s = [('morning_tea', 0, 15), ('briefing', 15, 30), ('thinking', 30, 45), ('outlook', 45, 60)]
