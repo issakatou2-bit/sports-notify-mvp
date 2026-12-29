@@ -37,15 +37,26 @@ jobs:
   check:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: |
+      - id: plan
+        run: |
           pip install -r scripts/requirements.txt pillow
           python scripts/story_long.py --check | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
+      # 見本を見終わった回だけ、前日の昼に翌日20:30の公開を予約する。
+      - name: Reserve tomorrow
+        if: vars.COLLESPO_STORY_LONG == 'on' && steps.plan.outputs.key != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATERIAL_KEY: ${{ steps.plan.outputs.key }}
+        run: gh workflow run story_long.yml --ref main -f key="$MATERIAL_KEY" -f render_only=false
   player:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
