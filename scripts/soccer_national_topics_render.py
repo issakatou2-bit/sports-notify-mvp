@@ -13,6 +13,7 @@ import struct
 import subprocess
 import wave
 
+import fact_motion
 import short_common
 import soccer_national as national
 import soccer_national_topics as topics
@@ -357,6 +358,19 @@ def choose_big_card(big, limit, minimum_left=0):
     return None
 
 
+def count_text(s, x, y, value, unit, size, color, numeral):
+    """数え上がる数字。単位の位置と検査の記録は、最後の数字のまま動かさない。"""
+    import soccer_v5_cards as cards
+    shown = fact_motion.counted(value, unit, fact_motion.grow(s.t))
+    if shown == value:
+        return s.text(x, y, value, size, 800, color, numeral, role='national_fact')
+    bounds = cards.measure(value, size, numeral)[2]
+    s.text(x, y, shown, size, 800, color, numeral, role='national_fact')
+    box = [x, y, x + bounds[2] - bounds[0], y + bounds[3] - bounds[1]]
+    s.im.info['v3_layout'][-1].update(text=value, box=box)
+    return box
+
+
 def draw_big_card(s, big, config, top):
     import soccer_v5_cards as cards
     value, unit = str(big['value']), big['unit']
@@ -366,8 +380,8 @@ def draw_big_card(s, big, config, top):
     for index, line in enumerate(config['label_lines']):
         s.text(100, top + above + index * (config['label_size'] + 12), line, config['label_size'],
                800, cards.MUTED, role='supplement')
-    box = s.text(100, top + above + between + config['label_extent'], value, config['size'], 800,
-                 cards.LIME, numeral, role='national_fact')
+    box = count_text(s, 100, top + above + between + config['label_extent'], value, unit, config['size'],
+                     cards.LIME, numeral)
     if unit:
         bounds = cards.measure(unit, 48)[2]
         s.text(box[2] + 24, box[3] - (bounds[3] - bounds[1]), unit, 48,
@@ -433,11 +447,12 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
     # 後ろの試合の選手に字と棒が重ならないよう、ほかの札と同じ下敷きを1枚敷く（12/23）。
     top = max(readable.BODY_TOP, top - 14)
     s.panel(max(top, y - 14), min(limit, y + total + 10))
+    first, grown = y, fact_motion.grow(s.t)
     for index, (label, number, _, value) in enumerate(parsed):
         active = index == highlight
         cards.rec(s.im, 'card', (readable.L, y, readable.R, y + row_height))
         s.text(100, y + 4, label, label_size, 800, cards.MUTED, role='supplement')
-        width = max(2, round(value * scale))
+        width = max(2, round(value * scale * grown))
         bar = (x0, y + bar_top, x0 + width, y + bar_top + bar_height)
         ImageDraw.Draw(s.im).rounded_rectangle(bar, radius=10, fill=cards.LIME if active else (70, 92, 140))
         cards.rec(s.im, 'decoration', bar)
@@ -448,6 +463,9 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
             bounds = cards.measure(unit, 48)[2]
             s.text(box[2] + 12, box[3] - (bounds[3] - bounds[1]), unit, 48, 400, color, role='national_fact')
         y += row_height + gap
+    fact_motion.spotlight(s.im, [(label, number + unit) for label, number, _, _ in parsed],
+                          [(readable.L, first + i * (row_height + gap), readable.R, first + i * (row_height + gap) + row_height)
+                           for i in range(len(parsed))], cards.LIME)
     s.im.info.update(fact_bars=True, fact_bars_highlight=parsed[highlight][0])
     s.im.info['preview_body'] = [readable.L, top, readable.R, y - gap]
     return s.finish(spec)
@@ -497,6 +515,9 @@ def rank_screen(s, head, rows, big, spec, sub, hero, limit):
             s.text(bounds[2] + 10, bounds[3] - (ub[3] - ub[1]), unit, 46, 200,
                    cards.LIME if active else cards.CHALK, role='national_fact')
         y += card_height + gap
+    fact_motion.spotlight(s.im, [(name, number + unit) for _, name, number, unit in parsed],
+                          [(90, top + i * (card_height + gap), readable.R, top + i * (card_height + gap) + card_height)
+                           for i in range(len(parsed))], cards.LIME)
     s.im.info.update(fact_ranking=True, fact_ranking_highlight=highlight)
     s.im.info['preview_body'] = [readable.L, top, readable.R, y - gap]
     return s.finish(spec)
@@ -551,7 +572,9 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
     draw_big_card(s, big, dict(size=big_size, label_size=label_size, label_lines=big_lines,
                                label_extent=big_extent, height=big_height, pads=big_pads), top)
     y = top + big_height + gap
+    boxes = [(readable.L, top, readable.R, top + big_height)]
     for label_lines, item, label_ext, height in zip(labels, wrapped, extents, heights):
+        boxes.append((readable.L, y, readable.R, y + height))
         values = item[1]
         s.panel(y, y + height)
         for index, line in enumerate(label_lines):
@@ -562,6 +585,7 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
             s.text(100, y + pad_top + label_ext + pad_mid + index * step, line, VALUE_SIZE, 800,
                    role='national_fact')
         y += height + gap
+    fact_motion.spotlight(s.im, [(big['label'], value + unit), *rows], boxes, cards.LIME)
     s.im.info['preview_body'] = [readable.L, top, readable.R, y - gap]
     return s.finish(spec)
 
