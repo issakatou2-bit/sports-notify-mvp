@@ -2293,6 +2293,7 @@ def require_upload_gate(video, narration, description, kind):
         raise SystemExit(1)
 
 TOPIC_KINDS = ('soccer_national_topic', 'soccer_analysis_topic', 'soccer_club_topic', 'mlb_market_topic', 'soccer_stake')
+REPLACEABLE_LONGS = ('soccer_player_long',)  # 上田の長編の台本を直した時（12/29）
 
 
 def replacing_held(kind, already):
@@ -2302,7 +2303,7 @@ def replacing_held(kind, already):
     """
     replaces = os.environ.get('COLLESPO_TOPIC_REPLACES', '').strip()
     recorded = f"{already.get('url', '')} {already.get('video_id', '')}"
-    return kind in TOPIC_KINDS and bool(replaces) and replaces in recorded
+    return kind in TOPIC_KINDS + REPLACEABLE_LONGS and bool(replaces) and replaces in recorded
 
 
 def main():
