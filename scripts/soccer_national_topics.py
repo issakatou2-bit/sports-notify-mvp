@@ -405,6 +405,9 @@ def followup_panels(data, *, mlb=False):
         if len(set(sources) if mlb else sources) < minimum:
             raise Unavailable('2つの出典で確かめていない事実がある: '+f.get('head',''))
         extra=dict(followup_sources=f['sources'])
+        # 予想の回にも実際の成績の札がある。小見出しは札ごとに変えられる（12/29）。
+        if f.get('sub'):
+            extra['sub']=f['sub']
         # 答えの画面の要の数字（Argon 11/15「どの数字が主役か分かりにくい」）。数字は本文と同じ材料から。
         if f.get('big'):
             big=f['big']
@@ -642,7 +645,7 @@ def analysis_panels(data, key):
     panels = []
     for i, (ask, answer, head, rows, meta) in enumerate(facts):
         line = analysis_opening(data, key) if i == 0 else ask
-        meta = dict(meta, sub=data.get('sub') or '数字で読む')
+        meta = dict(meta, sub=meta.get('sub') or data.get('sub') or '数字で読む')
         # 問いにはそのまま答え、感想や言い切りにだけ受けの言葉を付ける。
         if line.endswith('？'):
             reply = re.sub(r'^(?:はい|ええ|そうね|そうなの)[。､、]\s*', '', answer, count=1)

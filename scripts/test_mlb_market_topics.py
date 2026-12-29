@@ -39,6 +39,12 @@ class MarketTopics(unittest.TestCase):
                 displayed.extend(cell for row in item['rows'] for cell in row)
             self.assertFalse(set(re.findall(r'\d+(?:\.\d+)?', ' '.join(displayed))) - values)
 
+    def test_actual_stats_are_not_called_a_prediction(self):
+        doc = topics.mlb_narration('followup-all-murakami-vs-all-okamoto')
+        subs = {s['meta']['head']: s['meta'].get('sub') for s in doc['segments'] if s['meta'].get('rows')}
+        self.assertEqual(subs['2026年の四球の割合'], '2026年の実際の成績')
+        self.assertNotEqual(subs['試合平均の得点'], '2026年の実際の成績')
+
     def test_two_topics_do_not_share_a_slot(self):
         at = topics.national.instant('2026-12-29T18:00:00+09:00')
         ledger = {'followup-a': dict(publish_at='2026-12-29T18:00:00+09:00')}
