@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-12-29T09:53:48.697986+00:00",
+  "games": [
+    {
+      "game_id": "560716",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-322",
+      "away_team_id": "PL-341",
+      "home_team_name": "ハル・シティ",
+      "away_team_name": "リーズ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "リーズ vs ハル・シティ",
+      "abbr_matchup": null,
+      "start_time_jst": "12/30 04:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 9,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
+      },
+      "away_standing": {
+        "rank": 6,
+        "games_back": 3.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 11.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "ハル・シティには守田英正が所属",
+          "weight": 1
+        },
+        {
+          "tag": "jp_team",
+          "text": "リーズには田中碧が所属",
+          "weight": 1
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "リーズとハル・シティの一戦は、プレミアリーグ全体の中位争いを映す試合として注目に値する。ハル・シティは17試合を消化して9位につけ、首位との勝ち点差は13。リーズは6位で、首位との勝ち点差は11である。両チームとも上位進出を狙える位置にいながら、首位とは差があるため、この試合で勝ち点を積み上げられるかどうかが今後の立ち位置を左右する。さらに、ハル・シティには守田英正、リーズには田中碧という日本代表経験のある選手が所属しており、日本のファンにとっても見逃せない対戦となる。試合中は、両選手がどのポジションでどのようにボールを持ち運ぶかに注目したい。",
+      "notification_hook": "守田英正と田中碧、日本人対決はどうなるか"
+    },
+    {
+      "game_id": "560719",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-73",
+      "away_team_id": "PL-397",
+      "home_team_name": "トッテナム",
+      "away_team_name": "ブライトン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ブライトン vs トッテナム",
+      "abbr_matchup": null,
+      "start_time_jst": "12/30 04:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 11,
+        "games_back": 5.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 15.0
+      },
+      "away_standing": {
+        "rank": 3,
+        "games_back": 1.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 5.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "ブライトンには三笘薫が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "トッテナム の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "トッテナム（昨季プレミアリーグ17位）とブライトン（昨季プレミアリーグ8位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "トッテナムはリーグ11位で首位との勝ち点差は15、ブライトンは3位で首位との勝ち点差は5と、今季17試合を消化した時点で両者の立ち位置は大きく異なる。昨季の最終順位はトッテナムが17位、ブライトンが8位だったことを踏まえると、この一戦は中位以上に食い込みたいブライトンと、巻き返しを図るトッテナムという構図が見えてくる。上位争いを続けるブライトンにとっては、首位との差を詰めるための勝ち点が問われる試合であり、リーグ全体の勢力図にも影響しうる。試合を見ながら注目したいのは、ブライトンに所属する三笘薫が、トッテナムの守備陣相手にどこまで仕掛けの起点になれるかという点だ。",
+      "notification_hook": "三笘薫は今季の上位争いに食い込めるか"
+    },
+    {
+      "game_id": "560720",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-62",
+      "away_team_id": "PL-65",
+      "home_team_name": "エバートン",
+      "away_team_name": "マンチェスター・シティ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "マンチェスター・シティ vs エバートン",
+      "abbr_matchup": null,
+      "start_time_jst": "12/30 05:15",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 14,
+        "games_back": 6.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 20.0
+      },
+      "away_standing": {
+        "rank": 2,
+        "games_back": 1.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 4.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "マンチェスター・シティ の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "エバートン（昨季プレミアリーグ13位）とマンチェスター・シティ（昨季プレミアリーグ2位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "マンチェスター・シティがエバートンのホームに乗り込むこの一戦は、プレミアリーグの優勝争いを占う上で重要な意味を持つ。シティは現在リーグ2位で首位との勝ち点差は4、一方のエバートンは14位で首位と勝ち点差20と、両者の立場は大きく異なる。昨季の順位はエバートンが13位、シティが2位だったことを踏まえると、今季の序列がどこまで変わるのかが問われる試合だ。【首位との勝ち点差4】のシティが、どこまで差を縮め、あるいは保つのかが焦点となる。試合を見ながらは、シティの攻撃がエバートンの守備をどう崩すのかに注目すると、チームの調子がよく見えてくる。",
+      "notification_hook": "シティは首位との差4を縮められるか"
+    }
+  ],
+  "schedule_date": "2026-12-29",
+  "ai_status": {
+    "targets": 3,
+    "succeeded": 3,
+    "cost_usd": 0.00123
+  }
+}

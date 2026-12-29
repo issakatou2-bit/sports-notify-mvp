@@ -3996,6 +3996,1129 @@
           ]
         }
       ]
+    },
+    "sasaki-average-hr-2026": {
+      "checked_on": "2026-12-29",
+      "title": "佐々木朗希の被本塁打が平均並みなら防御率は？ 4.49が4点前後になる計算 後半戦は10試合で3本だけ",
+      "sub": "数字で読む",
+      "reactions": [
+        "えっ、そんなになのだ！？"
+      ],
+      "readings": {
+        "佐々木朗希": "ササキロウキ",
+        "佐々木": "ササキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2024/stats/idp1_m.html"
+      ],
+      "hook": {
+        "score": "佐々木朗希",
+        "result": "ホームランが平均並みなら？",
+        "subject": "2026年の被本塁打",
+        "big": "22",
+        "unit": "本",
+        "note": "防御率4.49はどう変わる"
+      },
+      "opening": "佐々木朗希は、ホームランに泣かされたのだ！",
+      "ending": [
+        "夏からの投げ方なら、もっと上へ行けるのだ！",
+        "ええ。平均並みなら、4点前後の計算よ。後半戦の2.83が、その手がかりね。"
+      ],
+      "items": [
+        {
+          "ask": "佐々木朗希は、ホームランに泣かされたのだ！",
+          "text": "2026年は122回1/3で22本打たれたの。打者100人あたり4.2本で、メジャー平均の3.0本より多いわ。",
+          "head": "打者100人あたりの被本塁打",
+          "rows": [
+            [
+              "佐々木朗希",
+              "4.2本"
+            ],
+            [
+              "メジャー平均",
+              "3.0本"
+            ]
+          ],
+          "big": {
+            "label": "2026年の被本塁打",
+            "value": "22",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134638/roki-sasaki",
+            "https://www.espn.com/mlb/stats/team/_/view/pitching/season/2026/seasontype/2"
+          ]
+        },
+        {
+          "ask": "もう少し減らせたら、ちがったのだ…",
+          "text": "平均と同じ割合なら、打たれるのは16本くらい。6本ほど少ない計算よ。",
+          "head": "もし平均並みなら",
+          "rows": [
+            [
+              "実際",
+              "22本"
+            ],
+            [
+              "平均並みの計算",
+              "約16本"
+            ]
+          ],
+          "big": {
+            "label": "平均並みの計算（約）",
+            "value": "16",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134638/roki-sasaki",
+            "https://www.espn.com/mlb/stats/team/_/view/pitching/season/2026/seasontype/2"
+          ]
+        },
+        {
+          "ask": "それなら、防御率もよくなるはずなのだ！",
+          "text": "4.49だった防御率は、計算だと3.8から4.0くらい。1本で1点から1.4点ほど減ると置いたの。",
+          "head": "もしもの防御率",
+          "rows": [
+            [
+              "実際",
+              "4.49"
+            ],
+            [
+              "平均並みの計算",
+              "約3.8〜4.0"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134638/roki-sasaki",
+            "https://www.espn.com/mlb/stats/team/_/view/pitching/season/2026/seasontype/2"
+          ]
+        },
+        {
+          "ask": "もしもの話で、終わらないでほしいのだ！",
+          "text": "実際に減ってきたの。前半戦は16試合で19本、後半戦は10試合で3本。防御率も5.33から2.83によくなったわ。",
+          "head": "前半戦と後半戦",
+          "rows": [
+            [
+              "前半戦 先発16",
+              "19本 防御率5.33"
+            ],
+            [
+              "後半戦 先発7 救援3",
+              "3本 防御率2.83"
+            ]
+          ],
+          "big": {
+            "label": "後半戦の被本塁打",
+            "value": "3",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/5134638/roki-sasaki"
+          ]
+        }
+      ]
+    },
+    "maki-sato-compare-2026": {
+      "checked_on": "2026-12-29",
+      "title": "牧秀悟と佐藤輝明 本塁打の割合は6.3%と6.4%でほぼ同じ では三振はどっちが多い？",
+      "sub": "数字で読む",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "牧秀悟": "マキ・シュウゴ",
+        "佐藤輝明": "サトウテルアキ",
+        "牧": "マキ",
+        "佐藤": "サトウ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/13115153.html",
+        "https://npb.jp/bis/players/41045153.html"
+      ],
+      "hook": {
+        "score": "牧秀悟",
+        "result": "佐藤輝明と何が違う？",
+        "subject": "2026年の本塁打",
+        "big": "30",
+        "unit": "本",
+        "note": "メジャーへの思いを語った"
+      },
+      "opening": "牧秀悟が、メジャーへの思いを話したのだ！",
+      "ending": [
+        "長打があって三振も少ないなら、見てみたいのだ！",
+        "ええ。ホームランの割合は佐藤と同じくらいで、三振は少ない。そこが牧の強みね。"
+      ],
+      "items": [
+        {
+          "ask": "牧秀悟が、メジャーへの思いを話したのだ！",
+          "text": "「最短で行ければ一番いい」と話したわ。球団と話し合ったけど、まだ決まっていないの。2026年は108試合で30本よ。",
+          "head": "DeNAの牧秀悟",
+          "rows": [
+            [
+              "12月27日の発言",
+              "最短で行ければ"
+            ],
+            [
+              "移籍",
+              "決まっていない"
+            ],
+            [
+              "2026年",
+              "108試合で30本"
+            ]
+          ],
+          "big": {
+            "label": "2026年の本塁打",
+            "value": "30",
+            "unit": "本"
+          },
+          "source_names": "日刊スポーツ・サンスポ・NPB公式",
+          "sources": [
+            "https://www.nikkansports.com/baseball/news/202612270001677.html",
+            "https://www.iza.ne.jp/article/20261227-C44FYN25XNL6RDVWUDFNHMMVIQ/",
+            "https://npb.jp/bis/players/13115153.html"
+          ]
+        },
+        {
+          "ask": "カブスへ行く佐藤輝明と、比べてみたいのだ！",
+          "text": "ホームランの割合は、ほぼ同じよ。打席あたりで牧が6.3%、佐藤が6.4%なの。",
+          "head": "打席あたりの本塁打",
+          "rows": [
+            [
+              "牧秀悟",
+              "6.3%"
+            ],
+            [
+              "佐藤輝明",
+              "6.4%"
+            ]
+          ],
+          "big": {
+            "label": "牧の本塁打の割合",
+            "value": "6.3",
+            "unit": "%"
+          },
+          "source_names": "NPB公式・nf3",
+          "sources": [
+            "https://npb.jp/bis/players/13115153.html",
+            "https://npb.jp/bis/players/41045153.html",
+            "https://nf3.sakura.ne.jp/Central/DB/f/2_stat.htm",
+            "https://nf3.sakura.ne.jp/Central/T/f/8_stat.htm"
+          ]
+        },
+        {
+          "ask": "それは、たのもしいのだ！",
+          "text": "違うのは三振ね。牧は打席の17.9%、佐藤は26.7%。牧のほうが少ないわ。",
+          "head": "打席あたりの三振",
+          "rows": [
+            [
+              "牧秀悟",
+              "17.9%"
+            ],
+            [
+              "佐藤輝明",
+              "26.7%"
+            ]
+          ],
+          "big": {
+            "label": "牧の三振の割合",
+            "value": "17.9",
+            "unit": "%"
+          },
+          "source_names": "NPB公式・nf3",
+          "sources": [
+            "https://npb.jp/bis/players/13115153.html",
+            "https://npb.jp/bis/players/41045153.html",
+            "https://nf3.sakura.ne.jp/Central/DB/f/2_stat.htm",
+            "https://nf3.sakura.ne.jp/Central/T/f/8_stat.htm"
+          ]
+        },
+        {
+          "ask": "メジャーの速い球でも、続けてほしいのだ。",
+          "text": "気がかりもあるの。牧の三振は、2024年の10.5%から増えたわ。守りは牧が二塁で105試合、佐藤は三塁で125試合よ。",
+          "head": "三振の変化と守り",
+          "rows": [
+            [
+              "牧の三振 2024年",
+              "10.5%"
+            ],
+            [
+              "牧の三振 2026年",
+              "17.9%"
+            ],
+            [
+              "牧の二塁",
+              "105試合"
+            ],
+            [
+              "佐藤の三塁",
+              "125試合"
+            ]
+          ],
+          "source_names": "NPB公式",
+          "sources": [
+            "https://npb.jp/bis/players/13115153.html",
+            "https://npb.jp/bis/2026/stats/idf1_db.html",
+            "https://npb.jp/bis/2026/stats/idf1_t.html"
+          ]
+        }
+      ]
+    },
+    "ohtani-angels-how-many-2026": {
+      "checked_on": "2026-12-29",
+      "title": "大谷翔平が何人いればエンゼルスは優勝できた？ 62勝で最下位、首位とは19勝差を計算",
+      "sub": "もしも計算",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/大谷翔平",
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "何人いれば優勝？",
+        "subject": "エンゼルスと首位の差",
+        "big": "19",
+        "unit": "勝",
+        "note": "62勝で地区最下位"
+      },
+      "opening": "大谷翔平がいれば、エンゼルスも優勝できたのだ！",
+      "ending": [
+        "大谷だけにまかせるのは、かわいそうなのだ！",
+        "ええ。大谷がいた6年間も、エンゼルスは一度も勝ち越せなかったの。野球は全員で戦うものね。"
+      ],
+      "items": [
+        {
+          "ask": "大谷翔平がいれば、エンゼルスも優勝できたのだ！",
+          "text": "2026年のエンゼルスは62勝で地区最下位。首位のアストロズは81勝で、差は19勝あったの。",
+          "head": "2026年のア・リーグ西地区",
+          "rows": [
+            [
+              "首位 アストロズ",
+              "81勝"
+            ],
+            [
+              "最下位 エンゼルス",
+              "62勝"
+            ]
+          ],
+          "big": {
+            "label": "首位との差",
+            "value": "19",
+            "unit": "勝"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason",
+            "https://www.espn.com/mlb/standings/_/season/2026"
+          ]
+        },
+        {
+          "ask": "大谷なら、たくさん勝たせてくれるのだ！",
+          "text": "控えの選手と比べて、大谷が増やした勝ちは約6.5勝。打つ方と投げる方で、ほぼ半分ずつよ。",
+          "head": "大谷が増やした勝ち（WAR）",
+          "rows": [
+            [
+              "MLB公式の数字",
+              "6.6"
+            ],
+            [
+              "ESPNの数字",
+              "6.4"
+            ]
+          ],
+          "big": {
+            "label": "2026年の大谷（約）",
+            "value": "6.5",
+            "unit": "勝"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=sabermetrics&group=hitting,pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/category/pitching/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "それなら、大谷をどんどん増やすのだ！",
+          "text": "3人いれば81勝くらいで、首位に並ぶ計算。4人なら88勝くらいで、単独の首位よ。",
+          "head": "もし大谷がいたら（計算）",
+          "rows": [
+            [
+              "大谷が3人",
+              "約81勝"
+            ],
+            [
+              "大谷が4人",
+              "約88勝"
+            ]
+          ],
+          "big": {
+            "label": "単独首位に要る大谷（計算）",
+            "value": "4",
+            "unit": "人"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason",
+            "https://www.espn.com/mlb/standings/_/season/2026",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=sabermetrics&group=hitting,pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/category/pitching/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "もっと苦しいチームも、助けてほしいのだ！",
+          "text": "ロッキーズは58勝で、首位のドジャースと42勝差。大谷が7人いて、やっと上に立つ計算ね。",
+          "head": "ロッキーズの場合（計算）",
+          "rows": [
+            [
+              "首位 ドジャース",
+              "100勝"
+            ],
+            [
+              "最下位 ロッキーズ",
+              "58勝"
+            ]
+          ],
+          "big": {
+            "label": "首位に立つのに要る大谷（計算）",
+            "value": "7",
+            "unit": "人"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason",
+            "https://www.espn.com/mlb/standings/_/season/2026",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=sabermetrics&group=hitting,pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/category/pitching/shohei-ohtani"
+          ]
+        }
+      ]
+    },
+    "okamoto-errors-2026": {
+      "checked_on": "2026-12-29",
+      "title": "岡本和真の失策21個はメジャー最多タイ 日本では143試合で4個だった それでも守備の評価は？",
+      "sub": "数字で読む",
+      "reactions": [
+        "えっ、そんなになのだ！？"
+      ],
+      "readings": {
+        "岡本和真": "オカモトカズマ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://npb.jp/bis/players/11515130.html"
+      ],
+      "hook": {
+        "score": "岡本和真",
+        "result": "守備は本当に苦手？",
+        "subject": "2026年の失策",
+        "big": "21",
+        "unit": "個",
+        "note": "メジャー全体で最多タイ"
+      },
+      "opening": "岡本和真は、守備で苦労したのだ！",
+      "ending": [
+        "来年は、エラーを減らしてほしいのだ！",
+        "ええ。打球をアウトにする力は平均に近いの。失策を減らせるかが、2027年の見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "岡本和真は、守備で苦労したのだ！",
+          "text": "2026年の失策は21個。ほかの3人と並んで、メジャー全体で一番多かったの。",
+          "head": "2026年の失策",
+          "rows": [
+            [
+              "三塁",
+              "20個"
+            ],
+            [
+              "一塁",
+              "1個"
+            ]
+          ],
+          "big": {
+            "label": "メジャー最多タイ",
+            "value": "21",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season&group=fielding&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/category/fielding/kazuma-okamoto",
+            "https://statsapi.mlb.com/api/v1/stats?stats=season&group=fielding&season=2026&sportIds=1&gameType=R&playerPool=All&limit=1000"
+          ]
+        },
+        {
+          "ask": "日本では、守備も上手だったのだ…",
+          "text": "2021年は巨人で三塁を143試合守って、失策は4個だけ。2026年は同じ143試合で、20個よ。",
+          "head": "三塁を143試合守った年の失策",
+          "rows": [
+            [
+              "2021年 巨人",
+              "4個"
+            ],
+            [
+              "2026年 ブルージェイズ",
+              "20個"
+            ]
+          ],
+          "big": {
+            "label": "2021年の三塁の失策",
+            "value": "4",
+            "unit": "個"
+          },
+          "source_names": "NPB公式・MLB公式・ESPN",
+          "sources": [
+            "https://npb.jp/bis/2021/stats/idf1_g.html",
+            "https://npb.jp/bis/2021/stats/fld_c.html",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season&group=fielding&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/category/fielding/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "それでも、いい守備も見た気がするのだ！",
+          "text": "平均的な選手と比べたアウトの数は、マイナス2。同じ21個でも、レイズのカミネロはマイナス14だったの。",
+          "head": "平均と比べたアウトの数",
+          "rows": [
+            [
+              "岡本和真",
+              "−2"
+            ],
+            [
+              "カミネロ（レイズ）",
+              "−14"
+            ]
+          ],
+          "source_names": "MLBのStatcast・MLB公式・ESPN",
+          "sources": [
+            "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2026&endYear=2026&min=q&pos=5",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season&group=fielding&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/category/fielding/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "エラーの数だけでは、分からないのだ！",
+          "text": "打つ方では33本塁打で、メジャー全体の12位タイ。1年目から、三塁も守り続けたのよ。",
+          "head": "2026年の本塁打",
+          "rows": [
+            [
+              "岡本和真",
+              "メジャー12位タイ"
+            ],
+            [
+              "三塁を守った試合",
+              "143試合"
+            ]
+          ],
+          "big": {
+            "label": "2026年の本塁打",
+            "value": "33",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/kazuma-okamoto"
+          ]
+        }
+      ]
+    },
+    "all-murakami-vs-all-okamoto": {
+      "checked_on": "2026-12-28",
+      "sub": "計算した予想",
+      "target_day": "2027-01-05",
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "村上": "ムラカミ",
+        "岡本和真": "オカモトカズマ",
+        "岡本": "オカモト"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://npb.jp/bis/players/11515130.html"
+      ],
+      "reactions": [
+        "おおっ！"
+      ],
+      "facts": {
+        "year": {
+          "value": "2026",
+          "source": "build/mlb_jp_2026.json players.pitching.Shohei Ohtani.years[-1].season"
+        },
+        "murakami_bb": {
+          "value": "92",
+          "source": "build/mlb_jp_2026.json players.hitting.Munetaka Murakami.years[-1].baseOnBalls"
+        },
+        "murakami_pa": {
+          "value": "553",
+          "source": "build/mlb_jp_2026.json players.hitting.Munetaka Murakami.years[-1].plateAppearances"
+        },
+        "okamoto_bb": {
+          "value": "59",
+          "source": "build/mlb_jp_2026.json players.hitting.Kazuma Okamoto.years[-1].baseOnBalls"
+        },
+        "okamoto_pa": {
+          "value": "636",
+          "source": "build/mlb_jp_2026.json players.hitting.Kazuma Okamoto.years[-1].plateAppearances"
+        },
+        "sim_wins": {
+          "value": "95",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / wins.value"
+        },
+        "sim_losses": {
+          "value": "67",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / losses.value"
+        },
+        "sim_runs_a": {
+          "value": "6.1",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / runs_a.value"
+        },
+        "sim_runs_b": {
+          "value": "5.0",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / runs_b.value"
+        },
+        "sim_seasons": {
+          "value": "1000",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / seasons.value"
+        },
+        "sim_games": {
+          "value": "162",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / games.value"
+        },
+        "nine_sim": {
+          "value": "9",
+          "source": "what_if_game.py 両打線の得点を比べる回数"
+        },
+        "murakami_baseOnBalls": {
+          "value": "16.64",
+          "source": "MLB公式 build/hitting_2026.json id=808959 baseOnBalls/plateAppearances ×100 / murakami_baseOnBalls.value"
+        },
+        "okamoto_baseOnBalls": {
+          "value": "9.28",
+          "source": "MLB公式 build/hitting_2026.json id=672960 baseOnBalls/plateAppearances ×100 / okamoto_baseOnBalls.value"
+        }
+      },
+      "title": "全員村上と全員岡本が162試合を戦ったら？　打線だけを替えた勝敗予想",
+      "hook": {
+        "score": "村上宗隆",
+        "result": "全員村上と全員岡本",
+        "subject": "全員村上の平均",
+        "big": "95",
+        "unit": "勝",
+        "note": "打線を替えて計算した予想"
+      },
+      "opening": "村上宗隆ばかりの打線と、岡本和真ばかりの打線で勝負なのだ！",
+      "ending": [
+        "歩いた村上を次の村上が返せるのだ！",
+        "ええ。仮の打線の結果だけで、選手の優劣は決められないわ。"
+      ],
+      "prediction_note": "投手・守備・球場は同じで打線だけを変更。2026年の打席結果の割合で162試合を1000回計算。得点は両軍9回分、勝敗は延長込み。進塁や併殺には仮定を含みます。野球の公式予想ではありません。けが・移籍・日本での成績は計算に入れていません。",
+      "items": [
+        {
+          "ask": "村上宗隆ばかりの打線と、岡本和真ばかりの打線で勝負なのだ！",
+          "text": "打線だけ替えて計算した予想では、平均で全員村上が95勝、全員岡本は67勝よ。",
+          "head": "計算した予想の平均勝敗",
+          "rows": [
+            [
+              "全員村上",
+              "95勝67敗"
+            ],
+            [
+              "全員岡本",
+              "67勝95敗"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R"
+          ]
+        },
+        {
+          "ask": "投手も守備も同じなら、点の差はどれくらいなのだ？",
+          "text": "2026年の成績のまま162試合を1000回。試合平均で全員村上が6.1点、全員岡本が5.0点よ。",
+          "head": "試合平均の得点",
+          "big": {
+            "label": "全員村上",
+            "value": "6.1",
+            "unit": "点"
+          },
+          "rows": [
+            [
+              "全員村上",
+              "6.1点"
+            ],
+            [
+              "全員岡本",
+              "5.0点"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R"
+          ]
+        },
+        {
+          "ask": "ぼくは村上が歩いて走者がたまると思うのだ。",
+          "text": "打席のうち四球が村上は16.64％、岡本は9.28％。四球で塁に出る割合が違うの。",
+          "head": "2026年の四球の割合",
+          "sub": "2026年の実際の成績",
+          "big": {
+            "label": "村上",
+            "value": "16.64",
+            "unit": "％"
+          },
+          "rows": [
+            [
+              "村上",
+              "16.64％"
+            ],
+            [
+              "岡本",
+              "9.28％"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R"
+          ]
+        }
+      ]
+    },
+    "ohtani-2027": {
+      "checked_on": "2026-12-28",
+      "sub": "計算した予想",
+      "target_day": "2027-01-04",
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/大谷翔平",
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "reactions": [
+        "おおっ！"
+      ],
+      "facts": {
+        "hr": {
+          "value": "34.9",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr.value"
+        },
+        "median": {
+          "value": "31.7",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr.median"
+        },
+        "n": {
+          "value": "60",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr.n"
+        },
+        "hr_ge40": {
+          "value": "28.3",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr_ge40.value"
+        },
+        "hr_ge50": {
+          "value": "8.3",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr_ge50.value"
+        },
+        "pa": {
+          "value": "582",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_pa.value"
+        },
+        "first": {
+          "value": "2025",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "last": {
+          "value": "2026",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "year": {
+          "value": "2027",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "forty": {
+          "value": "40",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "fifty": {
+          "value": "50",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "years": {
+          "value": "3",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        }
+      },
+      "title": "大谷翔平の2027年本塁打予想と40本以上に届く割合",
+      "hook": {
+        "score": "大谷翔平",
+        "result": "2027年のホームラン",
+        "subject": "計算した予想",
+        "big": "34.9",
+        "unit": "本",
+        "note": "過去のずれも加えたら？"
+      },
+      "opening": "大谷翔平のホームランを今年もたくさん見たいのだ！",
+      "ending": [
+        "ぼくは予想を超えてほしいのだ！",
+        "そうね。似た打者の例は少ないから、この割合は目安よ。"
+      ],
+      "prediction_note": "直近3年の成績をリーグ平均と年齢で補正。2025・2026年の予想打席と予想本数が近い延べ60例の誤差を加え、本数を整数に丸めて集計。野球の公式予想ではありません。けが・移籍・日本での成績は計算に入れていません。",
+      "items": [
+        {
+          "ask": "大谷翔平のホームランを今年もたくさん見たいのだ！",
+          "text": "2027年は582打席で34.9本。メジャーの成績から計算した予想よ。",
+          "head": "大谷翔平の2027年",
+          "rows": [
+            [
+              "打席",
+              "582打席"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "big": {
+            "label": "大谷の予想本塁打",
+            "value": "34.9",
+            "unit": "本"
+          },
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2026&gameType=R"
+          ]
+        },
+        {
+          "ask": "過去の予想のずれも入れたらどうなるのだ？",
+          "text": "予想が近い過去の60例で、実際に外れた分を足すと、真ん中は31.7本よ。",
+          "head": "予想のずれも入れた本数",
+          "rows": [
+            [
+              "成績からの予想",
+              "34.9本"
+            ],
+            [
+              "真ん中の本数",
+              "31.7本"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2026&gameType=R"
+          ]
+        },
+        {
+          "ask": "もっと打つ可能性も知りたいのだ。",
+          "text": "40本以上になるのは28.3％、50本以上は8.3％よ。",
+          "head": "40本と50本に届く割合",
+          "rows": [
+            [
+              "40本以上",
+              "28.3％"
+            ],
+            [
+              "50本以上",
+              "8.3％"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2026&gameType=R"
+          ]
+        }
+      ]
+    },
+    "murakami-barrel-2026": {
+      "checked_on": "2026-12-29",
+      "title": "村上宗隆の「当たれば飛ぶ」は大谷翔平より上？ バレル率20.5%は246人で1位 本塁打を増やす近道は",
+      "sub": "数字で読む",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "大谷翔平": "オオタニショウヘイ",
+        "村上": "ムラカミ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "hook": {
+        "score": "村上宗隆",
+        "result": "大谷翔平より上？",
+        "subject": "2026年のバレル率",
+        "big": "20.5",
+        "unit": "%",
+        "note": "ホームランになりやすい当たり"
+      },
+      "opening": "村上宗隆の当たりは、すごい音がするのだ！",
+      "ending": [
+        "元気に出つづける村上を、見たいのだ！",
+        "ええ。当たりの質はもう一番。伸びしろは、休まず出ることにあるわ。"
+      ],
+      "items": [
+        {
+          "ask": "村上宗隆の当たりは、すごい音がするのだ！",
+          "text": "ホームランになりやすい速さと角度の当たりを、バレルと呼ぶの。村上は打球の20.5%で、246人の中で1位よ。",
+          "head": "バレル率の順位",
+          "rows": [
+            [
+              "メジャーの順位",
+              "246人で1位"
+            ],
+            [
+              "メジャー平均",
+              "7%台"
+            ]
+          ],
+          "big": {
+            "label": "村上のバレル率",
+            "value": "20.5",
+            "unit": "%"
+          },
+          "source_names": "Baseball Savant・日刊スポーツ",
+          "sources": [
+            "https://baseballsavant.mlb.com/leaderboard/statcast?type=batter&year=2026&position=&team=&min=q",
+            "https://baseballsavant.mlb.com/savant-player/munetaka-murakami-808959?stats=statcast-r-hitting-mlb",
+            "https://www.nikkansports.com/baseball/mlb/news/202612220000264.html"
+          ]
+        },
+        {
+          "ask": "まさか、大谷翔平より上なのだ？",
+          "text": "割合では上よ。大谷は16.2%で4位よ。でも数は大谷が61本、村上は53本。村上は打球そのものが少ないの。",
+          "head": "大谷翔平と比べると",
+          "rows": [
+            [
+              "大谷のバレル率",
+              "16.2%"
+            ],
+            [
+              "大谷のバレル",
+              "61本"
+            ],
+            [
+              "村上のバレル",
+              "53本"
+            ]
+          ],
+          "source_names": "Baseball Savant",
+          "sources": [
+            "https://baseballsavant.mlb.com/leaderboard/statcast?type=batter&year=2026&position=&team=&min=q",
+            "https://baseballsavant.mlb.com/savant-player/munetaka-murakami-808959?stats=statcast-r-hitting-mlb"
+          ]
+        },
+        {
+          "ask": "もったいないのだ。三振が多いからなのだ？",
+          "text": "三振は196個。ただ、20個減らして打球にしても、ホームランは3本ほど増えるだけの計算よ。",
+          "head": "三振を減らしたら",
+          "rows": [
+            [
+              "2026年の三振",
+              "196"
+            ],
+            [
+              "20個減らす計算",
+              "約3本増"
+            ]
+          ],
+          "big": {
+            "label": "2026年の三振",
+            "value": "196",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・日刊スポーツから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season&group=hitting&season=2026&gameType=R",
+            "https://baseballsavant.mlb.com/savant-player/munetaka-murakami-808959?stats=statcast-r-hitting-mlb",
+            "https://www.nikkansports.com/baseball/mlb/news/202612220000264.html"
+          ]
+        },
+        {
+          "ask": "じゃあ、どうすればもっと増えるのだ？",
+          "text": "けがで休んだ分のほうが大きいの。127試合で35本だから、全部の試合に出れば44本のペースよ。",
+          "head": "全部の試合に出たら",
+          "rows": [
+            [
+              "実際",
+              "127試合で35本"
+            ],
+            [
+              "162試合の計算",
+              "44本ペース"
+            ]
+          ],
+          "big": {
+            "label": "162試合の計算",
+            "value": "44",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・日刊スポーツ",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season&group=hitting&season=2026&gameType=R",
+            "https://www.nikkansports.com/baseball/mlb/news/202612250001067.html"
+          ]
+        }
+      ]
+    },
+    "yamamoto-home-away-2026": {
+      "checked_on": "2026-12-29",
+      "title": "山本由伸はなぜ敵地で強い？ 防御率は敵地1.77、本拠地3.13 3年続けて同じ傾向",
+      "sub": "数字で読む",
+      "reactions": [
+        "えっ、そんなになのだ！？"
+      ],
+      "readings": {
+        "山本由伸": "ヤマモトヨシノブ",
+        "山本": "ヤマモト"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2023/stats/idp1_b.html",
+        "https://www.mlb.com/player/yoshinobu-yamamoto-808967"
+      ],
+      "hook": {
+        "score": "山本由伸",
+        "result": "敵地のほうが強い？",
+        "subject": "2026年の敵地の防御率",
+        "big": "1.77",
+        "unit": "",
+        "note": "本拠地では何点台？"
+      },
+      "opening": "山本由伸は、敵地のマウンドでも強いのだ！",
+      "ending": [
+        "本拠地でもおさえたら、もう無敵なのだ！",
+        "ええ。鍵はホームランね。減れば、本拠地の数字も敵地に近づくわ。"
+      ],
+      "items": [
+        {
+          "ask": "山本由伸は、敵地のマウンドでも強いのだ！",
+          "text": "むしろ敵地のほうが強いの。2026年の防御率は敵地で1.77、本拠地では3.13よ。",
+          "head": "2026年の防御率",
+          "rows": [
+            [
+              "本拠地",
+              "3.13"
+            ],
+            [
+              "敵地の勝敗",
+              "8勝3敗"
+            ],
+            [
+              "本拠地の勝敗",
+              "6勝6敗"
+            ]
+          ],
+          "big": {
+            "label": "敵地の防御率",
+            "value": "1.77",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "毎年そうなのか、気になるのだ。",
+          "text": "実は3年続けて同じなの。2024年は敵地2.06と本拠地3.88、2025年は2.13と3.04よ。",
+          "head": "3年続けて敵地が上",
+          "rows": [
+            [
+              "2024年 敵地",
+              "2.06"
+            ],
+            [
+              "2024年 本拠地",
+              "3.88"
+            ],
+            [
+              "2025年 敵地",
+              "2.13"
+            ],
+            [
+              "2025年 本拠地",
+              "3.04"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2025&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "同じ山本なのに、ふしぎなのだ！",
+          "text": "ドジャースの投手全体だと、本拠地3.60、敵地3.49でほとんど同じ。球場だけが理由ではなさそうよ。",
+          "head": "ドジャース全体の防御率",
+          "rows": [
+            [
+              "本拠地",
+              "3.60"
+            ],
+            [
+              "敵地",
+              "3.49"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/teams/119/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=33&category=pitching&limit=30"
+          ]
+        },
+        {
+          "ask": "それなら、何がちがうのだ？",
+          "text": "大きいのはホームランね。本拠地で14本、敵地は6本。敵地と同じ割合なら、本拠地も8本ほどの計算よ。",
+          "head": "打たれたホームラン",
+          "rows": [
+            [
+              "敵地",
+              "6本"
+            ],
+            [
+              "敵地と同じ割合なら",
+              "約8本"
+            ]
+          ],
+          "big": {
+            "label": "本拠地の被本塁打",
+            "value": "14",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        }
+      ]
     }
   }
 }

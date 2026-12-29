@@ -201,7 +201,7 @@
           "default": "true"
         },
         "publish_at": {
-          "description": "公開時刻 (HH:MM、空なら 21:00)",
+          "description": "公開時刻 (HH:MM、空なら 20:00)",
           "required": "false",
           "default": ""
         }

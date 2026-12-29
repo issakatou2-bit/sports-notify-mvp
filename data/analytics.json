@@ -873114,6 +873114,6972 @@
           "SHORTS": 2676
         }
       }
+    },
+    "2026-12-29": {
+      "breakdowns": {
+        "fetched_at": "2026-12-29T01:01:49.910920+00:00",
+        "timezone": "America/Los_Angeles",
+        "registration_source": {
+          "status": "unavailable",
+          "reason": "YouTube Analytics API は流入元と subscribersGained の組み合わせに未対応。YT_CHANNEL はチャンネルページでの動画再生。"
+        },
+        "impressions": {
+          "status": "unavailable",
+          "reason": "サムネイル表示回数・クリック率は既存の YouTube Analytics API のチャンネル照会では取得できません。"
+        },
+        "last_7_days": {
+          "range": [
+            "2026-12-20",
+            "2026-12-26"
+          ],
+          "traffic_source": {
+            "status": "ok",
+            "rows": [
+              {
+                "insightTrafficSourceType": "NO_LINK_OTHER",
+                "views": 10,
+                "estimatedMinutesWatched": 1
+              },
+              {
+                "insightTrafficSourceType": "SUBSCRIBER",
+                "views": 20,
+                "estimatedMinutesWatched": 2
+              },
+              {
+                "insightTrafficSourceType": "YT_CHANNEL",
+                "views": 19,
+                "estimatedMinutesWatched": 2
+              },
+              {
+                "insightTrafficSourceType": "YT_SEARCH",
+                "views": 718,
+                "estimatedMinutesWatched": 101
+              },
+              {
+                "insightTrafficSourceType": "RELATED_VIDEO",
+                "views": 15,
+                "estimatedMinutesWatched": 4
+              },
+              {
+                "insightTrafficSourceType": "YT_OTHER_PAGE",
+                "views": 72,
+                "estimatedMinutesWatched": 13
+              },
+              {
+                "insightTrafficSourceType": "EXT_URL",
+                "views": 2,
+                "estimatedMinutesWatched": 0
+              },
+              {
+                "insightTrafficSourceType": "NOTIFICATION",
+                "views": 1,
+                "estimatedMinutesWatched": 0
+              },
+              {
+                "insightTrafficSourceType": "SHORTS",
+                "views": 12895,
+                "estimatedMinutesWatched": 2512
+              }
+            ]
+          }
+        },
+        "last_28_days": {
+          "range": [
+            "2026-11-29",
+            "2026-12-26"
+          ],
+          "traffic_source": {
+            "status": "ok",
+            "rows": [
+              {
+                "insightTrafficSourceType": "NO_LINK_OTHER",
+                "views": 11,
+                "estimatedMinutesWatched": 2
+              },
+              {
+                "insightTrafficSourceType": "SUBSCRIBER",
+                "views": 37,
+                "estimatedMinutesWatched": 3
+              },
+              {
+                "insightTrafficSourceType": "YT_CHANNEL",
+                "views": 50,
+                "estimatedMinutesWatched": 13
+              },
+              {
+                "insightTrafficSourceType": "YT_SEARCH",
+                "views": 2905,
+                "estimatedMinutesWatched": 275
+              },
+              {
+                "insightTrafficSourceType": "RELATED_VIDEO",
+                "views": 15,
+                "estimatedMinutesWatched": 4
+              },
+              {
+                "insightTrafficSourceType": "YT_OTHER_PAGE",
+                "views": 176,
+                "estimatedMinutesWatched": 32
+              },
+              {
+                "insightTrafficSourceType": "EXT_URL",
+                "views": 34,
+                "estimatedMinutesWatched": 16
+              },
+              {
+                "insightTrafficSourceType": "NOTIFICATION",
+                "views": 1,
+                "estimatedMinutesWatched": 0
+              },
+              {
+                "insightTrafficSourceType": "SHORTS",
+                "views": 29843,
+                "estimatedMinutesWatched": 4248
+              },
+              {
+                "insightTrafficSourceType": "HASHTAGS",
+                "views": 0,
+                "estimatedMinutesWatched": 0
+              }
+            ]
+          },
+          "subscribed_status": {
+            "status": "ok",
+            "rows": [
+              {
+                "subscribedStatus": "UNSUBSCRIBED",
+                "views": 33019,
+                "averageViewPercentage": 57.65
+              },
+              {
+                "subscribedStatus": "SUBSCRIBED",
+                "views": 53,
+                "averageViewPercentage": 29.84
+              }
+            ]
+          },
+          "country": {
+            "status": "ok",
+            "rows": [
+              {
+                "country": "JP",
+                "views": 32626,
+                "estimatedMinutesWatched": 4517
+              },
+              {
+                "country": "US",
+                "views": 45,
+                "estimatedMinutesWatched": 9
+              }
+            ]
+          },
+          "device": {
+            "status": "ok",
+            "rows": [
+              {
+                "deviceType": "DESKTOP",
+                "views": 1145,
+                "estimatedMinutesWatched": 202
+              },
+              {
+                "deviceType": "TV",
+                "views": 891,
+                "estimatedMinutesWatched": 260
+              },
+              {
+                "deviceType": "MOBILE",
+                "views": 29418,
+                "estimatedMinutesWatched": 3927
+              },
+              {
+                "deviceType": "TABLET",
+                "views": 1574,
+                "estimatedMinutesWatched": 202
+              }
+            ]
+          },
+          "demographics": {
+            "status": "ok",
+            "rows": [
+              {
+                "ageGroup": "age13-17",
+                "gender": "male",
+                "viewerPercentage": 4.4
+              },
+              {
+                "ageGroup": "age18-24",
+                "gender": "female",
+                "viewerPercentage": 0
+              },
+              {
+                "ageGroup": "age18-24",
+                "gender": "male",
+                "viewerPercentage": 14
+              },
+              {
+                "ageGroup": "age25-34",
+                "gender": "female",
+                "viewerPercentage": 0
+              },
+              {
+                "ageGroup": "age25-34",
+                "gender": "male",
+                "viewerPercentage": 28.9
+              },
+              {
+                "ageGroup": "age35-44",
+                "gender": "female",
+                "viewerPercentage": 0.7
+              },
+              {
+                "ageGroup": "age35-44",
+                "gender": "male",
+                "viewerPercentage": 20.7
+              },
+              {
+                "ageGroup": "age45-54",
+                "gender": "female",
+                "viewerPercentage": 0.6
+              },
+              {
+                "ageGroup": "age45-54",
+                "gender": "male",
+                "viewerPercentage": 19.2
+              },
+              {
+                "ageGroup": "age55-64",
+                "gender": "male",
+                "viewerPercentage": 8
+              },
+              {
+                "ageGroup": "age65-",
+                "gender": "female",
+                "viewerPercentage": 0.2
+              },
+              {
+                "ageGroup": "age65-",
+                "gender": "male",
+                "viewerPercentage": 3.4
+              }
+            ]
+          }
+        }
+      },
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
+      "timezone": "America/Los_Angeles",
+      "range": [
+        "2026-12-01",
+        "2026-12-29"
+      ],
+      "coverage": {
+        "known_video_count": 880,
+        "returned_video_count": 190,
+        "missing_known_ids": [
+          "-160Yw6NjuI",
+          "-1WicwElsrA",
+          "-HL_hDD_neU",
+          "-IXQWF9hLx8",
+          "-VoaGqiYpoU",
+          "-WWdo4q-JcE",
+          "-YjM2J9Hh_Q",
+          "-Zmyw_JN4g8",
+          "-cWRog1rfkI",
+          "-p_HydhND-Y",
+          "-rehc83G-3I",
+          "-vScE7Xpq2w",
+          "-zw6Q48Fb84",
+          "0-2JTX4U_k4",
+          "006lx7TWbZ0",
+          "07FAX2ZBO1E",
+          "0GuLRIL-ibE",
+          "0H-if7Faq3s",
+          "0LLhw88YYro",
+          "0LeUJdKUw-4",
+          "0cxnAxVf_vM",
+          "0koyW88Bk5c",
+          "0tGzw0C_QOw",
+          "0xycKj7y52I",
+          "1B7F_eyQWRY",
+          "1Iy8UsDuSl8",
+          "1OU-RbBWqjw",
+          "1Shv5PVEKcM",
+          "1Yo8cT2bqOo",
+          "1oupJKudYAY",
+          "1rRl91v6Pj8",
+          "24pbH3YGgCg",
+          "2Sa1TLoU8z0",
+          "2WZP5sJpdSc",
+          "2Z9fBuTfGO0",
+          "2lR33IS125w",
+          "2mbtjhRiFz8",
+          "2ndoZN4PfYY",
+          "2tUeezfjlF0",
+          "31YqFLWMnGQ",
+          "3Bq3aJVlRus",
+          "3HxzjBXGvmY",
+          "3IWmnaOyBGk",
+          "3JTBaNavYbI",
+          "3KHVhFWNKYA",
+          "3MScYBy9Hms",
+          "3UjuaXqN3ME",
+          "3XOnyWk-gI0",
+          "3gmRRDyfGkY",
+          "3kJyLT3IoSc",
+          "3oeY3pciW2Q",
+          "3pSA3wHd3_o",
+          "3rlbNuGoLRY",
+          "3x3A0Todz_I",
+          "4DMS6qKPFiQ",
+          "4HxMJ-e3Zwo",
+          "4TkumVPD4Zw",
+          "4UbaZ_WXDzU",
+          "4UqP1pzdJUY",
+          "4bZAY2JNlEQ",
+          "4f1cGFOapCk",
+          "4x8_Rh1awzI",
+          "4ya5yDydHGM",
+          "51gZZeuv08Y",
+          "54wP2cP0BeQ",
+          "56Qw0GeCRGY",
+          "56b-pdfojwY",
+          "59X0Tqwsebg",
+          "59ykneo9-1A",
+          "5AURkppyKiw",
+          "5qIde6Unxuc",
+          "5qP11JUcu5M",
+          "5t6dfbVeKVA",
+          "5zQc7EHnSJc",
+          "63gbUaygi9s",
+          "6ArDzsMdsgE",
+          "6BtrX5fiTsE",
+          "6GHmfZKhMvE",
+          "6I-BZ4_qb2Q",
+          "6JD98Bdghr8",
+          "6KdQVzGnqCY",
+          "6WP5Pge4-n4",
+          "6XCM8Lkr-6U",
+          "6dVhXBIs-PE",
+          "6i973MO7epU",
+          "6kOSKPgw9_s",
+          "6sjyMqV3ZOM",
+          "6swcFLO5a4Q",
+          "6tjiC4vRBps",
+          "74wgTx60cEk",
+          "79v8WOAjQLg",
+          "7AJPYoCvnSw",
+          "7OkutmV__44",
+          "7RgXRYCzZx4",
+          "7ZNkii1n2Co",
+          "7nNoh168ph8",
+          "7t7gsDBI6Ss",
+          "7tlN4d6mJgg",
+          "86Y6eI5KnfY",
+          "88ueJTaedHY",
+          "89lzrtOdWt0",
+          "8BQPSWyibFA",
+          "8OtkduFpE5E",
+          "8SUiQaWe4S8",
+          "8_gujMpRDPs",
+          "8d6fdkPeOr4",
+          "8kay0TjLK6E",
+          "8oaVsj_7dgQ",
+          "8ocXBIyJEiQ",
+          "91yoNnhvO6g",
+          "93KhOI3AEVU",
+          "98c6houYAbU",
+          "99dqQ4mvgyA",
+          "9BbRvmKkhr4",
+          "9KlsWEWg5X4",
+          "9LJSdshnWzM",
+          "9a-emg2PmAk",
+          "9dAFjjPhais",
+          "9rS-wAh8MFQ",
+          "9s7_6XdpaVg",
+          "A00v1BcK9NU",
+          "A1iTWr0TzEM",
+          "AAaVIIwKQwA",
+          "AP3LEmeLvEs",
+          "APJnX0KO4PA",
+          "AVJnsG7EE_s",
+          "Ag49ADQ90vc",
+          "AgKPSVCtI0c",
+          "Ai9kvgCBt2M",
+          "AszDPZRyiHM",
+          "Ax_5S7Q79EA",
+          "B7AqA8G57Ys",
+          "BCg3ebh7XlE",
+          "BS08kfmFAWI",
+          "BZKpShCD0hU",
+          "BZlv2qGD3R4",
+          "BhpSl7-mTY4",
+          "Bm6js4crpv4",
+          "BmFj3JGT1GU",
+          "Bw93l9uHvnA",
+          "C-V93694TnI",
+          "CB19n25GKMg",
+          "CGZ3B3WF5oo",
+          "CSDXea4d8PE",
+          "CXjLwOpWsZs",
+          "CeDR6dId4Qo",
+          "Cok9uSrfYAc",
+          "Cp8juaB0ILE",
+          "Crnnv2SBlwY",
+          "CwjwEXWpti0",
+          "D-ZsIU2Y9uE",
+          "D686_EqSLso",
+          "D6AUJwPGjGo",
+          "DAOGaQrieNg",
+          "DE3a-Eqdbpo",
+          "DJDHbCmmkYo",
+          "DKqruipyk3U",
+          "DMQoqN-CPRc",
+          "DP9ZJyp3L84",
+          "DZckqpa_mjo",
+          "D_GV0BMQP8U",
+          "Dcyae_uD1x0",
+          "DgiD_PWylfo",
+          "EBd1dN4AQEE",
+          "EFopWA9yGrg",
+          "EPaFtIMqa9M",
+          "ESuqWQ7slWE",
+          "EUQpIXF_srY",
+          "EXjF5TNRubo",
+          "EagVRSOZdC0",
+          "EeKD20nkUBc",
+          "Ef9hohIU_X4",
+          "Eh__SUEGvPM",
+          "EkFT0Bm9u7w",
+          "EtYrn5TGL_M",
+          "Evq99_h_5Ck",
+          "Ey_Fi_OATus",
+          "F2nOOhdmF8E",
+          "F3CuNWOT3gk",
+          "F7xarfb0Zp4",
+          "FdV7z18tc6c",
+          "FjziR_xcstA",
+          "FmajL5Zmu38",
+          "G8hxOLPMAlM",
+          "GBQeHMVOsgQ",
+          "GP9Fm9C8h6w",
+          "GSuIy03IVZ4",
+          "GV5bunDWePo",
+          "GXrGgwHirNo",
+          "GZoXgQqYIsU",
+          "G_MJ8DbhcJM",
+          "Gc1pAo3RkIU",
+          "GhJYUObTp3I",
+          "H1VbsickNdc",
+          "HCRHGAUGSik",
+          "HF2aVG96I-A",
+          "HOL4ZF9tVeQ",
+          "HUBEteufB7E",
+          "HW5DimbuSBY",
+          "HXMO3lYUPws",
+          "HfNNp7ZeSF8",
+          "Hk5PATDQd2E",
+          "HlRz3ksdxFA",
+          "HpW0vN7kPFM",
+          "Hvv-ofthG40",
+          "I0B2bBU50m8",
+          "I6pNd4liNnw",
+          "IFYRobCeMqI",
+          "IRz5eRKhKhY",
+          "IWEYImfZOo8",
+          "IlvCgKVAQfo",
+          "Im7XSTn-YU4",
+          "Iqa-8V1PztA",
+          "IrebCDeESzc",
+          "J4wWh8qT4co",
+          "J5RR6gcKKc4",
+          "JF7D-NyZ74M",
+          "JLRORyO874E",
+          "JOJ-zfwi3TI",
+          "JQjX_zWO61Q",
+          "JXk1VDxUrBE",
+          "JjDFFq3ABBc",
+          "JkNmEnzCvhQ",
+          "Jlin33V0C8g",
+          "JphOpGVs9V4",
+          "K9RSKCkotgY",
+          "KNNWxoUTZbQ",
+          "KSku0kam32k",
+          "KjySZEXUJNk",
+          "KnOnYVgzgyY",
+          "KvZ6MgJGG_Q",
+          "L7NZ1-MPt3E",
+          "L7nl-HZu1Og",
+          "LMct9r4qfxg",
+          "LWKoi9-pZZw",
+          "LXPiTWArx8g",
+          "LYEp9EeI6ls",
+          "LubwR4q7ZOk",
+          "M3oknX4ve4w",
+          "M75mIbSTHRk",
+          "MGnJyRm12uo",
+          "MTSvhvVVMbo",
+          "MV1k-Ci79m8",
+          "MXRJ_Q_NhtU",
+          "McjKCqsDhdw",
+          "MfIUaSJZ3T0",
+          "Mq8KO8H3Xbc",
+          "MqT-TvFTvg4",
+          "Mx6RKJeTpk4",
+          "N-Y-eXBu9BI",
+          "N816WVuDAiY",
+          "NFttJSrKB_A",
+          "NHd90S4xbUM",
+          "NKVsN0j04IU",
+          "NO4h4T31oN8",
+          "Nc53adz95Zc",
+          "NghSwV5R270",
+          "Nsykm04es6U",
+          "O5_gq6Pi4pY",
+          "OCjstJM87w0",
+          "ODQLfCucRb8",
+          "OVtFjyK_JDQ",
+          "OXf5MKDOQ90",
+          "Odd8WEefwZk",
+          "Oi0nVllodLo",
+          "P5KVhZku0oA",
+          "PCv_FZj3_8I",
+          "PDVnDEzpAiQ",
+          "PEBQiO7Nblc",
+          "PLwTjQYRfqY",
+          "PRzPLXFoC8I",
+          "P__zMdcv6zA",
+          "PhMKVV_qj1M",
+          "Pl5NMOUze6g",
+          "Pnu9hJp_cTI",
+          "PyzwkWaDdCY",
+          "Q3g8-TzJ0f8",
+          "Q65pzaNtvNY",
+          "Q7j7tH2vw-E",
+          "QD2G6gDWsW4",
+          "QDTvy3g7XSE",
+          "QIQA2Yu0oHE",
+          "QKhve_jYrM8",
+          "QOKINCmUAWI",
+          "QPYri9OTUis",
+          "QPtQdnAquTg",
+          "QXDVG5QodEg",
+          "QYAEPt9xIog",
+          "Q_FYQ13ZLLs",
+          "QplkBi1BrnQ",
+          "QyQirqBBlpE",
+          "R-7SvzmnsKk",
+          "RAnvoFYPWRU",
+          "RDCEwMqnfPI",
+          "RSCryeJlw9Q",
+          "RZCzAsENfHk",
+          "R_JaJRn3j68",
+          "RchSJsITy_U",
+          "Rk751EBXPK0",
+          "RkI5KV7vKZM",
+          "Rm4xnI7Brfs",
+          "RuRM3k7QRvI",
+          "RvqbPGuVlOQ",
+          "SCSDnJYWUxE",
+          "SFgw3OkWvFE",
+          "SODgEsGrKWM",
+          "SOWXivHiQF8",
+          "SXM2aWKpAfY",
+          "SgsUzl3YnzM",
+          "Sx0R9V52JVQ",
+          "SzbKc7VcHbw",
+          "T8wp6UUV9zo",
+          "TCoMDZVRXRY",
+          "TIao5ERfUuM",
+          "TIdM3bjHP5Q",
+          "TN9jxgA65o8",
+          "T_daXQFCjY8",
+          "TbxGKMxcQy0",
+          "TedLQfkezrI",
+          "U0cY5cSgjhs",
+          "U4gJbDLMdhg",
+          "U5I-8IvrR28",
+          "U6_YLrfbIvk",
+          "UD8mGf7Bjjs",
+          "UHIxDDoV64E",
+          "UKnV1JNkw4Y",
+          "UPHcL2nwmsA",
+          "UPqRwJW5sCk",
+          "USZjqhcMXJM",
+          "UW5pbvQ7zbg",
+          "UZkE0ZgzIhY",
+          "UauOayrXNbw",
+          "UhkgzI77iPw",
+          "Uk23TOkjQ5M",
+          "Ukdm6T1zcFU",
+          "UqGP3dFJ29U",
+          "UsZRxa3M-OY",
+          "V5apEoGEvvA",
+          "VEhlBgcHlaU",
+          "VHvcOQaVxQM",
+          "VJB1dz6J5m4",
+          "VReEaYbVDJE",
+          "VXcEu8GE0ho",
+          "VcZ5sGfXYp8",
+          "VgMCLMZvCgg",
+          "VjZe2SXD36o",
+          "Vkd7E4RZAdw",
+          "VoWVXKaK7bw",
+          "VqJ1jzJ681c",
+          "VyS2ZP4SIic",
+          "W0JwCPUXjms",
+          "W45BoCShRsY",
+          "WBAQ5zfGnvQ",
+          "WHSiIUYQLZM",
+          "WLyu3CHx3Hc",
+          "WMgvjHL-3qw",
+          "W_CfHPsBKL8",
+          "WeL2i7kNyT0",
+          "WntKLjON-Q0",
+          "WvpXgwYxaj4",
+          "X75IJdyuIYY",
+          "XC1PJDjcfE0",
+          "XFZre0Y2i-A",
+          "XLhteToiZGs",
+          "XNRQBekYjQ4",
+          "XSDv-UFMeac",
+          "XX4Dt3dYkBQ",
+          "XXDrtSHV6Ro",
+          "XZfhXtbRtak",
+          "XmFgo-xMK_8",
+          "XsAH7ByaLu0",
+          "Xt7NCpE3xJ0",
+          "Y4gKpIASX6U",
+          "Y6SwcpEv6xc",
+          "Y8LiuGA1bKo",
+          "Y92TnjdPQb0",
+          "YLr41EuwJEc",
+          "Yd9-SzjQDdI",
+          "Yi1AaSl3Wr0",
+          "YtGaiN3d9Ug",
+          "YtfPzSacRNI",
+          "Z7ApM_EAyHI",
+          "Z7oPUu8RMAM",
+          "Z9shqPurBOs",
+          "ZFgK7tju-8M",
+          "ZJCcpoSrBMk",
+          "ZKc1DxEVfbY",
+          "ZLYlmhHzAJo",
+          "ZT8lbX2S5-0",
+          "ZTgQa7wuA7o",
+          "ZeV0Q8iI2Eg",
+          "ZzOB0orhcHk",
+          "_-LOsJxe0aY",
+          "_9-OMLZb0ZI",
+          "_GZQ8lBY310",
+          "_IuqSMeyiJA",
+          "_KmUEwgQZvQ",
+          "_Pu_dWMK3Vc",
+          "_Yh5UlbWovI",
+          "_aGlRL0xTT8",
+          "_lVSOtJXLTY",
+          "_mXPfofOfko",
+          "_vd3P8jB8Wc",
+          "a270DrqraJs",
+          "a9JUfAarexs",
+          "aB3fSkAJLuM",
+          "aFN2BrF-vhk",
+          "aGfjs2CmZ30",
+          "aLRTzQwZTa0",
+          "aQoAGhJzpqs",
+          "adK6b-qrIAw",
+          "agW4Gbu2xWI",
+          "agdSCxx9yaQ",
+          "aoroU_FOQH0",
+          "b7zDWow7jsg",
+          "bBdlNRVQnYw",
+          "bBiULwJK9O8",
+          "bC4GTy4VKxo",
+          "bFc6u4snQKs",
+          "bImzF8TYDck",
+          "bLxYZkEeqOs",
+          "bP4hTDqk0KU",
+          "bSfWLt-0q3Y",
+          "bWHK2YEVnVo",
+          "bdYHFsPofeQ",
+          "bfRAzUNrieE",
+          "bfyah37JZFA",
+          "bhqTFTA0o_I",
+          "bovc0rM7Oko",
+          "bpOylhGre0o",
+          "bq70lzx_qp4",
+          "bscPdrvBhoU",
+          "buEaq9csBi0",
+          "bwpoowrG9XI",
+          "c5HqMRZAz1Q",
+          "c9Da3kXJ6Tg",
+          "cH0EtOWUxcg",
+          "cS-NE8EDo4Y",
+          "cY3aKqeaJU8",
+          "c_pI12pRxYU",
+          "cha06bz2VVI",
+          "ckupr_h4I1A",
+          "cp-8BvqpXFI",
+          "ctG_G_kJng4",
+          "ctRTyb6fOVA",
+          "cvKdUiOBSOM",
+          "d5ArTdHhZTs",
+          "dBE1kcHpNQU",
+          "dKU5q2CR9g8",
+          "dPW0Q3TWcTg",
+          "dTf56dv5eEE",
+          "dZjG-ulthfM",
+          "dpxcB5gNxk0",
+          "dvgUMXIe8mg",
+          "e5UIfyGwSsM",
+          "eEmCYMH0JFI",
+          "eOgW4DcsQjY",
+          "eRhsWSVeAfQ",
+          "eX70JU6dti0",
+          "ed4bxeAxZYU",
+          "en-bgDd1-A8",
+          "eo1Rfzap2XE",
+          "eybYbTzdqks",
+          "f3MIqv3BL-Q",
+          "fAOnmsLNZEM",
+          "fCgV3YgNCc8",
+          "fOXETB_h3VA",
+          "fU3mTQMjhDc",
+          "fYoevC4Q-wc",
+          "fZCujDH16yM",
+          "fZR3UVxjeK8",
+          "fhknQBnd0E4",
+          "fhrfvqdC4tQ",
+          "fkznMWILhbc",
+          "flNhG4P7ITA",
+          "flNuOdwVT3Y",
+          "flZqhIWxnBo",
+          "fm0fctswB3w",
+          "fv1NgddEw8E",
+          "fv2D4TIOxVs",
+          "fwccf_7hjtY",
+          "fxyIsqw9l2g",
+          "g3HwJYlh9Ls",
+          "g4rCYK8ZMkg",
+          "g4wx-St2D5w",
+          "g8e37U34HXc",
+          "gAfydbOANJg",
+          "gGiUjuakhjs",
+          "gI_vpXO3n4Y",
+          "gPYfGYnu5Rs",
+          "gPuLMnOx3L0",
+          "gZMXc-CWld0",
+          "ggK2mq4gvtY",
+          "glE-YfYp2-U",
+          "grTm1IOzVRA",
+          "gx2_MA4Sh0A",
+          "h2uqb9p13KY",
+          "h394lQ-a7hs",
+          "h8hPVZkzy30",
+          "hAWBxXljTxE",
+          "hCONC_ioPUY",
+          "hI1-K-J73OA",
+          "hRs5UTu45lA",
+          "hXJNS_KZp0Q",
+          "heX2ioSAy48",
+          "hnnk-LHoA0A",
+          "hpMMAxAd89g",
+          "hqptKDuyx3s",
+          "i0OHP_1gob8",
+          "i26jyEKnOUo",
+          "i6jeHRYpF0c",
+          "iK-g_o6EtBM",
+          "iPl2nOq-_9A",
+          "iWIQXDOtBl8",
+          "igjf9szL_9M",
+          "ii4x-EpRutY",
+          "jIH1d2ANJDg",
+          "jIMx6liC5hI",
+          "jSkBbAiXqXw",
+          "jZHpi0em2kU",
+          "je-QhEGyIfE",
+          "jfm6WCejPjg",
+          "jvQPjjjPNpQ",
+          "k-rrWlsjSsY",
+          "k3GHG-oLYJM",
+          "k5_SPfRAoOc",
+          "kMCihXoMqmU",
+          "kTr8ywAisys",
+          "kfFZ_3e_Vpc",
+          "khYP4pSQTVQ",
+          "khcaaFktJL0",
+          "kjCwVKXgQz8",
+          "lCbv-tfc6b0",
+          "lHIYkRBAmpw",
+          "lMgJiyL2S7U",
+          "lUn2ZlohzNo",
+          "lWLeND89bas",
+          "lg08RHpW-Zs",
+          "ljhNE7207Xc",
+          "lowId0_Ow1M",
+          "lpKGqY76lFU",
+          "lqYV2F1b2xk",
+          "m1RJ3yN-a94",
+          "m6Y5RmEabs4",
+          "mAdaRHA_404",
+          "mDp_VURRFLw",
+          "mIrRIYO-w6Y",
+          "mJ-6L4UyqZc",
+          "mLD-ZxgyxuQ",
+          "mMZIGs8s7kk",
+          "mS1q1HVxBCM",
+          "mVspV1Hsy34",
+          "mZW-jFPsEKc",
+          "mc8kd26Jt2o",
+          "muKOwUuZVx4",
+          "myUKRHs3tpg",
+          "n9HuwgYFTqw",
+          "nGgqbqJJwGg",
+          "nJE3NuITEcQ",
+          "nPX10OMwAAU",
+          "nYlqmI0KC2w",
+          "na2PP2Yx4i4",
+          "neWfgl1YlTg",
+          "nn112a6CWuA",
+          "nn6eGTOqQs4",
+          "ntjVU3Ik6U0",
+          "nvqLtsVPSEA",
+          "oDiTbPK6v4k",
+          "oUnzHmg2RZQ",
+          "opn4bCCLrco",
+          "ot9JT-xfq2w",
+          "oxl1KvKV0s8",
+          "ozqOdl38PaM",
+          "p71T8r_WYBE",
+          "p9GYdKlKTOA",
+          "pEH_e-urQgk",
+          "pOHI6Cwc4GU",
+          "pTIu0bKcAw4",
+          "p_NRyXJpa58",
+          "pcmCRJMf2Z0",
+          "pdiQ32Xowrc",
+          "pg3dTAHnxYQ",
+          "pqG9757XUv0",
+          "ps9QRWB4_xw",
+          "pt5op6OiDlI",
+          "pvtjkvlDXYU",
+          "qE1NBCc4sec",
+          "qFuL86yC2_M",
+          "qMXlDZUQazA",
+          "qNqzkqsk4sU",
+          "qhtwyyiDRc8",
+          "r7Yt5yndfWE",
+          "rENB29VqP2k",
+          "rH4W-gx4zrY",
+          "rIfkc-oklYY",
+          "rQibtxIo4Eg",
+          "rTHYMdJtFwo",
+          "rYEBbwhX-c8",
+          "rcfyCtzPi54",
+          "rcxL1YLfd3k",
+          "re8gM6ojcnQ",
+          "rf0A5lN0R2c",
+          "riKKL6AkOJc",
+          "rkddaXLrIjc",
+          "rpdibBCPoFA",
+          "ru9-AgdH-n8",
+          "ruzKecFh_t4",
+          "sHEIVkGGVrM",
+          "sHLPLo_-Wzs",
+          "sI_2Ga_HzSY",
+          "sK4tMuX5Ai4",
+          "sLm7xyScnkw",
+          "sO-1LP-EBq0",
+          "sSPKM98Y2gU",
+          "sXr3iu-6Lls",
+          "sbun1tjmtRs",
+          "smPyrHSHvqk",
+          "snQ441Pk1UY",
+          "t4_3XKhSHQ4",
+          "tAadIPgCB3A",
+          "tDTRCdxKd-w",
+          "tIg1RxEXrcM",
+          "tJ1Wu44Ymz4",
+          "tKIhWL2L1UA",
+          "tKow9go5N0c",
+          "tRwHf7hSmts",
+          "tUadjJ_oJv4",
+          "tjTi6tAYMUk",
+          "tmLZ2GFNbYQ",
+          "tmbAB3s15t4",
+          "toUXc1E6fLE",
+          "tyIWNqnQCoc",
+          "tywbA8wR0pE",
+          "u-jhPbIAN6M",
+          "u7sYpDLDjlQ",
+          "uASx-MBIqr4",
+          "uIrjsJwPR1U",
+          "uaPKIuQtqXU",
+          "uu9vWAu5w_I",
+          "v7775tvxUxU",
+          "v9liJ18zQVQ",
+          "vT4qJlpF2EA",
+          "vasvGtXGiCY",
+          "vnF5bMEM6FA",
+          "vnMBOjZ1o0Q",
+          "vridPyOknsQ",
+          "w0c3bI9FpA8",
+          "w19dHvo9XXQ",
+          "w2-II4hENTI",
+          "w8I66M-vYBY",
+          "wHOMzsQNeaI",
+          "wHPKEFaRvps",
+          "wJFwyLzRHO8",
+          "wK12mvgO_Z0",
+          "wNzApNSHHUQ",
+          "wXbm7GkYbgI",
+          "wYqnOQxdujI",
+          "wqmjtzB5-dg",
+          "x498q5Ha2EQ",
+          "x55EhbRAb_4",
+          "x9pEXP6ns4w",
+          "xLGIUjvIa1Y",
+          "xXxeh5EMkV0",
+          "xYeBNWBNN1g",
+          "xiSU6xsIwrI",
+          "xicYRS_qHV0",
+          "xl2P_3Agjp8",
+          "xvKjM5r1-GY",
+          "xwPPr3vw9Fc",
+          "xx_PeiaL9z4",
+          "y6QKg5B_pfk",
+          "y6fL0TLtwg0",
+          "y7HeUBbYloE",
+          "yGqyZ_OjXKI",
+          "yKMf_ZIGwxE",
+          "yLP7rUBwA98",
+          "yLi7saNnTAE",
+          "yUhxiavAXWk",
+          "yf9pyRCjVSE",
+          "yj_UMFopiPQ",
+          "yoUkSdMjMO0",
+          "yt23zSyEvog",
+          "zBJOl4IStlU",
+          "zBg0YggBoOE",
+          "zJ5k5ffzejg",
+          "zMNhLj92MMc",
+          "zW8JeKSEmkk",
+          "zZWcBitRZDs",
+          "z_tu0tYLxZU",
+          "zfpJNQYzlNo",
+          "zoWh2h2gvEw",
+          "zou-MgO9bKw",
+          "zwA_wkS7H2w"
+        ],
+        "note": "Missing rows are unavailable activity, not confirmed zero views."
+      },
+      "videos": [
+        {
+          "video": "IZvxhjzOyDg",
+          "views": 1299,
+          "estimatedMinutesWatched": 127,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 74.3,
+          "likes": 4,
+          "subscribersGained": 0,
+          "engagedViews": 385,
+          "title": "【欧州サッカー】上田綺世がゴール｜リール 1-1 オセール 日本人選手の結果 #Shorts",
+          "curve": [
+            [
+              0.01,
+              1.3195
+            ],
+            [
+              0.02,
+              1.3065
+            ],
+            [
+              0.03,
+              1.2856999999999998
+            ],
+            [
+              0.04,
+              1.2779
+            ],
+            [
+              0.05,
+              1.2623
+            ],
+            [
+              0.06,
+              1.2416
+            ],
+            [
+              0.07,
+              1.2338
+            ],
+            [
+              0.08,
+              1.213
+            ],
+            [
+              0.09,
+              1.2052
+            ],
+            [
+              0.1,
+              1.1948
+            ],
+            [
+              0.11,
+              1.1922
+            ],
+            [
+              0.12,
+              1.1896
+            ],
+            [
+              0.13,
+              1.1844
+            ],
+            [
+              0.14,
+              1.1740000000000002
+            ],
+            [
+              0.15,
+              1.1636
+            ],
+            [
+              0.16,
+              1.161
+            ],
+            [
+              0.17,
+              1.1558
+            ],
+            [
+              0.18,
+              1.1532
+            ],
+            [
+              0.19,
+              1.1506
+            ],
+            [
+              0.2,
+              1.1273
+            ],
+            [
+              0.21,
+              1.0935
+            ],
+            [
+              0.22,
+              1.0856999999999999
+            ],
+            [
+              0.23,
+              1.0493999999999999
+            ],
+            [
+              0.24,
+              1.0182
+            ],
+            [
+              0.25,
+              0.9765999999999999
+            ],
+            [
+              0.26,
+              0.9429000000000001
+            ],
+            [
+              0.27,
+              0.9091
+            ],
+            [
+              0.28,
+              0.8831
+            ],
+            [
+              0.29,
+              0.8831
+            ],
+            [
+              0.3,
+              0.8545
+            ],
+            [
+              0.31,
+              0.8364
+            ],
+            [
+              0.32,
+              0.8338
+            ],
+            [
+              0.33,
+              0.8208
+            ],
+            [
+              0.34,
+              0.8181999999999999
+            ],
+            [
+              0.35,
+              0.8026000000000001
+            ],
+            [
+              0.36,
+              0.7896
+            ],
+            [
+              0.37,
+              0.7844
+            ],
+            [
+              0.38,
+              0.7714
+            ],
+            [
+              0.39,
+              0.7662
+            ],
+            [
+              0.4,
+              0.7481
+            ],
+            [
+              0.41,
+              0.7403
+            ],
+            [
+              0.42,
+              0.7299
+            ],
+            [
+              0.43,
+              0.7221
+            ],
+            [
+              0.44,
+              0.7143
+            ],
+            [
+              0.45,
+              0.7143
+            ],
+            [
+              0.46,
+              0.7065
+            ],
+            [
+              0.47,
+              0.7039
+            ],
+            [
+              0.48,
+              0.6909000000000001
+            ],
+            [
+              0.49,
+              0.6909000000000001
+            ],
+            [
+              0.5,
+              0.6831
+            ],
+            [
+              0.51,
+              0.6779000000000001
+            ],
+            [
+              0.52,
+              0.6701
+            ],
+            [
+              0.53,
+              0.6648999999999999
+            ],
+            [
+              0.54,
+              0.6597
+            ],
+            [
+              0.55,
+              0.6518999999999999
+            ],
+            [
+              0.56,
+              0.6468
+            ],
+            [
+              0.57,
+              0.6442
+            ],
+            [
+              0.58,
+              0.639
+            ],
+            [
+              0.59,
+              0.626
+            ],
+            [
+              0.6,
+              0.6234000000000001
+            ],
+            [
+              0.61,
+              0.6182
+            ],
+            [
+              0.62,
+              0.6182
+            ],
+            [
+              0.63,
+              0.6156
+            ],
+            [
+              0.64,
+              0.6026
+            ],
+            [
+              0.65,
+              0.5922
+            ],
+            [
+              0.66,
+              0.5922
+            ],
+            [
+              0.67,
+              0.5896
+            ],
+            [
+              0.68,
+              0.5818
+            ],
+            [
+              0.69,
+              0.5792
+            ],
+            [
+              0.7,
+              0.5766
+            ],
+            [
+              0.71,
+              0.5766
+            ],
+            [
+              0.72,
+              0.574
+            ],
+            [
+              0.73,
+              0.5714
+            ],
+            [
+              0.74,
+              0.5661999999999999
+            ],
+            [
+              0.75,
+              0.5636
+            ],
+            [
+              0.76,
+              0.5636
+            ],
+            [
+              0.77,
+              0.561
+            ],
+            [
+              0.78,
+              0.561
+            ],
+            [
+              0.79,
+              0.5506
+            ],
+            [
+              0.8,
+              0.5455
+            ],
+            [
+              0.81,
+              0.5403
+            ],
+            [
+              0.82,
+              0.5351
+            ],
+            [
+              0.83,
+              0.5221
+            ],
+            [
+              0.84,
+              0.5169
+            ],
+            [
+              0.85,
+              0.5169
+            ],
+            [
+              0.86,
+              0.5117
+            ],
+            [
+              0.87,
+              0.5117
+            ],
+            [
+              0.88,
+              0.5091
+            ],
+            [
+              0.89,
+              0.5039
+            ],
+            [
+              0.9,
+              0.5039
+            ],
+            [
+              0.91,
+              0.5039
+            ],
+            [
+              0.92,
+              0.5039
+            ],
+            [
+              0.93,
+              0.5039
+            ],
+            [
+              0.94,
+              0.4987
+            ],
+            [
+              0.95,
+              0.4675
+            ],
+            [
+              0.96,
+              0.4286
+            ],
+            [
+              0.97,
+              0.4208
+            ],
+            [
+              0.98,
+              0.4208
+            ],
+            [
+              0.99,
+              0.4208
+            ],
+            [
+              1,
+              0.4208
+            ]
+          ]
+        },
+        {
+          "video": "wjNqdlc_tSY",
+          "views": 1075,
+          "estimatedMinutesWatched": 234,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 51.13999999999999,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 638,
+          "title": "プレミアリーグ 順位争い｜田中碧のリーズはCL圏内まで勝点2 #Shorts",
+          "curve": [
+            [
+              0.01,
+              1.1254
+            ],
+            [
+              0.02,
+              1.1223
+            ],
+            [
+              0.03,
+              1.1176000000000001
+            ],
+            [
+              0.04,
+              1.1113
+            ],
+            [
+              0.05,
+              1.1113
+            ],
+            [
+              0.06,
+              1.1113
+            ],
+            [
+              0.07,
+              1.1034
+            ],
+            [
+              0.08,
+              1.1018999999999999
+            ],
+            [
+              0.09,
+              1.0972
+            ],
+            [
+              0.1,
+              1.0956000000000001
+            ],
+            [
+              0.11,
+              1.094
+            ],
+            [
+              0.12,
+              1.0439
+            ],
+            [
+              0.13,
+              1.011
+            ],
+            [
+              0.14,
+              0.9765
+            ],
+            [
+              0.15,
+              0.9436
+            ],
+            [
+              0.16,
+              0.9107
+            ],
+            [
+              0.17,
+              0.8887
+            ],
+            [
+              0.18,
+              0.8668
+            ],
+            [
+              0.19,
+              0.8401000000000001
+            ],
+            [
+              0.2,
+              0.815
+            ],
+            [
+              0.21,
+              0.7884
+            ],
+            [
+              0.22,
+              0.768
+            ],
+            [
+              0.23,
+              0.7524
+            ],
+            [
+              0.24,
+              0.7398
+            ],
+            [
+              0.25,
+              0.7304
+            ],
+            [
+              0.26,
+              0.7116
+            ],
+            [
+              0.27,
+              0.7006
+            ],
+            [
+              0.28,
+              0.6834
+            ],
+            [
+              0.29,
+              0.6770999999999999
+            ],
+            [
+              0.3,
+              0.6677
+            ],
+            [
+              0.31,
+              0.6442
+            ],
+            [
+              0.32,
+              0.605
+            ],
+            [
+              0.33,
+              0.5721
+            ],
+            [
+              0.34,
+              0.5533
+            ],
+            [
+              0.35,
+              0.5313
+            ],
+            [
+              0.36,
+              0.5188
+            ],
+            [
+              0.37,
+              0.4984
+            ],
+            [
+              0.38,
+              0.489
+            ],
+            [
+              0.39,
+              0.4828
+            ],
+            [
+              0.4,
+              0.47490000000000004
+            ],
+            [
+              0.41,
+              0.46240000000000003
+            ],
+            [
+              0.42,
+              0.4608
+            ],
+            [
+              0.43,
+              0.4498
+            ],
+            [
+              0.44,
+              0.4483
+            ],
+            [
+              0.45,
+              0.4483
+            ],
+            [
+              0.46,
+              0.4436
+            ],
+            [
+              0.47,
+              0.4326
+            ],
+            [
+              0.48,
+              0.4326
+            ],
+            [
+              0.49,
+              0.4232
+            ],
+            [
+              0.5,
+              0.4216
+            ],
+            [
+              0.51,
+              0.4169
+            ],
+            [
+              0.52,
+              0.4075
+            ],
+            [
+              0.53,
+              0.3934
+            ],
+            [
+              0.54,
+              0.384
+            ],
+            [
+              0.55,
+              0.3824
+            ],
+            [
+              0.56,
+              0.3746
+            ],
+            [
+              0.57,
+              0.3574
+            ],
+            [
+              0.58,
+              0.3527
+            ],
+            [
+              0.59,
+              0.34950000000000003
+            ],
+            [
+              0.6,
+              0.3448
+            ],
+            [
+              0.61,
+              0.3417
+            ],
+            [
+              0.62,
+              0.3354
+            ],
+            [
+              0.63,
+              0.3323
+            ],
+            [
+              0.64,
+              0.3323
+            ],
+            [
+              0.65,
+              0.3292
+            ],
+            [
+              0.66,
+              0.326
+            ],
+            [
+              0.67,
+              0.3197
+            ],
+            [
+              0.68,
+              0.32130000000000003
+            ],
+            [
+              0.69,
+              0.3197
+            ],
+            [
+              0.7,
+              0.3182
+            ],
+            [
+              0.71,
+              0.315
+            ],
+            [
+              0.72,
+              0.315
+            ],
+            [
+              0.73,
+              0.315
+            ],
+            [
+              0.74,
+              0.315
+            ],
+            [
+              0.75,
+              0.3119
+            ],
+            [
+              0.76,
+              0.3103
+            ],
+            [
+              0.77,
+              0.3119
+            ],
+            [
+              0.78,
+              0.3103
+            ],
+            [
+              0.79,
+              0.3103
+            ],
+            [
+              0.8,
+              0.3072
+            ],
+            [
+              0.81,
+              0.3056
+            ],
+            [
+              0.82,
+              0.3056
+            ],
+            [
+              0.83,
+              0.3041
+            ],
+            [
+              0.84,
+              0.2978
+            ],
+            [
+              0.85,
+              0.2884
+            ],
+            [
+              0.86,
+              0.2712
+            ],
+            [
+              0.87,
+              0.2555
+            ],
+            [
+              0.88,
+              0.2429
+            ],
+            [
+              0.89,
+              0.2351
+            ],
+            [
+              0.9,
+              0.2257
+            ],
+            [
+              0.91,
+              0.21
+            ],
+            [
+              0.92,
+              0.1975
+            ],
+            [
+              0.93,
+              0.18969999999999998
+            ],
+            [
+              0.94,
+              0.1834
+            ],
+            [
+              0.95,
+              0.1771
+            ],
+            [
+              0.96,
+              0.1724
+            ],
+            [
+              0.97,
+              0.163
+            ],
+            [
+              0.98,
+              0.1583
+            ],
+            [
+              0.99,
+              0.14730000000000001
+            ],
+            [
+              1,
+              0.1379
+            ]
+          ]
+        },
+        {
+          "video": "QlRxf_SNi5Y",
+          "views": 1050,
+          "estimatedMinutesWatched": 198,
+          "averageViewDuration": 80,
+          "averageViewPercentage": 258.29,
+          "likes": 1,
+          "subscribersGained": 1,
+          "engagedViews": 134,
+          "title": "【欧州サッカー】町野修斗が1アシスト｜レバークーゼン 3-1 ボルシアMG 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "qbI1AiYibZA",
+          "views": 1049,
+          "estimatedMinutesWatched": 292,
+          "averageViewDuration": 34,
+          "averageViewPercentage": 59.81000000000001,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 482,
+          "title": "村上宗隆 安打は岡本和真より38本少ないのに出塁率は上 四球92個の1年目 #Shorts",
+          "curve": [
+            [
+              0.01,
+              1.2801
+            ],
+            [
+              0.02,
+              1.2718
+            ],
+            [
+              0.03,
+              1.2656
+            ],
+            [
+              0.04,
+              1.2634999999999998
+            ],
+            [
+              0.05,
+              1.2634999999999998
+            ],
+            [
+              0.06,
+              1.2573
+            ],
+            [
+              0.07,
+              1.2573
+            ],
+            [
+              0.08,
+              1.2448000000000001
+            ],
+            [
+              0.09,
+              1.1183
+            ],
+            [
+              0.1,
+              1.0187
+            ],
+            [
+              0.11,
+              0.973
+            ],
+            [
+              0.12,
+              0.9440000000000001
+            ],
+            [
+              0.13,
+              0.9253
+            ],
+            [
+              0.14,
+              0.9004000000000001
+            ],
+            [
+              0.15,
+              0.8859
+            ],
+            [
+              0.16,
+              0.8755
+            ],
+            [
+              0.17,
+              0.8631
+            ],
+            [
+              0.18,
+              0.8443999999999999
+            ],
+            [
+              0.19,
+              0.8299
+            ],
+            [
+              0.2,
+              0.8154
+            ],
+            [
+              0.21,
+              0.7967
+            ],
+            [
+              0.22,
+              0.7842
+            ],
+            [
+              0.23,
+              0.7759
+            ],
+            [
+              0.24,
+              0.7696999999999999
+            ],
+            [
+              0.25,
+              0.7406999999999999
+            ],
+            [
+              0.26,
+              0.7095
+            ],
+            [
+              0.27,
+              0.6805
+            ],
+            [
+              0.28,
+              0.6639
+            ],
+            [
+              0.29,
+              0.6515000000000001
+            ],
+            [
+              0.3,
+              0.6328
+            ],
+            [
+              0.31,
+              0.6224000000000001
+            ],
+            [
+              0.32,
+              0.6162
+            ],
+            [
+              0.33,
+              0.6037
+            ],
+            [
+              0.34,
+              0.5934
+            ],
+            [
+              0.35,
+              0.5871
+            ],
+            [
+              0.36,
+              0.5809000000000001
+            ],
+            [
+              0.37,
+              0.5768
+            ],
+            [
+              0.38,
+              0.5726
+            ],
+            [
+              0.39,
+              0.5705
+            ],
+            [
+              0.4,
+              0.5643
+            ],
+            [
+              0.41,
+              0.5622
+            ],
+            [
+              0.42,
+              0.5602
+            ],
+            [
+              0.43,
+              0.5519
+            ],
+            [
+              0.44,
+              0.5498
+            ],
+            [
+              0.45,
+              0.5415
+            ],
+            [
+              0.46,
+              0.5415
+            ],
+            [
+              0.47,
+              0.5353
+            ],
+            [
+              0.48,
+              0.5311
+            ],
+            [
+              0.49,
+              0.529
+            ],
+            [
+              0.5,
+              0.5249
+            ],
+            [
+              0.51,
+              0.5186999999999999
+            ],
+            [
+              0.52,
+              0.5145000000000001
+            ],
+            [
+              0.53,
+              0.5124
+            ],
+            [
+              0.54,
+              0.5062
+            ],
+            [
+              0.55,
+              0.5021
+            ],
+            [
+              0.56,
+              0.4979
+            ],
+            [
+              0.57,
+              0.4917
+            ],
+            [
+              0.58,
+              0.48960000000000004
+            ],
+            [
+              0.59,
+              0.4876
+            ],
+            [
+              0.6,
+              0.48340000000000005
+            ],
+            [
+              0.61,
+              0.48340000000000005
+            ],
+            [
+              0.62,
+              0.4813
+            ],
+            [
+              0.63,
+              0.47509999999999997
+            ],
+            [
+              0.64,
+              0.47509999999999997
+            ],
+            [
+              0.65,
+              0.47509999999999997
+            ],
+            [
+              0.66,
+              0.47100000000000003
+            ],
+            [
+              0.67,
+              0.4668
+            ],
+            [
+              0.68,
+              0.4647
+            ],
+            [
+              0.69,
+              0.4606
+            ],
+            [
+              0.7,
+              0.4585
+            ],
+            [
+              0.71,
+              0.45640000000000003
+            ],
+            [
+              0.72,
+              0.45020000000000004
+            ],
+            [
+              0.73,
+              0.444
+            ],
+            [
+              0.74,
+              0.43979999999999997
+            ],
+            [
+              0.75,
+              0.43979999999999997
+            ],
+            [
+              0.76,
+              0.4378
+            ],
+            [
+              0.77,
+              0.4336
+            ],
+            [
+              0.78,
+              0.4315
+            ],
+            [
+              0.79,
+              0.4315
+            ],
+            [
+              0.8,
+              0.4315
+            ],
+            [
+              0.81,
+              0.4315
+            ],
+            [
+              0.82,
+              0.4253
+            ],
+            [
+              0.83,
+              0.41490000000000005
+            ],
+            [
+              0.84,
+              0.4108
+            ],
+            [
+              0.85,
+              0.4025
+            ],
+            [
+              0.86,
+              0.3921
+            ],
+            [
+              0.87,
+              0.3859
+            ],
+            [
+              0.88,
+              0.38380000000000003
+            ],
+            [
+              0.89,
+              0.3693
+            ],
+            [
+              0.9,
+              0.35479999999999995
+            ],
+            [
+              0.91,
+              0.3506
+            ],
+            [
+              0.92,
+              0.3465
+            ],
+            [
+              0.93,
+              0.3423
+            ],
+            [
+              0.94,
+              0.3361
+            ],
+            [
+              0.95,
+              0.3299
+            ],
+            [
+              0.96,
+              0.3237
+            ],
+            [
+              0.97,
+              0.3237
+            ],
+            [
+              0.98,
+              0.31739999999999996
+            ],
+            [
+              0.99,
+              0.305
+            ],
+            [
+              1,
+              0.29460000000000003
+            ]
+          ]
+        },
+        {
+          "video": "dubKW9Y3CSg",
+          "views": 1044,
+          "estimatedMinutesWatched": 175,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 49.29,
+          "likes": 4,
+          "subscribersGained": 0,
+          "engagedViews": 460,
+          "title": "上田綺世のシュートは2本に1本が枠内 1試合あたりの枠内シュートはリーグ・アン5位 #Shorts",
+          "curve": [
+            [
+              0.01,
+              1.1174
+            ],
+            [
+              0.02,
+              1.1109
+            ],
+            [
+              0.03,
+              1.1043
+            ],
+            [
+              0.04,
+              1.1022
+            ],
+            [
+              0.05,
+              1.0957
+            ],
+            [
+              0.06,
+              1.0935
+            ],
+            [
+              0.07,
+              1.0891
+            ],
+            [
+              0.08,
+              1.0848
+            ],
+            [
+              0.09,
+              1.0826
+            ],
+            [
+              0.1,
+              1.0783
+            ],
+            [
+              0.11,
+              1.05
+            ],
+            [
+              0.12,
+              0.9739
+            ],
+            [
+              0.13,
+              0.9087000000000001
+            ],
+            [
+              0.14,
+              0.8565
+            ],
+            [
+              0.15,
+              0.8283
+            ],
+            [
+              0.16,
+              0.7890999999999999
+            ],
+            [
+              0.17,
+              0.7565000000000001
+            ],
+            [
+              0.18,
+              0.7413
+            ],
+            [
+              0.19,
+              0.7087
+            ],
+            [
+              0.2,
+              0.6957
+            ],
+            [
+              0.21,
+              0.6826000000000001
+            ],
+            [
+              0.22,
+              0.6674
+            ],
+            [
+              0.23,
+              0.6629999999999999
+            ],
+            [
+              0.24,
+              0.65
+            ],
+            [
+              0.25,
+              0.6413
+            ],
+            [
+              0.26,
+              0.6325999999999999
+            ],
+            [
+              0.27,
+              0.6239
+            ],
+            [
+              0.28,
+              0.6217
+            ],
+            [
+              0.29,
+              0.6174000000000001
+            ],
+            [
+              0.3,
+              0.6065
+            ],
+            [
+              0.31,
+              0.5913
+            ],
+            [
+              0.32,
+              0.5717
+            ],
+            [
+              0.33,
+              0.5565
+            ],
+            [
+              0.34,
+              0.5435
+            ],
+            [
+              0.35,
+              0.5239
+            ],
+            [
+              0.36,
+              0.513
+            ],
+            [
+              0.37,
+              0.5065
+            ],
+            [
+              0.38,
+              0.5
+            ],
+            [
+              0.39,
+              0.4913
+            ],
+            [
+              0.4,
+              0.4913
+            ],
+            [
+              0.41,
+              0.4913
+            ],
+            [
+              0.42,
+              0.48700000000000004
+            ],
+            [
+              0.43,
+              0.48700000000000004
+            ],
+            [
+              0.44,
+              0.48479999999999995
+            ],
+            [
+              0.45,
+              0.4804
+            ],
+            [
+              0.46,
+              0.4696
+            ],
+            [
+              0.47,
+              0.46520000000000006
+            ],
+            [
+              0.48,
+              0.46520000000000006
+            ],
+            [
+              0.49,
+              0.4543
+            ],
+            [
+              0.5,
+              0.4457
+            ],
+            [
+              0.51,
+              0.43700000000000006
+            ],
+            [
+              0.52,
+              0.4261
+            ],
+            [
+              0.53,
+              0.41960000000000003
+            ],
+            [
+              0.54,
+              0.4152
+            ],
+            [
+              0.55,
+              0.413
+            ],
+            [
+              0.56,
+              0.413
+            ],
+            [
+              0.57,
+              0.413
+            ],
+            [
+              0.58,
+              0.40869999999999995
+            ],
+            [
+              0.59,
+              0.40869999999999995
+            ],
+            [
+              0.6,
+              0.4065
+            ],
+            [
+              0.61,
+              0.4065
+            ],
+            [
+              0.62,
+              0.4043
+            ],
+            [
+              0.63,
+              0.4043
+            ],
+            [
+              0.64,
+              0.4043
+            ],
+            [
+              0.65,
+              0.4043
+            ],
+            [
+              0.66,
+              0.4043
+            ],
+            [
+              0.67,
+              0.4022
+            ],
+            [
+              0.68,
+              0.4
+            ],
+            [
+              0.69,
+              0.3978
+            ],
+            [
+              0.7,
+              0.3935
+            ],
+            [
+              0.71,
+              0.39130000000000004
+            ],
+            [
+              0.72,
+              0.38909999999999995
+            ],
+            [
+              0.73,
+              0.387
+            ],
+            [
+              0.74,
+              0.387
+            ],
+            [
+              0.75,
+              0.3848
+            ],
+            [
+              0.76,
+              0.3826
+            ],
+            [
+              0.77,
+              0.3826
+            ],
+            [
+              0.78,
+              0.3826
+            ],
+            [
+              0.79,
+              0.3826
+            ],
+            [
+              0.8,
+              0.3696
+            ],
+            [
+              0.81,
+              0.3674
+            ],
+            [
+              0.82,
+              0.35869999999999996
+            ],
+            [
+              0.83,
+              0.3565
+            ],
+            [
+              0.84,
+              0.3543
+            ],
+            [
+              0.85,
+              0.3457
+            ],
+            [
+              0.86,
+              0.3457
+            ],
+            [
+              0.87,
+              0.3435
+            ],
+            [
+              0.88,
+              0.337
+            ],
+            [
+              0.89,
+              0.3283
+            ],
+            [
+              0.9,
+              0.3043
+            ],
+            [
+              0.91,
+              0.2826
+            ],
+            [
+              0.92,
+              0.24780000000000002
+            ],
+            [
+              0.93,
+              0.2109
+            ],
+            [
+              0.94,
+              0.187
+            ],
+            [
+              0.95,
+              0.1783
+            ],
+            [
+              0.96,
+              0.1543
+            ],
+            [
+              0.97,
+              0.1391
+            ],
+            [
+              0.98,
+              0.1261
+            ],
+            [
+              0.99,
+              0.054299999999999994
+            ],
+            [
+              1,
+              0.052199999999999996
+            ]
+          ]
+        },
+        {
+          "video": "Lnar4TBD-YA",
+          "views": 1023,
+          "estimatedMinutesWatched": 110,
+          "averageViewDuration": 23,
+          "averageViewPercentage": 45.13,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 246,
+          "title": "佐々木朗希の2026年 直球は平均約158キロに上がったのに被打率.321 スプリットは.167 #Shorts"
+        },
+        {
+          "video": "MVucrPTuPjc",
+          "views": 1021,
+          "estimatedMinutesWatched": 71,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 61.21,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 207,
+          "title": "【欧州サッカー】上田綺世がゴール｜シュツットガルト 0-1 リール 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "A3AIccfppSA",
+          "views": 1018,
+          "estimatedMinutesWatched": 227,
+          "averageViewDuration": 27,
+          "averageViewPercentage": 63.43,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 459,
+          "title": "鈴木彩艶のアストンヴィラは12試合負けなし それでも7位の理由 #Shorts"
+        },
+        {
+          "video": "KOT4Z04SZsA",
+          "views": 1014,
+          "estimatedMinutesWatched": 212,
+          "averageViewDuration": 32,
+          "averageViewPercentage": 63.28,
+          "likes": 3,
+          "subscribersGained": 0,
+          "engagedViews": 354,
+          "title": "菅野智之が巨人に復帰 被本塁打は日本最後の年の6本からメジャーで33本に #Shorts"
+        },
+        {
+          "video": "0B8mnyeMoko",
+          "views": 1013,
+          "estimatedMinutesWatched": 93,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 50.46000000000001,
+          "likes": 1,
+          "subscribersGained": 1,
+          "engagedViews": 253,
+          "title": "【欧州サッカー】伊藤洋輝がゴール｜バイエルン 3-5 スラビア・プラハ 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "wJa6RVqvUtc",
+          "views": 1012,
+          "estimatedMinutesWatched": 82,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 46.06,
+          "likes": 4,
+          "subscribersGained": 0,
+          "engagedViews": 299,
+          "title": "伊藤洋輝がゴール｜バイエルン対スラビア・プラハ 3-5 #Shorts",
+          "curve": [
+            [
+              0.01,
+              1.1171
+            ],
+            [
+              0.02,
+              1.107
+            ],
+            [
+              0.03,
+              1.0903
+            ],
+            [
+              0.04,
+              1.0836
+            ],
+            [
+              0.05,
+              1.0803
+            ],
+            [
+              0.06,
+              1.0735999999999999
+            ],
+            [
+              0.07,
+              1.0735999999999999
+            ],
+            [
+              0.08,
+              1.0702
+            ],
+            [
+              0.09,
+              1.0702
+            ],
+            [
+              0.1,
+              1.0702
+            ],
+            [
+              0.11,
+              1.0702
+            ],
+            [
+              0.12,
+              1.0635
+            ],
+            [
+              0.13,
+              1.0602
+            ],
+            [
+              0.14,
+              1.0602
+            ],
+            [
+              0.15,
+              1.0534999999999999
+            ],
+            [
+              0.16,
+              1.0033
+            ],
+            [
+              0.17,
+              0.9833
+            ],
+            [
+              0.18,
+              0.9699
+            ],
+            [
+              0.19,
+              0.9129999999999999
+            ],
+            [
+              0.2,
+              0.8495
+            ],
+            [
+              0.21,
+              0.7893000000000001
+            ],
+            [
+              0.22,
+              0.7258
+            ],
+            [
+              0.23,
+              0.7056999999999999
+            ],
+            [
+              0.24,
+              0.6823
+            ],
+            [
+              0.25,
+              0.6589
+            ],
+            [
+              0.26,
+              0.6355
+            ],
+            [
+              0.27,
+              0.6087
+            ],
+            [
+              0.28,
+              0.5886
+            ],
+            [
+              0.29,
+              0.5786
+            ],
+            [
+              0.3,
+              0.5518
+            ],
+            [
+              0.31,
+              0.5318
+            ],
+            [
+              0.32,
+              0.5151
+            ],
+            [
+              0.33,
+              0.495
+            ],
+            [
+              0.34,
+              0.4816
+            ],
+            [
+              0.35,
+              0.4682
+            ],
+            [
+              0.36,
+              0.4582
+            ],
+            [
+              0.37,
+              0.42469999999999997
+            ],
+            [
+              0.38,
+              0.4114
+            ],
+            [
+              0.39,
+              0.4047
+            ],
+            [
+              0.4,
+              0.3946
+            ],
+            [
+              0.41,
+              0.3846
+            ],
+            [
+              0.42,
+              0.3746
+            ],
+            [
+              0.43,
+              0.3712
+            ],
+            [
+              0.44,
+              0.3579
+            ],
+            [
+              0.45,
+              0.36119999999999997
+            ],
+            [
+              0.46,
+              0.36119999999999997
+            ],
+            [
+              0.47,
+              0.35119999999999996
+            ],
+            [
+              0.48,
+              0.3478
+            ],
+            [
+              0.49,
+              0.3378
+            ],
+            [
+              0.5,
+              0.3211
+            ],
+            [
+              0.51,
+              0.3211
+            ],
+            [
+              0.52,
+              0.3144
+            ],
+            [
+              0.53,
+              0.3144
+            ],
+            [
+              0.54,
+              0.311
+            ],
+            [
+              0.55,
+              0.311
+            ],
+            [
+              0.56,
+              0.311
+            ],
+            [
+              0.57,
+              0.311
+            ],
+            [
+              0.58,
+              0.3144
+            ],
+            [
+              0.59,
+              0.3144
+            ],
+            [
+              0.6,
+              0.311
+            ],
+            [
+              0.61,
+              0.3077
+            ],
+            [
+              0.62,
+              0.3077
+            ],
+            [
+              0.63,
+              0.301
+            ],
+            [
+              0.64,
+              0.2977
+            ],
+            [
+              0.65,
+              0.2977
+            ],
+            [
+              0.66,
+              0.301
+            ],
+            [
+              0.67,
+              0.301
+            ],
+            [
+              0.68,
+              0.301
+            ],
+            [
+              0.69,
+              0.301
+            ],
+            [
+              0.7,
+              0.2977
+            ],
+            [
+              0.71,
+              0.2977
+            ],
+            [
+              0.72,
+              0.2943
+            ],
+            [
+              0.73,
+              0.29100000000000004
+            ],
+            [
+              0.74,
+              0.29100000000000004
+            ],
+            [
+              0.75,
+              0.2809
+            ],
+            [
+              0.76,
+              0.2742
+            ],
+            [
+              0.77,
+              0.2709
+            ],
+            [
+              0.78,
+              0.2575
+            ],
+            [
+              0.79,
+              0.25079999999999997
+            ],
+            [
+              0.8,
+              0.2408
+            ],
+            [
+              0.81,
+              0.2341
+            ],
+            [
+              0.82,
+              0.23079999999999998
+            ],
+            [
+              0.83,
+              0.2241
+            ],
+            [
+              0.84,
+              0.21739999999999998
+            ],
+            [
+              0.85,
+              0.2107
+            ],
+            [
+              0.86,
+              0.214
+            ],
+            [
+              0.87,
+              0.2107
+            ],
+            [
+              0.88,
+              0.20739999999999997
+            ],
+            [
+              0.89,
+              0.1973
+            ],
+            [
+              0.9,
+              0.1973
+            ],
+            [
+              0.91,
+              0.19399999999999998
+            ],
+            [
+              0.92,
+              0.19399999999999998
+            ],
+            [
+              0.93,
+              0.19399999999999998
+            ],
+            [
+              0.94,
+              0.1839
+            ],
+            [
+              0.95,
+              0.17059999999999997
+            ],
+            [
+              0.96,
+              0.1505
+            ],
+            [
+              0.97,
+              0.1338
+            ],
+            [
+              0.98,
+              0.09029999999999999
+            ],
+            [
+              0.99,
+              0.09029999999999999
+            ],
+            [
+              1,
+              0.09029999999999999
+            ]
+          ]
+        },
+        {
+          "video": "B3RYOmxcw4U",
+          "views": 974,
+          "estimatedMinutesWatched": 189,
+          "averageViewDuration": 25,
+          "averageViewPercentage": 69.61,
+          "likes": 5,
+          "subscribersGained": 0,
+          "engagedViews": 394,
+          "title": "田中碧のリーズは昨季14位から5位 鈴木彩艶のアストンヴィラと対戦 #Shorts",
+          "curve": [
+            [
+              0.01,
+              1.2234
+            ],
+            [
+              0.02,
+              1.2157
+            ],
+            [
+              0.03,
+              1.2081
+            ],
+            [
+              0.04,
+              1.198
+            ],
+            [
+              0.05,
+              1.1929
+            ],
+            [
+              0.06,
+              1.1904000000000001
+            ],
+            [
+              0.07,
+              1.1826999999999999
+            ],
+            [
+              0.08,
+              1.1826999999999999
+            ],
+            [
+              0.09,
+              1.1802
+            ],
+            [
+              0.1,
+              1.1777
+            ],
+            [
+              0.11,
+              1.1777
+            ],
+            [
+              0.12,
+              1.1675
+            ],
+            [
+              0.13,
+              1.1294
+            ],
+            [
+              0.14,
+              1.0837999999999999
+            ],
+            [
+              0.15,
+              1.0406
+            ],
+            [
+              0.16,
+              1.0102
+            ],
+            [
+              0.17,
+              0.9772
+            ],
+            [
+              0.18,
+              0.9543
+            ],
+            [
+              0.19,
+              0.9416
+            ],
+            [
+              0.2,
+              0.9264
+            ],
+            [
+              0.21,
+              0.9239
+            ],
+            [
+              0.22,
+              0.9112
+            ],
+            [
+              0.23,
+              0.8985
+            ],
+            [
+              0.24,
+              0.8883
+            ],
+            [
+              0.25,
+              0.8756
+            ],
+            [
+              0.26,
+              0.868
+            ],
+            [
+              0.27,
+              0.8579000000000001
+            ],
+            [
+              0.28,
+              0.8553000000000001
+            ],
+            [
+              0.29,
+              0.835
+            ],
+            [
+              0.3,
+              0.8249
+            ],
+            [
+              0.31,
+              0.8122
+            ],
+            [
+              0.32,
+              0.8070999999999999
+            ],
+            [
+              0.33,
+              0.8046
+            ],
+            [
+              0.34,
+              0.7995
+            ],
+            [
+              0.35,
+              0.7868
+            ],
+            [
+              0.36,
+              0.7766
+            ],
+            [
+              0.37,
+              0.769
+            ],
+            [
+              0.38,
+              0.7665000000000001
+            ],
+            [
+              0.39,
+              0.7665000000000001
+            ],
+            [
+              0.4,
+              0.7563
+            ],
+            [
+              0.41,
+              0.7563
+            ],
+            [
+              0.42,
+              0.7437
+            ],
+            [
+              0.43,
+              0.7386
+            ],
+            [
+              0.44,
+              0.731
+            ],
+            [
+              0.45,
+              0.7156999999999999
+            ],
+            [
+              0.46,
+              0.7106999999999999
+            ],
+            [
+              0.47,
+              0.7056
+            ],
+            [
+              0.48,
+              0.7056
+            ],
+            [
+              0.49,
+              0.698
+            ],
+            [
+              0.5,
+              0.6954
+            ],
+            [
+              0.51,
+              0.6954
+            ],
+            [
+              0.52,
+              0.6929000000000001
+            ],
+            [
+              0.53,
+              0.6853
+            ],
+            [
+              0.54,
+              0.6801999999999999
+            ],
+            [
+              0.55,
+              0.6777
+            ],
+            [
+              0.56,
+              0.6751
+            ],
+            [
+              0.57,
+              0.6701
+            ],
+            [
+              0.58,
+              0.6675
+            ],
+            [
+              0.59,
+              0.665
+            ],
+            [
+              0.6,
+              0.6598999999999999
+            ],
+            [
+              0.61,
+              0.6472
+            ],
+            [
+              0.62,
+              0.6420999999999999
+            ],
+            [
+              0.63,
+              0.6345000000000001
+            ],
+            [
+              0.64,
+              0.6269
+            ],
+            [
+              0.65,
+              0.6218
+            ],
+            [
+              0.66,
+              0.6015
+            ],
+            [
+              0.67,
+              0.5888
+            ],
+            [
+              0.68,
+              0.5761
+            ],
+            [
+              0.69,
+              0.5660000000000001
+            ],
+            [
+              0.7,
+              0.5660000000000001
+            ],
+            [
+              0.71,
+              0.5635
+            ],
+            [
+              0.72,
+              0.5635
+            ],
+            [
+              0.73,
+              0.5584
+            ],
+            [
+              0.74,
+              0.5533
+            ],
+            [
+              0.75,
+              0.5482
+            ],
+            [
+              0.76,
+              0.5431
+            ],
+            [
+              0.77,
+              0.5381
+            ],
+            [
+              0.78,
+              0.5279
+            ],
+            [
+              0.79,
+              0.5228
+            ],
+            [
+              0.8,
+              0.5152
+            ],
+            [
+              0.81,
+              0.5051
+            ],
+            [
+              0.82,
+              0.48979999999999996
+            ],
+            [
+              0.83,
+              0.4797
+            ],
+            [
+              0.84,
+              0.4543
+            ],
+            [
+              0.85,
+              0.4518
+            ],
+            [
+              0.86,
+              0.4264
+            ],
+            [
+              0.87,
+              0.41369999999999996
+            ],
+            [
+              0.88,
+              0.39590000000000003
+            ],
+            [
+              0.89,
+              0.3883
+            ],
+            [
+              0.9,
+              0.37310000000000004
+            ],
+            [
+              0.91,
+              0.3528
+            ],
+            [
+              0.92,
+              0.34009999999999996
+            ],
+            [
+              0.93,
+              0.31980000000000003
+            ],
+            [
+              0.94,
+              0.3122
+            ],
+            [
+              0.95,
+              0.302
+            ],
+            [
+              0.96,
+              0.2893
+            ],
+            [
+              0.97,
+              0.2766
+            ],
+            [
+              0.98,
+              0.25129999999999997
+            ],
+            [
+              0.99,
+              0.2462
+            ],
+            [
+              1,
+              0.2462
+            ]
+          ]
+        },
+        {
+          "video": "xvQdWkysnTQ",
+          "views": 970,
+          "estimatedMinutesWatched": 97,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 42.83,
+          "likes": 5,
+          "subscribersGained": 0,
+          "engagedViews": 299,
+          "title": "上田綺世 連続ゴールは4試合で止まる リールはロリアンに0対2で敗れ7位 #Shorts"
+        },
+        {
+          "video": "31lIwh6nvEg",
+          "views": 962,
+          "estimatedMinutesWatched": 213,
+          "averageViewDuration": 40,
+          "averageViewPercentage": 76.8,
+          "likes": 3,
+          "subscribersGained": 1,
+          "engagedViews": 292,
+          "title": "【欧州サッカー】バルセロナがチャンピオンズリーグで勝点2差のマンCと対戦 #Shorts"
+        },
+        {
+          "video": "dURQXjE_FGU",
+          "views": 957,
+          "estimatedMinutesWatched": 123,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 34.76,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 348,
+          "title": "松井裕樹 四球36個でも防御率1.83 得点圏は50打数で5安打しか打たれず #Shorts"
+        },
+        {
+          "video": "Ye4RRIdmRHs",
+          "views": 953,
+          "estimatedMinutesWatched": 304,
+          "averageViewDuration": 42,
+          "averageViewPercentage": 75.39,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 418,
+          "title": "大リーグは7年続けて赤字と議会に回答 年俸の上限案ならドジャースは1億7600万ドル減 #Shorts"
+        },
+        {
+          "video": "SfLewEvDOIM",
+          "views": 945,
+          "estimatedMinutesWatched": 82,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 53.849999999999994,
+          "likes": 6,
+          "subscribersGained": 0,
+          "engagedViews": 250,
+          "title": "【欧州サッカー】久保建英が2ゴール｜レアル・ソシエダ 3-2 トレンセ 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "z_wKPphySKI",
+          "views": 943,
+          "estimatedMinutesWatched": 52,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 24.52,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 176,
+          "title": "【欧州サッカー】リバプールが勝点2差の5位リーズと対戦 #Shorts"
+        },
+        {
+          "video": "Lss1z8A8DRw",
+          "views": 935,
+          "estimatedMinutesWatched": 125,
+          "averageViewDuration": 55,
+          "averageViewPercentage": 197.6,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 120,
+          "title": "鈴木誠也・今永昇太の契約を1年あたりで比べると 2200万ドル・1700万ドル #Shorts",
+          "curve": [
+            [
+              0.01,
+              2.625
+            ],
+            [
+              0.02,
+              2.5833
+            ],
+            [
+              0.03,
+              2.5667
+            ],
+            [
+              0.04,
+              2.5417
+            ],
+            [
+              0.05,
+              2.5333
+            ],
+            [
+              0.06,
+              2.525
+            ],
+            [
+              0.07,
+              2.525
+            ],
+            [
+              0.08,
+              2.5166999999999997
+            ],
+            [
+              0.09,
+              2.5166999999999997
+            ],
+            [
+              0.1,
+              2.5083
+            ],
+            [
+              0.11,
+              2.5083
+            ],
+            [
+              0.12,
+              2.5083
+            ],
+            [
+              0.13,
+              2.5083
+            ],
+            [
+              0.14,
+              2.5083
+            ],
+            [
+              0.15,
+              2.5083
+            ],
+            [
+              0.16,
+              2.4917
+            ],
+            [
+              0.17,
+              2.4417
+            ],
+            [
+              0.18,
+              2.3916999999999997
+            ],
+            [
+              0.19,
+              2.3583000000000003
+            ],
+            [
+              0.2,
+              2.3333
+            ],
+            [
+              0.21,
+              2.2917
+            ],
+            [
+              0.22,
+              2.2666999999999997
+            ],
+            [
+              0.23,
+              2.2417
+            ],
+            [
+              0.24,
+              2.2083
+            ],
+            [
+              0.25,
+              2.1833
+            ],
+            [
+              0.26,
+              2.1583
+            ],
+            [
+              0.27,
+              2.125
+            ],
+            [
+              0.28,
+              2.1083000000000003
+            ],
+            [
+              0.29,
+              2.0833
+            ],
+            [
+              0.3,
+              2.0833
+            ],
+            [
+              0.31,
+              2.0833
+            ],
+            [
+              0.32,
+              2.075
+            ],
+            [
+              0.33,
+              2.0667
+            ],
+            [
+              0.34,
+              2.0583
+            ],
+            [
+              0.35,
+              2.0417
+            ],
+            [
+              0.36,
+              2.025
+            ],
+            [
+              0.37,
+              2.025
+            ],
+            [
+              0.38,
+              2.025
+            ],
+            [
+              0.39,
+              2.025
+            ],
+            [
+              0.4,
+              2.025
+            ],
+            [
+              0.41,
+              2.025
+            ],
+            [
+              0.42,
+              2.0166999999999997
+            ],
+            [
+              0.43,
+              2.0166999999999997
+            ],
+            [
+              0.44,
+              2
+            ],
+            [
+              0.45,
+              1.975
+            ],
+            [
+              0.46,
+              1.975
+            ],
+            [
+              0.47,
+              1.975
+            ],
+            [
+              0.48,
+              1.975
+            ],
+            [
+              0.49,
+              1.975
+            ],
+            [
+              0.5,
+              1.9667
+            ],
+            [
+              0.51,
+              1.9583000000000002
+            ],
+            [
+              0.52,
+              1.9417
+            ],
+            [
+              0.53,
+              1.925
+            ],
+            [
+              0.54,
+              1.9166999999999998
+            ],
+            [
+              0.55,
+              1.8917
+            ],
+            [
+              0.56,
+              1.8833000000000002
+            ],
+            [
+              0.57,
+              1.875
+            ],
+            [
+              0.58,
+              1.8666999999999998
+            ],
+            [
+              0.59,
+              1.8666999999999998
+            ],
+            [
+              0.6,
+              1.8666999999999998
+            ],
+            [
+              0.61,
+              1.8666999999999998
+            ],
+            [
+              0.62,
+              1.8666999999999998
+            ],
+            [
+              0.63,
+              1.8666999999999998
+            ],
+            [
+              0.64,
+              1.8666999999999998
+            ],
+            [
+              0.65,
+              1.8666999999999998
+            ],
+            [
+              0.66,
+              1.8666999999999998
+            ],
+            [
+              0.67,
+              1.8666999999999998
+            ],
+            [
+              0.68,
+              1.8666999999999998
+            ],
+            [
+              0.69,
+              1.8583
+            ],
+            [
+              0.7,
+              1.8583
+            ],
+            [
+              0.71,
+              1.8583
+            ],
+            [
+              0.72,
+              1.8583
+            ],
+            [
+              0.73,
+              1.85
+            ],
+            [
+              0.74,
+              1.85
+            ],
+            [
+              0.75,
+              1.85
+            ],
+            [
+              0.76,
+              1.85
+            ],
+            [
+              0.77,
+              1.85
+            ],
+            [
+              0.78,
+              1.8417
+            ],
+            [
+              0.79,
+              1.8417
+            ],
+            [
+              0.8,
+              1.8417
+            ],
+            [
+              0.81,
+              1.8333000000000002
+            ],
+            [
+              0.82,
+              1.8333000000000002
+            ],
+            [
+              0.83,
+              1.8167
+            ],
+            [
+              0.84,
+              1.8083
+            ],
+            [
+              0.85,
+              1.8083
+            ],
+            [
+              0.86,
+              1.8
+            ],
+            [
+              0.87,
+              1.7916999999999998
+            ],
+            [
+              0.88,
+              1.7916999999999998
+            ],
+            [
+              0.89,
+              1.7916999999999998
+            ],
+            [
+              0.9,
+              1.7916999999999998
+            ],
+            [
+              0.91,
+              1.7916999999999998
+            ],
+            [
+              0.92,
+              1.7916999999999998
+            ],
+            [
+              0.93,
+              1.7916999999999998
+            ],
+            [
+              0.94,
+              1.7916999999999998
+            ],
+            [
+              0.95,
+              1.7833
+            ],
+            [
+              0.96,
+              1.775
+            ],
+            [
+              0.97,
+              1.7333
+            ],
+            [
+              0.98,
+              1.725
+            ],
+            [
+              0.99,
+              1.725
+            ],
+            [
+              1,
+              1.725
+            ]
+          ]
+        },
+        {
+          "video": "F5o1fO5ejLw",
+          "views": 886,
+          "estimatedMinutesWatched": 64,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 21.69,
+          "likes": 2,
+          "subscribersGained": 0,
+          "engagedViews": 245,
+          "title": "【欧州サッカー】チェルシーが勝点6差の3位リバプールと対戦 #Shorts"
+        },
+        {
+          "video": "OfHIJUjDufM",
+          "views": 882,
+          "estimatedMinutesWatched": 68,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 31.5,
+          "likes": 2,
+          "subscribersGained": 0,
+          "engagedViews": 189,
+          "title": "【欧州サッカー】佐野航大のPSVがチャンピオンズリーグで勝点3差のアトレティコ・マドリードと対戦 #Shorts"
+        },
+        {
+          "video": "kr-8udBEaoc",
+          "views": 881,
+          "estimatedMinutesWatched": 85,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 30.11,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 266,
+          "title": "【欧州サッカー】バルセロナがチャンピオンズリーグで勝点2差のマンCと対戦 #Shorts"
+        },
+        {
+          "video": "Qh0iMCmEMjM",
+          "views": 854,
+          "estimatedMinutesWatched": 236,
+          "averageViewDuration": 41,
+          "averageViewPercentage": 82.51,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 329,
+          "title": "今井達也 被打率.207なのに防御率4.93 9回あたりの四球5.99個は213人で最多 #Shorts"
+        },
+        {
+          "video": "hMIS-sy_gLg",
+          "views": 776,
+          "estimatedMinutesWatched": 177,
+          "averageViewDuration": 26,
+          "averageViewPercentage": 59.589999999999996,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 368,
+          "title": "町野修斗が先発しない7試合は全敗 ボルシアMGの勝点6は全部先発した試合 #Shorts"
+        },
+        {
+          "video": "h7gWpbDDE6I",
+          "views": 754,
+          "estimatedMinutesWatched": 162,
+          "averageViewDuration": 81,
+          "averageViewPercentage": 186.29,
+          "likes": 3,
+          "subscribersGained": 0,
+          "engagedViews": 110,
+          "title": "上田綺世 公式戦4試合連続ゴール 12月13日のロリアン戦で5試合連続なるか #Shorts"
+        },
+        {
+          "video": "00xmsfAbA1U",
+          "views": 614,
+          "estimatedMinutesWatched": 124,
+          "averageViewDuration": 25,
+          "averageViewPercentage": 56.05,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 272,
+          "title": "鈴木唯人の決定率はブンデスリーガ1位 シュート23本で7得点 #Shorts"
+        },
+        {
+          "video": "dTjo3KFvmwA",
+          "views": 579,
+          "estimatedMinutesWatched": 83,
+          "averageViewDuration": 25,
+          "averageViewPercentage": 46.36,
+          "likes": 3,
+          "subscribersGained": 1,
+          "engagedViews": 177,
+          "title": "大谷翔平は二刀流を続ける考え 2026年の防御率1.79は自己最高 打撃は最後の18試合で本塁打0本 #Shorts"
+        },
+        {
+          "video": "ZEEZ7OWgBZw",
+          "views": 571,
+          "estimatedMinutesWatched": 37,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 24.98,
+          "likes": 2,
+          "subscribersGained": 0,
+          "engagedViews": 122,
+          "title": "【欧州サッカー】鎌田パレスがヨーロッパリーグで勝点4差のヤギエロニアと対戦 #Shorts"
+        },
+        {
+          "video": "WEXXVMaQbNo",
+          "views": 533,
+          "estimatedMinutesWatched": 69,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 32.95,
+          "likes": 2,
+          "subscribersGained": 0,
+          "engagedViews": 196,
+          "title": "千賀滉大 先発では防御率9.66 8月からの救援では3.78で8セーブ 2027年の役割は #Shorts"
+        },
+        {
+          "video": "BW3EuzH-K_E",
+          "views": 346,
+          "estimatedMinutesWatched": 19,
+          "averageViewDuration": 24,
+          "averageViewPercentage": 83.13,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 31,
+          "title": "【欧州サッカー】水多海斗が1アシスト｜ランス 0-1 ルアーブル 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "QuoTler1ePA",
+          "views": 326,
+          "estimatedMinutesWatched": 20,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 66.57,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 63,
+          "title": "上田がゴール｜シュツットガルト対リール 0-1 #Shorts"
+        },
+        {
+          "video": "OmSGgzMZ7Nk",
+          "views": 324,
+          "estimatedMinutesWatched": 24,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 69.95,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 68,
+          "title": "セリエA 順位争い｜CL圏内・EL圏内の境目【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "R5UOWi_974M",
+          "views": 301,
+          "estimatedMinutesWatched": 17,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 55.3,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 52,
+          "title": "クリスタル・パレス 支配率36% シュート9本でマンチェスター・ユナイテッドに勝利 #Shorts",
+          "curve": [
+            [
+              0.01,
+              1.1538
+            ],
+            [
+              0.02,
+              1.1538
+            ],
+            [
+              0.03,
+              1.1731
+            ],
+            [
+              0.04,
+              1.1345999999999998
+            ],
+            [
+              0.05,
+              1.1345999999999998
+            ],
+            [
+              0.06,
+              1.1345999999999998
+            ],
+            [
+              0.07,
+              1.1345999999999998
+            ],
+            [
+              0.08,
+              1.1345999999999998
+            ],
+            [
+              0.09,
+              1.1345999999999998
+            ],
+            [
+              0.1,
+              1.1345999999999998
+            ],
+            [
+              0.11,
+              1.1345999999999998
+            ],
+            [
+              0.12,
+              1.1345999999999998
+            ],
+            [
+              0.13,
+              1.1154000000000002
+            ],
+            [
+              0.14,
+              1.0962
+            ],
+            [
+              0.15,
+              1.0962
+            ],
+            [
+              0.16,
+              1.0769
+            ],
+            [
+              0.17,
+              1
+            ],
+            [
+              0.18,
+              0.9231
+            ],
+            [
+              0.19,
+              0.8462000000000001
+            ],
+            [
+              0.2,
+              0.8077
+            ],
+            [
+              0.21,
+              0.8077
+            ],
+            [
+              0.22,
+              0.8077
+            ],
+            [
+              0.23,
+              0.75
+            ],
+            [
+              0.24,
+              0.75
+            ],
+            [
+              0.25,
+              0.6923
+            ],
+            [
+              0.26,
+              0.6731
+            ],
+            [
+              0.27,
+              0.6537999999999999
+            ],
+            [
+              0.28,
+              0.6537999999999999
+            ],
+            [
+              0.29,
+              0.6537999999999999
+            ],
+            [
+              0.3,
+              0.6346
+            ],
+            [
+              0.31,
+              0.6346
+            ],
+            [
+              0.32,
+              0.6537999999999999
+            ],
+            [
+              0.33,
+              0.6154
+            ],
+            [
+              0.34,
+              0.5769
+            ],
+            [
+              0.35,
+              0.5769
+            ],
+            [
+              0.36,
+              0.5769
+            ],
+            [
+              0.37,
+              0.5769
+            ],
+            [
+              0.38,
+              0.5192
+            ],
+            [
+              0.39,
+              0.5192
+            ],
+            [
+              0.4,
+              0.5192
+            ],
+            [
+              0.41,
+              0.5192
+            ],
+            [
+              0.42,
+              0.5192
+            ],
+            [
+              0.43,
+              0.5192
+            ],
+            [
+              0.44,
+              0.5
+            ],
+            [
+              0.45,
+              0.5
+            ],
+            [
+              0.46,
+              0.46149999999999997
+            ],
+            [
+              0.47,
+              0.46149999999999997
+            ],
+            [
+              0.48,
+              0.46149999999999997
+            ],
+            [
+              0.49,
+              0.46149999999999997
+            ],
+            [
+              0.5,
+              0.46149999999999997
+            ],
+            [
+              0.51,
+              0.46149999999999997
+            ],
+            [
+              0.52,
+              0.44229999999999997
+            ],
+            [
+              0.53,
+              0.42310000000000003
+            ],
+            [
+              0.54,
+              0.42310000000000003
+            ],
+            [
+              0.55,
+              0.44229999999999997
+            ],
+            [
+              0.56,
+              0.44229999999999997
+            ],
+            [
+              0.57,
+              0.42310000000000003
+            ],
+            [
+              0.58,
+              0.42310000000000003
+            ],
+            [
+              0.59,
+              0.40380000000000005
+            ],
+            [
+              0.6,
+              0.40380000000000005
+            ],
+            [
+              0.61,
+              0.40380000000000005
+            ],
+            [
+              0.62,
+              0.42310000000000003
+            ],
+            [
+              0.63,
+              0.42310000000000003
+            ],
+            [
+              0.64,
+              0.40380000000000005
+            ],
+            [
+              0.65,
+              0.40380000000000005
+            ],
+            [
+              0.66,
+              0.3846
+            ],
+            [
+              0.67,
+              0.3846
+            ],
+            [
+              0.68,
+              0.40380000000000005
+            ],
+            [
+              0.69,
+              0.40380000000000005
+            ],
+            [
+              0.7,
+              0.40380000000000005
+            ],
+            [
+              0.71,
+              0.40380000000000005
+            ],
+            [
+              0.72,
+              0.3846
+            ],
+            [
+              0.73,
+              0.3846
+            ],
+            [
+              0.74,
+              0.3654
+            ],
+            [
+              0.75,
+              0.34619999999999995
+            ],
+            [
+              0.76,
+              0.34619999999999995
+            ],
+            [
+              0.77,
+              0.34619999999999995
+            ],
+            [
+              0.78,
+              0.32689999999999997
+            ],
+            [
+              0.79,
+              0.32689999999999997
+            ],
+            [
+              0.8,
+              0.3077
+            ],
+            [
+              0.81,
+              0.3077
+            ],
+            [
+              0.82,
+              0.3077
+            ],
+            [
+              0.83,
+              0.28850000000000003
+            ],
+            [
+              0.84,
+              0.28850000000000003
+            ],
+            [
+              0.85,
+              0.3077
+            ],
+            [
+              0.86,
+              0.3077
+            ],
+            [
+              0.87,
+              0.3077
+            ],
+            [
+              0.88,
+              0.3077
+            ],
+            [
+              0.89,
+              0.3077
+            ],
+            [
+              0.9,
+              0.3077
+            ],
+            [
+              0.91,
+              0.28850000000000003
+            ],
+            [
+              0.92,
+              0.28850000000000003
+            ],
+            [
+              0.93,
+              0.28850000000000003
+            ],
+            [
+              0.94,
+              0.28850000000000003
+            ],
+            [
+              0.95,
+              0.2692
+            ],
+            [
+              0.96,
+              0.2692
+            ],
+            [
+              0.97,
+              0.25
+            ],
+            [
+              0.98,
+              0.11539999999999999
+            ],
+            [
+              0.99,
+              0.11539999999999999
+            ],
+            [
+              1,
+              0.11539999999999999
+            ]
+          ]
+        },
+        {
+          "video": "6eO7azZeVWI",
+          "views": 279,
+          "estimatedMinutesWatched": 22,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 52.92,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 47,
+          "title": "堂安律が受けたファウルは1試合1.92回 ブンデスリーガで4番目の多さ #Shorts"
+        },
+        {
+          "video": "B3OPjcxZMWc",
+          "views": 276,
+          "estimatedMinutesWatched": 10,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 38.74,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 31,
+          "title": "【欧州サッカー】水多海斗が1アシスト｜ルアーブル 2-0 ルマン 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "jDecL5-2dpE",
+          "views": 267,
+          "estimatedMinutesWatched": 24,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 41.99,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 64,
+          "title": "田中碧は18本打って0点 次の相手は外から15本中13本止めた鈴木彩艶 #Shorts"
+        },
+        {
+          "video": "Jtt30oDhbF0",
+          "views": 255,
+          "estimatedMinutesWatched": 34,
+          "averageViewDuration": 21,
+          "averageViewPercentage": 46.84,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 86,
+          "title": "小杉啓太の身長は本当に問題？ ヘディングで打たれる数は いる時もいない時もほぼ同じ #Shorts"
+        },
+        {
+          "video": "6wF9MGIEAWs",
+          "views": 215,
+          "estimatedMinutesWatched": 10,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 58.75,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 26,
+          "title": "ル・アーブル 支配率37% シュート9本でランスに勝利 #Shorts"
+        },
+        {
+          "video": "G3_nf7xiHYw",
+          "views": 190,
+          "estimatedMinutesWatched": 9,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 25.009999999999998,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 35,
+          "title": "ボウチーとベイカーが満票で殿堂入り ボウチーは負け越しの2252勝2266敗 #Shorts"
+        },
+        {
+          "video": "gYqJRjcB1Q0",
+          "views": 189,
+          "estimatedMinutesWatched": 14,
+          "averageViewDuration": 30,
+          "averageViewPercentage": 66.68,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 23,
+          "title": "大リーグのロックアウト 前回は99日 鈴木誠也の契約は明けて8日後 今回のポスティング3人は前に決着 #Shorts"
+        },
+        {
+          "video": "3qZfyPQoXAk",
+          "views": 185,
+          "estimatedMinutesWatched": 13,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 53.17000000000001,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 39,
+          "title": "【欧州サッカー】後藤啓介がゴール｜フライブルク 2-1 シュツットガルト 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "x82T2PtH4_c",
+          "views": 181,
+          "estimatedMinutesWatched": 8,
+          "averageViewDuration": 10,
+          "averageViewPercentage": 42.22,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 33,
+          "title": "鈴木唯人がゴール｜マインツ対フライブルク 1-4 #Shorts"
+        },
+        {
+          "video": "QY5_sYjAbs0",
+          "views": 178,
+          "estimatedMinutesWatched": 11,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 56.39999999999999,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 32,
+          "title": "ラ・リーガ 順位争い｜久保建英のレアル・ソシエダはEL圏内まで勝点4【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "duDFGA8nzp8",
+          "views": 176,
+          "estimatedMinutesWatched": 10,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 70.46,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 26,
+          "title": "アストンヴィラ 支配率32% シュート8本でチェルシーに勝利 #Shorts"
+        },
+        {
+          "video": "KDvajHfMqIo",
+          "views": 170,
+          "estimatedMinutesWatched": 6,
+          "averageViewDuration": 10,
+          "averageViewPercentage": 54.120000000000005,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 23,
+          "title": "鈴木彩艶 チェルシー戦で5セーブ 無失点に抑える #Shorts"
+        },
+        {
+          "video": "DrCObsmGDNs",
+          "views": 161,
+          "estimatedMinutesWatched": 12,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 61.06,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 28,
+          "title": "【欧州サッカー】山本理仁が1アシスト｜カウノ・ジャルギリス 0-3 フライブルク 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "tOGrmeR_TL0",
+          "views": 153,
+          "estimatedMinutesWatched": 15,
+          "averageViewDuration": 32,
+          "averageViewPercentage": 60.49,
+          "likes": 0,
+          "subscribersGained": 1,
+          "engagedViews": 24,
+          "title": "鈴木誠也 パドレスと5年1億1000万ドルで合意と米報道 1年あたりはカブス入団時の1700万から2200万へ #Shorts"
+        },
+        {
+          "video": "LOYJaxho8Cg",
+          "views": 146,
+          "estimatedMinutesWatched": 9,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 34.36,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 27,
+          "title": "【欧州サッカー】トッテナムが勝点11差の1位アーセナルと対戦 #Shorts"
+        },
+        {
+          "video": "kiVs-4KesYY",
+          "views": 146,
+          "estimatedMinutesWatched": 9,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 54.48,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 34,
+          "title": "山本理仁が1アシスト｜カウノ・ジャルギリス対フライブルク 0-3 #Shorts"
+        },
+        {
+          "video": "9RXMXEw1O-U",
+          "views": 142,
+          "estimatedMinutesWatched": 9,
+          "averageViewDuration": 27,
+          "averageViewPercentage": 56.45,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 15,
+          "title": "鈴木誠也の契約 2100万ドルは後払いで2050年まで 大谷翔平は6億8000万ドル #Shorts"
+        },
+        {
+          "video": "tZkWf4FiEOA",
+          "views": 130,
+          "estimatedMinutesWatched": 10,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 78.41,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 26,
+          "title": "【欧州サッカー】坂元達裕がゴール｜ボーンマス 1-1 コベントリー 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "LWx26DxbXu8",
+          "views": 106,
+          "estimatedMinutesWatched": 9,
+          "averageViewDuration": 27,
+          "averageViewPercentage": 63.66,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 16,
+          "title": "マンチェスター・シティ 115件のうち114件で違反認定 判断の全文は958ページ #Shorts"
+        },
+        {
+          "video": "MAXi9x3dZ2Q",
+          "views": 106,
+          "estimatedMinutesWatched": 5,
+          "averageViewDuration": 25,
+          "averageViewPercentage": 62.29,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 8,
+          "title": "【欧州サッカー】鈴木唯人がゴール｜マインツ 1-4 フライブルク 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "Z3l3YXe4Rqw",
+          "views": 102,
+          "estimatedMinutesWatched": 7,
+          "averageViewDuration": 34,
+          "averageViewPercentage": 68.37,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 10,
+          "title": "伊藤大海 カブスと1年契約 今季の防御率3.18 カブスの日本人選手は鈴木・今永から佐藤・伊藤へ #Shorts"
+        },
+        {
+          "video": "P1qu-RFaDm4",
+          "views": 99,
+          "estimatedMinutesWatched": 11,
+          "averageViewDuration": 29,
+          "averageViewPercentage": 51.34000000000001,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 21,
+          "title": "阪神がウォルナー獲得を発表 メジャー通算55本塁打 三振率は33% #Shorts"
+        },
+        {
+          "video": "tGrH7G9606g",
+          "views": 96,
+          "estimatedMinutesWatched": 4,
+          "averageViewDuration": 10,
+          "averageViewPercentage": 19.49,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 18,
+          "title": "【欧州サッカー】鎌田パレス対サンダーランド リーグ杯の決勝トーナメント #Shorts"
+        },
+        {
+          "video": "c8TgQ2Xylas",
+          "views": 95,
+          "estimatedMinutesWatched": 5,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 41.14,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 16,
+          "title": "【MLB】今永昇太・鈴木誠也・西田陸浮のFA契約とトレード｜日本人選手の来季 第9回 #Shorts",
+          "curve": [
+            [
+              0.01,
+              1.0625
+            ],
+            [
+              0.02,
+              1.0625
+            ],
+            [
+              0.03,
+              1.0625
+            ],
+            [
+              0.04,
+              1.0625
+            ],
+            [
+              0.05,
+              1.0625
+            ],
+            [
+              0.06,
+              1.0625
+            ],
+            [
+              0.07,
+              1.0625
+            ],
+            [
+              0.08,
+              1.0625
+            ],
+            [
+              0.09,
+              1.0625
+            ],
+            [
+              0.1,
+              1.0625
+            ],
+            [
+              0.11,
+              1.0625
+            ],
+            [
+              0.12,
+              0.875
+            ],
+            [
+              0.13,
+              0.8125
+            ],
+            [
+              0.14,
+              0.8125
+            ],
+            [
+              0.15,
+              0.8125
+            ],
+            [
+              0.16,
+              0.625
+            ],
+            [
+              0.17,
+              0.625
+            ],
+            [
+              0.18,
+              0.625
+            ],
+            [
+              0.19,
+              0.625
+            ],
+            [
+              0.2,
+              0.625
+            ],
+            [
+              0.21,
+              0.625
+            ],
+            [
+              0.22,
+              0.625
+            ],
+            [
+              0.23,
+              0.625
+            ],
+            [
+              0.24,
+              0.5
+            ],
+            [
+              0.25,
+              0.5
+            ],
+            [
+              0.26,
+              0.5
+            ],
+            [
+              0.27,
+              0.5
+            ],
+            [
+              0.28,
+              0.5
+            ],
+            [
+              0.29,
+              0.5
+            ],
+            [
+              0.3,
+              0.5
+            ],
+            [
+              0.31,
+              0.4375
+            ],
+            [
+              0.32,
+              0.4375
+            ],
+            [
+              0.33,
+              0.4375
+            ],
+            [
+              0.34,
+              0.4375
+            ],
+            [
+              0.35,
+              0.4375
+            ],
+            [
+              0.36,
+              0.4375
+            ],
+            [
+              0.37,
+              0.4375
+            ],
+            [
+              0.38,
+              0.4375
+            ],
+            [
+              0.39,
+              0.4375
+            ],
+            [
+              0.4,
+              0.4375
+            ],
+            [
+              0.41,
+              0.375
+            ],
+            [
+              0.42,
+              0.375
+            ],
+            [
+              0.43,
+              0.375
+            ],
+            [
+              0.44,
+              0.375
+            ],
+            [
+              0.45,
+              0.3125
+            ],
+            [
+              0.46,
+              0.3125
+            ],
+            [
+              0.47,
+              0.3125
+            ],
+            [
+              0.48,
+              0.3125
+            ],
+            [
+              0.49,
+              0.3125
+            ],
+            [
+              0.5,
+              0.3125
+            ],
+            [
+              0.51,
+              0.3125
+            ],
+            [
+              0.52,
+              0.3125
+            ],
+            [
+              0.53,
+              0.3125
+            ],
+            [
+              0.54,
+              0.3125
+            ],
+            [
+              0.55,
+              0.3125
+            ],
+            [
+              0.56,
+              0.3125
+            ],
+            [
+              0.57,
+              0.3125
+            ],
+            [
+              0.58,
+              0.3125
+            ],
+            [
+              0.59,
+              0.3125
+            ],
+            [
+              0.6,
+              0.3125
+            ],
+            [
+              0.61,
+              0.3125
+            ],
+            [
+              0.62,
+              0.3125
+            ],
+            [
+              0.63,
+              0.3125
+            ],
+            [
+              0.64,
+              0.3125
+            ],
+            [
+              0.65,
+              0.3125
+            ],
+            [
+              0.66,
+              0.25
+            ],
+            [
+              0.67,
+              0.25
+            ],
+            [
+              0.68,
+              0.25
+            ],
+            [
+              0.69,
+              0.25
+            ],
+            [
+              0.7,
+              0.25
+            ],
+            [
+              0.71,
+              0.25
+            ],
+            [
+              0.72,
+              0.25
+            ],
+            [
+              0.73,
+              0.25
+            ],
+            [
+              0.74,
+              0.25
+            ],
+            [
+              0.75,
+              0.25
+            ],
+            [
+              0.76,
+              0.25
+            ],
+            [
+              0.77,
+              0.25
+            ],
+            [
+              0.78,
+              0.25
+            ],
+            [
+              0.79,
+              0.25
+            ],
+            [
+              0.8,
+              0.25
+            ],
+            [
+              0.81,
+              0.25
+            ],
+            [
+              0.82,
+              0.25
+            ],
+            [
+              0.83,
+              0.25
+            ],
+            [
+              0.84,
+              0.25
+            ],
+            [
+              0.85,
+              0.1875
+            ],
+            [
+              0.86,
+              0.125
+            ],
+            [
+              0.87,
+              0.125
+            ],
+            [
+              0.88,
+              0.125
+            ],
+            [
+              0.89,
+              0.125
+            ],
+            [
+              0.9,
+              0.125
+            ],
+            [
+              0.91,
+              0.125
+            ],
+            [
+              0.92,
+              0.125
+            ],
+            [
+              0.93,
+              0.0625
+            ],
+            [
+              0.94,
+              0.0625
+            ],
+            [
+              0.95,
+              0.0625
+            ],
+            [
+              0.96,
+              0.0625
+            ],
+            [
+              0.97,
+              0.0625
+            ],
+            [
+              0.98,
+              0.0625
+            ],
+            [
+              0.99,
+              0.0625
+            ],
+            [
+              1,
+              0.0625
+            ]
+          ]
+        },
+        {
+          "video": "pjFknONE-kQ",
+          "views": 91,
+          "estimatedMinutesWatched": 4,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 60.64000000000001,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 12,
+          "title": "後藤啓介がゴール｜フライブルク対シュツットガルト 2-1 #Shorts"
+        },
+        {
+          "video": "Rldw0SocjjY",
+          "views": 89,
+          "estimatedMinutesWatched": 4,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 32.12,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 13,
+          "title": "【欧州サッカー】堂安フランクフルト対ドルトムント DFBポカールの決勝トーナメント #Shorts"
+        },
+        {
+          "video": "toCKI2BusM8",
+          "views": 86,
+          "estimatedMinutesWatched": 4,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 46.03,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 16,
+          "title": "ラ・リーガ 順位争い｜久保建英のレアル・ソシエダはEL圏内まで勝点4【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "cEOYasD9qrk",
+          "views": 69,
+          "estimatedMinutesWatched": 2,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 54.54,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 7,
+          "title": "水多海斗が1アシスト｜ルアーブル対ルマン 2-0 #Shorts"
+        },
+        {
+          "video": "ogBNkK3DUVU",
+          "views": 57,
+          "estimatedMinutesWatched": 3,
+          "averageViewDuration": 39,
+          "averageViewPercentage": 87.11,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 4,
+          "title": "今永昇太 レンジャーズと3年5100万ドルで契約 1年あたりは今季より約500万ドル少なく #Shorts"
+        },
+        {
+          "video": "54tVcKzepyU",
+          "views": 46,
+          "estimatedMinutesWatched": 1,
+          "averageViewDuration": 6,
+          "averageViewPercentage": 24.9,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 4,
+          "title": "シャルケ 支配率44% シュート12本でボルシアMGに勝利 #Shorts"
+        },
+        {
+          "video": "j8i-qaKsRdQ",
+          "views": 39,
+          "estimatedMinutesWatched": 4,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 38.93,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 9,
+          "title": "【欧州サッカー】伊藤洋輝のバイエルン対ヘルタ・ベルリン DFBポカールの決勝トーナメント #Shorts"
+        },
+        {
+          "video": "KpzcjY32VRA",
+          "views": 35,
+          "estimatedMinutesWatched": 3,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 48.65,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 7,
+          "title": "ベティスがアトレティコに6-5 11点の打ち合いは追加タイムに決着 #Shorts"
+        },
+        {
+          "video": "brJoFbD8PvI",
+          "views": 32,
+          "estimatedMinutesWatched": 3,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 65.28,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 11,
+          "title": "坂元達裕がゴール｜ボーンマス対コベントリー 1-1 #Shorts"
+        },
+        {
+          "video": "ptVKvFBTzIc",
+          "views": 22,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 55.40999999999999,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 2,
+          "title": "後藤啓介 90+4分に決勝点 シュツットガルトに2-1で勝利 #Shorts"
+        },
+        {
+          "video": "Dm1RbiDvRZo",
+          "views": 17,
+          "estimatedMinutesWatched": 4,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 6.08,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 12,
+          "title": "【欧州サッカー】後藤啓介・鈴木唯人・坂元達裕がゴール｜日本人選手の1週間（12/17〜12/21）",
+          "curve": [
+            [
+              0.01,
+              1
+            ],
+            [
+              0.02,
+              0.5832999999999999
+            ],
+            [
+              0.03,
+              0.5832999999999999
+            ],
+            [
+              0.04,
+              0.5
+            ],
+            [
+              0.05,
+              0.4167
+            ],
+            [
+              0.06,
+              0.4167
+            ],
+            [
+              0.07,
+              0.4167
+            ],
+            [
+              0.08,
+              0.4167
+            ],
+            [
+              0.09,
+              0.25
+            ],
+            [
+              0.1,
+              0.16670000000000001
+            ],
+            [
+              0.11,
+              0.16670000000000001
+            ],
+            [
+              0.12,
+              0.16670000000000001
+            ],
+            [
+              0.13,
+              0.16670000000000001
+            ],
+            [
+              0.14,
+              0.16670000000000001
+            ],
+            [
+              0.15,
+              0.0833
+            ],
+            [
+              0.16,
+              0.0833
+            ],
+            [
+              0.17,
+              0.0833
+            ],
+            [
+              0.18,
+              0.0833
+            ],
+            [
+              0.19,
+              0.0833
+            ],
+            [
+              0.2,
+              0.0833
+            ],
+            [
+              0.21,
+              0.0833
+            ],
+            [
+              0.22,
+              0.0833
+            ],
+            [
+              0.23,
+              0.0833
+            ],
+            [
+              0.24,
+              0.0833
+            ],
+            [
+              0.25,
+              0.0833
+            ],
+            [
+              0.26,
+              0.0833
+            ],
+            [
+              0.29,
+              0.0833
+            ],
+            [
+              0.3,
+              0.0833
+            ],
+            [
+              0.31,
+              0.0833
+            ]
+          ]
+        },
+        {
+          "video": "E6qMkM1HObY",
+          "views": 16,
+          "estimatedMinutesWatched": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 68.63,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 3,
+          "title": "上田がゴール｜リール対オセール 1-1 #Shorts"
+        },
+        {
+          "video": "uijQruCN32A",
+          "views": 15,
+          "estimatedMinutesWatched": 4,
+          "averageViewDuration": 26,
+          "averageViewPercentage": 65.35,
+          "likes": 1,
+          "subscribersGained": 0,
+          "engagedViews": 10,
+          "title": "リグレー・フィールドはなぜ風で変わる？｜カブスの本拠地 #Shorts"
+        },
+        {
+          "video": "djcgrImm0Dc",
+          "views": 14,
+          "estimatedMinutesWatched": 1,
+          "averageViewDuration": 23,
+          "averageViewPercentage": 42.43,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 4,
+          "title": "【欧州サッカー】南野モナコがカンファレンスリーグで勝点10差のリンカーン・レッド・インプスと対戦 #Shorts"
+        },
+        {
+          "video": "-o6NLZjfYDM",
+          "views": 13,
+          "estimatedMinutesWatched": 2,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 38.42,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 6,
+          "title": "【MLB】村上宗隆 今季の指標｜アダム・ダン率 58.4%、267人中1位 #Shorts"
+        },
+        {
+          "video": "twmKHwyKpN0",
+          "views": 13,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 6,
+          "averageViewPercentage": 26.74,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 4,
+          "title": "【欧州サッカー】上田綺世がゴール｜ルマン 2-1 リール 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "O4HBfyrJN8M",
+          "views": 12,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 9,
+          "averageViewPercentage": 19.06,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 5,
+          "title": "田口麗斗 レンジャーズとマイナー契約と報道 日本で381試合 抑えで33セーブの年も #Shorts"
+        },
+        {
+          "video": "hEBCptdAjtY",
+          "views": 8,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 4,
+          "averageViewPercentage": 19.69,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 3,
+          "title": "上田がゴール｜ルマン対リール 2-1 #Shorts"
+        },
+        {
+          "video": "OxTktouVCRQ",
+          "views": 7,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "宇野禅斗が1アシスト｜ブレーメン対ボルシアMG 3-3 #Shorts"
+        },
+        {
+          "video": "_vrMkLaqMws",
+          "views": 7,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 6,
+          "averageViewPercentage": 24.81,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 4,
+          "title": "【欧州サッカー】上田綺世がゴール｜リール 2-1 バイエルン 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "Hh-b3zUg5IU",
+          "views": 6,
+          "estimatedMinutesWatched": 10,
+          "averageViewDuration": 329,
+          "averageViewPercentage": 634.19,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 2,
+          "title": "MLBの日本人選手は今何人？｜2026年シーズン 全員まとめ #Shorts"
+        },
+        {
+          "video": "Q1LqbseX-zI",
+          "views": 5,
+          "estimatedMinutesWatched": 2,
+          "averageViewDuration": 61,
+          "averageViewPercentage": 78.32,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 2,
+          "title": "ヤンキースvsレッドソックスはなぜ因縁？｜MLB伝統の一戦の由来 #Shorts"
+        },
+        {
+          "video": "foIPkCml-5k",
+          "views": 5,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 4,
+          "averageViewPercentage": 11.43,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 2,
+          "title": "【欧州サッカー】中村草太がゴール｜ルアーブル 1-3 ストラスブール 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "RG7lsuyTseQ",
+          "views": 4,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 28,
+          "averageViewPercentage": 75.03,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【欧州サッカー】宇野禅斗が1アシスト｜ブレーメン 3-3 ボルシアMG 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "RegoJCkIY7w",
+          "views": 4,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】デトロイト・タイガース｜2026年シーズンまとめ　76勝86敗 #Shorts"
+        },
+        {
+          "video": "mmlsZBXtWd0",
+          "views": 4,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 24,
+          "averageViewPercentage": 100,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "ラ・リーガ 順位争い｜久保建英のレアル・ソシエダはEL圏内。落ちるまで勝点3【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "nBg4ZeIrsM0",
+          "views": 4,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "U21主将の塩貝健人 エジプト戦はPK戦5人目で決めて勝利 遠征2試合は無得点 #Shorts"
+        },
+        {
+          "video": "w9jXexFmFMo",
+          "views": 4,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 29.94,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 2,
+          "title": "塩貝健人は今どこに？ W杯メンバーがドイツ2部で10試合目の初ゴール #Shorts"
+        },
+        {
+          "video": "1skqllJd8D4",
+          "views": 3,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州サッカー】町野修斗がゴール｜シュツットガルト 2-3 ボルシアMG ほか 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "ENlvvo6diM8",
+          "views": 3,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 32,
+          "averageViewPercentage": 66.67,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "グリーンモンスターとは？｜フェンウェイ・パークの高さ11mの壁 #Shorts"
+        },
+        {
+          "video": "IyFJdclWku0",
+          "views": 3,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 2,
+          "averageViewPercentage": 4.23,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【サッカー】欧州5大リーグ、何が違う？｜プレミア・ラリーガ・セリエA #Shorts"
+        },
+        {
+          "video": "Qo69lcgyftU",
+          "views": 3,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】パイレーツ｜2026年シーズンまとめ　82勝80敗 #Shorts"
+        },
+        {
+          "video": "_DeuIAg9gbU",
+          "views": 3,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ドジャース マジック16｜9月2日 ポストシーズン進出争い #Shorts"
+        },
+        {
+          "video": "ekt6-Kl7ETk",
+          "views": 3,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 2,
+          "averageViewPercentage": 9.86,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "日本代表の招集メンバー 相馬勇紀・小川航基・前田大然 #Shorts"
+        },
+        {
+          "video": "-xsUIq12Itg",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】アストロズ 地区優勝マジック4｜明日の注目試合｜アストロズ vs ブレーブス ほか #Shorts"
+        },
+        {
+          "video": "8RfwyU-uOcc",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 5,
+          "averageViewPercentage": 24.31,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "坂元達裕がゴール｜コベントリー対パレス 3-2 #Shorts"
+        },
+        {
+          "video": "8cNKD7-QwhA",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "平良海馬の防御率1.36はメジャーで通用するか NPBから移った6人は1年目に全員上昇 #Shorts"
+        },
+        {
+          "video": "HbdX2FcUTJA",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ホワイトソックスの殿堂入り選手｜ホワイトソックスから殿堂入りした3人 #Shorts"
+        },
+        {
+          "video": "LHztdQNYoZs",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 56,
+          "averageViewPercentage": 106.79,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】佐々木朗希｜2026年シーズンまとめ　ドジャース #Shorts"
+        },
+        {
+          "video": "NyKvO78_s0s",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 21,
+          "averageViewPercentage": 49.32,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 2,
+          "title": "【MLB】オリオールズ｜2026年シーズンまとめ　79勝82敗 #Shorts"
+        },
+        {
+          "video": "O-kPTcaKhRI",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "遠藤航のリバプール、CL圏内まで勝点1｜プレミアリーグ 順位争い【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "SC7vftxNYXg",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0.9899999999999999,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "上田綺世のリール、CL圏内と勝点で並んでいる｜リーグ・アン 順位争い【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "U7Gk5uT_ibw",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "上田がゴール｜リール対バイエルン 2-1 #Shorts"
+        },
+        {
+          "video": "_maU2BNpWz4",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 52,
+          "averageViewPercentage": 102.37,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】マーリンズ｜MLBでいちばん南にある球団　本拠地はフロリダ州マイアミ #Shorts"
+        },
+        {
+          "video": "aZi8QZaJwzI",
+          "views": 2,
+          "estimatedMinutesWatched": 1,
+          "averageViewDuration": 76,
+          "averageViewPercentage": 177.51,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】サンフランシスコ・ジャイアンツ｜2026年シーズンまとめ　65勝97敗 #Shorts"
+        },
+        {
+          "video": "iwcA7Hw-zV4",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 27,
+          "averageViewPercentage": 46.33,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 2,
+          "title": "【MLB】ロッキーズ vs ヤンキース 現地のファンは何と言ったか｜返信8件ついたコメント 9月9日 #Shorts"
+        },
+        {
+          "video": "k7r7xd3wXhE",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 48,
+          "averageViewPercentage": 93.68,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】アメリカン・ファミリー・フィールド｜開閉式の屋根　30球場で7つだけ #Shorts"
+        },
+        {
+          "video": "nSMb-MnMeuw",
+          "views": 2,
+          "estimatedMinutesWatched": 4,
+          "averageViewDuration": 261,
+          "averageViewPercentage": 98.39,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "鈴木彩艶はプレミアで何番目に止めているのか セーブ率71.9%と12試合負けなし"
+        },
+        {
+          "video": "oKQDy0RMdp0",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "鈴木唯人が1アシスト｜フライブルク対トゥウェンテ 2-1 #Shorts"
+        },
+        {
+          "video": "psvrVB_W4Ro",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 29.24,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【欧州サッカー】ラ・リーガの一戦｜今夜の注目試合｜マラガ vs ビジャレアル ほか #Shorts"
+        },
+        {
+          "video": "rJcA29QbOEg",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州サッカー】中村草太が先発｜ルアーブル 1-5 パリ・サンジェルマン ほか 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "wjWLBx7WUOo",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州サッカー】今夜の注目試合｜ラシン・サンタンデール vs ビジャレアル ほか #Shorts"
+        },
+        {
+          "video": "x_WXiUSV9Cw",
+          "views": 2,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 6,
+          "averageViewPercentage": 21.03,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【欧州サッカー】坂元達裕がゴール｜コベントリー 3-2 クリスタルパレス 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "-4tPvRI8tgg",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "ヤンキー・スタジアムはなぜ左打者有利？｜浅い右翼の理由 #Shorts"
+        },
+        {
+          "video": "-CTXn0gvv-I",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 2,
+          "averageViewPercentage": 6.9,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "鈴木誠也 打率.328の4月と.190の5月 #Shorts"
+        },
+        {
+          "video": "-ExSX76ZQMU",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0.35,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB移籍】今永昇太・伊藤大海｜移籍市場の1週間（11月29日〜12月5日）"
+        },
+        {
+          "video": "0-2nRo3S4O4",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "鈴木唯人がゴール｜フライブルク対ウニオン・ベルリン 2-0 #Shorts"
+        },
+        {
+          "video": "26CCbE7OeAs",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 49,
+          "averageViewPercentage": 94.33,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】グローブライフ・フィールド｜開閉式の屋根　30球場で7つだけ #Shorts"
+        },
+        {
+          "video": "2Q3LNLhBsLE",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】アストロズのマジックが11から10へ｜9月17日 ポストシーズン進出争い #Shorts"
+        },
+        {
+          "video": "2qVFlUQr3lE",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ナショナルズ｜1968年創設　本拠地はワシントンD.C. #Shorts"
+        },
+        {
+          "video": "3CDaj_90HKY",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "Randy Dobnak 直近3登板を自責1以下に抑えている｜ダイヤモンドバックス vs ドジャース ほか 08/10の注目試合【MLB】#Shorts"
+        },
+        {
+          "video": "3vLNfhHEh-o",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】現地はこう報じた「ABSチャレンジ後、ユニオル・マルテが大谷翔平を三振に」｜9月26日 番記者の投稿と現地の見出し #Shorts"
+        },
+        {
+          "video": "5GpIQqkiAuE",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】現地はこう報じた「大谷翔平（膝、上腕二頭筋）がIL登録、上位有望株デ・パウラがコールアップ」｜9月12日 番記者の投稿と現地の見出し #Shorts"
+        },
+        {
+          "video": "5SeDIE6VDLs",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "久保建英のレアル・ソシエダ、EL圏内。落ちるまで勝点2｜ラ・リーガ 順位争い【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "66ADy2PYbbc",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州カップ】伊藤洋輝が1得点｜CL・ELの日本人選手（12月8日〜12月10日）"
+        },
+        {
+          "video": "6EiqxYQXTTo",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ガーディアンズが進出決定｜9月25日 ポストシーズン進出争い #Shorts"
+        },
+        {
+          "video": "8wKpmQt2ejY",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】オリオールズ vs ヤンキース 現地のファンは何と言ったか｜返信7件ついたコメント 9月26日更新 #Shorts"
+        },
+        {
+          "video": "9He0Bq4Yo4w",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】レンジャーズ｜1961年創設　本拠地はテキサス州アーリントン #Shorts"
+        },
+        {
+          "video": "9J2oLXAvxaM",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】マリナーズ vs アストロズ 現地のファンは何と言ったか｜8月17日 最も見られたハイライトのコメント欄 #Shorts"
+        },
+        {
+          "video": "AaivcUiJ6qg",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ブリュワーズがドジャースに6対2でリーグ優勝決定シリーズ3勝0敗に｜バウアーズの決勝本塁打　大谷翔平・佐々木朗希 #Shorts"
+        },
+        {
+          "video": "AvHSzg-Vuuo",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "鎌田が今季FPL集計3アシスト｜パレス対ホッフェンハイム｜ヨーロッパリーグ #Shorts"
+        },
+        {
+          "video": "BkNfaw8tKgI",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 29,
+          "averageViewPercentage": 80.01,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "久保建英のレアル・ソシエダ、EL圏内まで勝点3｜ラ・リーガ 順位争い【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "CyS-OkH6pVo",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】千賀滉大・松井裕樹・鈴木誠也 ほか｜8月30日 日本人選手 勝利貢献スコア ランキング #Shorts"
+        },
+        {
+          "video": "DYqtcOewCeI",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】フィリーズ vs メッツ 現地のファンは何と言ったか｜返信1件ついたコメント 9月19日 #Shorts"
+        },
+        {
+          "video": "F1fgyP39SN4",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 32,
+          "averageViewPercentage": 73.82,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】ヌートバー｜2026年シーズンまとめ　ダイヤモンドバックス #Shorts"
+        },
+        {
+          "video": "F2P7IC0Prag",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】エンゼルス vs アストロズ 現地のファンは何と言ったか｜返信6件ついたコメント 8月21日 #Shorts"
+        },
+        {
+          "video": "F3oVkre4isU",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【10/12更新】大谷翔平が所属するドジャース対ブリュワーズのリーグ優勝決定シリーズ第2戦｜10/13 PS全2試合 #Shorts"
+        },
+        {
+          "video": "GQzkuGzV6qU",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "W杯で敗れたブラジルに3-2で勝利 #Shorts"
+        },
+        {
+          "video": "HOKntIm9hew",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 24,
+          "averageViewPercentage": 46.4,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】今井達也の本拠地｜ダイキン・パーク 両翼の差が11フィート #Shorts"
+        },
+        {
+          "video": "KYmhJyxM80w",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "山本由伸 7/4のパドレス戦と9/9のレッズ戦で7回10奪三振 #Shorts"
+        },
+        {
+          "video": "Kaben7zBSw8",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】千賀滉大・松井裕樹・大谷翔平 ほか｜8月17日 日本人選手 勝利貢献スコア ランキング #Shorts"
+        },
+        {
+          "video": "Kb8MMLGdVb4",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】今永昇太・菊池雄星・松井裕樹 ほか｜8月31日 日本人選手 勝利貢献スコア ランキング #Shorts"
+        },
+        {
+          "video": "KiAsBcjgk3Q",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "今永昇太の被本塁打35本はメジャーで2番目の多さ 1年目から毎年増加 #Shorts"
+        },
+        {
+          "video": "L2gY9tYxv-M",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "日本代表の招集メンバー 堂安律・田中碧・中村敬斗 #Shorts"
+        },
+        {
+          "video": "LWUL4lgaKb8",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州サッカー】水多海斗が1アシスト｜マルセイユ 4-3 ルアーブル ほか 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "MQyma6NVRbA",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】現地はこう報じた「ブルワーズが9回の嵐を乗り切り、熱狂的なファンの前で第1戦をものにした」｜10月24日 番記者の投稿と現地の見出し #Shorts"
+        },
+        {
+          "video": "MpVUIcOOzpw",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】メッツ vs ヤンキース 現地のファンは何と言ったか｜返信13件ついたコメント 9月13日 #Shorts"
+        },
+        {
+          "video": "N9PfO56U3d0",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】注目した試合、どうなった？｜09/07〜09/13 先週の答え合わせ #Shorts"
+        },
+        {
+          "video": "NgVLWkPFcSE",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 54,
+          "averageViewPercentage": 96.04,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】ツインズ｜1901年創設　本拠地はミネソタ州ミネアポリス #Shorts"
+        },
+        {
+          "video": "OWNkWrdwV2Y",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州サッカー】佐野航大がゴール｜PSV 1-2 クラブ・ブルッヘ 日本人選手の結果 #Shorts"
+        },
+        {
+          "video": "Pbke2tvHvOQ",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】マーリンズ｜2026年シーズンまとめ　80勝82敗 #Shorts"
+        },
+        {
+          "video": "Prn2QQ5uKFg",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "セリエA 順位争い｜CL圏内・EL圏内の境目【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "QOdOyZHJJYk",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 4,
+          "averageViewPercentage": 7.57,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【欧州サッカー】町田浩樹 ホッフェンハイムの試合｜今夜の注目試合｜ホッフェンハイム vs シュツットガルト ほか #Shorts"
+        },
+        {
+          "video": "UCY4UvCJ35c",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】松井裕樹・鈴木誠也・村上宗隆｜9月30日 日本人選手 勝利貢献スコア ランキング #Shorts"
+        },
+        {
+          "video": "W0pyzkz-n38",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】2026年のナ・リーグのシルバースラッガー（3/3） #Shorts"
+        },
+        {
+          "video": "Y2kSBaiGwAk",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】明日の注目試合｜ヤンキース 5連勝中｜ヤンキース vs ブルージェイズ ほか #Shorts"
+        },
+        {
+          "video": "YPFe-tUrgq8",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ヤンキースの殿堂入り選手｜ヤンキースから殿堂入りした3人 #Shorts"
+        },
+        {
+          "video": "Yjxu2NxjP2c",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 27,
+          "averageViewPercentage": 84.4,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】ロイヤルズ｜2026年シーズンまとめ　69勝93敗 #Shorts"
+        },
+        {
+          "video": "Z2O2feO_eOA",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州サッカー】田中聡 シャルケの試合｜今夜の注目試合｜シャルケ vs バイエルン ほか #Shorts"
+        },
+        {
+          "video": "aUr7BIFMRyY",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "日本代表の招集メンバー 菅原由勢・鈴木淳之介・伊東純也 #Shorts"
+        },
+        {
+          "video": "bb02KktMUZU",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】デトロイト・タイガース｜1901年創設　本拠地はミシガン州デトロイト #Shorts"
+        },
+        {
+          "video": "cBuMXJZSrOQ",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "日本代表の招集メンバー 伊藤洋輝・瀬古歩夢・中野就斗 #Shorts"
+        },
+        {
+          "video": "daNMnjlik-0",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ドジャース vs ブレーブス 現地のファンは何と言ったか｜返信42件ついたコメント 10月8日更新 #Shorts"
+        },
+        {
+          "video": "eOiTYQKRD64",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ガーディアンズのマジックが5から4へ｜9月24日 ポストシーズン進出争い #Shorts"
+        },
+        {
+          "video": "eigo508IO9M",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】村上宗隆が歴史的快挙を達成し、カミネーロがALホームラン王となった。 現地のファンは何と言ったか｜返信11件ついたコメント 9月7日 #Shorts"
+        },
+        {
+          "video": "eqFNJRSl7Sg",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 51,
+          "averageViewPercentage": 59.760000000000005,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "LAD・NYY・CWSってどこの球団？｜MLB30球団の略称を地区ごとに #Shorts"
+        },
+        {
+          "video": "fM5yO1wXTds",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】村上宗隆77打点と岡本和真92打点｜2026年レギュラーシーズン #Shorts"
+        },
+        {
+          "video": "ftE9plkqDwA",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】OPSの次に覚えるなら｜OPS+・wRC+・WAR・FIPの意味 #Shorts"
+        },
+        {
+          "video": "gilpNCm_kX8",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "今オフの先発投手の相場 スクーバルは年平均5000万ドル ペラルタ・ロジャースの約2倍 #Shorts"
+        },
+        {
+          "video": "h6BQd_JEX_s",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】Rafael Flores Jr.｜2打数2安打　2本塁打　2打点｜通算成績・受賞歴まとめ #Shorts"
+        },
+        {
+          "video": "h8H2Noln_Ic",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 19.84,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【欧州サッカー】佐藤龍之介 バレンシアの試合｜今夜の注目試合｜アラベス vs バレンシア ほか #Shorts"
+        },
+        {
+          "video": "k5TT5GiDCgQ",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 4,
+          "averageViewPercentage": 8.43,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】カーソン・ケリー｜4打数2安打　1本塁打　1二塁打　4打点　1四球｜通算成績・受賞歴まとめ #Shorts"
+        },
+        {
+          "video": "lggCN-Hk1mU",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "鈴木唯人はなぜ少ないシュートで決められるのか 23本で7得点の決定率30.4%"
+        },
+        {
+          "video": "lw8bzwhd88Q",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州サッカー】昨夜の注目試合 リバプール 1-1 チェルシー #Shorts"
+        },
+        {
+          "video": "nG_E54AdIVM",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【欧州サッカー】田中碧 リーズの試合｜今夜の注目試合｜ビジャレアル vs レアル・ベティス ほか #Shorts"
+        },
+        {
+          "video": "oeVvsOeJquI",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】2026年のMLB公式表彰 #Shorts"
+        },
+        {
+          "video": "ohC1Yt8JwMY",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 1,
+          "averageViewPercentage": 1.8900000000000001,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】ガーディアンズ vs レイズ 現地のファンは何と言ったか｜返信72件ついたコメント 10月23日更新 #Shorts"
+        },
+        {
+          "video": "pMwnoOEao8k",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ブレーブス vs フィリーズ 現地のファンは何と言ったか｜返信4件ついたコメント 9月5日 #Shorts"
+        },
+        {
+          "video": "q25ncs3LFqs",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】ホワイトソックス村上、4打数0安打｜10月11日の日本人選手 #Shorts"
+        },
+        {
+          "video": "qJMoZpanuns",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 1,
+          "averageViewPercentage": 2.53,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】山本由伸｜ブレーブス vs ドジャース 現地のファンは何と言ったか｜返信28件ついたコメント 10月4日更新 #Shorts"
+        },
+        {
+          "video": "r214bnrQGS0",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 4,
+          "averageViewPercentage": 12.23,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "最下位パレスは失点27がリーグ最多 残留圏の17位まで勝点2 #Shorts"
+        },
+        {
+          "video": "smyE8sQAG4E",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】カージナルスの殿堂入り選手｜カージナルスから殿堂入りした3人 #Shorts"
+        },
+        {
+          "video": "tUqx1lJLHkE",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【10/22更新】レイズのワールドシリーズは0勝0敗｜PSシリーズの最新情勢 #Shorts"
+        },
+        {
+          "video": "uqRPpucuyQo",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 25.17,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【欧州サッカー】昨季5位バルセロナ、8位ラージョ・バジェカーノが開幕戦で激突｜今夜の注目試合｜アストン・ヴィラ vs アーセナル ほか #Shorts"
+        },
+        {
+          "video": "vCpDism_yHU",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 10,
+          "averageViewPercentage": 14.679999999999998,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】Randy Arozarena｜4打数3安打　2本塁打　3打点　1四球｜通算成績・受賞歴まとめ #Shorts"
+        },
+        {
+          "video": "vXdkJ-jidRM",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "今井達也・大谷翔平・鈴木誠也 ほか｜8月13日 MLB日本人選手 勝利貢献スコア ランキング #Shorts"
+        },
+        {
+          "video": "w1KvvfC13W8",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 33,
+          "averageViewPercentage": 65.1,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】菊池エンゼルス｜2026年シーズンまとめ #Shorts"
+        },
+        {
+          "video": "wDqkt4M96SA",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 10,
+          "averageViewPercentage": 56.11999999999999,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "上田綺世のリール、CL圏内。落ちるまで勝点2｜リーグ・アン 順位争い【欧州サッカー】#Shorts"
+        },
+        {
+          "video": "wwc5s0wlJx8",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】コメリカ・パーク｜中堅420フィート、30球場でいちばん深い #Shorts"
+        },
+        {
+          "video": "x51xuIJlMBg",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "日本1-2パラグアイ 福田師王1得点 #Shorts"
+        },
+        {
+          "video": "xbfpDJqtQUk",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 1.39,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 1,
+          "title": "【MLB】村上宗隆のホワイトソックスがポストシーズン4連勝｜勝てば本拠地で120年ぶりの突破 #Shorts"
+        },
+        {
+          "video": "xd0gPBJVYls",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "上田綺世は今どこに？ リールで4試合3得点のあと負傷、6試合出場なし #Shorts"
+        },
+        {
+          "video": "zfxuzBjLI3U",
+          "views": 1,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "subscribersGained": 0,
+          "engagedViews": 0,
+          "title": "【MLB】レイズがガーディアンズに3対1でリーグ優勝決定シリーズ3勝2敗に｜アランダの決勝打 #Shorts"
+        }
+      ],
+      "sources": {
+        "2026-12-01": {
+          "YT_SEARCH": 34,
+          "EXT_URL": 7,
+          "SHORTS": 150
+        },
+        "2026-12-02": {
+          "YT_SEARCH": 30,
+          "SHORTS": 132
+        },
+        "2026-12-03": {
+          "NO_LINK_OTHER": 1,
+          "YT_SEARCH": 35,
+          "SHORTS": 277
+        },
+        "2026-12-04": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 1,
+          "YT_SEARCH": 46,
+          "YT_OTHER_PAGE": 4,
+          "SHORTS": 1046
+        },
+        "2026-12-05": {
+          "NO_LINK_OTHER": 0,
+          "YT_CHANNEL": 11,
+          "YT_SEARCH": 304,
+          "YT_OTHER_PAGE": 27,
+          "EXT_URL": 2,
+          "SHORTS": 3888
+        },
+        "2026-12-06": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 1,
+          "YT_SEARCH": 52,
+          "YT_OTHER_PAGE": 4,
+          "EXT_URL": 2,
+          "SHORTS": 551
+        },
+        "2026-12-07": {
+          "YT_SEARCH": 25,
+          "YT_OTHER_PAGE": 2,
+          "SHORTS": 282
+        },
+        "2026-12-08": {
+          "NO_LINK_OTHER": 0,
+          "YT_CHANNEL": 2,
+          "YT_SEARCH": 134,
+          "YT_OTHER_PAGE": 22,
+          "SHORTS": 2620
+        },
+        "2026-12-09": {
+          "NO_LINK_OTHER": 0,
+          "YT_CHANNEL": 16,
+          "YT_SEARCH": 418,
+          "YT_OTHER_PAGE": 15,
+          "EXT_URL": 0,
+          "SHORTS": 1897
+        },
+        "2026-12-10": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 2,
+          "YT_SEARCH": 434,
+          "YT_OTHER_PAGE": 11,
+          "EXT_URL": 4,
+          "SHORTS": 1231
+        },
+        "2026-12-11": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 1,
+          "YT_SEARCH": 109,
+          "YT_OTHER_PAGE": 2,
+          "SHORTS": 983,
+          "HASHTAGS": 0
+        },
+        "2026-12-12": {
+          "NO_LINK_OTHER": 0,
+          "YT_SEARCH": 69,
+          "YT_OTHER_PAGE": 2,
+          "EXT_URL": 1,
+          "SHORTS": 1161
+        },
+        "2026-12-13": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 5,
+          "YT_SEARCH": 68,
+          "YT_OTHER_PAGE": 2,
+          "EXT_URL": 3,
+          "SHORTS": 1372
+        },
+        "2026-12-14": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 3,
+          "YT_SEARCH": 115,
+          "YT_OTHER_PAGE": 5,
+          "SHORTS": 724
+        },
+        "2026-12-15": {
+          "YT_SEARCH": 45,
+          "YT_OTHER_PAGE": 1,
+          "SHORTS": 53
+        },
+        "2026-12-16": {
+          "YT_SEARCH": 19,
+          "EXT_URL": 0,
+          "SHORTS": 90
+        },
+        "2026-12-17": {
+          "YT_SEARCH": 28,
+          "YT_OTHER_PAGE": 1,
+          "EXT_URL": 1,
+          "SHORTS": 198
+        },
+        "2026-12-18": {
+          "NO_LINK_OTHER": 0,
+          "YT_SEARCH": 25,
+          "EXT_URL": 3,
+          "SHORTS": 75
+        },
+        "2026-12-19": {
+          "SUBSCRIBER": 1,
+          "YT_SEARCH": 74,
+          "YT_OTHER_PAGE": 3,
+          "EXT_URL": 1,
+          "SHORTS": 72
+        },
+        "2026-12-20": {
+          "NO_LINK_OTHER": 10,
+          "YT_CHANNEL": 2,
+          "YT_SEARCH": 121,
+          "YT_OTHER_PAGE": 1,
+          "SHORTS": 139
+        },
+        "2026-12-21": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 1,
+          "YT_SEARCH": 57,
+          "YT_OTHER_PAGE": 5,
+          "SHORTS": 375
+        },
+        "2026-12-22": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 3,
+          "YT_SEARCH": 130,
+          "YT_OTHER_PAGE": 7,
+          "EXT_URL": 1,
+          "SHORTS": 1357
+        },
+        "2026-12-23": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 5,
+          "YT_CHANNEL": 9,
+          "YT_SEARCH": 113,
+          "RELATED_VIDEO": 12,
+          "YT_OTHER_PAGE": 7,
+          "SHORTS": 2044
+        },
+        "2026-12-24": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 3,
+          "YT_SEARCH": 103,
+          "RELATED_VIDEO": 3,
+          "YT_OTHER_PAGE": 23,
+          "NOTIFICATION": 1,
+          "SHORTS": 2999
+        },
+        "2026-12-25": {
+          "NO_LINK_OTHER": 0,
+          "YT_SEARCH": 80,
+          "YT_OTHER_PAGE": 8,
+          "EXT_URL": 1,
+          "SHORTS": 2676
+        },
+        "2026-12-26": {
+          "NO_LINK_OTHER": 0,
+          "SUBSCRIBER": 8,
+          "YT_CHANNEL": 8,
+          "YT_SEARCH": 114,
+          "YT_OTHER_PAGE": 21,
+          "SHORTS": 3305
+        }
+      }
     }
   },
   "daily": {
@@ -873819,7 +880785,7 @@
       "estimatedMinutesWatched": 31,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0
     },
     "2026-12-02": {
@@ -873827,7 +880793,7 @@
       "estimatedMinutesWatched": 9,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0,
       "subscribedViews": 2
     },
@@ -873836,14 +880802,14 @@
       "estimatedMinutesWatched": 25,
       "subscribersGained": 1,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "subscribersGainedByContentType": {
         "shorts": 1,
         "videoOnDemand": 0,
         "liveStream": 0,
         "unspecified": 0
       },
-      "registration_fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "registration_fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0,
       "subscribedViews": 2
     },
@@ -873852,7 +880818,7 @@
       "estimatedMinutesWatched": 105,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0
     },
     "2026-12-05": {
@@ -873860,7 +880826,7 @@
       "estimatedMinutesWatched": 456,
       "subscribersGained": 2,
       "subscribersLost": 1,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 8,
       "subscribedViews": 4
     },
@@ -873869,7 +880835,7 @@
       "estimatedMinutesWatched": 104,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0
     },
     "2026-12-07": {
@@ -873877,7 +880843,7 @@
       "estimatedMinutesWatched": 21,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0
     },
     "2026-12-08": {
@@ -873885,14 +880851,14 @@
       "estimatedMinutesWatched": 376,
       "subscribersGained": 1,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "subscribersGainedByContentType": {
         "shorts": 1,
         "videoOnDemand": 0,
         "liveStream": 0,
         "unspecified": 0
       },
-      "registration_fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "registration_fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 4,
       "subscribedViews": 0
     },
@@ -873901,14 +880867,14 @@
       "estimatedMinutesWatched": 187,
       "subscribersGained": 1,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "subscribersGainedByContentType": {
         "shorts": 1,
         "videoOnDemand": 0,
         "liveStream": 0,
         "unspecified": 0
       },
-      "registration_fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "registration_fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 6,
       "subscribedViews": 12
     },
@@ -873917,7 +880883,7 @@
       "estimatedMinutesWatched": 127,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 7,
       "subscribedViews": 6
     },
@@ -873926,7 +880892,7 @@
       "estimatedMinutesWatched": 86,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 3,
       "subscribedViews": 2
     },
@@ -873935,7 +880901,7 @@
       "estimatedMinutesWatched": 61,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 3,
       "subscribedViews": 4
     },
@@ -873944,7 +880910,7 @@
       "estimatedMinutesWatched": 231,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 4,
       "subscribedViews": 4
     },
@@ -873953,7 +880919,7 @@
       "estimatedMinutesWatched": 58,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 3
     },
     "2026-12-15": {
@@ -873961,7 +880927,7 @@
       "estimatedMinutesWatched": 8,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0
     },
     "2026-12-16": {
@@ -873969,7 +880935,7 @@
       "estimatedMinutesWatched": 6,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0
     },
     "2026-12-17": {
@@ -873977,7 +880943,7 @@
       "estimatedMinutesWatched": 17,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0,
       "subscribedViews": 2
     },
@@ -873986,7 +880952,7 @@
       "estimatedMinutesWatched": 6,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 1
     },
     "2026-12-19": {
@@ -873994,7 +880960,7 @@
       "estimatedMinutesWatched": 12,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0
     },
     "2026-12-20": {
@@ -874002,7 +880968,7 @@
       "estimatedMinutesWatched": 18,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0,
       "subscribedViews": 1
     },
@@ -874011,7 +880977,7 @@
       "estimatedMinutesWatched": 22,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 0,
       "subscribedViews": 2
     },
@@ -874020,7 +880986,7 @@
       "estimatedMinutesWatched": 215,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 4
     },
     "2026-12-23": {
@@ -874028,16 +880994,16 @@
       "estimatedMinutesWatched": 438,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 1,
       "subscribedViews": 2
     },
     "2026-12-24": {
-      "views": 3137,
+      "views": 3132,
       "estimatedMinutesWatched": 627,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 3,
       "subscribedViews": 4
     },
@@ -874046,9 +881012,25 @@
       "estimatedMinutesWatched": 661,
       "subscribersGained": 0,
       "subscribersLost": 0,
-      "fetched_at": "2026-12-28T01:01:59.926266+00:00",
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
       "likes": 5,
       "subscribedViews": 2
+    },
+    "2026-12-26": {
+      "views": 3456,
+      "estimatedMinutesWatched": 654,
+      "subscribersGained": 1,
+      "subscribersLost": 0,
+      "fetched_at": "2026-12-29T01:01:49.910920+00:00",
+      "subscribersGainedByContentType": {
+        "shorts": 1,
+        "videoOnDemand": 0,
+        "liveStream": 0,
+        "unspecified": 0
+      },
+      "registration_fetched_at": "2026-12-29T01:01:49.910920+00:00",
+      "likes": 11,
+      "subscribedViews": 3
     }
   },
   "daily_timezone": "America/Los_Angeles"

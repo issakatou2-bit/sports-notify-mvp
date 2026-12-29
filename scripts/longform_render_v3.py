@@ -1255,23 +1255,35 @@ def all_cues(pages, cards, topic="", chapters=None, fps=FPS):
 DEFAULT_BGM = None   # sound_mix.DEFAULT_BGM（ショートと同じ曲）
 
 
+def closing_start(rows):
+    """締めの画面（最後に出る札）の始まり。札が1枚も無ければ None。"""
+    last = next((r["seg"]["panel"] for r in reversed(rows) if r["seg"].get("panel")), None)
+    return next((r["start"] for r in rows if last and r["seg"].get("panel") == last), None)
+
+
 def add_sound(audio_path, pages, cards, out_dir, topic="", chapters=None, bgm=None, fps=FPS):
     """読み上げに BGM と効果音を重ねる（手本は generate_asset_video.add_sound）。
 
     尺は変えない（sound_mix.mix は読み上げと同じ長さで返す）。
-    BGM は引数 → 環境変数 COLLESPO_LONGFORM_BGM → COLLESPO_BGM → DEFAULT_BGM。空なら BGM なし。
+    BGM は章ごとに替える（sound_mix.long_sections）。引数・環境変数 COLLESPO_LONGFORM_BGM・COLLESPO_BGM で
+    曲を名指しした時だけ、全編をその1曲にする。
     失敗したら読み上げだけで続ける（動画は止めない）。
     """
     import sound_mix
     cue = all_cues(pages, cards, topic, chapters, fps)
-    name = bgm if bgm is not None else (os.environ.get("COLLESPO_LONGFORM_BGM")
-                                        or os.environ.get("COLLESPO_BGM") or DEFAULT_BGM
-                                        or sound_mix.DEFAULT_BGM)
+    named = bgm if bgm is not None else (os.environ.get("COLLESPO_LONGFORM_BGM")
+                                         or os.environ.get("COLLESPO_BGM") or DEFAULT_BGM)
+    rows = timeline(pages, cards, fps)
+    sections = [] if named is not None or not rows else sound_mix.long_sections(
+        [r["start"] for r in rows if r["chapter_start"]], rows[-1]["start"] + rows[-1]["dur"],
+        closing=closing_start(rows))
+    name = named if named is not None else sound_mix.DEFAULT_BGM
     path = ROOT / "assets" / "bgm" / f"{name}.mp3" if name else None
     try:
         out = sound_mix.mix_file(audio_path, pathlib.Path(out_dir) / "narration_mixed.wav",
-                                 path if path and path.exists() else None, cue)
-        print(f"[info] BGM {name if path and path.exists() else 'なし'}・効果音{len(cue)}個を重ねました")
+                                 path if path and path.exists() else None, cue, sections=sections)
+        used = " → ".join(f"{s[0]} {s[1]:.0f}秒" for s in sections) or (name if path and path.exists() else "なし")
+        print(f"[info] BGM {used}・効果音{len(cue)}個を重ねました")
         return out
     except Exception as e:                       # noqa: BLE001
         print(f"[warn] BGM・効果音を重ねられません（読み上げだけで続けます）: {e}")

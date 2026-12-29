@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+import unittest.mock
 
 import numpy as np
 
@@ -345,6 +346,47 @@ class Kits(unittest.TestCase):
             del os.environ['COLLESPO_LONG_GROUND']
         self.assertGreater(np.abs(on-off).mean(), 2)
         self.assertTrue((off == np.asarray(week.background(2).convert('RGB'))).all())
+
+
+class ClubFootage(unittest.TestCase):
+    """本物の服の架空の選手の映像は、その球団が主役の回だけ、表紙にならない場面に出す。"""
+
+    def setUp(self):
+        self.addCleanup(ground.STORY.clear)
+        self.addCleanup(ground.EPISODE.update, dict(ground.EPISODE))
+
+    def play(self, title, **more):
+        doc = dict(title=title, segments=[], **more)
+        ground.STORY.clear(); ground.STORY.update(ground.mlb_story(doc)); ground.episode(doc)
+        return ground.order('tall', 'mlb')
+
+    def test_only_the_hero_club(self):
+        self.assertEqual([n for n in self.play('ドジャースの本塁打') if n.startswith('club/')], ['club/tall_lad_trot'])
+        self.assertEqual({n for n in self.play('ホワイトソックスの本塁打') if n.startswith('club/')}, {'club/tall_cws_bat', 'club/tall_cws_trot'})
+        self.assertFalse([n for n in self.play('カブスがドジャースに勝利') if n.startswith('club/')])
+        self.assertFalse([n for n in ground.order('wide', 'mlb') if n.startswith('club/')])
+
+    def test_never_on_the_cover(self):
+        for i in range(30):
+            names = self.play(f'ホワイトソックスの記録 {i}')
+            self.assertEqual([i for i, n in enumerate(names) if n.startswith('club/')], [1, 3])
+        # 表紙は1.6秒のコマ。最初の場面は13秒続く。
+        self.assertGreater(ground.TURN-ground.JOIN, 1.6)
+
+    def test_letters_are_not_mirrored(self):
+        name = 'club/tall_lad_trot'
+        a, b = (ground._layers(name, 3, flip)[0] for flip in (False, True))
+        self.assertTrue((a == b).all())
+        self.assertFalse(any(p.any() for p in ground._layers(name, 3)[1:]))
+
+    def test_player_leads_to_his_club(self):
+        table = {'大谷翔平': 'ドジャース', '村上宗隆': 'ホワイトソックス'}
+        with unittest.mock.patch.object(ground, '_teams_of_players', return_value=table):
+            self.assertEqual(list(ground.mlb_story(dict(title='大谷翔平は何試合投げる？')))[0], 'ドジャース')
+            self.assertEqual(list(ground.mlb_story(dict(title='村上宗隆と大谷翔平'))), ['ホワイトソックス', 'ドジャース'])
+            # 題に球団があれば、選手の前の所属より先に使う。
+            self.assertEqual(list(ground.mlb_story(dict(title='大谷翔平 カブスと契約'))), ['カブス'])
+        self.assertEqual(ground._teams_of_players().get('存在しない選手'), None)
 
 
 if __name__ == '__main__':

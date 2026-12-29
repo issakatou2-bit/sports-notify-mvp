@@ -13,6 +13,7 @@
 
 import pathlib
 import sys
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -452,4 +453,36 @@ section("題はリーグ名から")
 _t = sr.title_of(_race)
 check("リーグ名が先頭", _t.startswith("ラ・リーガ 順位争い｜"), True)
 check("日本人選手の名前が入る", "久保建英" in _t, True)
+section("チャンピオンズリーグの回")
+# 12/29：CLの回に日本人選手が1人も付かず、題は「CL圏内・EL圏内の境目」、
+# 正しい順位は国内の表と比べられて投稿が止まった。数字は12/29の順位表。
+_cl_rows = [{"position": p, "team": t, "points": n, "played": 6} for p, t, n in (
+    [(i, f"Club {i}", 13) for i in range(1, 7)]
+    + [(7, "Liverpool FC", 12), (8, "Sporting Clube de Portugal", 11), (9, "Arsenal FC", 11),
+       (10, "Aston Villa FC", 10)]
+    + [(i, f"Club {i}", 8) for i in range(11, 24)]
+    + [(24, "Viking FK", 7), (25, "SSC Napoli", 7), (26, "RB Leipzig", 7), (27, "Lille OSC", 7)]
+    + [(i, f"Club {i}", 4) for i in range(28, 37)])]
+_players = {"PL": [{"name": "鈴木彩艶", "club_jp": "アストンヴィラ", "match": "astonvilla"}],
+            "FL1": [{"name": "上田綺世", "club_jp": "リール", "match": "lille"}]}
+_roster = [{"name_jp": p["name"], "team_jp": p["club_jp"], "match": p["match"], "league": code}
+           for code, players in _players.items() for p in players]
+with mock.patch.object(sr, "JP_PLAYERS_SOCCER", _roster), mock.patch.object(sr, "_unavailable", lambda: set()):
+    _cl = sr.build({"competitions": [{"code": "CL", "name_jp": "チャンピオンズリーグ", "table": _cl_rows}]})
+    _cl_none = sr.build({"competitions": [{"code": "CL", "name_jp": "チャンピオンズリーグ", "table": _cl_rows}]})
+_cl_none["competitions"][0]["jp"] = []
+check("国内リーグをまたいで選手が付く", [(x["name"], x["position"]) for x in _cl["competitions"][0]["jp"]],
+      [("鈴木彩艶", 10), ("上田綺世", 27)])
+check("線にいちばん近い選手が題になる", "上田綺世のリール" in sr.title_of(_cl), True)
+check("選手がいない日も実際の境目を題に書く", sr.title_of(_cl_none),
+      "チャンピオンズリーグ 順位争い｜決勝トーナメント直行・プレーオフ圏内の境目")
+import sanity_claims  # noqa: E402
+_mats = [{"competitions": [
+    {"code": "PL", "jp": [{"name": "鈴木彩艶", "club_jp": "アストンヴィラ", "position": 5, "points": 28}]},
+    {"code": "CL", "jp": [{"name": "鈴木彩艶", "club_jp": "アストンヴィラ", "position": 10, "points": 10}]}]}]
+_head = "チャンピオンズリーグの決勝トーナメント直行の境目は、8位と9位です。"
+check("CLの順位はCLの表で合格", sanity_claims.review(_head+"アストンヴィラは10位で勝点10。", _mats), True)
+check("CLの回に国内の順位を書いたら止める", sanity_claims.review(_head+"アストンヴィラは5位で勝点28。", _mats), False)
+check("国内の回は国内の表で合格", sanity_claims.review("プレミアリーグでアストンヴィラは5位で勝点28。", _mats), True)
+check("国内の回にCLの順位を書いたら止める", sanity_claims.review("アストンヴィラは10位で勝点10。", _mats), False)
 sys.exit(done())

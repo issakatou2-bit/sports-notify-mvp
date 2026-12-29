@@ -11,12 +11,15 @@ import re
 
 import cast_looks
 import name_reading_guard
+import zunda_tail
 from soccer_player_long import Script, JST, ROOT, estimate, load, save, weekly
 
 DATA = ROOT/'data/story_longs.json'
 PLAN = ROOT/'data/long_plan.json'
 CARD_COUNTS = {'big':1, 'pair':2, 'triple':3}
 KINDS = set(CARD_COUNTS) | {'bars', 'dots', 'months', 'games', 'table', 'ask'}
+# 「のだ」の書き直しを待つ回。公開の検査では外さない。
+TAIL_PENDING = set()
 TOKEN = re.compile(r'\{([a-zA-Z_]\w*)\}')
 
 
@@ -148,6 +151,8 @@ def dialogue(m, audit=None):
                story_material=m, sanity_materials=[dict(source='story_material', sport=m['sport'],
                                                         date_jst=m['day'], facts=m['facts'])])
     name_reading_guard.validate_dialogue(doc)
+    if m['key'] not in TAIL_PENDING:
+        zunda_tail.require(talks, m['key'])
     if not 240 <= estimate(doc) <= 360:
         raise ValueError(f'尺 {estimate(doc):.1f}秒')
     return doc
@@ -184,7 +189,16 @@ def status(day, plan, stories):
         return '材料なし・不一致 '+day
     if row['status'] != 'reviewed' or row.get('review_hash') != fingerprint(m):
         return '見本を見ていない '+row['title']
+    if zunda_tail.scan(dialogue(m)['segments']):
+        return 'ずんだもんの「のだ」が抜けている '+row['title']
     return ''
+
+
+def ready(day, plan, stories, published):
+    """その日に出す回の鍵。別枠・準備不足・投稿済みなら空。"""
+    if status(day, plan, stories) or day in (published.get('story_long') or {}):
+        return ''
+    return next(p for p in plan if p['day'] == day).get('key', '')
 
 
 def check_timing(doc, timeline):
@@ -203,6 +217,7 @@ def check_timing(doc, timeline):
 def validate_upload(args, now=None):
     doc, m = load(args.narration), load(args.games)
     validate_document(doc)
+    zunda_tail.require(doc['segments'], m['key'])
     stories = load(DATA)
     plan = load(PLAN)
     when = datetime.fromisoformat(m['day']+'T20:30:00+09:00')
@@ -237,6 +252,12 @@ def main():
             day = datetime.fromisoformat(args.date).date()
         msg = status(str(day), load(PLAN), stories) if day.weekday() in (2,4,6) else ''
         print('::warning::'+msg if msg else '欠けなし（月曜は既存の週まとめ）')
+        key = ready(str(day), load(PLAN), stories, load(ROOT/'data/published_videos.json')) if day.weekday() in (2,4,6) else ''
+        if key:
+            print('予約する回：'+key)
+        if os.getenv('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as out:
+                out.write('key='+key+'\n')
         return
     m = stories[args.key]
     if m['key']!=args.key:

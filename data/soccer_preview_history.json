@@ -6583,5 +6583,51 @@
         }
       }
     ]
+  },
+  "2026-12-29": {
+    "day": "2026-12-29",
+    "video_id": "7su6zEwapYU",
+    "title": "6位 田中碧のリーズと9位 ハル・シティが対戦 勝点差は2 #Shorts",
+    "published_at": "2026-12-29T10:08:08.513936+00:00",
+    "binding": {
+      "material_sha256": "74bac1f617d13890034ef5a431805b6d6ddc4e110b791a5c78fda0de69a479b0",
+      "narration_sha256": "126014c0bfbc85d6c48f10289bfb52abb614c64f4bc546941d4e18efe482fe99"
+    },
+    "games": [
+      {
+        "game_id": "560716",
+        "espn_event_id": "401879190",
+        "league": "プレミアリーグ",
+        "competition_code": "PL",
+        "home": "ハル・シティ",
+        "away": "リーズ",
+        "start_utc": "2026-12-30T04:30:00+09:00",
+        "reasons": [],
+        "expectation": null,
+        "spoken": "近い順位どうしがぶつかるのだ！6位で田中碧のいるリーズと、9位のハル・シティね。勝点の差はわずか2よ。勢いがあるのはどっちなのだ？リーグ戦の直近5試合は、リーズが2勝1分け2敗。ハル・シティは2勝2分け1敗よ。今度はどっちが勝つのだ！試合開始は、日本時間の12月30日の午前4時30分。勝つのはどっちか、コメントで教えてね。毎日の数字は、登録して追ってね。",
+        "standings": {
+          "home": {
+            "team_id": "306",
+            "rank": 9,
+            "points": 25,
+            "played": 17,
+            "tied": true,
+            "as_of": "2026-12-29T09:53:48.697986+00:00",
+            "competition": "PL",
+            "season": null
+          },
+          "away": {
+            "team_id": "357",
+            "rank": 6,
+            "points": 27,
+            "played": 17,
+            "tied": false,
+            "as_of": "2026-12-29T09:53:48.697986+00:00",
+            "competition": "PL",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }

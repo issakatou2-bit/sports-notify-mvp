@@ -18,7 +18,11 @@ PROGRAM = 'soccer_race_story'
 TOPIC = 'race-story'
 OUTRO_CTA = '毎節の順位争いを登録で受け取る'
 SOURCE = 'football-data.org'
-ZONE = {'残留': '残留圏内'}
+ZONE = {'残留': '残留圏内', '決勝トーナメント直行': '直行圏内'}
+# 「圏内」だけでは何が決まる線か分からないので、CLの回は一言で言う。
+CL_RULE = {'決勝トーナメント直行': '8位までは、プレーオフなしで決勝トーナメントに進めるの。',
+           'プレーオフ圏内': '36クラブのうち、24位までが勝ち残れるの。'}
+CL_GAMES = 8                # チャンピオンズリーグのリーグフェーズは1クラブ8試合
 ROWS = 5                    # 画面に出すクラブの数
 MOVE = 3                    # 月末の順位とこの差以上なら「上げた・下げた」と言う
 
@@ -74,7 +78,7 @@ def path(comp, team, position):
 
 
 def upcoming(comp, team, now):
-    """リーグ戦の次の試合。公開の時刻（20:30）より前に始まる試合が残っていれば出さない。"""
+    """リーグ戦の次の試合。公開の時刻（20:00）の前後に始まる試合が残っていれば出さない。"""
     mine = sorted((m for m in comp.get('next') or [] if team in (m['home'], m['away'])), key=lambda m: m['utc'])
     if not mine:
         return None
@@ -94,7 +98,7 @@ def material(preview, data):
     got = race.lead(data)
     code = (data.get('picked') or [None])[0]
     comp = next((c for c in preview.get('competitions') or [] if c.get('code') == code), None)
-    if not got or not comp or code == 'CL':
+    if not got or not comp:
         return None
     who, near, league = got
     table = comp['table']
@@ -118,8 +122,6 @@ def material(preview, data):
     if skipped:                                # 線の側の1つと、残りは主役の側。間は「ほかNクラブ」
         shown = [shown[0]]+shown[skipped+1:] if index > border else shown[:-skipped-1]+[shown[-1]]
     names = {r['team']: clubs.display(r['team']) for r in table}
-    if any(clubs.lookup(r['team']) is None for r in table):
-        return None
     now = datetime.fromisoformat(data['updated_at']).astimezone(results.JST)
     others = {}
     for p in who and next(c for c in data['competitions'] if c['code'] == code)['jp']:
@@ -128,13 +130,18 @@ def material(preview, data):
             others.setdefault(row['team'], dict(club=names[row['team']], position=row['position'], points=row['points'], names=[], out=True))
             others[row['team']]['names'].append(p['name'])
             others[row['team']]['out'] &= bool(p['out'])
+    # 名前を出すクラブだけは、日本語の名前が辞書にあること（CLは36クラブで、出さない小国のクラブまでは求めない）。
+    need = {table[i]['team'] for i in (*shown, index, border)} | set(others)
+    if any(clubs.lookup(t) is None for t in (need if code == 'CL' else {r['team'] for r in table})):
+        return None
+    left = dict(left=CL_GAMES-table[index]['played']) if code == 'CL' else {}
     return dict(code=code, league=league, date=data['date_jst'], name=who['name'], club=names[table[index]['team']],
                 position=who['position'], points=who['points'], label=near['label'], line=near['line'], side=near['side'],
                 diff=near['diff'], text=near['text'], border=dict(club=names[other['team']], position=other['position'], points=other['points']),
                 rows=[dict(club=names[table[i]['team']], position=table[i]['position'], points=table[i]['points']) for i in shown],
                 skipped=skipped, clubs=len(table), path=path(comp, table[index]['team'], who['position']),
                 next=upcoming(comp, table[index]['team'], now),
-                others=sorted(others.values(), key=lambda o: o['position']), source=SOURCE)
+                others=sorted(others.values(), key=lambda o: o['position']), source=SOURCE, **left)
 
 
 # ---------------------------------------------------------------- 話
@@ -162,7 +169,9 @@ def opening(m):
     else:
         ask = f"{m['name']}のチームは、{goal}にいるのだ！"
         said = f"{m['name']}の{m['club']}は今{m['position']}位。でも、{m['border']['position']}位"
-        said += 'と勝点で並んでいるの。' if not diff else f'との差は{diff}しかないの。'
+        said += 'と勝点で並んでいるの。' if not diff else f'との差は勝点{diff}しかないの。'
+    if m['code'] == 'CL':
+        said = said.replace('1試合勝てば3増えるから、すぐに追いつける差なの。', '').replace(f'並んでいて、{goal}はすぐそこよ。', '並んでいるの。')+CL_RULE.get(m['label'], '')
     return panel(m, ask, said, 'ladder', name=m['name'], club=m['club'], label=goal, line=m['line'], side=m['side'], diff=diff,
                  rows=m['rows'], skipped=m['skipped'], day=stamp(m), border=m['border']['club'], position=m['position'])
 
@@ -193,9 +202,14 @@ def coming(m):
     where = 'ホーム' if n['home'] else 'アウェイ'
     hour, minute = map(int, n['time'].split(':')) if n['time'] else (0, 0)
     clock = f'の{hour}時'+(f'{minute}分' if minute else '') if n['time'] else ''
-    return panel(m, '次の試合が大事になるのだ！',
-                 f"リーグ戦の次は{n['month']}月{n['day']}日{clock}。{where}で{n['position']}位の{n['name']}と戦うの。勝てば勝点は{m['points']+3}になるわ。",
-                 'coming', rival=n['name'], month=n['month'], day=n['day'], time=n['time'], where=where, position=n['position'], win=m['points']+3)
+    if m.get('left', 0) > 0:
+        ask, head = '試合はまだ残っているのだ？', f"あと{m['left']}試合よ。次は"
+    else:
+        ask, head = '次の試合が大事になるのだ！', 'リーグ戦の次は'
+    return panel(m, ask,
+                 f"{head}{n['month']}月{n['day']}日{clock}。{where}で{n['position']}位の{n['name']}と戦うの。勝てば勝点は{m['points']+3}になるわ。",
+                 'coming', rival=n['name'], month=n['month'], day=n['day'], time=n['time'], where=where, position=n['position'], win=m['points']+3,
+                 **(dict(cup=True) if m['code'] == 'CL' else {}))
 
 
 def neighbors(m):
@@ -230,7 +244,8 @@ def narration(m):
         doc = short_common.prepare(dict(
             program=PROGRAM, date_jst=m['date'], topic=TOPIC, title=f'{title} #Shorts',
             segments=cast_looks.dress(shared.dialogue_segments(TOPIC, panels, None, reactions=())),
-            topic_summary=m, clubs=used, screen_title=f"{m['league']}　順位争い", outro_cta=OUTRO_CTA,
+            topic_summary=m, clubs=used, # CLは見出しが長く、クラブの札が2つ並ぶと「順位争い」が隠れる。
+            screen_title=m['league'] if m['code'] == 'CL' else f"{m['league']}　順位争い", outro_cta=OUTRO_CTA,
             credit=f"音声: VOICEVOX:ずんだもん・四国めたん　出典: {m['source']}",
             duration_budget=dict(limit=shared.LIMIT, grace=0),
             sanity_materials=[dict(source=m['source'], sport='soccer', facts=m,

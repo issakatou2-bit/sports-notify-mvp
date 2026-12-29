@@ -7,6 +7,15 @@ def _club_matches(claim, club):
     return claim in soccer.aliases(club)
 
 
+DOMESTIC = re.compile(r'プレミア|ラ・?リーガ|セリエ|ブンデス|リーグ・?アン|チャンピオンシップ')
+CL_TABLE = re.compile(r'決勝トーナメント直行|(?<!昇格)プレーオフ圏内|チャンピオンズリーグ(?:の(?!圏)|　|は|で)')
+
+
+def _cl_table(full):
+    """チャンピオンズリーグの順位表の話か。国内リーグの名前も出る文は、今までどおり国内の表で照らす。"""
+    return bool(CL_TABLE.search(full)) and not DOMESTIC.search(full)
+
+
 def review(text, materials, why=None, context=None):
     if re.search(r'昨季|昨年|前季|ではない|ではなく|だった|でした|という説', text):
         return None
@@ -32,6 +41,9 @@ def review(text, materials, why=None, context=None):
                                               if None not in expected else None)
         for comp in source.get('competitions') or []:
             rows = comp.get('jp') or []
+            # 同じクラブが国内とCLで別の順位を持つ。CLの7位・勝点12を国内の4位・勝点30と
+            # 比べ、正しい回が止まった（12/29 リバプール）。所属だけはどちらの表でも照らす。
+            same_table = (comp.get('code') == 'CL') == _cl_table(full)
             for row in rows:
                 name, club = row.get('name'), row.get('club_jp')
                 if not name or not club:
@@ -68,6 +80,8 @@ def review(text, materials, why=None, context=None):
                                 and re.fullmatch(r'[ァ-ヴー・A-Za-z ]+', claimed)
                                 and claimed not in ('チーム', 'クラブ', 'プレー'))):
                         values['affiliation'].append(_club_matches(claimed, club))
+                if not same_table:
+                    continue
                 ranks = list(re.finditer(r'(?<!\d)(\d+)位', block))
                 for match in ranks if len(ranks) == 1 else []:
                     values['rank'].append(int(match[1]) == row.get('position') if row.get('position') is not None else None)

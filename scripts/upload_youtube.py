@@ -2110,7 +2110,9 @@ def build_metadata(games_path: str, date_label: str, kind: str = "daily",
                   "プレミアリーグのみ載せています。ほかのリーグの選手の"
                   "出場は、この動画では扱っていません。", ""]
     elif kind == "soccer_race":
-        lines = ["欧州サッカーの順位争いを、CL圏内・EL圏内の境目で"
+        import soccer_race
+        _words = soccer_race.line_words(_race_data())
+        lines = [f"欧州サッカーの順位争いを、{_words or '順位'}の境目で"
                  "区切って見ます。順位と勝ち点はすべて公式の順位表の"
                  "数字です。", ""]
         lines += _soccer_race_lines()
@@ -2293,6 +2295,7 @@ def require_upload_gate(video, narration, description, kind):
         raise SystemExit(1)
 
 TOPIC_KINDS = ('soccer_national_topic', 'soccer_analysis_topic', 'soccer_club_topic', 'mlb_market_topic', 'soccer_stake')
+REPLACEABLE_LONGS = ('soccer_player_long',)  # 上田の長編の台本を直した時（12/29）
 
 
 def replacing_held(kind, already):
@@ -2302,7 +2305,7 @@ def replacing_held(kind, already):
     """
     replaces = os.environ.get('COLLESPO_TOPIC_REPLACES', '').strip()
     recorded = f"{already.get('url', '')} {already.get('video_id', '')}"
-    return kind in TOPIC_KINDS and bool(replaces) and replaces in recorded
+    return kind in TOPIC_KINDS + REPLACEABLE_LONGS and bool(replaces) and replaces in recorded
 
 
 def main():

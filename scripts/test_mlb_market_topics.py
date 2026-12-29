@@ -18,6 +18,33 @@ from synthesize_narration import baseball_average_reading
 
 
 class MarketTopics(unittest.TestCase):
+    def test_prediction_shorts(self):
+        import re
+        for key in ('all-murakami-vs-all-okamoto', 'ohtani-2027'):
+            doc = topics.mlb_narration('followup-' + key)
+            data = doc['followup_material']
+            self.assertEqual(data['sub'], '計算した予想')
+            self.assertIn('計算した予想', ''.join(s['text'] for s in doc['segments']))
+            description = topics.metadata(doc)['snippet']['description']
+            for term in ('野球の公式予想ではありません', 'けが', '移籍', '日本での成績', '#予想'):
+                self.assertIn(term, description)
+            seconds = 2 + sum(len(s['text']) / 7.5 + .4 for s in doc['segments'] if s['kind'] != 'outro')
+            self.assertLessEqual(seconds, 55)
+            values = {fact['value'] for fact in data['facts'].values() if fact['source']}
+            displayed = [data['title'], data['prediction_note'], *data['hook'].values()]
+            for seg in doc['segments']:
+                displayed.append(seg['text'])
+            for item in data['items']:
+                displayed.append(item['head'])
+                displayed.extend(cell for row in item['rows'] for cell in row)
+            self.assertFalse(set(re.findall(r'\d+(?:\.\d+)?', ' '.join(displayed))) - values)
+
+    def test_actual_stats_are_not_called_a_prediction(self):
+        doc = topics.mlb_narration('followup-all-murakami-vs-all-okamoto')
+        subs = {s['meta']['head']: s['meta'].get('sub') for s in doc['segments'] if s['meta'].get('rows')}
+        self.assertEqual(subs['2026年の四球の割合'], '2026年の実際の成績')
+        self.assertNotEqual(subs['試合平均の得点'], '2026年の実際の成績')
+
     def test_two_topics_do_not_share_a_slot(self):
         at = topics.national.instant('2026-12-29T18:00:00+09:00')
         ledger = {'followup-a': dict(publish_at='2026-12-29T18:00:00+09:00')}
@@ -58,7 +85,8 @@ class MarketTopics(unittest.TestCase):
                     if 'big' in item:
                         self.assertTrue(topics.mlb_big_in_text(item['big'], answer['text']))
                 snippet = topics.metadata(doc)['snippet']
-                self.assertIn(f'#MLB #メジャーリーグ #移籍 #{player}', snippet['description'])
+                category = '予想' if material.get('prediction_note') else '移籍'
+                self.assertIn(f'#MLB #メジャーリーグ #{category} #{player}', snippet['description'])
                 self.assertNotIn('#サッカー', snippet['description'])
                 spoken = '\n'.join(s['text'] for s in doc['segments'])
                 for name, reading in material['readings'].items():
@@ -163,6 +191,8 @@ class MarketTopics(unittest.TestCase):
         for env, kind, expected in [({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'mlb_market_topic', True),
                                     ({'COLLESPO_TOPIC_REPLACES': 'OTHER'}, 'mlb_market_topic', False),
                                     ({'COLLESPO_TOPIC_REPLACES': ''}, 'mlb_market_topic', False),
+                                    ({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'soccer_player_long', True),
+                                    ({'COLLESPO_TOPIC_REPLACES': 'OTHER'}, 'soccer_player_long', False),
                                     ({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'daily', False)]:
             with patch.dict(os.environ, env):
                 self.assertIs(upload_youtube.replacing_held(kind, already), expected)

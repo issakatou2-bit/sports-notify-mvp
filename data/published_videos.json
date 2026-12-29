@@ -10668,6 +10668,34 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-29": {
+      "video_id": "7su6zEwapYU",
+      "url": "https://youtu.be/7su6zEwapYU",
+      "title": "6位 田中碧のリーズと9位 ハル・シティが対戦 勝点差は2 #Shorts",
+      "published_at": "2026-12-29T10:08:08.513936+00:00",
+      "publish_at": "2026-12-29T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "74bac1f617d13890034ef5a431805b6d6ddc4e110b791a5c78fda0de69a479b0",
+        "narration_sha256": "126014c0bfbc85d6c48f10289bfb52abb614c64f4bc546941d4e18efe482fe99"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-29",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-30",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 24.63,
+      "short_information_count": 3,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "weekly": {
@@ -20831,6 +20859,32 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-28": {
+      "video_id": "VgMCLMZvCgg",
+      "url": "https://youtu.be/VgMCLMZvCgg",
+      "title": "リーグ・アン 順位争い｜中村敬斗のリヨンはEL圏内だが、すぐ下と勝点で並んでいる #Shorts",
+      "published_at": "2026-12-28T10:09:54.204008+00:00",
+      "publish_at": "2026-12-28T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-28",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-29",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月29日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/29 19:30の欧州サッカー"
+      },
+      "duration_seconds": 36.37,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_week": {
@@ -27972,7 +28026,7 @@
     "followup-oda-age-mlb": {
       "video_id": "R_JaJRn3j68",
       "url": "https://youtu.be/R_JaJRn3j68",
-      "title": "織田翔希 メジャーへ行く年齢で契約はどれだけ違う？ 佐々木朗希は650万ドル 山本由伸は3億2500万ドル #Shorts",
+      "title": "織田翔希 メジャーへ行く年齢で契約はどれだけ違う？ 佐々木朗希は契約金650万ドル 山本由伸は12年総額3億2500万ドル #Shorts",
       "published_at": "2026-12-26T06:43:52.296922+00:00",
       "publish_at": "2026-12-29T09:00:00Z",
       "outro_next": {
@@ -28026,6 +28080,126 @@
         "eligible": false
       },
       "duration_seconds": 56.93,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-sasaki-average-hr-2026": {
+      "video_id": "CkIx7B2vN_I",
+      "url": "https://youtu.be/CkIx7B2vN_I",
+      "title": "佐々木朗希の被本塁打が平均並みなら防御率は？ 4.49が4点前後になる計算 後半戦は10試合で3本だけ #Shorts",
+      "published_at": "2026-12-29T02:46:05.783725+00:00",
+      "publish_at": "2026-12-31T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-31",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 55.07,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-maki-sato-compare-2026": {
+      "video_id": "2l9Jhtxy-kc",
+      "url": "https://youtu.be/2l9Jhtxy-kc",
+      "title": "牧秀悟と佐藤輝明 本塁打の割合は6.3%と6.4%でほぼ同じ では三振はどっちが多い？ #Shorts",
+      "published_at": "2026-12-29T02:54:36.785961+00:00",
+      "publish_at": "2026-12-31T09:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-31",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 56.9,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-ohtani-angels-how-many-2026": {
+      "video_id": "ywJBJE8xVL8",
+      "url": "https://youtu.be/ywJBJE8xVL8",
+      "title": "大谷翔平が何人いればエンゼルスは優勝できた？ 62勝で最下位、首位とは19勝差を計算 #Shorts",
+      "published_at": "2026-12-29T06:41:17.813587+00:00",
+      "publish_at": "2027-01-01T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-01",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 52.07,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-okamoto-errors-2026": {
+      "video_id": "kTM4n5GZYF8",
+      "url": "https://youtu.be/kTM4n5GZYF8",
+      "title": "岡本和真の失策21個はメジャー最多タイ 日本では143試合で4個だった それでも守備の評価は？ #Shorts",
+      "published_at": "2026-12-29T06:47:22.599490+00:00",
+      "publish_at": "2027-01-01T09:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-01",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 52.8,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-murakami-barrel-2026": {
+      "video_id": "YJR939yjgA4",
+      "url": "https://youtu.be/YJR939yjgA4",
+      "title": "村上宗隆の「当たれば飛ぶ」は大谷翔平より上？ バレル率20.5%は246人で1位 本塁打を増やす近道は #Shorts",
+      "published_at": "2026-12-29T14:48:48.763877+00:00",
+      "publish_at": "2027-01-02T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-02",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 55.0,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-yamamoto-home-away-2026": {
+      "video_id": "wOlOUMWWK5c",
+      "url": "https://youtu.be/wOlOUMWWK5c",
+      "title": "山本由伸はなぜ敵地で強い？ 防御率は敵地1.77、本拠地3.13 3年続けて同じ傾向 #Shorts",
+      "published_at": "2026-12-29T14:54:39.502705+00:00",
+      "publish_at": "2027-01-02T09:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-02",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 52.6,
       "short_information_count": 4,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
@@ -28454,6 +28628,26 @@
       "short_information_count": 4,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "soccer_player_long:2026-12-22:swing": {
+      "video_id": "07FAX2ZBO1E",
+      "url": "https://youtu.be/07FAX2ZBO1E",
+      "title": "鈴木彩艶のセーブ率は3失点以上の試合でどれだけ変わるか #Shorts",
+      "published_at": "2026-12-28T16:36:49.768776+00:00",
+      "publish_at": "2026-12-29T03:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-29",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 30.53,
+      "short_information_count": 7,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_cup_long": {
@@ -28511,14 +28705,33 @@
       "privacy": "public"
     },
     "2026-12-14": {
-      "video_id": "HUBEteufB7E",
-      "url": "https://youtu.be/HUBEteufB7E",
+      "video_id": "JwUicsLvko8",
+      "url": "https://youtu.be/JwUicsLvko8",
       "title": "上田綺世が決めてもリールが勝てないのはなぜか 得点した4試合で1勝1分2敗",
-      "published_at": "2026-12-27T08:20:28.008138+00:00",
+      "published_at": "2026-12-29T11:25:24.522126+00:00",
       "publish_at": "2027-01-03T11:30:00Z",
       "outro_next": {
         "test": "outro-next-20261101",
         "day": "2027-01-03",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "privacy": "public"
+    }
+  },
+  "story_long": {
+    "2026-12-30": {
+      "video_id": "GIIEfhxZY6w",
+      "url": "https://youtu.be/GIIEfhxZY6w",
+      "title": "今永昇太と菅野智之は被本塁打がほぼ同じなのに防御率が違うのはなぜか【2026年】",
+      "published_at": "2026-12-29T02:05:11.775482+00:00",
+      "publish_at": "2026-12-30T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-30",
         "enabled": false,
         "assigned": "next",
         "variant": "other",

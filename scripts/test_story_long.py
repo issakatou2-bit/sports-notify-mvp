@@ -31,7 +31,8 @@ class StoryTests(unittest.TestCase):
             kinds.update(v['v2']['chart'] for v in doc['panels'].values())
             self.assertEqual(doc['segments'][2]['speaker'],3)
             self.assertEqual(doc['segments'][-3]['panel'],'closing')
-        self.assertEqual(kinds, story.KINDS)
+        # 点の図は、今の回では使っていない。
+        self.assertEqual(kinds, story.KINDS-{'dots'})
 
     def test_soccer(self):
         self.m['sport']='soccer'
@@ -119,7 +120,7 @@ class StoryTests(unittest.TestCase):
             story.dialogue(self.m)
 
     def test_speaker(self):
-        self.scenes[0]['lines'][4][0]='t'
+        self.scenes[0]['lines'][2][0]='t'
         with self.assertRaisesRegex(ValueError,'連続'):
             story.dialogue(self.m)
 
@@ -213,6 +214,55 @@ class StoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 story.validate_document(doc)
 
+    def test_calculated_stories(self):
+        topics = story.load(story.ROOT / 'data/what_if_topics.json')
+        for key in ('jp-hitters-2027', 'jp-pitchers-2027', 'murakami-okamoto-2026'):
+            material = self.stories[key]
+            doc = story.dialogue(material)
+            self.assertLessEqual(story.estimate(doc), 290)
+            scenes = story.expand(material, [])['scenes']
+            self.assertTrue(any('計算した予想' in sc['heading'] for sc in scenes))
+            for sc in scenes:
+                for role, line in sc['lines']:
+                    if role in ('z', 'question'):
+                        self.assertNotRegex(line, r'\d')
+            if key in topics:
+                fields = ('hr', 'pa', 'avg', 'obp') if key == 'jp-hitters-2027' else ('era', 'k9')
+                for player in topics[key]['players']:
+                    for field in fields:
+                        name = player + '_' + field
+                        value = material['facts'][name]['value']
+                        self.assertEqual(float(value), float(topics[key]['facts'][name]['value']))
+                        if field in ('avg', 'obp'):
+                            self.assertRegex(value, r'^\.\d{3}$')
+
+    def test_murakami_threshold(self):
+        path = story.ROOT / 'build/hitting_2026.json'
+        if not path.exists():
+            self.skipTest('保存した打者全員の一覧が必要')
+        hitters = story.load(path)
+        facts = self.stories['jp-hitters-2027']['facts']
+        player = next(x for x in hitters if x['id'] == 808959)
+        rate = player['homeRuns'] / player['plateAppearances']
+        gaps = [x['homeRuns'] * 700 - x['plateAppearances'] * 50 for x in hitters
+                if x['plateAppearances'] >= 500]
+        for key, expected in dict(trial=700, goal=50, cut=500, oldhr=player['homeRuns'],
+                                  oldpa=player['plateAppearances'], pace=f'{rate*100:.2f}',
+                                  atpace=f'{rate*700:.1f}', need=f'{50/700*100:.2f}',
+                                  pool=len(gaps), above=sum(x > 0 for x in gaps),
+                                  equal=gaps.count(0)).items():
+            self.assertEqual(facts[key]['value'], str(expected), key)
+
+    def test_ready(self):
+        self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {}), 'jp-pitchers-2026')
+        self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {'story_long': {'2026-12-30': {}}}), '')
+        self.assertEqual(story.ready('2027-01-01', self.plan, self.stories, {}), '')
+        self.assertEqual(story.ready('2030-01-02', self.plan, self.stories, {}), '')
+        row = next(p for p in self.plan if p.get('key') == 'jp-pitchers-2026')
+        self.assertEqual(story.ready('2026-12-30', [dict(row, status='draft')], self.stories, {}), '')
+        with patch.object(story.zunda_tail, 'require'), patch.object(story.zunda_tail, 'scan', return_value=[('x', 'y')]):
+            self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {}), '')
+
     def test_local_source(self):
         path=story.ROOT/'build/mlb_jp_2026.json'
         if not path.exists():
@@ -224,9 +274,11 @@ class StoryTests(unittest.TestCase):
             surname=name.split()[-1].lower()
             games=o['games']
             outs=sum(g['outs'] for g in games)
-            for field,suffix in [('homeRuns','hr'),('baseOnBalls','bb')]:
-                rate=27*sum(g[field] for g in games)/outs
-                self.assertEqual(a[surname+'_'+suffix+'_per_nine']['value'],f'{rate:.2f}')
+            total={k:sum(g[k] for g in games) for k in ('homeRuns','baseOnBalls','strikeOuts','hits','earnedRuns')}
+            self.assertEqual(a[surname+'_era']['value'],f"{27*total['earnedRuns']/outs:.2f}")
+            for field,suffix in [('homeRuns','hr'),('baseOnBalls','bb'),('strikeOuts','so'),('hits','hits')]:
+                if surname+'_'+suffix in a:
+                    self.assertEqual(a[surname+'_'+suffix]['value'],str(total[field]))
         for name in ['Munetaka Murakami','Kazuma Okamoto']:
             o=d['players']['hitting'][name]
             prefix=name.split()[-1].lower()+'_'
