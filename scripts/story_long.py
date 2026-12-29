@@ -19,7 +19,7 @@ PLAN = ROOT/'data/long_plan.json'
 CARD_COUNTS = {'big':1, 'pair':2, 'triple':3}
 KINDS = set(CARD_COUNTS) | {'bars', 'dots', 'months', 'games', 'table', 'ask'}
 # 「のだ」の書き直しを待つ回。公開の検査では外さない。
-TAIL_PENDING = {'murakami-okamoto-2026', 'ohtani-half-2026'}
+TAIL_PENDING = set()
 TOKEN = re.compile(r'\{([a-zA-Z_]\w*)\}')
 
 
