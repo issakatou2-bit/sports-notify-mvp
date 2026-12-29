@@ -10,6 +10,7 @@
 使い方:
   mixed = sound_mix.mix(voice, bgm=bgm_loop, cues=[(秒, "swish", "a", 音量), ...])
 """
+import itertools
 import pathlib
 
 import numpy as np
@@ -67,7 +68,7 @@ TAPESTOP_BGM = {"slide808"}
 # 本人が Google Gemini で作った Morning_Tea の声の無い 0:15〜0:46（125BPM・16小節＝30.72秒）を1周にした物。
 DEFAULT_BGM = "morning_tea"
 # Gemini（Lyria）で作った曲は説明欄に表記する（APSC と同じ書き方）。
-LYRIA_BGM = {"morning_tea", "briefing"}
+LYRIA_BGM = {"morning_tea", "briefing", "thinking", "outlook"}
 BGM_CREDIT = "BGM：Google Gemini（Lyria）で作成"
 BGM_DIR = pathlib.Path(__file__).resolve().parents[1] / "assets" / "bgm"
 
@@ -164,7 +165,54 @@ def _decode(path):
     return np.frombuffer(raw, dtype=np.int16).astype(np.float64).reshape(-1, 2) / 32768
 
 
-def mix_file(narration_wav, out_wav, bgm_path=None, cues=(), **kw):
+# 長編の曲の並び。始まりと締めはいつもの曲、間は「数字→なぜ→見通し」の順に替える。
+# 12/29 加藤さん「長編とか全編通して同じBGMになってないか…パートとかでうまいこと分けつつ3つ以上BGM使えたら」。
+LONG_FRAME, LONG_MIDDLE = "morning_tea", ("briefing", "thinking", "outlook")
+SECTION_FADE = 1.4
+
+
+def long_sections(starts, total):
+    """章の始まりの秒から [(曲名, 始まり, 終わり)]。間の章を3つまでの続きの組に分け、組ごとに曲を替える。"""
+    starts = sorted({0.0, *(float(x) for x in starts if 0 < x < total)})
+    ends = starts[1:] + [float(total)]
+    if len(starts) < 3:
+        return [(LONG_FRAME, 0.0, float(total))]
+    middle = len(starts) - 2
+    groups = min(middle, len(LONG_MIDDLE))
+    # いちばん長く続く曲が、なるべく短くなる分け目を選ぶ
+    marks = starts[1:-1] + [starts[-1]]
+    cuts = min(itertools.combinations(range(1, middle), groups - 1),
+               key=lambda q: max(marks[y] - marks[x] for x, y in zip((0, *q), (*q, middle))))
+    names = [LONG_FRAME] + [LONG_MIDDLE[sum(i >= q for q in cuts)] for i in range(middle)] + [LONG_FRAME]
+    out = []
+    for name, a, b in zip(names, starts, ends):
+        if out and out[-1][0] == name:
+            out[-1] = (name, out[-1][1], b)
+        else:
+            out.append((name, a, b))
+    return out
+
+
+def section_track(sections, n, fade=SECTION_FADE):
+    """曲をつないだ全体の長さの BGM。大きさ（LUFS）をそろえ、変わり目は前の曲が消えながら次の曲が入る。"""
+    out, half = np.zeros((n, 2)), int(fade * SR / 2)
+    for i, (name, a, b) in enumerate(sections):
+        song = _decode(BGM_DIR / f"{name}.mp3")
+        song = song * 10 ** ((-20 - loudness(samples=song)["lufs"]) / 20)
+        s = max(0, int(a * SR) - (half if i else 0))
+        e = min(n, int(b * SR) + (half if i < len(sections) - 1 else SR))
+        part = np.stack([loop_to(song[:, c], e - s) for c in range(2)], axis=1)
+        k = min(2 * half, (e - s) // 2)
+        ramp = np.sin(np.linspace(0, np.pi / 2, k))[:, None]
+        if i:
+            part[:k] *= ramp
+        if i < len(sections) - 1:
+            part[-k:] *= ramp[::-1]
+        out[s:e] += part
+    return out
+
+
+def mix_file(narration_wav, out_wav, bgm_path=None, cues=(), sections=None, **kw):
     if bgm_path and pathlib.Path(bgm_path).stem in TAPESTOP_BGM:
         kw.setdefault("ending", "tapestop")
     end = pathlib.Path(str(bgm_path)).with_name(pathlib.Path(str(bgm_path)).stem + "_end.mp3") if bgm_path else None
@@ -173,7 +221,7 @@ def mix_file(narration_wav, out_wav, bgm_path=None, cues=(), **kw):
     """読み上げの wav に BGM と効果音を重ねて out_wav（44100Hz・ステレオ）に書く。"""
     import wave
     voice = _read_wav(narration_wav)
-    bgm = _decode(bgm_path) if bgm_path else None
+    bgm = section_track(sections, len(voice)) if sections else _decode(bgm_path) if bgm_path else None
     y, level, gain_db = master(mix(voice, bgm=bgm, cues=cues, **kw))
     print(f"[info] 音量: {level['lufs']:.1f} LUFS を {gain_db:+.1f}dB")
     with wave.open(str(out_wav), "wb") as w:
