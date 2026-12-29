@@ -5180,10 +5180,6 @@
           "head": "差がついたのは",
           "rows": [
             [
-              "大谷の防御率",
-              "1.79"
-            ],
-            [
               "山本の防御率",
               "2.53"
             ],
@@ -5196,6 +5192,11 @@
               "20本"
             ]
           ],
+          "big": {
+            "label": "大谷の防御率",
+            "value": "1.79",
+            "unit": ""
+          },
           "source_names": "MLB公式・ESPN",
           "sources": [
             "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=pitching&season=2026&gameType=R",
