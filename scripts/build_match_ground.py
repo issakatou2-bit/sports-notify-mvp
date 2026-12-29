@@ -14,9 +14,11 @@ import numpy as np
 import match_ground as ground
 
 
-def read(path, w, h, start, end, at=.5, lift=0.0, top=.5):
+def read(path, w, h, start, end, at=.5, lift=0.0, top=.5, drop=0.0):
+    foot, lift = 1 if lift else top, lift or drop
+    foot = 0 if drop else foot
     cmd = [ground._ffmpeg(), '-v', 'error', '-ss', str(start), '-i', path, *(['-t', str(end-start)] if end else []),
-           '-vf', f'scale={round(w*(1+lift))*2}:{round(h*(1+lift))*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w*2}:{h*2}:(iw-ow)*{at}:(ih-oh)*{1 if lift else top}',
+           '-vf', f'scale={round(w*(1+lift))*2}:{round(h*(1+lift))*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={w*2}:{h*2}:(iw-ow)*{at}:(ih-oh)*{foot}',
            '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
     raw = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, h*2, w*2, 3)
@@ -195,6 +197,7 @@ def main():
     p.add_argument('--top', type=float, default=.5, help='縦長の元から横を切り出す位置（0＝上端、1＝下端）')
     p.add_argument('--at', type=float, default=.5, help='横長の元から縦を切り出す位置（0＝左端、1＝右端）')
     p.add_argument('--lift', type=float, default=0, help='絵を上へずらす割合（.04＝縦横を1.04倍に広げて下端をそろえる。番号が字幕の帯にかかる素材）')
+    p.add_argument('--drop', type=float, default=0, help='絵を下へずらす割合（.25＝縦横を1.25倍に広げて上端をそろえる。胸の印を数字の札の下に出す素材）')
     p.add_argument('--back', action='store_true', help='中央の選手の無地の背中に番号を置く場所も書き出す（<名前>.json）')
     p.add_argument('--deep', action='store_true', help='影の中の暗い赤紫も服とみなす（夜の通路など、服のしわが暗い素材）')
     p.add_argument('--plain', action='store_true', help='服を塗り替えない（キーパーの服は、クラブの服と色が違うため）')
@@ -206,7 +209,7 @@ def main():
     p.add_argument('--tracks', action='store_true', help='映像は書き出さず、番号・裾・膝の場所だけ測り直す')
     a = p.parse_args()
     w, h = ground.SIZES[ground.shape_of(a.name)]
-    frames = read(a.source, w, h, a.start, a.end, a.at, a.lift, a.top)
+    frames = read(a.source, w, h, a.start, a.end, a.at, a.lift, a.top, a.drop)
     if a.erase:
         box = [int(v) for v in a.erase.split(',')]
         frames = [erase(rgb, box) for rgb in frames]

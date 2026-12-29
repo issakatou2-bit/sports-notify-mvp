@@ -1,6 +1,6 @@
 """架空の試合の映像をぼかした地。服の色だけを、その回に出るクラブのユニフォームに塗り替える（12/22 本人）。
 
-映像は自作の注文文から動画モデル（Google Flow の Veo 3.1 Lite、12/22。back/ の walk 以外と bench・crowd・huddle・keeper・lineup・stadium、mlb/ の bullpen・dugout・onway は Muse、12/24）で作った物で、実際の中継・選手・クラブの映像は使わない。
+映像は自作の注文文から動画モデル（Google Flow の Veo 3.1 Lite、12/22。back/ の walk 以外と bench・crowd・huddle・keeper・lineup・stadium、mlb/ の bullpen・dugout・onway は Muse、12/24。club/ も Muse、12/29）で作った物で、実際の中継・選手・クラブの映像は使わない。
 素材は assets/match_ground/*.mp4。1コマに［服を抜いた景色｜主役の服の明るさ｜相手の服の明るさ］が横に並んでいて、
 「景色 ＋ 主役の色×明るさ ＋ 相手の色×明るさ」で色が付く。ぼかした後でも足し算なので、縁に元の色が残らない。
 素材の作り方は scripts/build_match_ground.py。back/ は無地の背中の後ろ姿で、主役の背番号を重ねる（顔は映さない）。野球の映像（12/23）は mlb/ の下に同じ形で置く。
@@ -87,8 +87,19 @@ def _words(value):
         yield value
 
 
+@lru_cache(maxsize=1)
+def _teams_of_players():
+    """日本人選手の名前 → いまの球団名。毎日更新される名簿（data/roster_snapshot.json）から引く。"""
+    import notability_engine as ne
+    path = Path(__file__).resolve().parent.parent/'data/roster_snapshot.json'
+    if not path.exists():
+        return {}
+    team = {row['name']: ne.MLB_TEAM_NAME_JP.get(str(row.get('team_id'))) for row in json.loads(path.read_text(encoding='utf-8'))['players'].values()}
+    return {p['name_jp']: team[p['name_en']] for p in ne.JP_PLAYERS_MLB if team.get(p['name_en'])}
+
+
 def mlb_story(doc):
-    """野球の話題の回の、主役と相手の球団。記録の球団 → 題 → 材料に出てくる順。球団が出ない回は白と紺になる。"""
+    """野球の話題の回の、主役と相手の球団。記録の球団 → 題の球団 → 題の選手の球団 → 材料に出てくる順。どれも無い回は白と紺になる。"""
     import notability_engine as ne
     from ps_brand_components import TEAM_SECONDARY_COLORS
     known = {name: (ne.MLB_TEAM_COLOR[i], TEAM_SECONDARY_COLORS.get(i)) for i, name in ne.MLB_TEAM_NAME_JP.items() if i in ne.MLB_TEAM_COLOR}
@@ -97,7 +108,13 @@ def mlb_story(doc):
     text = '\n'.join(_words([doc.get('title') or '', material.get('hook') or {}, material.get('items') or [],
                              [[s.get('text'), (s.get('meta') or {}).get('rows')] for s in doc.get('segments') or []]]))
     names = [ne.MLB_TEAM_NAME_JP[str(doc['team_id'])]] if str(doc.get('team_id')) in ne.MLB_TEAM_NAME_JP else []
-    names += re.findall('|'.join(map(re.escape, sorted(known, key=len, reverse=True))), text)
+    pattern, title = '|'.join(map(re.escape, sorted(known, key=len, reverse=True))), doc.get('title') or ''
+    names += re.findall(pattern, title)
+    if not names:
+        # 移籍の回は題に新しい球団が出るので、題に球団が無い時だけ選手の所属を使う。
+        of = _teams_of_players()
+        names += [of[n] for n in sorted((n for n in of if n in title), key=title.index)]
+    names += re.findall(pattern, text)
     found = {n: dict(team_en=n, primary=known[n][0], secondary=known[n][1], sport='mlb') for n in dict.fromkeys(names) if n in known}
     return found or {'MLB': dict(team_en='MLB', primary=None, secondary=None, sport='mlb')}
 
@@ -244,8 +261,27 @@ def episode(doc):
     EPISODE.update(seed=text+str(doc.get('date') or ''), text=text, number=str((doc.get('topic_summary') or {}).get('number') or ''))
 
 
+# 本物の服を着た架空の選手の映像（Muse、12/29）。服は塗り替えず、その球団が主役の回だけに出す。
+CLUB = {'ドジャース': ('club/tall_lad_trot',), 'ホワイトソックス': ('club/tall_cws_bat', 'club/tall_cws_trot')}
+
+
+def club_shots(shape, sport):
+    """この回の主役の球団だけの映像。無い球団・横の画面・サッカーでは空。"""
+    hero = next(iter(STORY), '') if sport == 'mlb' and shape == 'tall' else ''
+    return [n for n in CLUB.get(hero, ()) if (HOME/f'{n}.mp4').exists()]
+
+
 def order(shape, sport='soccer', seed=0):
     """この動画で見せる場面の並び。話に合う場面が先頭、残りは動画ごとに混ぜる。"""
+    names, club = _all_order(shape, sport, seed), club_shots(shape, sport)
+    # 表紙は動画の頭（1.6秒）から切り出す。球団の印が表紙に出ないよう、2番目と4番目の場面に入れる。
+    random.Random(f"{EPISODE['seed']}|club").shuffle(club)
+    for i, name in enumerate(club):
+        names.insert(1+2*i, name)
+    return names
+
+
+def _all_order(shape, sport, seed):
     if EPISODE['number'] and sport == 'soccer':
         # 主役の選手の背番号が分かる回は、番号つきの後ろ姿から始める（12/23 本人「〜〜選手だながうっすら分かると面白い」）。
         backs = [f'back/{p.stem}' for p in sorted((HOME/'back').glob(f'{shape}_*.mp4'))]
@@ -383,6 +419,10 @@ def _parts(name, place, a, b, bands, panel, flip):
 def _layers(name, seconds, flip=False, bands=(), panel=False):
     """景色・主役のシャツ・相手の服・背番号・短パン・靴下・縞の7枚。塗り分けない素材では後ろの3枚は空。"""
     place = seconds*FPS*SPEED
+    if name.startswith('club/'):
+        # 胸の字と印が裏返しにならないように、左右は返さない。塗り替える服も無い。
+        scene, none, _ = (_at(p, place) for p in _load(name))
+        return [scene, *[np.zeros_like(none)]*6]
     scene, a, b = (p[:, ::-1] if flip else p for p in (_at(p, place) for p in _load(name)))
     if not name.startswith('mlb/'):
         scene, a = shade(scene, a)
