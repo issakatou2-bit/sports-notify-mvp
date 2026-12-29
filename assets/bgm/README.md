@@ -33,3 +33,15 @@ Lyria 3 Pro は「評価目的に限る・第三者に出さない」の制限�
 11/20 本人「BGMはGemini生成のやつを使って」。明るい候補の聞き比べで Morning_Tea を選び「Morning_Tea基本でいい」。
 同じ雰囲気を Lyria で作り直した3曲は「Morning_Teaっぽさがない」で不採用。声が無いことは Demucs と Gemini で確かめた。
 置き場は公開のままでよい（本人 11/20「どっちでもいいし任せる」）。投稿時に説明欄へ「BGM：Google Gemini（Lyria）で作成」を足す（`sound_mix.with_bgm_credit`）。
+
+## 12/29〜 長編は章ごとに曲を替える
+
+本人 12/29「全編通して同じBGMになってないかとか、パートとかでうまいこと分けつつ3つ以上BGM使えたらいいね」。
+それまでの長編は、30.72秒の1曲を4分以上くり返していた。いまは `sound_mix.long_sections` が、始まりと締め＝morning_tea、間＝briefing（数字）→ thinking（なぜ）→ outlook（見通し）に分ける。
+
+| ファイル | 名前 | 向き |
+|---|---|---|
+| thinking.mp3 | 11/20 の Lyria の曲（共有の棚 lyria-pwa_v2_topic）の79〜139秒、28小節で1周 | 「なぜ」を考える章 |
+| outlook.mp3 | 11/20 の Lyria の曲（同 lyria-pwa_v2_morning）の19〜76.5秒、23小節で1周 | 見通しの章 |
+
+2曲とも、声が無いことを 11/20 に Demucs と Gemini で確かめた区間だけを使う。
