@@ -1,124 +1,91 @@
 {
-  "generated_at": "2026-12-28T21:59:18.007700+00:00",
+  "generated_at": "2026-12-29T06:01:17.784833+00:00",
   "date_jst": "2026-12-29",
-  "name": "Bryan Baker",
-  "player_id": "641329",
-  "team": "レイズ",
+  "name": "松井裕樹",
+  "player_id": "673513",
+  "team": "パドレス",
   "group": "pitching",
-  "why": "2026-10-29のMLBで最も活躍",
-  "headline": "1.0回　1奪三振　自責0",
-  "score": 58,
+  "why": "順番",
+  "headline": "",
+  "score": null,
   "bio": {
-    "name_en": "Bryan Baker",
-    "age": 32,
-    "birth_city": "Fort Walton Beach",
-    "birth_state": "FL",
-    "birth_country": "USA",
-    "birth_date": "1994-12-02",
-    "debut": "2021-09-05",
-    "draft_year": 2016,
-    "bats": "Right",
-    "throws": "Right",
-    "number": "47",
+    "name_en": "Yuki Matsui",
+    "age": 31,
+    "birth_city": "Yokohama",
+    "birth_state": null,
+    "birth_country": "Japan",
+    "birth_date": "1995-10-30",
+    "debut": "2024-03-20",
+    "draft_year": null,
+    "bats": "Left",
+    "throws": "Left",
+    "number": "1",
     "position": "Pitcher",
     "nickname": null,
-    "height": "6' 6\"",
-    "weight": 235
+    "height": "5' 8\"",
+    "weight": 165
   },
   "teams": [
     {
-      "team": "ブルージェイズ",
-      "from": 2021,
-      "to": 2021
-    },
-    {
-      "team": "オリオールズ",
-      "from": 2022,
-      "to": 2025
-    },
-    {
-      "team": "レイズ",
-      "from": 2025,
+      "team": "パドレス",
+      "from": 2024,
       "to": 2026
     }
   ],
   "career": {
-    "games": 270,
-    "avg": ".272",
-    "hr": 103,
-    "rbi": 409,
-    "ops": ".796",
-    "sb": 24,
-    "hits": 755,
-    "wins": 17,
-    "losses": 13,
-    "era": "3.30",
-    "so": 297,
-    "ip": "270.0",
-    "whip": "1.13"
+    "games": 179,
+    "wins": 12,
+    "losses": 4,
+    "era": "3.17",
+    "so": 198,
+    "ip": "190.0",
+    "whip": "1.22"
   },
   "this_season": {
-    "games": 65,
-    "avg": ".270",
-    "hr": 18,
-    "rbi": 94,
-    "ops": ".758",
-    "sb": 1,
-    "hits": 153,
-    "wins": 4,
-    "losses": 2,
-    "era": "1.44",
-    "so": 63,
-    "ip": "62.1",
-    "whip": "0.91"
+    "games": 54,
+    "wins": 5,
+    "losses": 1,
+    "era": "1.83",
+    "so": 68,
+    "ip": "64.0",
+    "whip": "1.14"
   },
   "last_season": {
-    "games": 73,
-    "avg": ".260",
-    "hr": 17,
-    "rbi": 76,
-    "ops": ".754",
-    "sb": 6,
-    "hits": 147,
-    "wins": 4,
-    "losses": 4,
-    "era": "4.06",
-    "so": 83,
-    "ip": "68.2",
-    "whip": "1.11"
+    "games": 61,
+    "wins": 3,
+    "losses": 1,
+    "era": "3.98",
+    "so": 61,
+    "ip": "63.1",
+    "whip": "1.36"
   },
   "recent": [
     {
-      "date": "2026-09-25",
-      "line": "1.0回 自責0 0奪三振",
-      "opponent": "Philadelphia Phillies"
+      "date": "2026-09-26",
+      "line": "0.1回 自責0 1奪三振",
+      "opponent": "Arizona Diamondbacks"
     },
     {
-      "date": "2026-09-22",
+      "date": "2026-09-24",
       "line": "1.0回 自責0 1奪三振",
-      "opponent": "New York Yankees"
+      "opponent": "Los Angeles Dodgers"
+    },
+    {
+      "date": "2026-09-23",
+      "line": "1.0回 自責0 0奪三振",
+      "opponent": "Los Angeles Dodgers"
     },
     {
       "date": "2026-09-19",
-      "line": "1.0回 自責0 0奪三振",
-      "opponent": "Boston Red Sox"
+      "line": "0.2回 自責0 0奪三振",
+      "opponent": "Miami Marlins"
     },
     {
-      "date": "2026-09-15",
-      "line": "1.0回 自責0 0奪三振",
-      "opponent": "Athletics"
-    },
-    {
-      "date": "2026-09-12",
-      "line": "1.1回 自責0 1奪三振",
-      "opponent": "Houston Astros"
+      "date": "2026-09-17",
+      "line": "1.0回 自責0 2奪三振",
+      "opponent": "Colorado Rockies"
     }
   ],
-  "awards": [
-    {
-      "season": "2026",
-      "name": "AL All-Star"
-    }
-  ],
+  "awards": [],
   "quotes": []
 }
