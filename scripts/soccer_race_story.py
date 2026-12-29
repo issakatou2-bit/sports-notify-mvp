@@ -78,7 +78,7 @@ def path(comp, team, position):
 
 
 def upcoming(comp, team, now):
-    """リーグ戦の次の試合。公開の時刻（20:30）より前に始まる試合が残っていれば出さない。"""
+    """リーグ戦の次の試合。公開の時刻（20:00）の前後に始まる試合が残っていれば出さない。"""
     mine = sorted((m for m in comp.get('next') or [] if team in (m['home'], m['away'])), key=lambda m: m['utc'])
     if not mine:
         return None

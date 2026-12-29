@@ -62,7 +62,7 @@ on:
         required: false
         default: 'true'
       publish_at:
-        description: '公開時刻 (HH:MM、空なら 21:00)'
+        description: '公開時刻 (HH:MM、空なら 20:00)'
         required: false
         default: ''
 
@@ -304,11 +304,10 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
         run: |
-          # 20:30に置く理由は、そこが空いているから。
-          # 17:00成績 / 17:30コメント欄 / 18:00報道 / 18:30資産動画 /
-          # 19:00注目試合 / 19:30サッカー / 20:00進出争い / 21:00長編。
+          # 19:30 サッカーの日次と 20:30 の長編（月・水・金・日）の間に置く。
+          # 以前の20:30は、長編を隔日にした後に同じ時刻で重なった（12/29）。
           AT="${{ inputs.publish_at }}"
-          [ -n "$AT" ] || AT="20:30"
+          [ -n "$AT" ] || AT="20:00"
           python scripts/upload_youtube.py \
             --video build/race/collespo_morning_soccer_race.mp4 \
             --kind soccer_race --sport soccer \
