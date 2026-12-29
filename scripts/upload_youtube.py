@@ -2110,7 +2110,9 @@ def build_metadata(games_path: str, date_label: str, kind: str = "daily",
                   "プレミアリーグのみ載せています。ほかのリーグの選手の"
                   "出場は、この動画では扱っていません。", ""]
     elif kind == "soccer_race":
-        lines = ["欧州サッカーの順位争いを、CL圏内・EL圏内の境目で"
+        import soccer_race
+        _words = soccer_race.line_words(_race_data())
+        lines = [f"欧州サッカーの順位争いを、{_words or '順位'}の境目で"
                  "区切って見ます。順位と勝ち点はすべて公式の順位表の"
                  "数字です。", ""]
         lines += _soccer_race_lines()
