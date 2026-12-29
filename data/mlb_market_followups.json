@@ -3996,6 +3996,310 @@
           ]
         }
       ]
+    },
+    "all-murakami-vs-all-okamoto": {
+      "checked_on": "2026-12-28",
+      "sub": "計算した予想",
+      "target_day": "2027-01-05",
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "村上": "ムラカミ",
+        "岡本和真": "オカモトカズマ",
+        "岡本": "オカモト"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://npb.jp/bis/players/11515130.html"
+      ],
+      "reactions": [
+        "おおっ！"
+      ],
+      "facts": {
+        "year": {
+          "value": "2026",
+          "source": "build/mlb_jp_2026.json players.pitching.Shohei Ohtani.years[-1].season"
+        },
+        "murakami_bb": {
+          "value": "92",
+          "source": "build/mlb_jp_2026.json players.hitting.Munetaka Murakami.years[-1].baseOnBalls"
+        },
+        "murakami_pa": {
+          "value": "553",
+          "source": "build/mlb_jp_2026.json players.hitting.Munetaka Murakami.years[-1].plateAppearances"
+        },
+        "okamoto_bb": {
+          "value": "59",
+          "source": "build/mlb_jp_2026.json players.hitting.Kazuma Okamoto.years[-1].baseOnBalls"
+        },
+        "okamoto_pa": {
+          "value": "636",
+          "source": "build/mlb_jp_2026.json players.hitting.Kazuma Okamoto.years[-1].plateAppearances"
+        },
+        "sim_wins": {
+          "value": "95",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / wins.value"
+        },
+        "sim_losses": {
+          "value": "67",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / losses.value"
+        },
+        "sim_runs_a": {
+          "value": "6.1",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / runs_a.value"
+        },
+        "sim_runs_b": {
+          "value": "5.0",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / runs_b.value"
+        },
+        "sim_seasons": {
+          "value": "1000",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / seasons.value"
+        },
+        "sim_games": {
+          "value": "162",
+          "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / games.value"
+        },
+        "nine_sim": {
+          "value": "9",
+          "source": "what_if_game.py 両打線の得点を比べる回数"
+        },
+        "murakami_baseOnBalls": {
+          "value": "16.64",
+          "source": "MLB公式 build/hitting_2026.json id=808959 baseOnBalls/plateAppearances ×100 / murakami_baseOnBalls.value"
+        },
+        "okamoto_baseOnBalls": {
+          "value": "9.28",
+          "source": "MLB公式 build/hitting_2026.json id=672960 baseOnBalls/plateAppearances ×100 / okamoto_baseOnBalls.value"
+        }
+      },
+      "title": "全員村上と全員岡本が162試合を戦ったら？　打線だけを替えた勝敗予想",
+      "hook": {
+        "score": "村上宗隆",
+        "result": "全員村上と全員岡本",
+        "subject": "全員村上の平均",
+        "big": "95",
+        "unit": "勝",
+        "note": "打線を替えて計算した予想"
+      },
+      "opening": "村上宗隆が打ってもまた村上！岡本和真ばかりの打線も見たいのだ！",
+      "ending": [
+        "歩いた村上を次の村上が返せるのだ！",
+        "ええ。仮の打線の結果だけで、選手の優劣は決められないわ。"
+      ],
+      "prediction_note": "投手・守備・球場は同じで打線だけを変更。2026年の打席結果の割合で162試合を1000回計算。得点は両軍9回分、勝敗は延長込み。進塁や併殺には仮定を含みます。野球の公式予想ではありません。けが・移籍・日本での成績は計算に入れていません。",
+      "items": [
+        {
+          "ask": "村上宗隆が打ってもまた村上！岡本和真ばかりの打線も見たいのだ！",
+          "text": "打線だけ替えて計算した予想よ。平均で全員村上が95勝、67敗、全員岡本が67勝95敗。",
+          "head": "計算した予想の平均勝敗",
+          "rows": [
+            [
+              "全員村上",
+              "95勝67敗"
+            ],
+            [
+              "全員岡本",
+              "67勝95敗"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R"
+          ]
+        },
+        {
+          "ask": "投手も守備も同じなら、点の差は？",
+          "text": "2026年の成績のまま162試合を1000回。試合平均で村上が6.1点、岡本が5.0点よ。",
+          "head": "試合平均の得点",
+          "rows": [
+            [
+              "全員村上",
+              "6.1点"
+            ],
+            [
+              "全員岡本",
+              "5.0点"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R"
+          ]
+        },
+        {
+          "ask": "走者がたまると面白そうなのだ。",
+          "text": "打席のうち四球が村上は16.64％、岡本は9.28％。歩く割合にも差があるの。",
+          "head": "2026年の四球の割合",
+          "rows": [
+            [
+              "村上",
+              "16.64％"
+            ],
+            [
+              "岡本",
+              "9.28％"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season,seasonAdvanced&group=hitting&season=2026&gameType=R"
+          ]
+        }
+      ]
+    },
+    "ohtani-2027": {
+      "checked_on": "2026-12-28",
+      "sub": "計算した予想",
+      "target_day": "2027-01-04",
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/大谷翔平",
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "reactions": [
+        "おおっ！"
+      ],
+      "facts": {
+        "hr": {
+          "value": "34.9",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr.value"
+        },
+        "median": {
+          "value": "31.7",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr.median"
+        },
+        "n": {
+          "value": "60",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr.n"
+        },
+        "hr_ge40": {
+          "value": "28.3",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr_ge40.value"
+        },
+        "hr_ge50": {
+          "value": "8.3",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr_ge50.value"
+        },
+        "pa": {
+          "value": "582",
+          "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_pa.value"
+        },
+        "first": {
+          "value": "2025",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "last": {
+          "value": "2026",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "year": {
+          "value": "2027",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "forty": {
+          "value": "40",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "fifty": {
+          "value": "50",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        },
+        "years": {
+          "value": "3",
+          "source": "what_if_topics.json ohtani-2027 / season_projection.py 予想年・参照期間・本塁打のしきい値"
+        }
+      },
+      "title": "大谷翔平の2027年本塁打予想と40本以上に届く割合",
+      "hook": {
+        "score": "大谷翔平",
+        "result": "2027年のホームラン",
+        "subject": "計算した予想",
+        "big": "34.9",
+        "unit": "本",
+        "note": "過去のずれも加えたら？"
+      },
+      "opening": "大谷翔平のホームランを今年もたくさん見たいのだ！",
+      "ending": [
+        "ぼくは予想を超えてほしいのだ！",
+        "そうね。似た打者の例は少ないから、この割合は目安よ。"
+      ],
+      "prediction_note": "直近3年の成績をリーグ平均と年齢で補正。2025・2026年の予想打席と予想本数が近い延べ60例の誤差を加え、本数を整数に丸めて集計。野球の公式予想ではありません。けが・移籍・日本での成績は計算に入れていません。",
+      "items": [
+        {
+          "ask": "大谷翔平のホームランを今年もたくさん見たいのだ！",
+          "text": "2027年は582打席で34.9本。メジャーの成績から計算した予想よ。",
+          "head": "2027年の計算した予想",
+          "rows": [
+            [
+              "打席",
+              "582打席"
+            ],
+            [
+              "本塁打",
+              "34.9本"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "big": {
+            "label": "大谷の予想本塁打",
+            "value": "34.9",
+            "unit": "本"
+          },
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2026&gameType=R"
+          ]
+        },
+        {
+          "ask": "過去の予想のずれも入れたらどうなるの？",
+          "text": "予想が近い過去の60例で、実際に外れた分を足すと、真ん中は31.7本よ。",
+          "head": "過去のずれを加えると",
+          "rows": [
+            [
+              "式の予想",
+              "34.9本"
+            ],
+            [
+              "中央値",
+              "31.7本"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2026&gameType=R"
+          ]
+        },
+        {
+          "ask": "もっと打った場合も知りたいのだ。",
+          "text": "40本以上になるのは28.3％、50本以上は8.3％よ。",
+          "head": "60例での割合",
+          "rows": [
+            [
+              "40本以上",
+              "28.3％"
+            ],
+            [
+              "50本以上",
+              "8.3％"
+            ]
+          ],
+          "source_names": "MLB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=hitting&season=2026&gameType=R"
+          ]
+        }
+      ]
     }
   }
 }

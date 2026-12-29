@@ -946,12 +946,40 @@
       "okamoto_m9": {
         "value": "5",
         "source": "build/mlb_jp_2026.json players.hitting.Kazuma Okamoto.games[date=2026-09-*].homeRuns 合計"
+      },
+      "sim_wins": {
+        "value": "95",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / wins.value"
+      },
+      "sim_losses": {
+        "value": "67",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / losses.value"
+      },
+      "sim_runs_a": {
+        "value": "6.1",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / runs_a.value"
+      },
+      "sim_runs_b": {
+        "value": "5.0",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / runs_b.value"
+      },
+      "sim_seasons": {
+        "value": "1000",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / seasons.value"
+      },
+      "sim_games": {
+        "value": "162",
+        "source": "MLB公式 build/hitting_2026.json・pitching_2026.json / what_if_game.py / games.value"
+      },
+      "nine_sim": {
+        "value": "9",
+        "source": "what_if_game.py 両打線の得点を比べる回数"
       }
     },
     "script": {
       "title": "村上宗隆と岡本和真はメジャー{first}年目にどっちが上だった？",
       "top": "村上と岡本の{first}年目",
-      "description": "{year}年の村上宗隆と岡本和真を比較。出場試合、月別本塁打、左右投手別と得点圏での打率まで見ます。本塁打の割合は打席数を分母にしています。",
+      "description": "{year}年の村上宗隆と岡本和真を比較。出場試合、月別本塁打、左右投手別と得点圏での打率まで見ます。本塁打の割合は打席数を分母にしています。 全員村上と全員岡本は打線だけを替えた計算上の予想。{year}年の打席結果の割合を固定し、投手と守備と球場の差をなくして{sim_games}試合を{sim_seasons}回計算。得点は両軍とも{nine_sim}回分で、勝敗は延長を含みます。野球の公式予想ではありません。けが・移籍・日本での成績は計算に入れていません。",
       "source": "MLB公式 https://statsapi.mlb.com/ （{year}年レギュラーシーズン）",
       "cover": {
         "tag": "MLB",
@@ -983,7 +1011,7 @@
           "lines": [
             [
               "question",
-              "村上宗隆と岡本和真、メジャー{first}年目はどっちが上だったのだ？"
+              "ヒットの差にびっくりなのだ！村上宗隆と岡本和真はどっちが上だったの？"
             ],
             [
               "t",
@@ -1083,7 +1111,7 @@
             ],
             [
               "z",
-              "村上はヒットが{murakami_hits}本だったよね。打って出るのと、歩いて出るのがほとんど同じなのだ！"
+              "村上は打って出るのと歩いて出るのがほとんど同じなのだ！"
             ],
             [
               "t",
@@ -1140,19 +1168,19 @@
           "lines": [
             [
               "z",
-              "{month4}月の村上、いきなり高いところにいるのだ。{murakami_m4}本も打ってたんだね。"
+              "村上の線、いきなりぐっと上がってるのだ！"
             ],
             [
               "t",
-              "岡本は同じ月に{okamoto_m4}本。ところが{month5}月になると、村上が{murakami_m5}本、岡本が{okamoto_m5}本で、ずいぶん近くなるわ。"
+              "{month4}月の村上は{murakami_m4}本。岡本は同じ月に{okamoto_m4}本。ところが{month5}月になると、村上が{murakami_m5}本、岡本が{okamoto_m5}本で、ずいぶん近くなるわ。"
             ],
             [
               "z",
-              "{month6}月だけ村上の線が切れているのはどうして？"
+              "あれっ、途中で村上の線が切れているのはどうして？"
             ],
             [
               "t",
-              "村上はこの月の出場がないの。岡本はここで{okamoto_m6}本を積み上げたわ。村上も{month7}月には{murakami_m7}本打っているのよ。"
+              "村上は{month6}月の出場がないの。岡本はここで{okamoto_m6}本を積み上げたわ。村上も{month7}月には{murakami_m7}本打っているのよ。"
             ],
             [
               "z",
@@ -1271,11 +1299,11 @@
           "lines": [
             [
               "z",
-              "得点圏で岡本は{okamoto_Positionhits}安打、村上は{murakami_Positionhits}安打。ここにも差があるのだ。"
+              "ランナーを返すチャンスでも、岡本のヒットの多さが目立つのだ。"
             ],
             [
               "t",
-              "打数は岡本のほうがずっと多いわ。それを考えて打率で比べても、岡本の{okamoto_Positionavg}が村上の{murakami_Positionavg}を上回ったの。"
+              "得点圏で岡本は{okamoto_Positionhits}安打、村上は{murakami_Positionhits}安打。打数は岡本のほうがずっと多いわ。それを考えて打率で比べても、岡本の{okamoto_Positionavg}が村上の{murakami_Positionavg}を上回ったの。"
             ],
             [
               "z",
@@ -1326,7 +1354,7 @@
             ],
             [
               "z",
-              "なるほど。打率なら岡本、出塁率なら村上。結局メジャー{first}年目はどっちを選ぶのだ？"
+              "岡本がこれだけヒットを打つなら、打線が全員岡本だったら楽しそうなのだ！"
             ]
           ],
           "shot": "bullpen",
@@ -1334,8 +1362,51 @@
         },
         {
           "kind": "pair",
+          "heading": "打線を替えて計算した予想（平均）",
+          "rows": [
+            [
+              "全員村上",
+              "{sim_wins}勝{sim_losses}敗",
+              "試合平均{sim_runs_a}点"
+            ],
+            [
+              "全員岡本",
+              "{sim_losses}勝{sim_wins}敗",
+              "試合平均{sim_runs_b}点"
+            ]
+          ],
+          "chapter": "打線を替えたら",
+          "memo": "打線だけ変更。投手・守備は同じ。{year}年の成績で{sim_games}試合を{sim_seasons}回計算。",
+          "lines": [
+            [
+              "t",
+              "打線だけ替えて計算した予想よ。投手と守備は同じ。{year}年の成績で{sim_games}試合を{sim_seasons}回。平均で村上が{sim_wins}勝{sim_losses}敗、岡本が{sim_losses}勝{sim_wins}敗よ。"
+            ],
+            [
+              "z",
+              "歩いた村上を次の村上がホームランで返すのだ！"
+            ],
+            [
+              "t",
+              "平均得点は{sim_runs_a}対{sim_runs_b}。この仮の打線で選手の優劣までは決められないわ。"
+            ],
+            [
+              "z",
+              "実際のシーズンに戻ると、どこで選ぶのだ？"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "ホワイトソックス"
+        },
+        {
+          "kind": "table",
           "heading": "何を重く見る？",
           "rows": [
+            [
+              "選手",
+              "重く見る記録",
+              "ほかの強み"
+            ],
             [
               "村上宗隆",
               "出塁率",
@@ -1356,11 +1427,11 @@
             ],
             [
               "z",
-              "ぼくは、ヒットの差を見てから、村上の四球の多さにびっくりしたのだ。"
+              "ぼくは村上の四球の多さが印象に残ったのだ。"
             ],
             [
               "t",
-              "私は岡本が{okamoto_games}試合に出ながら、左右どちらの投手にも村上を上回る打率を残したところが印象に残ったわ。"
+              "私は岡本が左右どちらの投手にも村上を上回る打率を残したところね。"
             ]
           ],
           "shot": "homer",
@@ -2461,6 +2532,1190 @@
             ]
           ],
           "shot": "dugout",
+          "team": "ドジャース"
+        }
+      ]
+    }
+  },
+  "jp-hitters-2027": {
+    "key": "jp-hitters-2027",
+    "sport": "mlb",
+    "day": "2027-01-10",
+    "readings": {
+      "村上宗隆": "ムラカミムネタカ",
+      "村上": "ムラカミ",
+      "岡本和真": "オカモトカズマ",
+      "岡本": "オカモト",
+      "大谷翔平": "オオタニショウヘイ",
+      "大谷": "オオタニ",
+      "鈴木誠也": "スズキセイヤ",
+      "鈴木": "スズキ",
+      "吉田正尚": "ヨシダマサタカ",
+      "吉田": "ヨシダ"
+    },
+    "facts": {
+      "ohtani_pa": {
+        "value": "582",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_pa.value"
+      },
+      "ohtani_hr": {
+        "value": "34.9",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_hr.value"
+      },
+      "ohtani_obp": {
+        "value": ".374",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_obp.value"
+      },
+      "ohtani_avg": {
+        "value": ".279",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_avg.value"
+      },
+      "suzuki_pa": {
+        "value": "582",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / suzuki_pa.value"
+      },
+      "suzuki_hr": {
+        "value": "23.7",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / suzuki_hr.value"
+      },
+      "suzuki_obp": {
+        "value": ".345",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / suzuki_obp.value"
+      },
+      "suzuki_avg": {
+        "value": ".259",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=673548 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / suzuki_avg.value"
+      },
+      "murakami_pa": {
+        "value": "476",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / murakami_pa.value"
+      },
+      "murakami_hr": {
+        "value": "25.8",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / murakami_hr.value"
+      },
+      "murakami_obp": {
+        "value": ".343",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / murakami_obp.value"
+      },
+      "murakami_avg": {
+        "value": ".222",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / murakami_avg.value"
+      },
+      "okamoto_pa": {
+        "value": "518",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / okamoto_pa.value"
+      },
+      "okamoto_hr": {
+        "value": "23.8",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / okamoto_hr.value"
+      },
+      "okamoto_obp": {
+        "value": ".311",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / okamoto_obp.value"
+      },
+      "okamoto_avg": {
+        "value": ".235",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=672960 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / okamoto_avg.value"
+      },
+      "yoshida_pa": {
+        "value": "369",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / yoshida_pa.value"
+      },
+      "yoshida_hr": {
+        "value": "8.3",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / yoshida_hr.value"
+      },
+      "yoshida_obp": {
+        "value": ".330",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / yoshida_obp.value"
+      },
+      "yoshida_avg": {
+        "value": ".264",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=807799 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / yoshida_avg.value"
+      },
+      "year": {
+        "value": "2026",
+        "source": "what_if_topics.json jp-hitters-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "next": {
+        "value": "2027",
+        "source": "what_if_topics.json jp-hitters-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "count": {
+        "value": "5",
+        "source": "what_if_topics.json jp-hitters-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "one": {
+        "value": "1",
+        "source": "what_if_topics.json jp-hitters-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "three": {
+        "value": "3",
+        "source": "what_if_topics.json jp-hitters-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "eight": {
+        "value": "8",
+        "source": "what_if_topics.json jp-hitters-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "trial": {
+        "value": "700",
+        "source": "MLB公式 build/hitting_2026.json 仮定打席"
+      },
+      "goal": {
+        "value": "50",
+        "source": "MLB公式 build/hitting_2026.json 目標本数"
+      },
+      "cut": {
+        "value": "500",
+        "source": "MLB公式 build/hitting_2026.json 比較条件"
+      },
+      "oldpa": {
+        "value": "553",
+        "source": "MLB公式 build/hitting_2026.json id=808959 plateAppearances"
+      },
+      "oldhr": {
+        "value": "35",
+        "source": "MLB公式 build/hitting_2026.json id=808959 homeRuns"
+      },
+      "pace": {
+        "value": "6.33",
+        "source": "MLB公式 build/hitting_2026.json 35÷553×100"
+      },
+      "need": {
+        "value": "7.14",
+        "source": "MLB公式 build/hitting_2026.json 50÷700×100"
+      },
+      "atpace": {
+        "value": "44.3",
+        "source": "MLB公式 build/hitting_2026.json 35÷553×700"
+      },
+      "pool": {
+        "value": "137",
+        "source": "MLB公式 build/hitting_2026.json 打席>=500"
+      },
+      "above": {
+        "value": "0",
+        "source": "MLB公式 build/hitting_2026.json 500打席以上で本塁打×700>打席×50"
+      },
+      "equal": {
+        "value": "1",
+        "source": "MLB公式 build/hitting_2026.json 500打席以上で本塁打×700=打席×50"
+      },
+      "low": {
+        "value": "10.6",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / murakami_hr.low"
+      },
+      "high": {
+        "value": "33.5",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / murakami_hr.high"
+      },
+      "weight": {
+        "value": "30.3",
+        "source": "what_if_topics.json murakami.league_weight_pct"
+      },
+      "examples": {
+        "value": "60",
+        "source": "MLB公式 build/hitting_2024〜2026.json id=808959 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / murakami_hr.n"
+      },
+      "sample_0": {
+        "value": "2025",
+        "source": "season_projection.py 過去の誤差の対象年"
+      },
+      "sample_1": {
+        "value": "2026",
+        "source": "season_projection.py 過去の誤差の対象年"
+      }
+    },
+    "script": {
+      "title": "村上宗隆が{goal}本塁打に届く条件と日本人打者{count}人の{next}年予想",
+      "top": "日本人打者の{next}年予想",
+      "description": "本塁打の割合は本塁打数を打席数で割って計算。村上の{trial}打席は条件を調べるための仮定です。野球の公式予想ではありません。けが・移籍・日本での成績は計算に入れていません。",
+      "source": "MLB公式 https://statsapi.mlb.com/ （{year}年までのレギュラーシーズン）。直近最大{three}年の成績を新しい順に重く見てリーグ平均と年齢で補正。幅は過去の似た予想に実績との差を重ねた中央{eight}割。",
+      "cover": {
+        "tag": "MLB",
+        "head": [
+          "村上宗隆",
+          "{goal}本の条件"
+        ],
+        "sub": "日本人打者{count}人の本塁打予想",
+        "mood": "指さし"
+      },
+      "scenes": [
+        {
+          "kind": "pair",
+          "heading": "村上宗隆の本塁打を計算した予想",
+          "rows": [
+            [
+              "{year}年の実績",
+              "{oldhr}本",
+              "{oldpa}打席"
+            ],
+            [
+              "{next}年の予想",
+              "{murakami_hr}本",
+              "{murakami_pa}打席"
+            ]
+          ],
+          "chapter": "",
+          "memo": "",
+          "lines": [
+            [
+              "question",
+              "村上宗隆のホームラン、もっと見たいのだ！この調子で打席が増えたら、大台にも届くんじゃない？"
+            ],
+            [
+              "t",
+              "目指すのは{goal}本ね。ところが、メジャーの成績から計算した予想は{murakami_hr}本。去年の{oldhr}本より少ないのよ。"
+            ],
+            [
+              "z",
+              "えっ、ぼくが想像したのと逆なのだ。打席が増えたらって話はどこに行ったの？"
+            ],
+            [
+              "t",
+              "そこが分かれ道なの。まずは村上が去年と同じペースで、もっと打席に立つところを考えてみましょう。"
+            ]
+          ],
+          "shot": "homer",
+          "team": "ホワイトソックス"
+        },
+        {
+          "kind": "big",
+          "heading": "村上が本塁打を打った割合",
+          "rows": [
+            [
+              "{year}年の打席のうち",
+              "{pace}％",
+              "{oldhr}本 ÷ {oldpa}打席"
+            ]
+          ],
+          "chapter": "去年のペース",
+          "memo": "",
+          "lines": [
+            [
+              "z",
+              "ホームランを打つチャンスなら、打数で割るのかな？"
+            ],
+            [
+              "t",
+              "今回は{oldpa}打席で{oldhr}本だから、打席の{pace}パーセント。フォアボールで歩いたときも、打席に立つ機会を使っているからよ。"
+            ],
+            [
+              "z",
+              "ボールばかりで勝負してくれない日もあるもんね。そこまで含めたペースなのだ。"
+            ],
+            [
+              "t",
+              "ええ。打順が何度も回ってきて、シーズンで{trial}打席まで増えたとしましょう。"
+            ]
+          ],
+          "shot": "onway",
+          "team": "ホワイトソックス"
+        },
+        {
+          "kind": "pair",
+          "heading": "村上が{goal}本に届く条件",
+          "rows": [
+            [
+              "去年の割合なら",
+              "{atpace}本",
+              "{trial}打席 × 約{pace}％"
+            ],
+            [
+              "{goal}本に必要な割合",
+              "{need}％",
+              "{goal}本 ÷ {trial}打席"
+            ]
+          ],
+          "chapter": "必要な割合",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "去年の割合をそのまま掛けると{atpace}本。逆に{goal}本を{trial}打席で割ると、必要な割合はおよそ{need}パーセントよ。"
+            ],
+            [
+              "z",
+              "ずいぶん打席を増やしたつもりなのに、まだ届かないんだ。去年よりも頻繁にスタンドに運ばなきゃいけないのだ。"
+            ],
+            [
+              "t",
+              "ここで気になるのが、そのペースを長いシーズンで保てた打者がいるかどうかよ。"
+            ],
+            [
+              "z",
+              "代打でいきなり打った人と比べたら、話が違ってきそうだね。"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "ホワイトソックス"
+        },
+        {
+          "kind": "big",
+          "heading": "{year}年のMLBで必要な割合を超えた打者",
+          "rows": [
+            [
+              "{cut}打席以上の{pool}人中",
+              "{above}人",
+              "ぴったり同じ割合は{equal}人"
+            ]
+          ],
+          "chapter": "リーグ全体",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "だから{cut}打席以上に絞ったわ。メジャー全体で{pool}人。その中で、さっきの割合を超えた打者は{above}人よ。"
+            ],
+            [
+              "z",
+              "そんなに高い壁だったのだ！でも、ちょうど同じなら届くんだよね？"
+            ],
+            [
+              "t",
+              "そこは{equal}人いたわ。表示の小数を丸める前に、本塁打と打席の比が同じかどうかを調べたの。"
+            ],
+            [
+              "z",
+              "なるほど。じゃあ最初に出た控えめな予想のほうも気になってきたのだ。"
+            ]
+          ],
+          "shot": "homer",
+          "team": "ホワイトソックス"
+        },
+        {
+          "kind": "triple",
+          "heading": "村上の予想が低めに出る理由",
+          "rows": [
+            [
+              "MLBの記録",
+              "{one}年分",
+              "日本の成績を除く"
+            ],
+            [
+              "平均の重み",
+              "{weight}％",
+              "本塁打の割合を補正"
+            ],
+            [
+              "予想打席",
+              "{murakami_pa}",
+              "{year}年は{oldpa}打席"
+            ]
+          ],
+          "chapter": "計算の中身",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "村上はメジャーの成績が{one}年分だけ。リーグ平均に寄せるので、式の予想は{murakami_hr}本と低めに出るの。日本での成績は入れていないわ。"
+            ],
+            [
+              "z",
+              "日本で打ってきたホームランを知ってると、そこも足したくなるのだ。"
+            ],
+            [
+              "t",
+              "打席ごとの割合を出すとき、リーグ平均の重みは{weight}パーセント。さらに打席の予想も{murakami_pa}と、去年より少ないの。"
+            ],
+            [
+              "z",
+              "打席の見込みと、打席に立てばどれだけ打つか。両方が変わったんだね。"
+            ]
+          ],
+          "shot": "onway",
+          "team": "ホワイトソックス"
+        },
+        {
+          "kind": "table",
+          "heading": "岡本和真と村上宗隆の予想",
+          "rows": [
+            [
+              "打者",
+              "本塁打",
+              "打率",
+              "出塁率"
+            ],
+            [
+              "岡本",
+              "{okamoto_hr}本",
+              "{okamoto_avg}",
+              "{okamoto_obp}"
+            ],
+            [
+              "村上",
+              "{murakami_hr}本",
+              "{murakami_avg}",
+              "{murakami_obp}"
+            ]
+          ],
+          "chapter": "岡本と村上",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "同じ計算で岡本和真は{okamoto_hr}本。打率は岡本が{okamoto_avg}で村上が{murakami_avg}よ。"
+            ],
+            [
+              "z",
+              "ヒットを期待するなら岡本なんだね。でも、出塁率のところは順番が入れ替わってるのだ。"
+            ],
+            [
+              "t",
+              "そう。出塁率は村上が{murakami_obp}、岡本が{okamoto_obp}。ヒットを打たずに歩いても、後ろの打者にチャンスが回るわ。"
+            ],
+            [
+              "z",
+              "この打線の続きに、ほかの日本人打者も並べたくなってきたのだ。"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "ブルージェイズ"
+        },
+        {
+          "kind": "triple",
+          "heading": "大谷翔平と鈴木誠也と吉田正尚の予想",
+          "rows": [
+            [
+              "大谷翔平",
+              "{ohtani_hr}本",
+              "{ohtani_pa}打席"
+            ],
+            [
+              "鈴木誠也",
+              "{suzuki_hr}本",
+              "{suzuki_pa}打席"
+            ],
+            [
+              "吉田正尚",
+              "{yoshida_hr}本",
+              "{yoshida_pa}打席"
+            ]
+          ],
+          "chapter": "残る打者の本塁打",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "大谷翔平は{ohtani_hr}本、鈴木誠也は{suzuki_hr}本、吉田正尚は{yoshida_hr}本よ。"
+            ],
+            [
+              "z",
+              "大谷と鈴木って、下に書いてある打席が同じなのだ。今度はそのまま比べやすいね。"
+            ],
+            [
+              "t",
+              "どちらも表示は{ohtani_pa}打席。吉田は{yoshida_pa}打席だから、ホームランの数だけで見ると出番の差も入ってくるわ。"
+            ],
+            [
+              "z",
+              "吉田の持ち味を探すなら、打席が少なくても比べられる数字を見たいのだ。"
+            ]
+          ],
+          "shot": "homer",
+          "team": "ドジャース"
+        },
+        {
+          "kind": "table",
+          "heading": "打席が違う打者の打率と出塁率",
+          "rows": [
+            [
+              "打者",
+              "打率",
+              "出塁率"
+            ],
+            [
+              "大谷",
+              "{ohtani_avg}",
+              "{ohtani_obp}"
+            ],
+            [
+              "鈴木",
+              "{suzuki_avg}",
+              "{suzuki_obp}"
+            ],
+            [
+              "吉田",
+              "{yoshida_avg}",
+              "{yoshida_obp}"
+            ]
+          ],
+          "chapter": "安打と出塁",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "吉田の打率は{yoshida_avg}。鈴木の{suzuki_avg}を少し上回る予想よ。"
+            ],
+            [
+              "z",
+              "ほんとだ。さっきはホームランの数が離れてたのに、こっちは顔を並べてるのだ。"
+            ],
+            [
+              "t",
+              "出塁率で見ると鈴木が{suzuki_obp}で、吉田が{yoshida_obp}。大谷は打率{ohtani_avg}、出塁率{ohtani_obp}よ。"
+            ],
+            [
+              "z",
+              "こんなに細かい差って、シーズンが終わったら簡単に入れ替わりそうなのだ。"
+            ]
+          ],
+          "shot": "onway",
+          "team": "カブス"
+        },
+        {
+          "kind": "big",
+          "heading": "本塁打の予想はどう外れる？",
+          "rows": [
+            [
+              "打席と本塁打の予想が近い",
+              "{examples}例",
+              "{sample_0}年と{sample_1}年の実績と比較"
+            ]
+          ],
+          "chapter": "過去の例",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "そこで、{sample_0}年と{sample_1}年を、その年の開幕前までの成績だけで予想してみたの。村上と予想打席や本塁打が近い例を延べ{examples}件集めたわ。"
+            ],
+            [
+              "z",
+              "その人たちのホームランを数えるの？　それだと村上の予想から離れちゃいそうなのだ。"
+            ],
+            [
+              "t",
+              "使うのは予想からのずれよ。出番が減って予想を下回った例も、打ちまくって予想を超えた例も、そのずれを村上の数字に足してみるの。"
+            ]
+          ],
+          "shot": "homer",
+          "team": "ホワイトソックス"
+        },
+        {
+          "kind": "pair",
+          "heading": "村上の本塁打予想と過去の誤差",
+          "rows": [
+            [
+              "式の予想",
+              "{murakami_hr}本",
+              "{murakami_pa}打席"
+            ],
+            [
+              "誤差を重ねた幅",
+              "{low}〜{high}本",
+              "中央{eight}割の目安"
+            ]
+          ],
+          "chapter": "村上の見通し",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "真ん中の{eight}割を取ると、{low}本から{high}本。強打者の例は少ないから、これもあくまで目安よ。"
+            ],
+            [
+              "z",
+              "その上の端が限界ってわけでもないんだね。ぼくはやっぱり大台を狙う村上を見たいのだ。"
+            ],
+            [
+              "answer",
+              "{trial}打席なら、去年のままでは約{atpace}本。{goal}本に届くには打席を増やしたうえで、本塁打の割合も約{need}パーセントまで上げる必要があるわ。"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "ホワイトソックス"
+        },
+        {
+          "kind": "ask",
+          "heading": "村上の本塁打予想",
+          "rows": [
+            [
+              "村上は{next}年に何本打つ？",
+              "どれくらい打席に立つかも一緒に"
+            ]
+          ],
+          "chapter": "",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "村上は{next}年に何本打つ？"
+            ],
+            [
+              "z",
+              "みんなの予想を理由と一緒にコメントで教えてほしいのだ！"
+            ]
+          ],
+          "shot": "homer",
+          "team": "ホワイトソックス"
+        }
+      ]
+    }
+  },
+  "jp-pitchers-2027": {
+    "key": "jp-pitchers-2027",
+    "sport": "mlb",
+    "day": "2027-01-13",
+    "readings": {
+      "大谷翔平": "オオタニショウヘイ",
+      "大谷": "オオタニ",
+      "山本由伸": "ヤマモトヨシノブ",
+      "山本": "ヤマモト",
+      "佐々木朗希": "ササキロウキ",
+      "佐々木": "ササキ",
+      "今井達也": "イマイタツヤ",
+      "今井": "イマイ",
+      "今永昇太": "イマナガショウタ",
+      "今永": "イマナガ",
+      "菅野智之": "スガノトモユキ",
+      "菅野": "スガノ",
+      "千賀滉大": "センガコウダイ",
+      "千賀": "センガ",
+      "松井裕樹": "マツイユウキ",
+      "松井": "マツイ",
+      "菊池雄星": "キクチユウセイ",
+      "菊池": "キクチ"
+    },
+    "facts": {
+      "ohtani_era": {
+        "value": "2.68",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_era.value"
+      },
+      "ohtani_k9": {
+        "value": "9.85",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_k9.value"
+      },
+      "yamamoto_era": {
+        "value": "2.73",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / yamamoto_era.value"
+      },
+      "yamamoto_k9": {
+        "value": "9.48",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / yamamoto_k9.value"
+      },
+      "sasaki_era": {
+        "value": "4.31",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808963 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / sasaki_era.value"
+      },
+      "sasaki_k9": {
+        "value": "8.86",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808963 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / sasaki_k9.value"
+      },
+      "imai_era": {
+        "value": "4.65",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=837227 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / imai_era.value"
+      },
+      "imai_k9": {
+        "value": "10.33",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=837227 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / imai_k9.value"
+      },
+      "imanaga_era": {
+        "value": "3.72",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / imanaga_era.value"
+      },
+      "imanaga_k9": {
+        "value": "8.39",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / imanaga_k9.value"
+      },
+      "sugano_era": {
+        "value": "5.06",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / sugano_era.value"
+      },
+      "sugano_k9": {
+        "value": "6.04",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / sugano_k9.value"
+      },
+      "senga_era": {
+        "value": "4.82",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / senga_era.value"
+      },
+      "senga_k9": {
+        "value": "9.32",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / senga_k9.value"
+      },
+      "matsui_era": {
+        "value": "3.21",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / matsui_era.value"
+      },
+      "matsui_k9": {
+        "value": "9.06",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / matsui_k9.value"
+      },
+      "kikuchi_era": {
+        "value": "4.33",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=579328 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / kikuchi_era.value"
+      },
+      "kikuchi_k9": {
+        "value": "8.94",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=579328 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / kikuchi_k9.value"
+      },
+      "year": {
+        "value": "2026",
+        "source": "what_if_topics.json jp-pitchers-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "next": {
+        "value": "2027",
+        "source": "what_if_topics.json jp-pitchers-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "count": {
+        "value": "9",
+        "source": "what_if_topics.json jp-pitchers-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "one": {
+        "value": "1",
+        "source": "what_if_topics.json jp-pitchers-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "three": {
+        "value": "3",
+        "source": "what_if_topics.json jp-pitchers-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "eight": {
+        "value": "8",
+        "source": "what_if_topics.json jp-pitchers-2027 / season_projection.py 対象年・人数・参照年数・中央の割合"
+      },
+      "nine": {
+        "value": "9",
+        "source": "MLB公式 build/pitching_2023〜2026.json / season_projection.py Projection.errors() 2026年・前年300アウト以上・翌年の率あり nine"
+      },
+      "minimum": {
+        "value": "100",
+        "source": "MLB公式 build/pitching_2023〜2026.json / season_projection.py Projection.errors() 2026年・前年300アウト以上・翌年の率あり minimum"
+      },
+      "n": {
+        "value": "117",
+        "source": "MLB公式 build/pitching_2023〜2026.json / season_projection.py Projection.errors() 2026年・前年300アウト以上・翌年の率あり n"
+      },
+      "eraerr": {
+        "value": "1.09",
+        "source": "MLB公式 build/pitching_2023〜2026.json / season_projection.py Projection.errors() 2026年・前年300アウト以上・翌年の率あり eraerr"
+      },
+      "kerr": {
+        "value": "1.07",
+        "source": "MLB公式 build/pitching_2023〜2026.json / season_projection.py Projection.errors() 2026年・前年300アウト以上・翌年の率あり kerr"
+      },
+      "iplow": {
+        "value": "0",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_ip.low"
+      },
+      "iphigh": {
+        "value": "166",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_ip.high"
+      },
+      "ipn": {
+        "value": "60",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=660271 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / ohtani_ip.n"
+      },
+      "eralow": {
+        "value": "2.14",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / yamamoto_era.low"
+      },
+      "erahigh": {
+        "value": "4.94",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=808967 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から / yamamoto_era.high"
+      },
+      "imai_bb_per_nine": {
+        "value": "5.99",
+        "source": "build/mlb_jp_2026.json players.pitching.Tatsuya Imai.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
+      },
+      "senga_bb_per_nine": {
+        "value": "6.02",
+        "source": "build/mlb_jp_2026.json players.pitching.Kodai Senga.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
+      }
+    },
+    "script": {
+      "title": "大谷翔平と山本由伸ら日本人投手{count}人の{next}年予想　防御率と奪三振のペース",
+      "top": "日本人投手の{next}年予想",
+      "description": "投げた場合の防御率と{nine}回あたりの奪三振を比較。過去の誤差は前年{minimum}回以上で翌年もアウトを取った投手が対象です。野球の公式予想ではありません。けが・移籍・日本での成績は計算に入れていません。",
+      "source": "MLB公式 https://statsapi.mlb.com/ （{year}年までのレギュラーシーズン）。直近最大{three}年の成績を新しい順に重く見てリーグ平均と年齢で補正。幅は過去の似た予想に実績との差を重ねた中央{eight}割。",
+      "cover": {
+        "tag": "MLB",
+        "head": [
+          "日本人投手",
+          "防御率予想"
+        ],
+        "sub": "大谷と山本ら{count}人の奪三振ペース",
+        "mood": "指さし"
+      },
+      "scenes": [
+        {
+          "kind": "pair",
+          "heading": "{next}年の防御率を計算した予想",
+          "rows": [
+            [
+              "大谷翔平",
+              "{ohtani_era}",
+              "{nine}回で三振{ohtani_k9}個"
+            ],
+            [
+              "山本由伸",
+              "{yamamoto_era}",
+              "{nine}回で三振{yamamoto_k9}個"
+            ]
+          ],
+          "chapter": "",
+          "memo": "",
+          "lines": [
+            [
+              "question",
+              "大谷翔平と山本由伸が並ぶとわくわくするのだ！どっちが点を取られにくいの？"
+            ],
+            [
+              "t",
+              "日本人投手{count}人について、メジャーの成績から計算した予想よ。防御率は大谷が{ohtani_era}、山本が{yamamoto_era}。"
+            ],
+            [
+              "z",
+              "ほとんど同じに見えるのだ。こんな細かいところまで、予想って当たるものなの？"
+            ],
+            [
+              "t",
+              "いいところに気づいたわね。先に、去年の開幕前までに分かっていた成績だけで、去年を予想してみましょう。"
+            ]
+          ],
+          "shot": "bullpen",
+          "team": "ドジャース"
+        },
+        {
+          "kind": "table",
+          "heading": "{year}年の予想はどれくらい外れた？",
+          "rows": [
+            [
+              "前年{minimum}回以上",
+              "平均のずれ"
+            ],
+            [
+              "防御率",
+              "{eraerr}"
+            ],
+            [
+              "{nine}回の奪三振",
+              "{kerr}個"
+            ]
+          ],
+          "chapter": "過去の誤差",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "直前の{three}年を使って、新しい成績ほど重く見たわ。前年に{minimum}回以上投げて、去年もアウトを取ったメジャーの投手{n}人。防御率で平均{eraerr}、{nine}回あたりの奪三振で{kerr}個ずれたわ。"
+            ],
+            [
+              "z",
+              "予想よりよかった人と悪かった人を混ぜたら、お互いに打ち消しちゃわない？"
+            ],
+            [
+              "t",
+              "そこは、どちらに外れても差の大きさだけを取って平均したの。去年と同じだけ今年も外れると決まったわけじゃないわ。"
+            ],
+            [
+              "z",
+              "最初の大谷と山本の差は、それに比べたらほんの少しなのだ。"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "ドジャース"
+        },
+        {
+          "kind": "big",
+          "heading": "大谷の投球回はどこまで読める？",
+          "rows": [
+            [
+              "過去のずれを重ねた中央{eight}割",
+              "{iplow}〜{iphigh}回",
+              "似た投球回の予想から延べ{ipn}例"
+            ]
+          ],
+          "chapter": "投球回の幅",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "投げる回数はもっと読みにくいわ。大谷と予想の投球回が近い過去の{ipn}例で、実際にどれだけずれたかを重ねてみたの。"
+            ],
+            [
+              "z",
+              "左の端を見てびっくりしたのだ。マウンドに上がらない年まで考えるの？"
+            ],
+            [
+              "t",
+              "記録がなければ{iplow}回としているの。真ん中の{eight}割でも{iplow}回から{iphigh}回。けがや移籍を個別に予想した数字ではないわ。"
+            ],
+            [
+              "z",
+              "これだけ幅があると、三振をシーズンでいくつ取るかも、出番しだいだね。"
+            ]
+          ],
+          "shot": "onway",
+          "team": "ドジャース"
+        },
+        {
+          "kind": "table",
+          "heading": "投げたときの奪三振ペース",
+          "rows": [
+            [
+              "投手",
+              "防御率",
+              "{nine}回の奪三振"
+            ],
+            [
+              "大谷翔平",
+              "{ohtani_era}",
+              "{ohtani_k9}個"
+            ],
+            [
+              "山本由伸",
+              "{yamamoto_era}",
+              "{yamamoto_k9}個"
+            ],
+            [
+              "今井達也",
+              "{imai_era}",
+              "{imai_k9}個"
+            ]
+          ],
+          "chapter": "三振の取り方",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "そこで、投げたときのペースを比べるわ。奪三振の数を、投球回に応じて{nine}回分に直すの。大谷が{ohtani_k9}個、山本が{yamamoto_k9}個よ。"
+            ],
+            [
+              "t",
+              "例えば、途中で降板しても、取ったアウトを全部足してから計算するの。先発とリリーフで登板の長さが違っても比べられるわ。"
+            ],
+            [
+              "z",
+              "どちらも毎回のように三振を取る計算なのだ。あれっ、その下の今井達也はもっと多いね。"
+            ],
+            [
+              "t",
+              "今井は{imai_k9}個。ところが防御率の予想は{imai_era}よ。"
+            ],
+            [
+              "z",
+              "打者のバットに当てさせないのに、どうして点を取られやすいんだろう？"
+            ]
+          ],
+          "shot": "bullpen",
+          "team": "ドジャース"
+        },
+        {
+          "kind": "pair",
+          "heading": "今井達也と千賀滉大の去年の四球",
+          "rows": [
+            [
+              "今井達也",
+              "{imai_bb_per_nine}個",
+              "{year}年・{nine}回あたり"
+            ],
+            [
+              "千賀滉大",
+              "{senga_bb_per_nine}個",
+              "{year}年・{nine}回あたり"
+            ]
+          ],
+          "chapter": "四球で出す走者",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "手がかりは去年の四球。{nine}回あたり今井が{imai_bb_per_nine}個、千賀滉大が{senga_bb_per_nine}個よ。"
+            ],
+            [
+              "z",
+              "せっかく三振を取っても、その前に歩かせたランナーは塁に残ってるのだ。"
+            ],
+            [
+              "t",
+              "そう。そこへ長打が出れば一気に走者が返るわ。ただし防御率の予想に使うのは過去の自責点。四球から失点を逆算してるわけじゃないの。"
+            ],
+            [
+              "z",
+              "じゃあ、去年よく歩かせた千賀のほうも、今年の三振と防御率を見ておきたいのだ。"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "アストロズ"
+        },
+        {
+          "kind": "table",
+          "heading": "千賀と今井の防御率と奪三振予想",
+          "rows": [
+            [
+              "投手",
+              "防御率",
+              "{nine}回の奪三振"
+            ],
+            [
+              "千賀滉大",
+              "{senga_era}",
+              "{senga_k9}個"
+            ],
+            [
+              "今井達也",
+              "{imai_era}",
+              "{imai_k9}個"
+            ]
+          ],
+          "chapter": "千賀と今井",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "千賀は防御率{senga_era}、三振は{nine}回で{senga_k9}個。今井と同じように、三振を取るペースだけでは失点の少なさを測れないわ。"
+            ],
+            [
+              "z",
+              "今年の今井を見ていて、フォアボールが減ってきたら楽しみなのだ。"
+            ],
+            [
+              "t",
+              "今井のメジャーの記録は{one}年分だけ。リーグ平均の影響も大きいわ。日本の成績は計算に入れていないの。"
+            ],
+            [
+              "z",
+              "初めてのシーズンで見せた顔が、そのまま続くと決めつけてないんだね。"
+            ]
+          ],
+          "shot": "bullpen",
+          "team": "メッツ"
+        },
+        {
+          "kind": "triple",
+          "heading": "佐々木と菊池と松井の防御率予想",
+          "rows": [
+            [
+              "佐々木朗希",
+              "{sasaki_era}",
+              "{nine}回で三振{sasaki_k9}個"
+            ],
+            [
+              "菊池雄星",
+              "{kikuchi_era}",
+              "{nine}回で三振{kikuchi_k9}個"
+            ],
+            [
+              "松井裕樹",
+              "{matsui_era}",
+              "{nine}回で三振{matsui_k9}個"
+            ]
+          ],
+          "chapter": "似たペースの投手",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "佐々木朗希は防御率{sasaki_era}、菊池雄星は{kikuchi_era}、松井裕樹は{matsui_era}よ。"
+            ],
+            [
+              "z",
+              "ぼくは松井に目が行ったのだ。下の三振のところを見ると、みんなずいぶん近いんだね。"
+            ],
+            [
+              "t",
+              "{nine}回あたり佐々木は{sasaki_k9}個、菊池は{kikuchi_k9}個、松井は{matsui_k9}個。短い登板を重ねても、同じ長さに直して比べられるわ。"
+            ],
+            [
+              "z",
+              "松井が先発と同じだけ長く投げても、そのペースを保てるって意味ではないのだ。"
+            ]
+          ],
+          "shot": "onway",
+          "team": "パドレス"
+        },
+        {
+          "kind": "table",
+          "heading": "今永昇太と菅野智之の予想",
+          "rows": [
+            [
+              "投手",
+              "防御率",
+              "{nine}回の奪三振"
+            ],
+            [
+              "今永昇太",
+              "{imanaga_era}",
+              "{imanaga_k9}個"
+            ],
+            [
+              "菅野智之",
+              "{sugano_era}",
+              "{sugano_k9}個"
+            ]
+          ],
+          "chapter": "今永と菅野",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "今永昇太は防御率{imanaga_era}で、三振は{nine}回あたり{imanaga_k9}個。菅野智之は防御率{sugano_era}で{sugano_k9}個よ。"
+            ],
+            [
+              "z",
+              "菅野の登板では、打たせた後にどんな打球が飛ぶかも気になりそうなのだ。"
+            ],
+            [
+              "t",
+              "三振が少ないぶん、打球をアウトにできるかが大事になるわ。打ち取ったつもりの当たりが野手の間を抜けることもあるものね。"
+            ],
+            [
+              "z",
+              "そう考えると、防御率も幅で見ておいたほうがよさそうだね。"
+            ]
+          ],
+          "shot": "bullpen",
+          "team": "カブス"
+        },
+        {
+          "kind": "big",
+          "heading": "山本由伸の防御率予想の幅",
+          "rows": [
+            [
+              "予想は{yamamoto_era}",
+              "{eralow}〜{erahigh}",
+              "過去のずれを重ねた中央{eight}割"
+            ]
+          ],
+          "chapter": "山本の防御率",
+          "memo": "",
+          "lines": [
+            [
+              "t",
+              "山本の防御率にも似た予想のずれを重ねると、中央の{eight}割で{eralow}から{erahigh}まで開くの。投げたときの成績に限ってもこれだけ幅があるわ。"
+            ],
+            [
+              "z",
+              "ぼくなら、開幕してからの三振のペースも一緒に追いかけたいのだ。最初の大谷と山本はどう見る？"
+            ],
+            [
+              "answer",
+              "防御率は大谷が{ohtani_era}、山本が{yamamoto_era}。奪三振のペースも大谷がわずかに上よ。でも去年の予想のずれを考えれば、どちらも差は小さいわ。"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "ドジャース"
+        },
+        {
+          "kind": "ask",
+          "heading": "注目の日本人投手",
+          "rows": [
+            [
+              "誰の奪三振ペースに注目する？",
+              "{next}年の日本人投手{count}人の予想"
+            ]
+          ],
+          "chapter": "",
+          "memo": "",
+          "lines": [
+            [
+              "z",
+              "ぼくは今井がどれだけ三振を奪えるか楽しみなのだ。みんなの注目投手もコメントで教えてね！"
+            ]
+          ],
+          "shot": "bullpen",
           "team": "ドジャース"
         }
       ]

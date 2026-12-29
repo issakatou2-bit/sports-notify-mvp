@@ -837,7 +837,11 @@ def metadata(doc):
     tags=['サッカー','日本代表','コレスポ']
     hashtags='#サッカー日本代表 #Shorts'
     if doc['program']==MLB_PROGRAM:
-        tags=['MLB','メジャーリーグ','移籍',doc['followup_material']['hook']['score']]
+        material = doc['followup_material']
+        note = material.get('prediction_note')
+        if note:
+            source = note + '\n\n' + source
+        tags=['MLB','メジャーリーグ','予想' if note else '移籍',material['hook']['score']]
         hashtags=' '.join('#'+tag for tag in tags)+' #Shorts'
     return dict(snippet=dict(title=doc['title'],description=said+('\n\n'+'\n'.join(terms) if terms else '')+'\n\n'+source+
         '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n'+hashtags,tags=tags,categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja'))
