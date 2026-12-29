@@ -191,6 +191,8 @@ class MarketTopics(unittest.TestCase):
         for env, kind, expected in [({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'mlb_market_topic', True),
                                     ({'COLLESPO_TOPIC_REPLACES': 'OTHER'}, 'mlb_market_topic', False),
                                     ({'COLLESPO_TOPIC_REPLACES': ''}, 'mlb_market_topic', False),
+                                    ({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'soccer_player_long', True),
+                                    ({'COLLESPO_TOPIC_REPLACES': 'OTHER'}, 'soccer_player_long', False),
                                     ({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'daily', False)]:
             with patch.dict(os.environ, env):
                 self.assertIs(upload_youtube.replacing_held(kind, already), expected)
