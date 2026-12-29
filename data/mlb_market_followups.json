@@ -4851,6 +4851,274 @@
           ]
         }
       ]
+    },
+    "murakami-barrel-2026": {
+      "checked_on": "2026-12-29",
+      "title": "村上宗隆の「当たれば飛ぶ」は大谷翔平より上？ バレル率20.5%は246人で1位 本塁打を増やす近道は",
+      "sub": "数字で読む",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "大谷翔平": "オオタニショウヘイ",
+        "村上": "ムラカミ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "hook": {
+        "score": "村上宗隆",
+        "result": "大谷翔平より上？",
+        "subject": "2026年のバレル率",
+        "big": "20.5",
+        "unit": "%",
+        "note": "ホームランになりやすい当たり"
+      },
+      "opening": "村上宗隆の当たりは、すごい音がするのだ！",
+      "ending": [
+        "元気に出つづける村上を、見たいのだ！",
+        "ええ。当たりの質はもう一番。伸びしろは、休まず出ることにあるわ。"
+      ],
+      "items": [
+        {
+          "ask": "村上宗隆の当たりは、すごい音がするのだ！",
+          "text": "ホームランになりやすい速さと角度の当たりを、バレルと呼ぶの。村上は打球の20.5%で、246人の中で1位よ。",
+          "head": "バレル率の順位",
+          "rows": [
+            [
+              "メジャーの順位",
+              "246人で1位"
+            ],
+            [
+              "メジャー平均",
+              "7%台"
+            ]
+          ],
+          "big": {
+            "label": "村上のバレル率",
+            "value": "20.5",
+            "unit": "%"
+          },
+          "source_names": "Baseball Savant・日刊スポーツ",
+          "sources": [
+            "https://baseballsavant.mlb.com/leaderboard/statcast?type=batter&year=2026&position=&team=&min=q",
+            "https://baseballsavant.mlb.com/savant-player/munetaka-murakami-808959?stats=statcast-r-hitting-mlb",
+            "https://www.nikkansports.com/baseball/mlb/news/202612220000264.html"
+          ]
+        },
+        {
+          "ask": "まさか、大谷翔平より上なのだ？",
+          "text": "割合では上よ。大谷は16.2%で4位よ。でも数は大谷が61本、村上は53本。村上は打球そのものが少ないの。",
+          "head": "大谷翔平と比べると",
+          "rows": [
+            [
+              "大谷のバレル率",
+              "16.2%"
+            ],
+            [
+              "大谷のバレル",
+              "61本"
+            ],
+            [
+              "村上のバレル",
+              "53本"
+            ]
+          ],
+          "source_names": "Baseball Savant",
+          "sources": [
+            "https://baseballsavant.mlb.com/leaderboard/statcast?type=batter&year=2026&position=&team=&min=q",
+            "https://baseballsavant.mlb.com/savant-player/munetaka-murakami-808959?stats=statcast-r-hitting-mlb"
+          ]
+        },
+        {
+          "ask": "もったいないのだ。三振が多いからなのだ？",
+          "text": "三振は196個。ただ、20個減らして打球にしても、ホームランは3本ほど増えるだけの計算よ。",
+          "head": "三振を減らしたら",
+          "rows": [
+            [
+              "2026年の三振",
+              "196"
+            ],
+            [
+              "20個減らす計算",
+              "約3本増"
+            ]
+          ],
+          "big": {
+            "label": "2026年の三振",
+            "value": "196",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・日刊スポーツから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season&group=hitting&season=2026&gameType=R",
+            "https://baseballsavant.mlb.com/savant-player/munetaka-murakami-808959?stats=statcast-r-hitting-mlb",
+            "https://www.nikkansports.com/baseball/mlb/news/202612220000264.html"
+          ]
+        },
+        {
+          "ask": "じゃあ、どうすればもっと増えるのだ？",
+          "text": "けがで休んだ分のほうが大きいの。127試合で35本だから、全部の試合に出れば44本のペースよ。",
+          "head": "全部の試合に出たら",
+          "rows": [
+            [
+              "実際",
+              "127試合で35本"
+            ],
+            [
+              "162試合の計算",
+              "44本ペース"
+            ]
+          ],
+          "big": {
+            "label": "162試合の計算",
+            "value": "44",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・日刊スポーツ",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=season&group=hitting&season=2026&gameType=R",
+            "https://www.nikkansports.com/baseball/mlb/news/202612250001067.html"
+          ]
+        }
+      ]
+    },
+    "yamamoto-home-away-2026": {
+      "checked_on": "2026-12-29",
+      "title": "山本由伸はなぜ敵地で強い？ 防御率は敵地1.77、本拠地3.13 3年続けて同じ傾向",
+      "sub": "数字で読む",
+      "reactions": [
+        "えっ、そんなになのだ！？"
+      ],
+      "readings": {
+        "山本由伸": "ヤマモトヨシノブ",
+        "山本": "ヤマモト"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2023/stats/idp1_b.html",
+        "https://www.mlb.com/player/yoshinobu-yamamoto-808967"
+      ],
+      "hook": {
+        "score": "山本由伸",
+        "result": "敵地のほうが強い？",
+        "subject": "2026年の敵地の防御率",
+        "big": "1.77",
+        "unit": "",
+        "note": "本拠地では何点台？"
+      },
+      "opening": "山本由伸は、敵地のマウンドでも強いのだ！",
+      "ending": [
+        "本拠地でもおさえたら、もう無敵なのだ！",
+        "ええ。鍵はホームランね。減れば、本拠地の数字も敵地に近づくわ。"
+      ],
+      "items": [
+        {
+          "ask": "山本由伸は、敵地のマウンドでも強いのだ！",
+          "text": "むしろ敵地のほうが強いの。2026年の防御率は敵地で1.77、本拠地では3.13よ。",
+          "head": "2026年の防御率",
+          "rows": [
+            [
+              "本拠地",
+              "3.13"
+            ],
+            [
+              "敵地の勝敗",
+              "8勝3敗"
+            ],
+            [
+              "本拠地の勝敗",
+              "6勝6敗"
+            ]
+          ],
+          "big": {
+            "label": "敵地の防御率",
+            "value": "1.77",
+            "unit": ""
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "毎年そうなのか、気になるのだ。",
+          "text": "実は3年続けて同じなの。2024年は敵地2.06と本拠地3.88、2025年は2.13と3.04よ。",
+          "head": "3年続けて敵地が上",
+          "rows": [
+            [
+              "2024年 敵地",
+              "2.06"
+            ],
+            [
+              "2024年 本拠地",
+              "3.88"
+            ],
+            [
+              "2025年 敵地",
+              "2.13"
+            ],
+            [
+              "2025年 本拠地",
+              "3.04"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2025&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "同じ山本なのに、ふしぎなのだ！",
+          "text": "ドジャースの投手全体だと、本拠地3.60、敵地3.49でほとんど同じ。球場だけが理由ではなさそうよ。",
+          "head": "ドジャース全体の防御率",
+          "rows": [
+            [
+              "本拠地",
+              "3.60"
+            ],
+            [
+              "敵地",
+              "3.49"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/teams/119/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=33&category=pitching&limit=30"
+          ]
+        },
+        {
+          "ask": "それなら、何がちがうのだ？",
+          "text": "大きいのはホームランね。本拠地で14本、敵地は6本。敵地と同じ割合なら、本拠地も8本ほどの計算よ。",
+          "head": "打たれたホームラン",
+          "rows": [
+            [
+              "敵地",
+              "6本"
+            ],
+            [
+              "敵地と同じ割合なら",
+              "約8本"
+            ]
+          ],
+          "big": {
+            "label": "本拠地の被本塁打",
+            "value": "14",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        }
+      ]
     }
   }
 }
