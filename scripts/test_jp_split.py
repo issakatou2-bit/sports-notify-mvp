@@ -81,7 +81,7 @@ class SplitTests(unittest.TestCase):
                          '防御率2.53、185回、182奪三振')
         self.assertEqual(jp.concise_stats({}, 'pitching'), '防御率算出なし、0回、0奪三振')
         import synthesize_narration as voice
-        self.assertEqual(voice.baseball_average_reading('打率.448、30本塁打'), '打率4割4分8厘、30本塁打')
+        self.assertEqual(voice.baseball_average_reading('打率.448、30本塁打'), '打率4割4ぶ8厘、30本塁打')
 
     def test_stat_units_at_tight_width_and_across_style_runs(self):
         import review_render_v3 as r

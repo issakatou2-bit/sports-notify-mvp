@@ -120,9 +120,9 @@ class StockTests(unittest.TestCase):
 
     def test_average_reading_preserves_display_and_other_episodes(self):
         import synthesize_narration as voice
-        self.assertEqual(voice.baseball_average_reading('打率.306と.275'), '打率3割6厘と2割7分5厘')
+        self.assertEqual(voice.baseball_average_reading('打率.306と.275'), '打率3割6厘と2割7ぶ5厘')
         self.assertEqual(voice.baseball_average_reading('防御率0.306'), '防御率0.306')
-        self.assertEqual(voice.baseball_average_reading('.300 .010 .000'), '3割 1分 0割')
+        self.assertEqual(voice.baseball_average_reading('.300 .010 .000'), '3割 1ぶ 0割')
         import generate_asset_video as generator
         topics = jp.build()['topics']
         for t in topics:
