@@ -1,35 +1,162 @@
 {
   "schema_version": 1,
-  "date_jst": "2026-12-28",
-  "generated_at": "2026-12-29T04:14:35.532420+00:00",
+  "date_jst": "2026-12-29",
+  "generated_at": "2026-12-29T22:25:17.709643+00:00",
   "source": "ESPN・football-data.org",
-  "games": [],
-  "players": [],
+  "games": [
+    {
+      "id": "401879190",
+      "league": "PL",
+      "league_jp": "プレミアリーグ",
+      "start_utc": "2026-12-29T19:30Z",
+      "finished_utc": "2026-12-29T21:25:20+00:00",
+      "date_jst": "2026-12-29",
+      "score": {
+        "home": 0,
+        "away": 5
+      },
+      "players": [
+        {
+          "name": "田中碧",
+          "name_en": "Ao Tanaka",
+          "club": "リーズ",
+          "side": "away",
+          "event_id": "401879190",
+          "athlete_id": "253173",
+          "status": "starter",
+          "goals": 0,
+          "assists": 0,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "plays": [],
+          "position": "MF",
+          "stats_source": "ESPN summary.rosters.roster.stats",
+          "shots": 2,
+          "on_target": 0,
+          "subbed_out": true,
+          "minutes": 61,
+          "minutes_source": "ESPN keyEvents substitution",
+          "minutes_approx": true,
+          "appearance_evidence": "ESPN starter/subbedIn"
+        }
+      ],
+      "goals": [
+        {
+          "minute": "5",
+          "scorer": "Dominic Calvert-Lewin",
+          "athlete_id": "197717",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "37",
+          "scorer": "James Justin",
+          "athlete_id": "231863",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "40",
+          "scorer": "Nico Elvedi",
+          "athlete_id": "212237",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "80",
+          "scorer": "Anton Stach",
+          "athlete_id": "304802",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        },
+        {
+          "minute": "87",
+          "scorer": "Anton Stach",
+          "athlete_id": "304802",
+          "side": "away",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": []
+        }
+      ],
+      "unresolved": [
+        "守田英正"
+      ],
+      "home": {
+        "id": "306",
+        "name_en": "Hull City",
+        "name_jp": "ハル・シティ",
+        "abbr": "HUL"
+      },
+      "away": {
+        "id": "357",
+        "name_en": "Leeds United",
+        "name_jp": "リーズ",
+        "abbr": "LEE"
+      },
+      "match_stats": {
+        "source": "ESPN summary.boxscore.teams.statistics",
+        "home": {
+          "possession": 28.9,
+          "shots": 2,
+          "on_target": 2
+        },
+        "away": {
+          "possession": 71.1,
+          "shots": 15,
+          "on_target": 6
+        }
+      },
+      "goals_complete": true,
+      "score_crosscheck": "matched"
+    }
+  ],
+  "players": [
+    {
+      "name": "田中碧",
+      "name_en": "Ao Tanaka",
+      "club": "リーズ",
+      "side": "away",
+      "event_id": "401879190",
+      "athlete_id": "253173",
+      "status": "starter",
+      "goals": 0,
+      "assists": 0,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "plays": [],
+      "position": "MF",
+      "stats_source": "ESPN summary.rosters.roster.stats",
+      "shots": 2,
+      "on_target": 0,
+      "subbed_out": true,
+      "minutes": 61,
+      "minutes_source": "ESPN keyEvents substitution",
+      "minutes_approx": true,
+      "appearance_evidence": "ESPN starter/subbedIn"
+    }
+  ],
   "can_make": false,
-  "rejected": [],
+  "rejected": [
+    {
+      "event_id": "401879186",
+      "reason": "日本人選手を当日の登録名簿で照合できず"
+    },
+    {
+      "event_id": "401879192",
+      "reason": "日本人選手を当日の登録名簿で照合できず"
+    }
+  ],
   "preview_expectation_results": {},
   "preview_next_fixtures": [
-    {
-      "home": "Hull City AFC",
-      "away": "Leeds United FC",
-      "start_utc": "2026-12-29T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Tottenham Hotspur FC",
-      "away": "Brighton & Hove Albion FC",
-      "start_utc": "2026-12-29T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "start_utc": "2026-12-29T20:15:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
     {
       "home": "Fulham FC",
       "away": "Arsenal FC",
@@ -221,40 +348,40 @@
     }
   ],
   "preview_followup": {
-    "day": "2026-12-27",
-    "video_id": "M3oknX4ve4w",
+    "day": "2026-12-29",
+    "video_id": "7su6zEwapYU",
     "games": [
       {
-        "event_id": "401878735",
+        "event_id": "401879190",
         "forecast": {
-          "game_id": "560704",
-          "espn_event_id": "401878735",
+          "game_id": "560716",
+          "espn_event_id": "401879190",
           "league": "プレミアリーグ",
           "competition_code": "PL",
-          "home": "クリスタル・パレス",
-          "away": "アーセナル",
-          "start_utc": "2026-12-28T04:00:00+09:00",
+          "home": "ハル・シティ",
+          "away": "リーズ",
+          "start_utc": "2026-12-30T04:30:00+09:00",
           "reasons": [],
           "expectation": null,
-          "spoken": "鎌田大地、今季は頼もしいのだ！鎌田大地は今季のリーグ戦で1得点3アシスト。所属するクリスタルパレスの試合よ。アーセナルはどんなチームなのだ？首位のアーセナルは、勝点37。差は25もあるわ。最近の調子はどうなのだ？リーグ戦の直近5試合は、クリスタルパレスが1勝2分け2敗。アーセナルは2勝3分けよ。これはアーセナルが勝ちそうなのだ…リーグ戦の前回は今年の5月で、アーセナルが2対1で勝っているわ。今度はどっちが勝つのだ！試合開始は、日本時間の12月28日の午前4時。勝つのはどっちか、コメントで教えてね。明日の数字も見るなら、登録してね。",
+          "spoken": "近い順位どうしがぶつかるのだ！6位で田中碧のいるリーズと、9位のハル・シティね。勝点の差はわずか2よ。勢いがあるのはどっちなのだ？リーグ戦の直近5試合は、リーズが2勝1分け2敗。ハル・シティは2勝2分け1敗よ。今度はどっちが勝つのだ！試合開始は、日本時間の12月30日の午前4時30分。勝つのはどっちか、コメントで教えてね。毎日の数字は、登録して追ってね。",
           "standings": {
             "home": {
-              "team_id": "384",
-              "rank": 19,
-              "points": 12,
-              "played": 16,
-              "tied": false,
-              "as_of": "2026-12-27T09:53:58.280706+00:00",
+              "team_id": "306",
+              "rank": 9,
+              "points": 25,
+              "played": 17,
+              "tied": true,
+              "as_of": "2026-12-29T09:53:48.697986+00:00",
               "competition": "PL",
               "season": null
             },
             "away": {
-              "team_id": "359",
-              "rank": 1,
-              "points": 37,
-              "played": 16,
+              "team_id": "357",
+              "rank": 6,
+              "points": 27,
+              "played": 17,
               "tied": false,
-              "as_of": "2026-12-27T09:53:58.280706+00:00",
+              "as_of": "2026-12-29T09:53:48.697986+00:00",
               "competition": "PL",
               "season": null
             }
@@ -263,9 +390,9 @@
         "answer": null,
         "rank_changes": [],
         "next_game": {
-          "home": "Fulham FC",
-          "away": "Arsenal FC",
-          "start_utc": "2026-12-30T19:30:00Z",
+          "home": "Leeds United FC",
+          "away": "Everton FC",
+          "start_utc": "2027-01-01T20:00:00Z",
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
           "competition": "PL"
         }
