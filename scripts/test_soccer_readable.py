@@ -54,6 +54,19 @@ class Readable(unittest.TestCase):
         self.assertGreaterEqual(checked,20)
         self.assertFalse(failures,failures)
 
+    def test_every_table_line_title_fits_the_opening(self):
+        # 12/29「チャンピオンズリーグ　決勝トーナメント直行」が入らず、順位争いが丸ごと出なかった。
+        # 大会名×境目の言葉の全部の組を、最初の1枚で描く。
+        import cutline, notability_engine, short_renewal
+        for code,name in notability_engine.SOCCER_COMPETITIONS.items():
+            for _,label in cutline.lines_for(code):
+                with self.subTest(code=code,label=label):
+                    item=dict(context=f'{name}　{label}',subject='冨安健洋のアヤックス',value=3,unit='勝点')
+                    drawn=short_renewal.hook_frame(3,item,{},dict(label='欧州サッカー　順位争い'))
+                    words=[e['text'] for e in drawn.info['v3_layout']]
+                    self.assertTrue(any(label in w for w in words),words)
+                    self.assertTrue(any(name in w for w in words),words)
+
     def test_long_club_names_in_compare_header_fit_or_shorten(self):
         # 11/27 クラブ戦の話題が「クリスタル・パレス」で描画停止。長い名は縮め、入らなければ辞書の短い名。
         screen=layout.Screen({},3)
