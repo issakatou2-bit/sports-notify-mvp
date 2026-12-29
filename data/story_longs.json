@@ -21,258 +21,619 @@
       "松井裕樹": "マツイユウキ",
       "松井": "マツイ",
       "菊池雄星": "キクチユウセイ",
-      "菊池": "キクチ"
+      "菊池": "キクチ",
+      "FIP": "エフアイピー"
     },
     "facts": {
       "year": {
         "value": "2026",
-        "source": "build/mlb_jp_2026.json players.pitching.Shohei Ohtani.years[-1].season"
+        "source": "対象の年"
       },
-      "ohtani_hr": {
-        "value": "4",
-        "source": "build/mlb_jp_2026.json players.pitching.Shohei Ohtani.years[-1].homeRuns"
-      },
-      "ohtani_hr_per_nine": {
-        "value": "0.42",
-        "source": "build/mlb_jp_2026.json players.pitching.Shohei Ohtani.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "ohtani_bb_per_nine": {
-        "value": "2.73",
-        "source": "build/mlb_jp_2026.json players.pitching.Shohei Ohtani.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "yamamoto_hr": {
-        "value": "20",
-        "source": "build/mlb_jp_2026.json players.pitching.Yoshinobu Yamamoto.years[-1].homeRuns"
-      },
-      "yamamoto_bb": {
-        "value": "42",
-        "source": "build/mlb_jp_2026.json players.pitching.Yoshinobu Yamamoto.years[-1].baseOnBalls"
-      },
-      "yamamoto_hr_per_nine": {
-        "value": "0.97",
-        "source": "build/mlb_jp_2026.json players.pitching.Yoshinobu Yamamoto.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "yamamoto_bb_per_nine": {
-        "value": "2.04",
-        "source": "build/mlb_jp_2026.json players.pitching.Yoshinobu Yamamoto.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "yamamoto_full_innings": {
-        "value": "185",
-        "source": "build/mlb_jp_2026.json players.pitching.Yoshinobu Yamamoto.years[-1].outs÷3 整数部"
-      },
-      "sasaki_hr_per_nine": {
-        "value": "1.62",
-        "source": "build/mlb_jp_2026.json players.pitching.Roki Sasaki.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "sasaki_bb_per_nine": {
-        "value": "3.53",
-        "source": "build/mlb_jp_2026.json players.pitching.Roki Sasaki.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "imai_era": {
-        "value": "4.93",
-        "source": "build/mlb_jp_2026.json players.pitching.Tatsuya Imai.years[-1].era"
-      },
-      "imai_hr_per_nine": {
-        "value": "1.06",
-        "source": "build/mlb_jp_2026.json players.pitching.Tatsuya Imai.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "imai_bb_per_nine": {
-        "value": "5.99",
-        "source": "build/mlb_jp_2026.json players.pitching.Tatsuya Imai.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "imanaga_hr": {
-        "value": "35",
-        "source": "build/mlb_jp_2026.json players.pitching.Shota Imanaga.years[-1].homeRuns"
-      },
-      "imanaga_bb": {
-        "value": "37",
-        "source": "build/mlb_jp_2026.json players.pitching.Shota Imanaga.years[-1].baseOnBalls"
-      },
-      "imanaga_era": {
-        "value": "3.77",
-        "source": "build/mlb_jp_2026.json players.pitching.Shota Imanaga.years[-1].era"
-      },
-      "imanaga_innings": {
-        "value": "174.1",
-        "source": "build/mlb_jp_2026.json players.pitching.Shota Imanaga.years[-1].inningsPitched"
-      },
-      "imanaga_hr_per_nine": {
-        "value": "1.81",
-        "source": "build/mlb_jp_2026.json players.pitching.Shota Imanaga.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "imanaga_bb_per_nine": {
-        "value": "1.91",
-        "source": "build/mlb_jp_2026.json players.pitching.Shota Imanaga.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "imanaga_full_innings": {
-        "value": "174",
-        "source": "build/mlb_jp_2026.json players.pitching.Shota Imanaga.years[-1].outs÷3 整数部"
-      },
-      "sugano_hr": {
-        "value": "33",
-        "source": "build/mlb_jp_2026.json players.pitching.Tomoyuki Sugano.years[-1].homeRuns"
-      },
-      "sugano_bb": {
-        "value": "36",
-        "source": "build/mlb_jp_2026.json players.pitching.Tomoyuki Sugano.years[-1].baseOnBalls"
-      },
-      "sugano_era": {
-        "value": "5.37",
-        "source": "build/mlb_jp_2026.json players.pitching.Tomoyuki Sugano.years[-1].era"
-      },
-      "sugano_innings": {
-        "value": "154.1",
-        "source": "build/mlb_jp_2026.json players.pitching.Tomoyuki Sugano.years[-1].inningsPitched"
-      },
-      "sugano_hr_per_nine": {
-        "value": "1.92",
-        "source": "build/mlb_jp_2026.json players.pitching.Tomoyuki Sugano.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "sugano_bb_per_nine": {
-        "value": "2.10",
-        "source": "build/mlb_jp_2026.json players.pitching.Tomoyuki Sugano.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "sugano_full_innings": {
-        "value": "154",
-        "source": "build/mlb_jp_2026.json players.pitching.Tomoyuki Sugano.years[-1].outs÷3 整数部"
-      },
-      "senga_hr": {
-        "value": "14",
-        "source": "build/mlb_jp_2026.json players.pitching.Kodai Senga.years[-1].homeRuns"
-      },
-      "senga_era": {
-        "value": "7.34",
-        "source": "build/mlb_jp_2026.json players.pitching.Kodai Senga.years[-1].era"
-      },
-      "senga_hr_per_nine": {
-        "value": "2.05",
-        "source": "build/mlb_jp_2026.json players.pitching.Kodai Senga.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "senga_bb_per_nine": {
-        "value": "6.02",
-        "source": "build/mlb_jp_2026.json players.pitching.Kodai Senga.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "senga_full_innings": {
-        "value": "61",
-        "source": "build/mlb_jp_2026.json players.pitching.Kodai Senga.years[-1].outs÷3 整数部"
-      },
-      "matsui_bb": {
-        "value": "36",
-        "source": "build/mlb_jp_2026.json players.pitching.Yuki Matsui.years[-1].baseOnBalls"
-      },
-      "matsui_era": {
-        "value": "1.83",
-        "source": "build/mlb_jp_2026.json players.pitching.Yuki Matsui.years[-1].era"
-      },
-      "matsui_hits": {
-        "value": "37",
-        "source": "build/mlb_jp_2026.json players.pitching.Yuki Matsui.years[-1].hits"
-      },
-      "matsui_earned_runs": {
-        "value": "13",
-        "source": "build/mlb_jp_2026.json players.pitching.Yuki Matsui.years[-1].earnedRuns"
-      },
-      "matsui_hr_per_nine": {
-        "value": "0.98",
-        "source": "build/mlb_jp_2026.json players.pitching.Yuki Matsui.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "matsui_bb_per_nine": {
-        "value": "5.06",
-        "source": "build/mlb_jp_2026.json players.pitching.Yuki Matsui.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "matsui_full_innings": {
-        "value": "64",
-        "source": "build/mlb_jp_2026.json players.pitching.Yuki Matsui.years[-1].outs÷3 整数部"
-      },
-      "kikuchi_bb": {
-        "value": "30",
-        "source": "build/mlb_jp_2026.json players.pitching.Yusei Kikuchi.years[-1].baseOnBalls"
-      },
-      "kikuchi_innings": {
-        "value": "67.2",
-        "source": "build/mlb_jp_2026.json players.pitching.Yusei Kikuchi.years[-1].inningsPitched"
-      },
-      "kikuchi_games": {
-        "value": "14",
-        "source": "build/mlb_jp_2026.json players.pitching.Yusei Kikuchi.years[-1].gamesPlayed"
-      },
-      "kikuchi_hr_per_nine": {
-        "value": "0.93",
-        "source": "build/mlb_jp_2026.json players.pitching.Yusei Kikuchi.years[-1].homeRuns ×27÷outs（小数第2位まで）"
-      },
-      "kikuchi_bb_per_nine": {
-        "value": "3.99",
-        "source": "build/mlb_jp_2026.json players.pitching.Yusei Kikuchi.years[-1].baseOnBalls ×27÷outs（小数第2位まで）"
-      },
-      "kikuchi_full_innings": {
-        "value": "67",
-        "source": "build/mlb_jp_2026.json players.pitching.Yusei Kikuchi.years[-1].outs÷3 整数部"
-      },
-      "count": {
-        "value": "9",
-        "source": "build/mlb_jp_2026.json players.pitching の人数"
+      "next_year": {
+        "value": "2027",
+        "source": "予想の対象の年"
       },
       "nine": {
         "value": "9",
-        "source": "build/mlb_jp_2026.json players.pitching.Shota Imanaga.years[-1] の homeRunsPer9 等の標準単位（27アウト）"
+        "source": "9回あたりの換算"
+      },
+      "count": {
+        "value": "9",
+        "source": "対象の日本人投手"
+      },
+      "one": {
+        "value": "1",
+        "source": "防御率の表し方"
+      },
+      "four": {
+        "value": "4",
+        "source": "2つの目安3.72と4.47の間（平均4.10）を丸めた見立て"
+      },
+      "imanaga_era": {
+        "value": "3.77",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=684007 自責点×27÷アウト数"
+      },
+      "imanaga_lob": {
+        "value": "82.6",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=684007（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "imanaga_fip": {
+        "value": "4.47",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=684007（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "sugano_era": {
+        "value": "5.37",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=608372 自責点×27÷アウト数"
+      },
+      "sugano_lob": {
+        "value": "69.5",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=608372（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "sugano_fip": {
+        "value": "5.39",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=608372（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "matsui_era": {
+        "value": "1.83",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=673513 自責点×27÷アウト数"
+      },
+      "matsui_lob": {
+        "value": "93.6",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=673513（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "matsui_fip": {
+        "value": "4.18",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=673513（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "senga_era": {
+        "value": "7.34",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=673540 自責点×27÷アウト数"
+      },
+      "senga_lob": {
+        "value": "63.2",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=673540（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "senga_fip": {
+        "value": "5.82",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=673540（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "imai_era": {
+        "value": "4.93",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=837227 自責点×27÷アウト数"
+      },
+      "imai_lob": {
+        "value": "70.7",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=837227（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "imai_fip": {
+        "value": "4.25",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=837227（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "yamamoto_era": {
+        "value": "2.53",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=808967 自責点×27÷アウト数"
+      },
+      "yamamoto_lob": {
+        "value": "80.7",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=808967（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "yamamoto_fip": {
+        "value": "3.33",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=808967（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "ohtani_era": {
+        "value": "1.79",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=660271 自責点×27÷アウト数"
+      },
+      "ohtani_lob": {
+        "value": "81.1",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=660271（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "ohtani_fip": {
+        "value": "2.61",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=660271（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "sasaki_era": {
+        "value": "4.49",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=808963 自責点×27÷アウト数"
+      },
+      "sasaki_lob": {
+        "value": "76.2",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=808963（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "sasaki_fip": {
+        "value": "4.73",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=808963（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "kikuchi_era": {
+        "value": "4.92",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=579328 自責点×27÷アウト数"
+      },
+      "kikuchi_lob": {
+        "value": "71.0",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=579328（安打＋四死球−失点）÷（安打＋四死球−1.4×被本塁打）"
+      },
+      "kikuchi_fip": {
+        "value": "3.93",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=579328（13×被本塁打＋3×四死球−2×奪三振）÷投球回＋3.100。定数はMLB全体の防御率に合わせた値"
+      },
+      "imanaga_hr": {
+        "value": "35",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=684007 homeRuns"
+      },
+      "imanaga_bb": {
+        "value": "37",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=684007 baseOnBalls"
+      },
+      "imanaga_so": {
+        "value": "174",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=684007 strikeOuts"
+      },
+      "imanaga_hits": {
+        "value": "154",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=684007 hits"
+      },
+      "imanaga_k": {
+        "value": "24.6",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=684007 奪三振÷対戦した打者"
+      },
+      "sugano_hr": {
+        "value": "33",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=608372 homeRuns"
+      },
+      "sugano_bb": {
+        "value": "36",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=608372 baseOnBalls"
+      },
+      "sugano_so": {
+        "value": "96",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=608372 strikeOuts"
+      },
+      "sugano_hits": {
+        "value": "167",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=608372 hits"
+      },
+      "sugano_k": {
+        "value": "14.6",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=608372 奪三振÷対戦した打者"
+      },
+      "more_innings": {
+        "value": "20",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） 今永523アウト−菅野463アウト＝60アウト"
+      },
+      "imai_k": {
+        "value": "28.7",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=837227 奪三振÷対戦した打者。日本人投手9人で最多"
+      },
+      "imai_bbp": {
+        "value": "15.1",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） id=837227 四球÷対戦した打者"
+      },
+      "mlb_bbp": {
+        "value": "8.9",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） 全投手の合計"
+      },
+      "mlb_k": {
+        "value": "22.1",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） 全投手の合計"
+      },
+      "mlb_lob": {
+        "value": "72.3",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） 全投手の合計"
+      },
+      "matsui_bb9": {
+        "value": "5.06",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） 四球×27÷アウト数"
+      },
+      "home_era": {
+        "value": "5.13",
+        "source": "data/jp_player_logs_2026.json 菅野智之の登板記録を本拠地と敵地に分けて合計 45自責点・237アウト"
+      },
+      "road_era": {
+        "value": "5.62",
+        "source": "data/jp_player_logs_2026.json 菅野智之の登板記録を本拠地と敵地に分けて合計 47自責点・226アウト"
+      },
+      "home_hr": {
+        "value": "13",
+        "source": "data/jp_player_logs_2026.json 菅野智之の登板記録を本拠地と敵地に分けて合計"
+      },
+      "road_hr": {
+        "value": "20",
+        "source": "data/jp_player_logs_2026.json 菅野智之の登板記録を本拠地と敵地に分けて合計"
+      },
+      "home_games": {
+        "value": "15",
+        "source": "data/jp_player_logs_2026.json 菅野智之の登板記録を本拠地と敵地に分けて合計"
+      },
+      "road_games": {
+        "value": "14",
+        "source": "data/jp_player_logs_2026.json 菅野智之の登板記録を本拠地と敵地に分けて合計"
+      },
+      "least": {
+        "value": "60",
+        "source": "比べる投手の下限の投球回"
+      },
+      "lob_n": {
+        "value": "276",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） 60回以上の投手"
+      },
+      "lob_tie": {
+        "value": "1",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン）"
+      },
+      "lob_rank": {
+        "value": "1",
+        "source": "MLB公式 pitching_2026.json（レギュラーシーズン） 走者を返さなかった割合の高い順",
+        "ranking": {
+          "values": [
+            93.6,
+            89.8,
+            88.9,
+            88.0,
+            87.0,
+            86.5,
+            86.5,
+            85.5,
+            85.2,
+            83.2,
+            83.1,
+            83.1,
+            82.8,
+            82.6,
+            82.5,
+            82.3,
+            82.3,
+            82.3,
+            82.2,
+            81.9,
+            81.7,
+            81.6,
+            81.4,
+            81.4,
+            81.4,
+            81.3,
+            81.1,
+            80.9,
+            80.9,
+            80.8,
+            80.7,
+            80.7,
+            80.7,
+            80.6,
+            80.6,
+            80.3,
+            80.3,
+            80.3,
+            80.2,
+            80.1,
+            80.0,
+            79.9,
+            79.9,
+            79.7,
+            79.7,
+            79.7,
+            79.6,
+            79.6,
+            79.3,
+            79.1,
+            79.1,
+            79.0,
+            78.9,
+            78.8,
+            78.8,
+            78.8,
+            78.7,
+            78.7,
+            78.7,
+            78.6,
+            78.6,
+            78.6,
+            78.5,
+            78.5,
+            78.4,
+            78.4,
+            78.2,
+            78.2,
+            78.1,
+            78.0,
+            78.0,
+            77.9,
+            77.9,
+            77.8,
+            77.8,
+            77.8,
+            77.7,
+            77.7,
+            77.6,
+            77.6,
+            77.2,
+            77.1,
+            77.1,
+            77.1,
+            77.0,
+            77.0,
+            76.9,
+            76.6,
+            76.6,
+            76.6,
+            76.5,
+            76.5,
+            76.5,
+            76.4,
+            76.3,
+            76.3,
+            76.2,
+            76.1,
+            76.1,
+            76.0,
+            76.0,
+            75.9,
+            75.9,
+            75.9,
+            75.8,
+            75.8,
+            75.7,
+            75.6,
+            75.5,
+            75.4,
+            75.4,
+            75.3,
+            75.3,
+            75.1,
+            75.1,
+            75.0,
+            75.0,
+            75.0,
+            74.9,
+            74.9,
+            74.9,
+            74.8,
+            74.8,
+            74.8,
+            74.6,
+            74.6,
+            74.5,
+            74.5,
+            74.2,
+            74.1,
+            74.1,
+            74.0,
+            74.0,
+            73.9,
+            73.8,
+            73.7,
+            73.7,
+            73.6,
+            73.6,
+            73.5,
+            73.5,
+            73.5,
+            73.4,
+            73.4,
+            73.3,
+            73.3,
+            73.3,
+            73.3,
+            73.2,
+            73.1,
+            73.1,
+            73.0,
+            72.9,
+            72.9,
+            72.9,
+            72.8,
+            72.8,
+            72.7,
+            72.7,
+            72.6,
+            72.6,
+            72.5,
+            72.5,
+            72.3,
+            72.3,
+            72.2,
+            71.9,
+            71.9,
+            71.8,
+            71.8,
+            71.7,
+            71.6,
+            71.4,
+            71.4,
+            71.4,
+            71.3,
+            71.3,
+            71.3,
+            71.2,
+            71.1,
+            71.1,
+            71.0,
+            71.0,
+            70.7,
+            70.7,
+            70.7,
+            70.6,
+            70.6,
+            70.6,
+            70.6,
+            70.5,
+            70.5,
+            70.4,
+            70.4,
+            70.4,
+            70.2,
+            70.2,
+            70.1,
+            70.1,
+            69.9,
+            69.8,
+            69.8,
+            69.7,
+            69.6,
+            69.5,
+            69.4,
+            69.3,
+            69.3,
+            69.2,
+            69.1,
+            69.1,
+            69.0,
+            69.0,
+            69.0,
+            68.9,
+            68.9,
+            68.9,
+            68.7,
+            68.7,
+            68.6,
+            68.5,
+            68.5,
+            68.5,
+            68.4,
+            68.4,
+            68.4,
+            68.4,
+            68.3,
+            68.1,
+            67.7,
+            67.6,
+            67.6,
+            67.6,
+            67.4,
+            67.3,
+            67.1,
+            67.1,
+            66.8,
+            66.8,
+            66.4,
+            66.3,
+            66.2,
+            66.2,
+            66.1,
+            66.1,
+            66.0,
+            65.9,
+            65.9,
+            65.9,
+            65.8,
+            65.8,
+            65.8,
+            65.7,
+            64.9,
+            64.9,
+            64.8,
+            64.6,
+            64.4,
+            64.1,
+            63.9,
+            63.7,
+            63.5,
+            63.4,
+            63.2,
+            63.2,
+            63.1,
+            63.0,
+            63.0,
+            62.5,
+            62.4,
+            62.2,
+            62.2,
+            61.3,
+            60.9,
+            58.9,
+            57.5
+          ],
+          "target": "matsui_lob",
+          "order": "desc",
+          "tie": "lob_tie",
+          "count": "lob_n"
+        }
+      },
+      "eighty": {
+        "value": "80",
+        "source": "MLB公式 2022〜2026年の投手成績。2年続けて60回以上、前の年が80%以上の延べ人数"
+      },
+      "high_n": {
+        "value": "97",
+        "source": "MLB公式 2022〜2026年の投手成績。2年続けて60回以上、前の年が80%以上の延べ人数"
+      },
+      "high_before": {
+        "value": "82.7",
+        "source": "MLB公式 2022〜2026年の投手成績。2年続けて60回以上、前の年が80%以上の延べ人数"
+      },
+      "high_after": {
+        "value": "75.6",
+        "source": "MLB公式 2022〜2026年の投手成績。2年続けて60回以上、前の年が80%以上の延べ人数"
+      },
+      "high_again": {
+        "value": "32",
+        "source": "MLB公式 2022〜2026年の投手成績。2年続けて60回以上、前の年が80%以上の延べ人数"
+      },
+      "imanaga_next": {
+        "value": "3.72",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=684007 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から"
+      },
+      "sugano_next": {
+        "value": "5.06",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=608372 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から"
+      },
+      "matsui_next": {
+        "value": "3.21",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673513 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から"
+      },
+      "senga_next": {
+        "value": "4.82",
+        "source": "MLB公式 build/pitching_2024〜2026.json id=673540 / season_projection.py 2027年予想、幅と確率は2022〜2026年資料で検証した誤差から"
       }
     },
     "script": {
-      "title": "今永昇太と菅野智之ら日本人投手はなぜ点を取られたのか【{year}年】",
-      "top": "日本人投手の失点",
-      "description": "今永昇太の被本塁打は{imanaga_hr}本。菅野智之は{sugano_hr}本。投球回の差をならすとどうなる？　保存した日本人投手{count}人について被本塁打と四球をそれぞれアウト数で割り、{nine}回分に換算しました。",
+      "title": "今永昇太と菅野智之は被本塁打がほぼ同じなのに防御率が違うのはなぜか【{year}年】",
+      "top": "日本人投手の防御率",
+      "description": "今永昇太の被本塁打は{imanaga_hr}本、菅野智之は{sugano_hr}本。防御率は{imanaga_era}と{sugano_era}です。本拠地と敵地、三振、出した走者から差の理由を考え、{next_year}年に見る数字も挙げました。FIPは本塁打・四死球・三振から計算し、MLB全体の防御率に合わせています。{next_year}年の防御率は過去の成績から計算した予想で、公式の予想ではありません。",
       "source": "MLB公式 https://statsapi.mlb.com/ （{year}年レギュラーシーズン）",
       "cover": {
         "tag": "MLB",
         "head": [
           "今永と菅野",
-          "なぜ失点？"
+          "なぜ差が？"
         ],
-        "sub": "被本塁打と四球で比べる",
+        "sub": "防御率{imanaga_era}と{sugano_era}",
         "mood": "残念"
       },
       "scenes": [
         {
           "kind": "pair",
-          "heading": "被本塁打の合計",
+          "heading": "{year}年　防御率と被本塁打",
           "rows": [
             [
               "今永昇太",
-              "{imanaga_hr}本",
-              "防御率 {imanaga_era}"
+              "{imanaga_era}",
+              "被本塁打 {imanaga_hr}本"
             ],
             [
               "菅野智之",
-              "{sugano_hr}本",
-              "防御率 {sugano_era}"
+              "{sugano_era}",
+              "被本塁打 {sugano_hr}本"
             ]
           ],
           "chapter": "",
-          "memo": "集計したのは日本人投手{count}人。レギュラーシーズンの記録です。",
+          "memo": "レギュラーシーズンの記録です。",
           "lines": [
             [
               "question",
-              "{year}年の日本人投手は、なぜ点を取られたのだ？"
+              "打たれたホームランはほとんど同じなのに、今永昇太と菅野智之の防御率はどうしてこんなに違うのだ？"
             ],
             [
               "t",
-              "まず、ホームランを打たれた数を見て。今永昇太が{imanaga_hr}本で、菅野智之が{sugano_hr}本よ。"
+              "今永は{imanaga_hr}本で防御率{imanaga_era}。菅野は{sugano_hr}本で{sugano_era}よ。"
             ],
             [
               "z",
-              "こんなに近いのに、防御率を見たらずいぶん離れてるのだ。今永のほうが低いんだね。"
+              "菅野の本拠地はロッキーズの球場なのだ。標高が高くてボールが飛ぶから、そのせいだと思うのだ！"
             ],
             [
               "t",
-              "ええ。今永は{imanaga_era}、菅野は{sugano_era}よ。そこで、ホームランのほかに、打たれなくても走者を出す四球にも注目したの。"
-            ],
-            [
-              "z",
-              "でも、たくさん投げたら、どっちも増えそうなのだ。"
-            ],
-            [
-              "t",
-              "そこが大事ね。投げた長さをそろえて比べてみましょう。"
+              "よくある見方ね。本拠地と敵地に分けて、本当かどうか確かめてみましょう。"
             ]
           ],
           "shot": "homer",
@@ -280,422 +641,418 @@
         },
         {
           "kind": "table",
-          "heading": "投球回をそろえると？",
+          "heading": "菅野智之　本拠地と敵地",
           "rows": [
             [
-              "投手",
-              "投球回",
+              "球場",
+              "登板",
               "被本塁打",
-              "四球"
+              "防御率"
             ],
             [
-              "今永",
-              "{imanaga_innings}",
-              "{imanaga_hr}",
-              "{imanaga_bb}"
+              "本拠地",
+              "{home_games}",
+              "{home_hr}",
+              "{home_era}"
             ],
             [
-              "菅野",
-              "{sugano_innings}",
-              "{sugano_hr}",
-              "{sugano_bb}"
+              "敵地",
+              "{road_games}",
+              "{road_hr}",
+              "{road_era}"
             ]
           ],
-          "chapter": "投球回",
-          "memo": "投球回の小数点以下はアウト数。端数も含めて計算しました。",
+          "chapter": "球場",
+          "memo": "",
           "lines": [
             [
               "t",
-              "今永は{imanaga_full_innings}回を超えていて、菅野は{sugano_full_innings}回と少し。今永のほうが長く投げたのよ。投球回の小数点の右は、その回に取ったアウトの数よ。計算には、最初からアウトの合計を使うわ。"
+              "本拠地では{home_hr}本、敵地では{road_hr}本。防御率も、敵地のほうが悪いの。"
             ],
             [
               "z",
-              "つまり、同じ数のアウトを取る間にどれだけホームランを打たれたかを見るのだ？"
+              "えっ！　標高の高い本拠地のほうが、打たれていなかったのだ！"
             ],
             [
               "t",
-              "ええ。今回は{nine}回あたりで見るわ。今永と菅野、合計で多かったのは今永ね。順番はどうなると思う？"
+              "この年だけの数字だから、球場の影響がないとまでは言えないわ。でも、球場だけが理由なら、敵地では良くなるはずよね。"
             ],
             [
               "z",
-              "菅野が追い越すかもしれないのだ！"
+              "たしかに逆なのだ。それなら、菅野と今永の投球そのものを比べてみたいのだ。"
             ]
           ],
           "shot": "bullpen",
           "team": "ロッキーズ"
         },
         {
-          "kind": "bars",
-          "heading": "被本塁打の多い順　対象{count}人・{nine}回あたり（本）",
+          "kind": "pair",
+          "heading": "奪三振の数",
           "rows": [
             [
-              "千賀滉大",
-              "{senga_hr_per_nine}"
+              "今永昇太",
+              "{imanaga_so}個",
+              "四球 {imanaga_bb}個"
             ],
             [
               "菅野智之",
-              "{sugano_hr_per_nine}"
-            ],
-            [
-              "今永昇太",
-              "{imanaga_hr_per_nine}"
-            ],
-            [
-              "佐々木朗希",
-              "{sasaki_hr_per_nine}"
-            ],
-            [
-              "今井達也",
-              "{imai_hr_per_nine}"
-            ],
-            [
-              "松井裕樹",
-              "{matsui_hr_per_nine}"
-            ],
-            [
-              "山本由伸",
-              "{yamamoto_hr_per_nine}"
-            ],
-            [
-              "菊池雄星",
-              "{kikuchi_hr_per_nine}"
-            ],
-            [
-              "大谷翔平",
-              "{ohtani_hr_per_nine}"
+              "{sugano_so}個",
+              "四球 {sugano_bb}個"
             ]
           ],
-          "chapter": "本塁打",
-          "memo": "",
-          "lines": [
-            [
-              "t",
-              "菅野が{sugano_hr_per_nine}本、今永が{imanaga_hr_per_nine}本。順番が入れ替わったわ。"
-            ],
-            [
-              "z",
-              "本当に逆になったのだ！　あれ、上にもうひとりいるよ。千賀滉大ってそんなに打たれてたの？"
-            ],
-            [
-              "t",
-              "千賀の合計は{senga_hr}本。でも投げたのは{senga_full_innings}回と少し。{nine}回あたりでは{senga_hr_per_nine}本になるの。"
-            ],
-            [
-              "t",
-              "合計だけなら今永の半分にも届かないのに、同じ長さで見たら千賀のほうが多いわ。"
-            ],
-            [
-              "t",
-              "もうひとり、佐々木朗希も{sasaki_hr_per_nine}本。棒の短いほうでは大谷翔平が目を引くわ。"
-            ]
-          ],
-          "shot": "homer",
-          "team": "メッツ"
-        },
-        {
-          "kind": "pair",
-          "heading": "被本塁打が少ない側　{nine}回あたり",
-          "rows": [
-            [
-              "大谷翔平",
-              "{ohtani_hr_per_nine}本",
-              "合計 {ohtani_hr}本"
-            ],
-            [
-              "山本由伸",
-              "{yamamoto_hr_per_nine}本",
-              "合計 {yamamoto_hr}本"
-            ]
-          ],
-          "chapter": "",
+          "chapter": "三振",
           "memo": "",
           "lines": [
             [
               "z",
-              "大谷が打たれたホームランは合計で{ohtani_hr}本。山本由伸は{yamamoto_hr}本もあるのに、少ない側に入るの？"
+              "四球の数も、{imanaga_bb}個と{sugano_bb}個でそっくりなのだ。あとは三振しか残っていないのだ。"
             ],
             [
               "t",
-              "山本は{yamamoto_full_innings}回も投げているの。{nine}回あたりでは{yamamoto_hr_per_nine}本で、大谷は{ohtani_hr_per_nine}本よ。"
+              "そこよ。今永は{imanaga_so}個、菅野は{sugano_so}個。大きく開いているわ。"
             ],
             [
               "z",
-              "山本は長く投げて、ホームランのペースも抑えてるんだね。四球のほうはどうなのだ？"
-            ],
-            [
-              "t",
-              "山本の四球は合計{yamamoto_bb}個。実は、さっきの今永よりも多いわ。"
-            ],
-            [
-              "z",
-              "今度も投げた長さをそろえて、みんなの中でどこにいるか見たいのだ。"
-            ]
-          ],
-          "shot": "bullpen",
-          "team": "ドジャース"
-        },
-        {
-          "kind": "dots",
-          "heading": "四球　対象{count}人・{nine}回あたり（個）",
-          "rows": [
-            [
-              "千賀滉大",
-              "{senga_bb_per_nine}"
-            ],
-            [
-              "今井達也",
-              "{imai_bb_per_nine}"
-            ],
-            [
-              "松井裕樹",
-              "{matsui_bb_per_nine}"
-            ],
-            [
-              "菊池雄星",
-              "{kikuchi_bb_per_nine}"
-            ],
-            [
-              "佐々木朗希",
-              "{sasaki_bb_per_nine}"
-            ],
-            [
-              "大谷翔平",
-              "{ohtani_bb_per_nine}"
-            ],
-            [
-              "菅野智之",
-              "{sugano_bb_per_nine}"
-            ],
-            [
-              "山本由伸",
-              "{yamamoto_bb_per_nine}"
-            ],
-            [
-              "今永昇太",
-              "{imanaga_bb_per_nine}"
-            ]
-          ],
-          "chapter": "四球",
-          "memo": "点は投手ごとにひとつ。右に行くほど四球が多くなります。",
-          "lines": [
-            [
-              "t",
-              "点が右にあるほど、四球が多いわ。山本は{yamamoto_bb_per_nine}個。今永の{imanaga_bb_per_nine}個と近いところにいるわ。"
-            ],
-            [
-              "z",
-              "菅野の点も近いのだ。反対に右の端にいるのは、千賀と今井達也だね。"
-            ],
-            [
-              "t",
-              "千賀は{senga_bb_per_nine}個、今井は{imai_bb_per_nine}個。どちらも山本と比べると、ずいぶん右に離れているわ。"
-            ],
-            [
-              "z",
-              "さっきホームランで千賀の名前は出たけど、今井の名前は出なかったのだ。そっちは違うのかな？"
-            ],
-            [
-              "t",
-              "いいところに気づいたわね。横に並べてみましょう。"
-            ]
-          ],
-          "shot": "dugout",
-          "team": "ドジャース"
-        },
-        {
-          "kind": "table",
-          "heading": "四球が近い投手　{nine}回あたり",
-          "rows": [
-            [
-              "投手",
-              "四球",
-              "被本塁打",
-              "防御率"
-            ],
-            [
-              "今井",
-              "{imai_bb_per_nine}",
-              "{imai_hr_per_nine}",
-              "{imai_era}"
-            ],
-            [
-              "千賀",
-              "{senga_bb_per_nine}",
-              "{senga_hr_per_nine}",
-              "{senga_era}"
-            ]
-          ],
-          "chapter": "",
-          "memo": "",
-          "lines": [
-            [
-              "z",
-              "今井はホームランが{imai_hr_per_nine}本。千賀は{senga_hr_per_nine}本。四球はあれだけ近かったのに、こっちは離れたのだ。"
-            ],
-            [
-              "t",
-              "今井はホームランより、四球の多さが目立つわね。千賀は四球だけじゃなくて、ホームランも多かったわ。"
-            ],
-            [
-              "z",
-              "四球で出した走者が、そのあとホームランで帰ってきたのかもわかるのだ？"
-            ],
-            [
-              "t",
-              "この表ではわからないわ。試合の合計が同じでも、走者がいるところで打たれたか、走者がいないところで打たれたかで点は違うもの。"
-            ]
-          ],
-          "shot": "bullpen",
-          "team": "アストロズ"
-        },
-        {
-          "kind": "big",
-          "heading": "菊池雄星の投球回",
-          "rows": [
-            [
-              "菊池雄星",
-              "{kikuchi_innings}",
-              "登板 {kikuchi_games}試合　四球 {kikuchi_bb}個"
-            ]
-          ],
-          "chapter": "例外",
-          "memo": "",
-          "lines": [
-            [
-              "z",
-              "菊池雄星も見ておきたいのだ。四球は合計で{kikuchi_bb}個なら、山本より少ないよね。"
-            ],
-            [
-              "t",
-              "ただ、菊池は投球回が少ないの。{kikuchi_full_innings}回と少しで、山本の半分にも届かないわ。"
-            ],
-            [
-              "z",
-              "投げた長さをそろえると、菊池の点は山本より右に来るんだね。"
-            ],
-            [
-              "t",
-              "ええ、{kikuchi_bb_per_nine}個よ。投げた回が短いと、同じ数だけ四球が増えても、率の動きが大きくなるわ。"
-            ],
-            [
-              "z",
-              "だったら四球が多い人ほど、防御率も高くなると思っていいのかな？"
-            ]
-          ],
-          "shot": "dugout",
-          "team": "エンゼルス"
-        },
-        {
-          "kind": "pair",
-          "heading": "四球が多くても　{nine}回あたり",
-          "rows": [
-            [
-              "松井裕樹",
-              "{matsui_bb_per_nine}個",
-              "防御率 {matsui_era}"
-            ],
-            [
-              "今井達也",
-              "{imai_bb_per_nine}個",
-              "防御率 {imai_era}"
-            ]
-          ],
-          "chapter": "",
-          "memo": "",
-          "lines": [
-            [
-              "t",
-              "そこで松井裕樹よ。四球が{matsui_bb_per_nine}個で、防御率は{matsui_era}なの。"
-            ],
-            [
-              "z",
-              "今井に近いところに点があった松井だよね。それでそんなに点を抑えられたのだ？"
-            ],
-            [
-              "t",
-              "松井は{matsui_full_innings}回を投げて、四球は{matsui_bb}個。打たれたヒットは{matsui_hits}本、自責点は{matsui_earned_runs}点だったわ。"
-            ],
-            [
-              "z",
-              "四球を出した数と、実際に点を取られたかどうかは分けて考えたいのだ。"
-            ],
-            [
-              "t",
-              "そうね。では、最初の問いに戻って、どの数字に違いが出たか整理しましょう。"
-            ],
-            [
-              "z",
-              "今永と今井を比べると、何が違うのだ？"
+              "でも、三振でもゴロでも、アウトはアウトなのだ。それで点まで変わるのだ？"
             ]
           ],
           "shot": "onway",
+          "team": "カブス"
+        },
+        {
+          "kind": "triple",
+          "heading": "対戦した打者から三振を取った割合",
+          "rows": [
+            [
+              "今永昇太",
+              "{imanaga_k}%",
+              "被安打 {imanaga_hits}本"
+            ],
+            [
+              "MLB全体",
+              "{mlb_k}%",
+              "全投手の合計"
+            ],
+            [
+              "菅野智之",
+              "{sugano_k}%",
+              "被安打 {sugano_hits}本"
+            ]
+          ],
+          "chapter": "",
+          "memo": "割合は奪三振を対戦した打者の数で割りました。",
+          "lines": [
+            [
+              "t",
+              "わたしの見立てでは、変わるわ。三振なら打球が飛ばないから、ヒットになる心配がないの。"
+            ],
+            [
+              "t",
+              "三振の割合は今永が{imanaga_k}%。菅野は{sugano_k}%で、MLB全体の{mlb_k}%より低いのよ。"
+            ],
+            [
+              "z",
+              "今永は{more_innings}回も多く投げたのに、打たれたヒットは菅野より少ないのだ！"
+            ],
+            [
+              "t",
+              "走者が少なければ、同じホームランでも入る点は少なくて済むわ。ふたりの差は、ここから広がったと見ているの。"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "ロッキーズ"
+        },
+        {
+          "kind": "bars",
+          "heading": "出した走者を返さなかった割合（%）",
+          "rows": [
+            [
+              "松井裕樹",
+              "{matsui_lob}"
+            ],
+            [
+              "今永昇太",
+              "{imanaga_lob}"
+            ],
+            [
+              "大谷翔平",
+              "{ohtani_lob}"
+            ],
+            [
+              "山本由伸",
+              "{yamamoto_lob}"
+            ],
+            [
+              "佐々木朗希",
+              "{sasaki_lob}"
+            ],
+            [
+              "菊池雄星",
+              "{kikuchi_lob}"
+            ],
+            [
+              "今井達也",
+              "{imai_lob}"
+            ],
+            [
+              "菅野智之",
+              "{sugano_lob}"
+            ],
+            [
+              "千賀滉大",
+              "{senga_lob}"
+            ]
+          ],
+          "chapter": "走者",
+          "memo": "ヒットと四死球で出した走者から計算した目安です。",
+          "lines": [
+            [
+              "t",
+              "もうひとつ見てほしいのが、出した走者をどれだけホームに返さなかったか。MLB全体は{mlb_lob}%よ。"
+            ],
+            [
+              "z",
+              "松井裕樹が{matsui_lob}%で飛び抜けているのだ！　今永も上のほうにいるのだ。"
+            ],
+            [
+              "t",
+              "松井は、{least}回以上投げた{lob_n}人の中で{lob_rank}位。菅野と千賀滉大は、全体の数字より下ね。"
+            ],
+            [
+              "z",
+              "わかったのだ！　今永と松井は、ピンチに強い投手なのだ！"
+            ]
+          ],
+          "shot": "homer",
           "team": "パドレス"
         },
         {
+          "kind": "pair",
+          "heading": "走者を返さない力は翌年も続く？",
+          "rows": [
+            [
+              "前の年",
+              "{high_before}%",
+              "{eighty}%以上の延べ{high_n}人"
+            ],
+            [
+              "次の年",
+              "{high_after}%",
+              "また{eighty}%以上は{high_again}人"
+            ]
+          ],
+          "chapter": "解説",
+          "memo": "{least}回以上を続けて投げた投手。同じ人が何度か入ります。",
+          "lines": [
+            [
+              "t",
+              "そう言いたくなるけれど、ここは慎重に見たいの。過去に{eighty}%を超えた投手の、次の年を調べたわ。"
+            ],
+            [
+              "z",
+              "平均が{high_before}%から{high_after}%まで下がっているのだ。続けて{eighty}%を超えたのは、{high_n}人のうち{high_again}人だけなのだ。"
+            ],
+            [
+              "t",
+              "そうなの。毎年続く力というより、その年のめぐり合わせも大きい数字なのよ。"
+            ],
+            [
+              "z",
+              "それだと、松井の防御率{matsui_era}も、来年は同じようにいかないかもしれないのだ？"
+            ]
+          ],
+          "shot": "bullpen",
+          "team": "パドレス"
+        },
+        {
+          "kind": "triple",
+          "heading": "FIP（防御率の目安）",
+          "rows": [
+            [
+              "松井裕樹",
+              "{matsui_fip}",
+              "防御率 {matsui_era}"
+            ],
+            [
+              "千賀滉大",
+              "{senga_fip}",
+              "防御率 {senga_era}"
+            ],
+            [
+              "菅野智之",
+              "{sugano_fip}",
+              "防御率 {sugano_era}"
+            ]
+          ],
+          "chapter": "",
+          "memo": "守備や打球の運の影響を、小さくした数字です。",
+          "lines": [
+            [
+              "t",
+              "そこで使うのがFIP。ホームランと四死球と三振だけで計算する、防御率の目安よ。"
+            ],
+            [
+              "z",
+              "松井は{matsui_era}が{matsui_fip}になるのだ。反対に千賀は、{senga_era}が{senga_fip}まで良くなるのだ！"
+            ],
+            [
+              "t",
+              "千賀は、内容よりも点を取られすぎた年だったと読めるわ。松井はその逆ね。"
+            ],
+            [
+              "t",
+              "そして菅野は{sugano_era}と{sugano_fip}で、ほとんど同じ。厳しいけれど、めぐり合わせのせいにはしにくいの。"
+            ]
+          ],
+          "shot": "dugout",
+          "team": "パドレス"
+        },
+        {
+          "kind": "pair",
+          "heading": "今井達也　対戦した打者に対する割合",
+          "rows": [
+            [
+              "三振",
+              "{imai_k}%",
+              "MLB全体は {mlb_k}%"
+            ],
+            [
+              "四球",
+              "{imai_bbp}%",
+              "MLB全体は {mlb_bbp}%"
+            ]
+          ],
+          "chapter": "",
+          "memo": "",
+          "lines": [
+            [
+              "z",
+              "千賀のように、内容のほうが良かった投手はほかにもいるのだ？"
+            ],
+            [
+              "t",
+              "今井達也がそうよ。防御率{imai_era}に対して、FIPは{imai_fip}。三振の割合は、日本人投手{count}人でいちばん高いの。"
+            ],
+            [
+              "z",
+              "すごいのだ！　でも四球の割合も{imai_bbp}%で、全体よりずいぶん多いのだ。"
+            ],
+            [
+              "t",
+              "わたしは、そこが伸びしろだと見ているわ。三振を取る力はもう見せたから、四球が減れば、点も減りやすいはずよ。"
+            ]
+          ],
+          "shot": "homer",
+          "team": "アストロズ"
+        },
+        {
           "kind": "table",
-          "heading": "どこに差が出た？　{nine}回あたり",
+          "heading": "計算した{next_year}年の防御率",
           "rows": [
             [
               "投手",
-              "被本塁打",
-              "四球"
+              "{year}年",
+              "FIP",
+              "{next_year}年"
             ],
             [
               "今永",
-              "{imanaga_hr_per_nine}",
-              "{imanaga_bb_per_nine}"
+              "{imanaga_era}",
+              "{imanaga_fip}",
+              "{imanaga_next}"
             ],
             [
               "菅野",
-              "{sugano_hr_per_nine}",
-              "{sugano_bb_per_nine}"
-            ],
-            [
-              "今井",
-              "{imai_hr_per_nine}",
-              "{imai_bb_per_nine}"
-            ],
-            [
-              "千賀",
-              "{senga_hr_per_nine}",
-              "{senga_bb_per_nine}"
+              "{sugano_era}",
+              "{sugano_fip}",
+              "{sugano_next}"
             ],
             [
               "松井",
-              "{matsui_hr_per_nine}",
-              "{matsui_bb_per_nine}"
+              "{matsui_era}",
+              "{matsui_fip}",
+              "{matsui_next}"
+            ],
+            [
+              "千賀",
+              "{senga_era}",
+              "{senga_fip}",
+              "{senga_next}"
             ]
           ],
-          "chapter": "答え",
+          "chapter": "{next_year}年",
+          "memo": "過去の成績から計算した予想。けがや移籍は入れていません。",
+          "lines": [
+            [
+              "t",
+              "過去の成績から計算した{next_year}年の予想がこれ。松井は上がって、千賀は下がる見込みよ。"
+            ],
+            [
+              "z",
+              "今永は{imanaga_next}で、ほぼそのままなのだ。FIPは{imanaga_fip}なのに、どうして上がらないのだ？"
+            ],
+            [
+              "t",
+              "この予想は、これまでの防御率をもとにしているからよ。FIPを重く見る人なら、もっと上がると読むわね。"
+            ],
+            [
+              "t",
+              "わたしの見立ては、その間の{four}点前後。被本塁打が減れば、もっと良くなるわ。"
+            ]
+          ],
+          "shot": "onway",
+          "team": "メッツ"
+        },
+        {
+          "kind": "triple",
+          "heading": "来季まず見る数字",
+          "rows": [
+            [
+              "今永昇太",
+              "被本塁打",
+              "{year}年は{imanaga_hr}本"
+            ],
+            [
+              "菅野智之",
+              "三振の割合",
+              "{year}年は{sugano_k}%"
+            ],
+            [
+              "松井裕樹",
+              "四球",
+              "{nine}回あたり{matsui_bb9}個"
+            ]
+          ],
+          "chapter": "見どころ",
           "memo": "",
           "lines": [
             [
               "answer",
-              "今永と菅野はホームランを打たれることが多く、今井と千賀は四球で走者を出すことが多かったわ。千賀は両方が重なるの。"
-            ],
-            [
-              "t",
-              "今永と今井では目立つ数字が反対なのよ。"
-            ],
-            [
-              "t",
-              "ホームランはその場で点になるけれど、四球で出た走者が必ず帰るわけじゃない。そこを教えてくれるのが松井ね。"
+              "今永と菅野を分けたのは、三振の数。走者を減らせたかどうかが、防御率の差になったと見ているわ。"
             ],
             [
               "z",
-              "防御率を見たあとに、この表も見たら、次の試合で何に注目するか変わりそうなのだ。"
+              "ぼくは、松井がまた{one}点台で終えると予想するのだ！　四球を減らせば、できるはずなのだ。"
+            ],
+            [
+              "t",
+              "四球が減れば、走者を返さない割合が下がっても耐えられるわね。だから最初に見るのは四球よ。"
+            ],
+            [
+              "z",
+              "菅野は三振、今永はホームランなのだ。防御率だけ見ているより、ずっと楽しみになってきたのだ！"
             ]
           ],
           "shot": "homer",
-          "team": "カブス"
+          "team": "ロッキーズ"
         },
         {
           "kind": "ask",
           "heading": "コメントで教えてほしい",
           "rows": [
             [
-              "どの投手の数字が意外だった？",
-              "日本人投手{count}人　{year}年レギュラーシーズン"
+              "来季いちばん良くなる投手は？",
+              "日本人投手{count}人　{next_year}年"
             ]
           ],
           "chapter": "",
@@ -703,11 +1060,11 @@
           "lines": [
             [
               "z",
-              "みんなはどの投手の数字がいちばん意外だった？　コメントで教えてほしいのだ！"
+              "{next_year}年にいちばん良くなる日本人投手は誰だと思うか、コメントで教えてほしいのだ！"
             ]
           ],
           "shot": "dugout",
-          "team": "パドレス"
+          "team": "カブス"
         }
       ]
     }

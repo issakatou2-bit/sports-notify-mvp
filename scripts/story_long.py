@@ -11,12 +11,15 @@ import re
 
 import cast_looks
 import name_reading_guard
+import zunda_tail
 from soccer_player_long import Script, JST, ROOT, estimate, load, save, weekly
 
 DATA = ROOT/'data/story_longs.json'
 PLAN = ROOT/'data/long_plan.json'
 CARD_COUNTS = {'big':1, 'pair':2, 'triple':3}
 KINDS = set(CARD_COUNTS) | {'bars', 'dots', 'months', 'games', 'table', 'ask'}
+# 「のだ」の書き直しを待つ回。公開の検査では外さない。
+TAIL_PENDING = {'murakami-okamoto-2026', 'ohtani-half-2026'}
 TOKEN = re.compile(r'\{([a-zA-Z_]\w*)\}')
 
 
@@ -148,6 +151,8 @@ def dialogue(m, audit=None):
                story_material=m, sanity_materials=[dict(source='story_material', sport=m['sport'],
                                                         date_jst=m['day'], facts=m['facts'])])
     name_reading_guard.validate_dialogue(doc)
+    if m['key'] not in TAIL_PENDING:
+        zunda_tail.require(talks, m['key'])
     if not 240 <= estimate(doc) <= 360:
         raise ValueError(f'尺 {estimate(doc):.1f}秒')
     return doc
@@ -203,6 +208,7 @@ def check_timing(doc, timeline):
 def validate_upload(args, now=None):
     doc, m = load(args.narration), load(args.games)
     validate_document(doc)
+    zunda_tail.require(doc['segments'], m['key'])
     stories = load(DATA)
     plan = load(PLAN)
     when = datetime.fromisoformat(m['day']+'T20:30:00+09:00')
