@@ -118,7 +118,7 @@ def coming(ask, tell, v):
         put(ask, d, (x, box[1]+69), v['teams'][side], 72, R-x-(190 if i else 30))
     put(tell, tell.layer(.2, 'mask', .4), (R-36, 256+156+69), f"{v['position']}位", 64, 160, s2.ACCENT, anchor='rm')
     d = ask.layer(.2, 'fade', .3)
-    small(ask, d, (L, 640), f"リーグ戦の次の試合　{v['where']}", 42, R-L, s2.WHITE)
+    small(ask, d, (L, 640), f"{'' if v.get('cup') else 'リーグ戦の'}次の試合　{v['where']}", 42, R-L, s2.WHITE)
     if v.get('time'):
         small(ask, d, (R, 640), '日本時間', 42, 200, s2.WHITE, 'rm')
     d, x = tell.layer(.35, 'mask', .5), L-4

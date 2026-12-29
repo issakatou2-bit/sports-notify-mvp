@@ -26,6 +26,7 @@ import soccer_race_short as short
 import soccer_race_story as story
 
 SAVED = json.loads((ROOT/'scripts/fixtures/soccer-race/tables_20261222.json').read_text(encoding='utf8'))
+SAVED_CL = json.loads((ROOT/'scripts/fixtures/soccer-race/table_cl_20261229.json').read_text(encoding='utf8'))
 WORKFLOW = (ROOT/'.github/workflows/soccer_race.yml').read_text(encoding='utf8')
 CODES = ('PD', 'PL', 'BL1', 'FL1')
 DAY = date(2026, 12, 23)
@@ -52,6 +53,44 @@ def source(code, games=True):
 
 def material(code, **more):
     return story.material(*source(code, **more))
+
+
+def cl_story(hero):
+    """チャンピオンズリーグの回。12/29 の本物の順位表と次の試合で、主役だけを選ぶ。"""
+    preview = dict(competitions=[copy.deepcopy(SAVED_CL['comp'])])
+    with mock.patch.object(race, '_jp_by_league', lambda: dict(CL=SAVED_CL['players'])):
+        data = race.build(preview, None, only='CL')
+        data.update(date_jst='2026-12-29', updated_at='2026-12-29T10:09:00+00:00')
+        players = data['competitions'][0]['jp']
+        chosen = next(p for p in players if p['name'] == hero)
+        with mock.patch.object(race, 'lead', lambda _: (chosen, chosen['lines'][0], 'チャンピオンズリーグ')):
+            return story.narration(story.material(preview, data))
+
+
+class ChampionsLeague(unittest.TestCase):
+    """12/29：CLの回は会話の台本から外れていて、「上田綺世　0　勝点差」と表の読み上げだけになった。"""
+    def test_each_hero_can_be_told_and_drawn(self):
+        for hero, title in (('上田綺世', '上田綺世のリールはプレーオフ圏内と勝点で並んでいる'),
+                            ('鈴木彩艶', '鈴木彩艶のアストンヴィラは決勝トーナメント直行まで勝点1'),
+                            ('伊藤洋輝', '伊藤洋輝のバイエルンはプレーオフ圏内。落ちるまで勝点1'),
+                            ('佐野航大', '佐野航大のPSVはプレーオフ圏内まで勝点2')):
+            with self.subTest(hero):
+                doc = cl_story(hero)
+                said = ''.join(s['text'] for s in doc['segments'])
+                self.assertEqual(doc['title'], f'チャンピオンズリーグ 順位争い｜{title} #Shorts')
+                self.assertLessEqual(shared.estimate(doc), shared.LIMIT)
+                self.assertIn('8位までは' if hero == '鈴木彩艶' else '24位までが', said)
+                self.assertIn('あと2試合よ。次は1月2', said)
+                self.assertNotIn('リーグ戦の次は', said)
+                if hero == '上田綺世':
+                    self.assertIn('鈴木彩艶のアストンヴィラは10位', said)
+                for seg in doc['segments']:
+                    if seg['speaker'] == shared.ZUNDA:
+                        self.assertIsNone(re.search(r'\d', seg['text']), seg['text'])
+                clubs = render.clubs_for(doc)
+                for i, seg in enumerate(doc['segments']):
+                    im = render.frame(4, seg, doc, clubs, i, len(doc['segments']))
+                    self.assertEqual(render.validate_frame(im, clubs, doc), [], (hero, i))
 
 
 class Upload(unittest.TestCase):
@@ -129,7 +168,7 @@ class Story(unittest.TestCase):
         self.assertIn('すぐに追いつける差', said(diff=3))
         self.assertIn('1試合勝っても、まだ届かない差', said(diff=4))
         self.assertIn('勝点で並んでいて', said(diff=0))
-        self.assertIn('位との差は2しかない', said(side='inside', diff=2))
+        self.assertIn('位との差は勝点2しかない', said(side='inside', diff=2))
         self.assertIn('位と勝点で並んでいるの', said(side='inside', diff=0))
 
     def test_match_before_the_upload_is_not_called_next(self):

@@ -1,0 +1,476 @@
+{
+"source": "football-data.org 2026-12-29",
+"players": [
+{
+"name": "鈴木彩艶",
+"club_jp": "アストンヴィラ",
+"match": "astonvilla"
+},
+{
+"name": "遠藤航",
+"club_jp": "リバプール",
+"match": "liverpool"
+},
+{
+"name": "伊藤洋輝",
+"club_jp": "バイエルン",
+"match": "bayern"
+},
+{
+"name": "佐野航大",
+"club_jp": "PSV",
+"match": "psv"
+},
+{
+"name": "上田綺世",
+"club_jp": "リール",
+"match": "lille"
+}
+],
+"comp": {
+"code": "CL",
+"name_jp": "チャンピオンズリーグ",
+"season": {
+"start": "2026-09-08",
+"end": "2027-01-27",
+"matchday": 7,
+"year": 2026
+},
+"table": [
+{
+"position": 1,
+"team": "Real Madrid CF",
+"points": 18,
+"played": 6
+},
+{
+"position": 2,
+"team": "FC Barcelona",
+"points": 15,
+"played": 6
+},
+{
+"position": 3,
+"team": "Paris Saint-Germain FC",
+"points": 14,
+"played": 6
+},
+{
+"position": 4,
+"team": "Como 1907",
+"points": 13,
+"played": 6
+},
+{
+"position": 5,
+"team": "Real Betis Balompié",
+"points": 13,
+"played": 6
+},
+{
+"position": 6,
+"team": "Borussia Dortmund",
+"points": 13,
+"played": 6
+},
+{
+"position": 7,
+"team": "Liverpool FC",
+"points": 12,
+"played": 6
+},
+{
+"position": 8,
+"team": "Sporting Clube de Portugal",
+"points": 11,
+"played": 6
+},
+{
+"position": 9,
+"team": "Arsenal FC",
+"points": 11,
+"played": 6
+},
+{
+"position": 10,
+"team": "Aston Villa FC",
+"points": 10,
+"played": 6
+},
+{
+"position": 11,
+"team": "Manchester City FC",
+"points": 10,
+"played": 6
+},
+{
+"position": 12,
+"team": "Galatasaray SK",
+"points": 10,
+"played": 6
+},
+{
+"position": 13,
+"team": "FC Internazionale Milano",
+"points": 9,
+"played": 6
+},
+{
+"position": 14,
+"team": "FC Porto",
+"points": 9,
+"played": 6
+},
+{
+"position": 15,
+"team": "Club Brugge KV",
+"points": 9,
+"played": 6
+},
+{
+"position": 16,
+"team": "Villarreal CF",
+"points": 9,
+"played": 6
+},
+{
+"position": 17,
+"team": "Fenerbahçe SK",
+"points": 9,
+"played": 6
+},
+{
+"position": 18,
+"team": "FC Bayern München",
+"points": 8,
+"played": 6
+},
+{
+"position": 19,
+"team": "Club Atlético de Madrid",
+"points": 8,
+"played": 6
+},
+{
+"position": 20,
+"team": "Manchester United FC",
+"points": 8,
+"played": 6
+},
+{
+"position": 21,
+"team": "FK Shakhtar Donetsk",
+"points": 7,
+"played": 6
+},
+{
+"position": 22,
+"team": "LASK Linz",
+"points": 7,
+"played": 6
+},
+{
+"position": 23,
+"team": "VfB Stuttgart",
+"points": 7,
+"played": 6
+},
+{
+"position": 24,
+"team": "Viking FK",
+"points": 7,
+"played": 6
+},
+{
+"position": 25,
+"team": "SSC Napoli",
+"points": 7,
+"played": 6
+},
+{
+"position": 26,
+"team": "RB Leipzig",
+"points": 7,
+"played": 6
+},
+{
+"position": 27,
+"team": "Lille OSC",
+"points": 7,
+"played": 6
+},
+{
+"position": 28,
+"team": "FK Bodø/Glimt",
+"points": 7,
+"played": 6
+},
+{
+"position": 29,
+"team": "AS Roma",
+"points": 6,
+"played": 6
+},
+{
+"position": 30,
+"team": "Racing Club de Lens",
+"points": 6,
+"played": 6
+},
+{
+"position": 31,
+"team": "PSV",
+"points": 5,
+"played": 6
+},
+{
+"position": 32,
+"team": "SK Slavia Praha",
+"points": 4,
+"played": 6
+},
+{
+"position": 33,
+"team": "PAE AEK",
+"points": 4,
+"played": 6
+},
+{
+"position": 34,
+"team": "Feyenoord Rotterdam",
+"points": 3,
+"played": 6
+},
+{
+"position": 35,
+"team": "Sabah FK",
+"points": 3,
+"played": 6
+},
+{
+"position": 36,
+"team": "ŠK Slovan Bratislava",
+"points": 0,
+"played": 6
+}
+],
+"next": [
+{
+"utc": "2027-01-19T17:45:00Z",
+"home": "FK Bodø/Glimt",
+"away": "Club Atlético de Madrid",
+"timed": true
+},
+{
+"utc": "2027-01-19T17:45:00Z",
+"home": "Galatasaray SK",
+"away": "Feyenoord Rotterdam",
+"timed": true
+},
+{
+"utc": "2027-01-19T20:00:00Z",
+"home": "Real Madrid CF",
+"away": "LASK Linz",
+"timed": true
+},
+{
+"utc": "2027-01-19T20:00:00Z",
+"home": "FC Internazionale Milano",
+"away": "Liverpool FC",
+"timed": true
+},
+{
+"utc": "2027-01-19T20:00:00Z",
+"home": "VfB Stuttgart",
+"away": "Club Brugge KV",
+"timed": true
+},
+{
+"utc": "2027-01-19T20:00:00Z",
+"home": "Aston Villa FC",
+"away": "Borussia Dortmund",
+"timed": true
+},
+{
+"utc": "2027-01-19T20:00:00Z",
+"home": "PAE AEK",
+"away": "AS Roma",
+"timed": true
+},
+{
+"utc": "2027-01-19T20:00:00Z",
+"home": "FC Porto",
+"away": "SK Slavia Praha",
+"timed": true
+},
+{
+"utc": "2027-01-19T20:00:00Z",
+"home": "Lille OSC",
+"away": "ŠK Slovan Bratislava",
+"timed": true
+},
+{
+"utc": "2027-01-20T17:45:00Z",
+"home": "Fenerbahçe SK",
+"away": "Villarreal CF",
+"timed": true
+},
+{
+"utc": "2027-01-20T17:45:00Z",
+"home": "Sabah FK",
+"away": "SSC Napoli",
+"timed": true
+},
+{
+"utc": "2027-01-20T20:00:00Z",
+"home": "Racing Club de Lens",
+"away": "Manchester City FC",
+"timed": true
+},
+{
+"utc": "2027-01-20T20:00:00Z",
+"home": "Sporting Clube de Portugal",
+"away": "FC Barcelona",
+"timed": true
+},
+{
+"utc": "2027-01-20T20:00:00Z",
+"home": "Como 1907",
+"away": "Paris Saint-Germain FC",
+"timed": true
+},
+{
+"utc": "2027-01-20T20:00:00Z",
+"home": "Real Betis Balompié",
+"away": "Arsenal FC",
+"timed": true
+},
+{
+"utc": "2027-01-20T20:00:00Z",
+"home": "Manchester United FC",
+"away": "FC Bayern München",
+"timed": true
+},
+{
+"utc": "2027-01-20T20:00:00Z",
+"home": "Viking FK",
+"away": "PSV",
+"timed": true
+},
+{
+"utc": "2027-01-20T20:00:00Z",
+"home": "RB Leipzig",
+"away": "FK Shakhtar Donetsk",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "FK Shakhtar Donetsk",
+"away": "Real Madrid CF",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Manchester City FC",
+"away": "Sporting Clube de Portugal",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "ŠK Slovan Bratislava",
+"away": "FC Internazionale Milano",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "FC Barcelona",
+"away": "Como 1907",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Club Atlético de Madrid",
+"away": "Fenerbahçe SK",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Paris Saint-Germain FC",
+"away": "Galatasaray SK",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Liverpool FC",
+"away": "Racing Club de Lens",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Arsenal FC",
+"away": "Sabah FK",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "FC Bayern München",
+"away": "Real Betis Balompié",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Club Brugge KV",
+"away": "FK Bodø/Glimt",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Borussia Dortmund",
+"away": "PAE AEK",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "SK Slavia Praha",
+"away": "Aston Villa FC",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "AS Roma",
+"away": "Lille OSC",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "LASK Linz",
+"away": "FC Porto",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Villarreal CF",
+"away": "Manchester United FC",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "PSV",
+"away": "VfB Stuttgart",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "Feyenoord Rotterdam",
+"away": "RB Leipzig",
+"timed": true
+},
+{
+"utc": "2027-01-27T20:00:00Z",
+"home": "SSC Napoli",
+"away": "Viking FK",
+"timed": true
+}
+]
+}
+}
