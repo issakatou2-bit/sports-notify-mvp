@@ -53,9 +53,15 @@ class Grow(unittest.TestCase):
 
     def test_count_keeps_places_and_skips_labels(self):
         self.assertEqual(fm.counted('89', '回', 1), '89')
-        self.assertEqual(fm.counted('12.50', '', .5), '6.25'.rjust(4))
+        self.assertEqual(fm.counted('12.50', '', .5), '8.75')
+        self.assertEqual(fm.counted('20', '本', 0), '8')
         for value, unit in (('2026', '年'), ('5', '本'), ('10', '位'), ('85回2/3', '')):
             self.assertEqual(fm.counted(value, unit, .5), value)
+
+    def test_same_card_does_not_grow_twice(self):
+        card = lambda head: dict(meta=dict(head=head, rows=[['甲', '5本']], big=None))
+        segments = [card('一'), card('一'), card('一'), card('一'), card('二')]
+        self.assertEqual([fm.repeated(segments, i) for i in range(5)], [False, False, True, True, False])
 
     def test_off_switch(self):
         with mock.patch.dict('os.environ', COLLESPO_FACT_MOTION='off'):

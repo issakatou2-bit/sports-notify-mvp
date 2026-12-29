@@ -11,6 +11,7 @@ GROW = (.22, .95)      # 札が入った直後から伸び切るまで（秒）
 FADE = .24             # 明るい行が入れ替わる時間（秒）
 DIM = .42              # 読んでいない行を地の色へ寄せる割合
 GROUND = (8, 12, 28)
+COUNT_FROM = .4       # 数え上げの始まり。0 から数えると、一瞬「0本」と読める
 
 
 def enabled():
@@ -25,13 +26,21 @@ def grow(t):
     return 1 - (1 - k) ** 3
 
 
+def repeated(segments, index):
+    """直前の掛け合いと同じ札が続く時は、もう一度伸ばさない。"""
+    def card(seg):
+        meta = seg['meta']
+        return [meta.get(k) for k in ('head', 'rows', 'big')]
+    return 2 <= index < len(segments) and bool(segments[index]['meta'].get('rows')) and card(segments[index]) == card(segments[index - 2])
+
+
 def counted(value, unit, k):
     """数え上げの途中の字。年・順位・1けた・分数などは数え上げない。"""
     value = str(value)
     if k >= 1 or unit in ('年', '位', '歳', '月', '日') or not re.fullmatch(r'\d+(?:\.\d+)?', value) or float(value) < 10:
         return value
     places = len(value.partition('.')[2])
-    return f'{float(value) * k:.{places}f}'
+    return f'{float(value) * (COUNT_FROM + (1 - COUNT_FROM) * k):.{places}f}'
 
 
 def mentions(line, label, value):

@@ -135,6 +135,7 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
     class TopicScreen(readable.Screen):
         def __init__(self, clubs, t, shift=0.0):
             self.clubs, self.t, self.shift = clubs, t + shift, shift
+            self.grown = 1.0 if fact_motion.repeated(doc.get('segments') or [], index) else fact_motion.grow(self.t)
 
         def _slide_v2(self, body_only, duration, enter=True, leave=True):
             # 答えの区間は行を出し切った状態にするため時刻を進めている。抜ける時刻は区間の本当の終わりで測る
@@ -361,7 +362,7 @@ def choose_big_card(big, limit, minimum_left=0):
 def count_text(s, x, y, value, unit, size, color, numeral):
     """数え上がる数字。単位の位置と検査の記録は、最後の数字のまま動かさない。"""
     import soccer_v5_cards as cards
-    shown = fact_motion.counted(value, unit, fact_motion.grow(s.t))
+    shown = fact_motion.counted(value, unit, s.grown)
     if shown == value:
         return s.text(x, y, value, size, 800, color, numeral, role='national_fact')
     bounds = cards.measure(value, size, numeral)[2]
@@ -447,7 +448,7 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
     # 後ろの試合の選手に字と棒が重ならないよう、ほかの札と同じ下敷きを1枚敷く（12/23）。
     top = max(readable.BODY_TOP, top - 14)
     s.panel(max(top, y - 14), min(limit, y + total + 10))
-    first, grown = y, fact_motion.grow(s.t)
+    first, grown = y, s.grown
     for index, (label, number, _, value) in enumerate(parsed):
         active = index == highlight
         cards.rec(s.im, 'card', (readable.L, y, readable.R, y + row_height))
