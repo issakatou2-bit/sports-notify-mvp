@@ -214,6 +214,16 @@ class StoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 story.validate_document(doc)
 
+    def test_ready(self):
+        self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {}), 'jp-pitchers-2026')
+        self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {'story_long': {'2026-12-30': {}}}), '')
+        self.assertEqual(story.ready('2027-01-01', self.plan, self.stories, {}), '')
+        self.assertEqual(story.ready('2030-01-02', self.plan, self.stories, {}), '')
+        row = next(p for p in self.plan if p.get('key') == 'jp-pitchers-2026')
+        self.assertEqual(story.ready('2026-12-30', [dict(row, status='draft')], self.stories, {}), '')
+        with patch.object(story.zunda_tail, 'require'), patch.object(story.zunda_tail, 'scan', return_value=[('x', 'y')]):
+            self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {}), '')
+
     def test_local_source(self):
         path=story.ROOT/'build/mlb_jp_2026.json'
         if not path.exists():
