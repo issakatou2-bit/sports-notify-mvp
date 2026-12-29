@@ -2532,9 +2532,27 @@ def _football_data_get(url, headers, params=None, timeout=10, max_retries=3):
     X-Requests-Available-Minute を見て残りが少なければ待機し、
     429(レート制限超過)が返ってきた場合は Retry-After に従って再試行する。
     (football-data.org運営者からの助言に基づく実装)
+
+    提供元の一時的な故障(5xx)と通信切れも、間を空けて取り直す。
+    12/28 は500が1回返っただけで、その日のサッカーの日次が出なかった。
+    403や404は待っても直らないので、今までどおりすぐ止める。
     """
     for attempt in range(max_retries):
-        resp = requests.get(url, headers=headers, params=params, timeout=timeout)
+        last = attempt == max_retries - 1
+        wait = 20 * (attempt + 1)
+        try:
+            resp = requests.get(url, headers=headers, params=params, timeout=timeout)
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as exc:
+            if last:
+                raise
+            print(f"[warn] football-data.org につながりません({type(exc).__name__})。{wait}秒待って取り直します")
+            time.sleep(wait)
+            continue
+
+        if resp.status_code >= 500 and not last:
+            print(f"[warn] football-data.org の一時的な故障({resp.status_code})。{wait}秒待って取り直します")
+            time.sleep(wait)
+            continue
 
         if resp.status_code == 429:
             retry_after = int(resp.headers.get("Retry-After", "60"))
