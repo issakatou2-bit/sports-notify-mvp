@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:story_long:2026-12-30",
+  "domain": "mlb",
+  "kind": "story_long",
+  "key_parts": {
+    "edition_day": "2026-12-30"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/story_long/2026-12-30",
+      "service": "youtube",
+      "video_id": "GIIEfhxZY6w",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-30T11:30:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-30",
+      "run_at": "2026-12-29T02:05:11.775482+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52428786887",
+      "attempt": "1",
+      "recorded_at": "2026-12-29T02:05:11.809441+00:00",
+      "fingerprint": "04a352bf25b8c2af6a82dbbacfcc997e5d2c32087e03974121dea29560952c8a",
+      "event_id": "9c6881938300ce4c4c54fb50ec554a474ec1fd593c991fd43404a9ce6c040ad9"
+    }
+  ]
+}

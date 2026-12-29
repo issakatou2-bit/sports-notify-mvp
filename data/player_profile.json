@@ -1,114 +1,109 @@
 {
-  "generated_at": "2026-12-27T06:01:10.559695+00:00",
-  "date_jst": "2026-12-27",
-  "name": "Ian Seymour",
-  "player_id": "693855",
-  "team": "レイズ",
+  "generated_at": "2026-12-29T06:01:17.784833+00:00",
+  "date_jst": "2026-12-29",
+  "name": "松井裕樹",
+  "player_id": "673513",
+  "team": "パドレス",
   "group": "pitching",
-  "why": "2026-10-29のMLBで最も活躍",
-  "headline": "1.0回　2奪三振　自責0",
-  "score": 60,
+  "why": "順番",
+  "headline": "",
+  "score": null,
   "bio": {
-    "name_en": "Ian Seymour",
-    "age": 28,
-    "birth_city": "Madison",
-    "birth_state": "CT",
-    "birth_country": "USA",
-    "birth_date": "1998-12-13",
-    "debut": "2025-06-09",
-    "draft_year": 2020,
+    "name_en": "Yuki Matsui",
+    "age": 31,
+    "birth_city": "Yokohama",
+    "birth_state": null,
+    "birth_country": "Japan",
+    "birth_date": "1995-10-30",
+    "debut": "2024-03-20",
+    "draft_year": null,
     "bats": "Left",
     "throws": "Left",
-    "number": "61",
+    "number": "1",
     "position": "Pitcher",
     "nickname": null,
-    "height": "6' 0\"",
-    "weight": 215
+    "height": "5' 8\"",
+    "weight": 165
   },
   "teams": [
     {
-      "team": "レイズ",
-      "from": 2025,
+      "team": "パドレス",
+      "from": 2024,
       "to": 2026
     }
   ],
   "career": {
-    "games": 66,
-    "avg": ".260",
-    "hr": 52,
-    "rbi": 272,
-    "ops": ".727",
-    "sb": 119,
-    "hits": 554,
-    "wins": 13,
-    "losses": 10,
-    "era": "4.03",
-    "so": 222,
-    "ip": "189.2",
-    "whip": "1.14"
+    "games": 179,
+    "avg": ".272",
+    "hr": 103,
+    "rbi": 409,
+    "ops": ".796",
+    "sb": 24,
+    "hits": 755,
+    "wins": 12,
+    "losses": 4,
+    "era": "3.17",
+    "so": 198,
+    "ip": "190.0",
+    "whip": "1.22"
   },
   "this_season": {
-    "games": 47,
-    "avg": ".268",
-    "hr": 21,
-    "rbi": 100,
-    "ops": ".816",
-    "sb": 19,
-    "hits": 156,
-    "wins": 9,
-    "losses": 7,
-    "era": "4.21",
-    "so": 158,
-    "ip": "132.2",
-    "whip": "1.13"
+    "games": 54,
+    "avg": ".270",
+    "hr": 18,
+    "rbi": 94,
+    "ops": ".758",
+    "sb": 1,
+    "hits": 153,
+    "wins": 5,
+    "losses": 1,
+    "era": "1.83",
+    "so": 68,
+    "ip": "64.0",
+    "whip": "1.14"
   },
   "last_season": {
-    "games": 19,
-    "avg": ".288",
-    "hr": 18,
-    "rbi": 81,
-    "ops": ".794",
-    "sb": 24,
-    "hits": 168,
-    "wins": 4,
-    "losses": 3,
-    "era": "3.63",
-    "so": 64,
-    "ip": "57.0",
-    "whip": "1.18"
+    "games": 61,
+    "avg": ".260",
+    "hr": 17,
+    "rbi": 76,
+    "ops": ".754",
+    "sb": 6,
+    "hits": 147,
+    "wins": 3,
+    "losses": 1,
+    "era": "3.98",
+    "so": 61,
+    "ip": "63.1",
+    "whip": "1.36"
   },
   "recent": [
     {
-      "date": "2026-09-27",
-      "line": "0.1回 自責0 0奪三振",
-      "opponent": "Philadelphia Phillies"
+      "date": "2026-09-26",
+      "line": "0.1回 自責0 1奪三振",
+      "opponent": "Arizona Diamondbacks"
     },
     {
       "date": "2026-09-24",
-      "line": "5.0回 自責0 3奪三振",
-      "opponent": "New York Yankees"
+      "line": "1.0回 自責0 1奪三振",
+      "opponent": "Los Angeles Dodgers"
     },
     {
-      "date": "2026-09-18",
-      "line": "5.0回 自責4 5奪三振",
-      "opponent": "Boston Red Sox"
+      "date": "2026-09-23",
+      "line": "1.0回 自責0 0奪三振",
+      "opponent": "Los Angeles Dodgers"
     },
     {
-      "date": "2026-09-12",
-      "line": "6.0回 自責2 10奪三振",
-      "opponent": "Houston Astros"
+      "date": "2026-09-19",
+      "line": "0.2回 自責0 0奪三振",
+      "opponent": "Miami Marlins"
     },
     {
-      "date": "2026-09-06",
-      "line": "3.0回 自責3 2奪三振",
-      "opponent": "Texas Rangers"
+      "date": "2026-09-17",
+      "line": "1.0回 自責0 2奪三振",
+      "opponent": "Colorado Rockies"
     }
   ],
-  "awards": [
-    {
-      "season": "2024",
-      "name": "SOU Post-Season All-Star"
-    }
-  ],
+  "awards": [],
   "quotes": []
 }

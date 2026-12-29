@@ -3997,6 +3997,550 @@
         }
       ]
     },
+    "sasaki-average-hr-2026": {
+      "checked_on": "2026-12-29",
+      "title": "佐々木朗希の被本塁打が平均並みなら防御率は？ 4.49が4点前後になる計算 後半戦は10試合で3本だけ",
+      "sub": "数字で読む",
+      "reactions": [
+        "えっ、そんなになのだ！？"
+      ],
+      "readings": {
+        "佐々木朗希": "ササキロウキ",
+        "佐々木": "ササキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2024/stats/idp1_m.html"
+      ],
+      "hook": {
+        "score": "佐々木朗希",
+        "result": "ホームランが平均並みなら？",
+        "subject": "2026年の被本塁打",
+        "big": "22",
+        "unit": "本",
+        "note": "防御率4.49はどう変わる"
+      },
+      "opening": "佐々木朗希は、ホームランに泣かされたのだ！",
+      "ending": [
+        "夏からの投げ方なら、もっと上へ行けるのだ！",
+        "ええ。平均並みなら、4点前後の計算よ。後半戦の2.83が、その手がかりね。"
+      ],
+      "items": [
+        {
+          "ask": "佐々木朗希は、ホームランに泣かされたのだ！",
+          "text": "2026年は122回1/3で22本打たれたの。打者100人あたり4.2本で、メジャー平均の3.0本より多いわ。",
+          "head": "打者100人あたりの被本塁打",
+          "rows": [
+            [
+              "佐々木朗希",
+              "4.2本"
+            ],
+            [
+              "メジャー平均",
+              "3.0本"
+            ]
+          ],
+          "big": {
+            "label": "2026年の被本塁打",
+            "value": "22",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134638/roki-sasaki",
+            "https://www.espn.com/mlb/stats/team/_/view/pitching/season/2026/seasontype/2"
+          ]
+        },
+        {
+          "ask": "もう少し減らせたら、ちがったのだ…",
+          "text": "平均と同じ割合なら、打たれるのは16本くらい。6本ほど少ない計算よ。",
+          "head": "もし平均並みなら",
+          "rows": [
+            [
+              "実際",
+              "22本"
+            ],
+            [
+              "平均並みの計算",
+              "約16本"
+            ]
+          ],
+          "big": {
+            "label": "平均並みの計算（約）",
+            "value": "16",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134638/roki-sasaki",
+            "https://www.espn.com/mlb/stats/team/_/view/pitching/season/2026/seasontype/2"
+          ]
+        },
+        {
+          "ask": "それなら、防御率もよくなるはずなのだ！",
+          "text": "4.49だった防御率は、計算だと3.8から4.0くらい。1本で1点から1.4点ほど減ると置いたの。",
+          "head": "もしもの防御率",
+          "rows": [
+            [
+              "実際",
+              "4.49"
+            ],
+            [
+              "平均並みの計算",
+              "約3.8〜4.0"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134638/roki-sasaki",
+            "https://www.espn.com/mlb/stats/team/_/view/pitching/season/2026/seasontype/2"
+          ]
+        },
+        {
+          "ask": "もしもの話で、終わらないでほしいのだ！",
+          "text": "実際に減ってきたの。前半戦は16試合で19本、後半戦は10試合で3本。防御率も5.33から2.83によくなったわ。",
+          "head": "前半戦と後半戦",
+          "rows": [
+            [
+              "前半戦 先発16",
+              "19本 防御率5.33"
+            ],
+            [
+              "後半戦 先発7 救援3",
+              "3本 防御率2.83"
+            ]
+          ],
+          "big": {
+            "label": "後半戦の被本塁打",
+            "value": "3",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808963/stats?stats=gameLog&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/gamelog/_/id/5134638/roki-sasaki"
+          ]
+        }
+      ]
+    },
+    "maki-sato-compare-2026": {
+      "checked_on": "2026-12-29",
+      "title": "牧秀悟と佐藤輝明 本塁打の割合は6.3%と6.4%でほぼ同じ では三振はどっちが多い？",
+      "sub": "数字で読む",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "牧秀悟": "マキ・シュウゴ",
+        "佐藤輝明": "サトウテルアキ",
+        "牧": "マキ",
+        "佐藤": "サトウ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/13115153.html",
+        "https://npb.jp/bis/players/41045153.html"
+      ],
+      "hook": {
+        "score": "牧秀悟",
+        "result": "佐藤輝明と何が違う？",
+        "subject": "2026年の本塁打",
+        "big": "30",
+        "unit": "本",
+        "note": "メジャーへの思いを語った"
+      },
+      "opening": "牧秀悟が、メジャーへの思いを話したのだ！",
+      "ending": [
+        "長打があって三振も少ないなら、見てみたいのだ！",
+        "ええ。ホームランの割合は佐藤と同じくらいで、三振は少ない。そこが牧の強みね。"
+      ],
+      "items": [
+        {
+          "ask": "牧秀悟が、メジャーへの思いを話したのだ！",
+          "text": "「最短で行ければ一番いい」と話したわ。球団と話し合ったけど、まだ決まっていないの。2026年は108試合で30本よ。",
+          "head": "DeNAの牧秀悟",
+          "rows": [
+            [
+              "12月27日の発言",
+              "最短で行ければ"
+            ],
+            [
+              "移籍",
+              "決まっていない"
+            ],
+            [
+              "2026年",
+              "108試合で30本"
+            ]
+          ],
+          "big": {
+            "label": "2026年の本塁打",
+            "value": "30",
+            "unit": "本"
+          },
+          "source_names": "日刊スポーツ・サンスポ・NPB公式",
+          "sources": [
+            "https://www.nikkansports.com/baseball/news/202612270001677.html",
+            "https://www.iza.ne.jp/article/20261227-C44FYN25XNL6RDVWUDFNHMMVIQ/",
+            "https://npb.jp/bis/players/13115153.html"
+          ]
+        },
+        {
+          "ask": "カブスへ行く佐藤輝明と、比べてみたいのだ！",
+          "text": "ホームランの割合は、ほぼ同じよ。打席あたりで牧が6.3%、佐藤が6.4%なの。",
+          "head": "打席あたりの本塁打",
+          "rows": [
+            [
+              "牧秀悟",
+              "6.3%"
+            ],
+            [
+              "佐藤輝明",
+              "6.4%"
+            ]
+          ],
+          "big": {
+            "label": "牧の本塁打の割合",
+            "value": "6.3",
+            "unit": "%"
+          },
+          "source_names": "NPB公式・nf3",
+          "sources": [
+            "https://npb.jp/bis/players/13115153.html",
+            "https://npb.jp/bis/players/41045153.html",
+            "https://nf3.sakura.ne.jp/Central/DB/f/2_stat.htm",
+            "https://nf3.sakura.ne.jp/Central/T/f/8_stat.htm"
+          ]
+        },
+        {
+          "ask": "それは、たのもしいのだ！",
+          "text": "違うのは三振ね。牧は打席の17.9%、佐藤は26.7%。牧のほうが少ないわ。",
+          "head": "打席あたりの三振",
+          "rows": [
+            [
+              "牧秀悟",
+              "17.9%"
+            ],
+            [
+              "佐藤輝明",
+              "26.7%"
+            ]
+          ],
+          "big": {
+            "label": "牧の三振の割合",
+            "value": "17.9",
+            "unit": "%"
+          },
+          "source_names": "NPB公式・nf3",
+          "sources": [
+            "https://npb.jp/bis/players/13115153.html",
+            "https://npb.jp/bis/players/41045153.html",
+            "https://nf3.sakura.ne.jp/Central/DB/f/2_stat.htm",
+            "https://nf3.sakura.ne.jp/Central/T/f/8_stat.htm"
+          ]
+        },
+        {
+          "ask": "メジャーの速い球でも、続けてほしいのだ。",
+          "text": "気がかりもあるの。牧の三振は、2024年の10.5%から増えたわ。守りは牧が二塁で105試合、佐藤は三塁で125試合よ。",
+          "head": "三振の変化と守り",
+          "rows": [
+            [
+              "牧の三振 2024年",
+              "10.5%"
+            ],
+            [
+              "牧の三振 2026年",
+              "17.9%"
+            ],
+            [
+              "牧の二塁",
+              "105試合"
+            ],
+            [
+              "佐藤の三塁",
+              "125試合"
+            ]
+          ],
+          "source_names": "NPB公式",
+          "sources": [
+            "https://npb.jp/bis/players/13115153.html",
+            "https://npb.jp/bis/2026/stats/idf1_db.html",
+            "https://npb.jp/bis/2026/stats/idf1_t.html"
+          ]
+        }
+      ]
+    },
+    "ohtani-angels-how-many-2026": {
+      "checked_on": "2026-12-29",
+      "title": "大谷翔平が何人いればエンゼルスは優勝できた？ 62勝で最下位、首位とは19勝差を計算",
+      "sub": "もしも計算",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/大谷翔平",
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "何人いれば優勝？",
+        "subject": "エンゼルスと首位の差",
+        "big": "19",
+        "unit": "勝",
+        "note": "62勝で地区最下位"
+      },
+      "opening": "大谷翔平がいれば、エンゼルスも優勝できたのだ！",
+      "ending": [
+        "大谷だけにまかせるのは、かわいそうなのだ！",
+        "ええ。大谷がいた6年間も、エンゼルスは一度も勝ち越せなかったの。野球は全員で戦うものね。"
+      ],
+      "items": [
+        {
+          "ask": "大谷翔平がいれば、エンゼルスも優勝できたのだ！",
+          "text": "2026年のエンゼルスは62勝で地区最下位。首位のアストロズは81勝で、差は19勝あったの。",
+          "head": "2026年のア・リーグ西地区",
+          "rows": [
+            [
+              "首位 アストロズ",
+              "81勝"
+            ],
+            [
+              "最下位 エンゼルス",
+              "62勝"
+            ]
+          ],
+          "big": {
+            "label": "首位との差",
+            "value": "19",
+            "unit": "勝"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason",
+            "https://www.espn.com/mlb/standings/_/season/2026"
+          ]
+        },
+        {
+          "ask": "大谷なら、たくさん勝たせてくれるのだ！",
+          "text": "控えの選手と比べて、大谷が増やした勝ちは約6.5勝。打つ方と投げる方で、ほぼ半分ずつよ。",
+          "head": "大谷が増やした勝ち（WAR）",
+          "rows": [
+            [
+              "MLB公式の数字",
+              "6.6"
+            ],
+            [
+              "ESPNの数字",
+              "6.4"
+            ]
+          ],
+          "big": {
+            "label": "2026年の大谷（約）",
+            "value": "6.5",
+            "unit": "勝"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=sabermetrics&group=hitting,pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/category/pitching/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "それなら、大谷をどんどん増やすのだ！",
+          "text": "3人いれば81勝くらいで、首位に並ぶ計算。4人なら88勝くらいで、単独の首位よ。",
+          "head": "もし大谷がいたら（計算）",
+          "rows": [
+            [
+              "大谷が3人",
+              "約81勝"
+            ],
+            [
+              "大谷が4人",
+              "約88勝"
+            ]
+          ],
+          "big": {
+            "label": "単独首位に要る大谷（計算）",
+            "value": "4",
+            "unit": "人"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason",
+            "https://www.espn.com/mlb/standings/_/season/2026",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=sabermetrics&group=hitting,pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/category/pitching/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "もっと苦しいチームも、助けてほしいのだ！",
+          "text": "ロッキーズは58勝で、首位のドジャースと42勝差。大谷が7人いて、やっと上に立つ計算ね。",
+          "head": "ロッキーズの場合（計算）",
+          "rows": [
+            [
+              "首位 ドジャース",
+              "100勝"
+            ],
+            [
+              "最下位 ロッキーズ",
+              "58勝"
+            ]
+          ],
+          "big": {
+            "label": "首位に立つのに要る大谷（計算）",
+            "value": "7",
+            "unit": "人"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason",
+            "https://www.espn.com/mlb/standings/_/season/2026",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=sabermetrics&group=hitting,pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/category/pitching/shohei-ohtani"
+          ]
+        }
+      ]
+    },
+    "okamoto-errors-2026": {
+      "checked_on": "2026-12-29",
+      "title": "岡本和真の失策21個はメジャー最多タイ 日本では143試合で4個だった それでも守備の評価は？",
+      "sub": "数字で読む",
+      "reactions": [
+        "えっ、そんなになのだ！？"
+      ],
+      "readings": {
+        "岡本和真": "オカモトカズマ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://npb.jp/bis/players/11515130.html"
+      ],
+      "hook": {
+        "score": "岡本和真",
+        "result": "守備は本当に苦手？",
+        "subject": "2026年の失策",
+        "big": "21",
+        "unit": "個",
+        "note": "メジャー全体で最多タイ"
+      },
+      "opening": "岡本和真は、守備で苦労したのだ！",
+      "ending": [
+        "来年は、エラーを減らしてほしいのだ！",
+        "ええ。打球をアウトにする力は平均に近いの。失策を減らせるかが、2027年の見どころね。"
+      ],
+      "items": [
+        {
+          "ask": "岡本和真は、守備で苦労したのだ！",
+          "text": "2026年の失策は21個。ほかの3人と並んで、メジャー全体で一番多かったの。",
+          "head": "2026年の失策",
+          "rows": [
+            [
+              "三塁",
+              "20個"
+            ],
+            [
+              "一塁",
+              "1個"
+            ]
+          ],
+          "big": {
+            "label": "メジャー最多タイ",
+            "value": "21",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season&group=fielding&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/category/fielding/kazuma-okamoto",
+            "https://statsapi.mlb.com/api/v1/stats?stats=season&group=fielding&season=2026&sportIds=1&gameType=R&playerPool=All&limit=1000"
+          ]
+        },
+        {
+          "ask": "日本では、守備も上手だったのだ…",
+          "text": "2021年は巨人で三塁を143試合守って、失策は4個だけ。2026年は同じ143試合で、20個よ。",
+          "head": "三塁を143試合守った年の失策",
+          "rows": [
+            [
+              "2021年 巨人",
+              "4個"
+            ],
+            [
+              "2026年 ブルージェイズ",
+              "20個"
+            ]
+          ],
+          "big": {
+            "label": "2021年の三塁の失策",
+            "value": "4",
+            "unit": "個"
+          },
+          "source_names": "NPB公式・MLB公式・ESPN",
+          "sources": [
+            "https://npb.jp/bis/2021/stats/idf1_g.html",
+            "https://npb.jp/bis/2021/stats/fld_c.html",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season&group=fielding&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/category/fielding/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "それでも、いい守備も見た気がするのだ！",
+          "text": "平均的な選手と比べたアウトの数は、マイナス2。同じ21個でも、レイズのカミネロはマイナス14だったの。",
+          "head": "平均と比べたアウトの数",
+          "rows": [
+            [
+              "岡本和真",
+              "−2"
+            ],
+            [
+              "カミネロ（レイズ）",
+              "−14"
+            ]
+          ],
+          "source_names": "MLBのStatcast・MLB公式・ESPN",
+          "sources": [
+            "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2026&endYear=2026&min=q&pos=5",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season&group=fielding&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/category/fielding/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "エラーの数だけでは、分からないのだ！",
+          "text": "打つ方では33本塁打で、メジャー全体の12位タイ。1年目から、三塁も守り続けたのよ。",
+          "head": "2026年の本塁打",
+          "rows": [
+            [
+              "岡本和真",
+              "メジャー12位タイ"
+            ],
+            [
+              "三塁を守った試合",
+              "143試合"
+            ]
+          ],
+          "big": {
+            "label": "2026年の本塁打",
+            "value": "33",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=season&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134636/kazuma-okamoto"
+          ]
+        }
+      ]
+    },
     "all-murakami-vs-all-okamoto": {
       "checked_on": "2026-12-28",
       "sub": "計算した予想",
