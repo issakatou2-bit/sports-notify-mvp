@@ -42,6 +42,19 @@ class NumberReadingsTest(unittest.TestCase):
         for text in ('圏内に入れば', '圏内に入った', '首位に入れ替わる', '先発に入れる', '冷蔵庫に入れる', '計算に入れない'):
             self.assertEqual(phrase_readings.apply(text, {}), text)
 
+    def test_rate_is_bu_and_record_is_draw(self):
+        # 12/29 「3割4分7厘」をヨンプン、「1勝1分2敗」をイップンと読んでいた
+        for source, expected in (('3割4分7厘', '3割4ぶ7厘'), ('打率3割1分よ', '打率3割1ぶよ'), ('勝率5割5分', '勝率5割5ぶ'),
+                                 ('1勝1分2敗', '1勝1引き分け2敗'), ('3勝3分0敗で', '3勝3引き分け0敗で'),
+                                 ('2勝1分の', '2勝1引き分けの'), ('2勝1分けの', '2勝1引き分けの')):
+            with self.subTest(source=source):
+                self.assertEqual(phrase_readings.apply(source, {}), expected)
+                self.assertEqual(phrase_readings.unresolved(phrase_readings.apply(source, {})), [])
+        for text in ('後半45分', '3分の1', '5勝10分間', '90分で2勝', '10割の3分の1'):
+            self.assertEqual(phrase_readings.apply(text, {}), text)
+        from scripts.synthesize_narration import baseball_average_reading as avg
+        self.assertEqual(avg('村上が.347、岡本が.310、.207、.045'), '村上が3割4ぶ7厘、岡本が3割1ぶ、2割7厘、4ぶ5厘')
+
     def test_top_is_ue(self):
         for source, expected in (('いちばん上は、ケレハー', 'いちばんうえは、ケレハー'), ('一番上の4人', '一番うえの4人'), ('いちばん上が日本', 'いちばんうえが日本')):
             with self.subTest(source=source):
