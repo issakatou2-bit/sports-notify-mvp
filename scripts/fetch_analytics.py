@@ -398,6 +398,32 @@ def retention_curve(yta, video_id: str, start, end) -> list:
     return [(row[0], row[1]) for row in (r.get("rows") or [])]
 
 
+HOLD_DAYS, HOLD_VIEWS, HOLD_TOP = 21, 100, 90
+
+
+def recent_ids(today, videos_path="data/published_videos.json", days=HOLD_DAYS) -> dict:
+    """最近公開した動画の {番号: 枠}。最初の10秒の比べは、枠ごとの1本では足りない。"""
+    try:
+        store = json.loads(pathlib.Path(videos_path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    since, out = (today - timedelta(days=days)).isoformat(), {}
+    for kind, by_day in store.items():
+        for rec in (by_day.values() if isinstance(by_day, dict) else ()):
+            if isinstance(rec, dict) and rec.get("video_id") and str(rec.get("publish_at") or rec.get("published_at") or "")[:10] >= since:
+                out[rec["video_id"]] = kind
+    return out
+
+
+def hold_at(curve: list, seconds: float):
+    """3・10・20秒と、8割・終わりで残っていた割合(%)。曲線は100点あって重いので、残すのはこれだけ。"""
+    if not curve or not seconds or seconds <= 0:
+        return None
+    near = lambda x: round(min(curve, key=lambda q: abs(q[0] - x))[1] * 100)
+    out = {f"s{t}": near(t / seconds) for t in (3, 10, 20) if t < seconds}
+    return {**out, "p80": near(.8), "end": near(.99), "seconds": round(seconds)}
+
+
 def find_cliff(curve: list) -> tuple:
     """いちばん急に落ちた区間の終わりと、その落ち幅。無ければ (None, 最大幅)。"""
     worst, drop_at = 0.0, None
@@ -651,6 +677,15 @@ def _run() -> int:
             if c:
                 curves[r["video"]] = c
 
+    holds, kinds = {}, recent_ids(end)
+    if args.curves:
+        for r in [r for r in rows if r.get("video") in kinds and r.get("views", 0) >= HOLD_VIEWS][:HOLD_TOP]:
+            pct = r.get("averageViewPercentage") or 0
+            h = hold_at(curves.get(r["video"]) or retention_curve(yta, r["video"], start, end),
+                        r.get("averageViewDuration", 0) / pct * 100 if pct else 0)
+            if h:
+                holds[r["video"]] = {**h, "kind": kinds[r["video"]]}
+
     snapshot.update({
         "fetched_at": fetched_at,
         "timezone": "America/Los_Angeles",
@@ -661,7 +696,8 @@ def _run() -> int:
                      "note": "Missing rows are unavailable activity, not confirmed zero views."},
         "videos": [{**r, "title": titles.get(r.get("video"), ""),
                     **({"curve": curves[r["video"]]}
-                       if r.get("video") in curves else {})}
+                       if r.get("video") in curves else {}),
+                    **({"hold": holds[r["video"]]} if r.get("video") in holds else {})}
                    for r in rows],
         "sources": traffic_by_day(yta, start, end),
     })
@@ -743,6 +779,15 @@ def _run() -> int:
                 cs = (f"{at * 100:.0f}%地点で{drop * 100:.0f}%減"
                       if at is not None else "なし")
                 lines.append(f"| {hs} | {cs} | {name} |")
+        if holds:
+            lines += ["", f"### 最初の10秒で残った割合（公開から{HOLD_DAYS}日・{HOLD_VIEWS}回以上）", "",
+                      "くり返し再生を含むので100%を超えることがあります。", "",
+                      "| 3秒 | 10秒 | 終わり | 再生 | 枠 | 題名 |", "|---:|---:|---:|---:|---|---|"]
+            for r in sorted((r for r in rows if r.get("video") in holds and "s10" in holds[r["video"]]),
+                            key=lambda r: -holds[r["video"]]["s10"]):
+                h = holds[r["video"]]
+                lines.append(f"| {h.get('s3', '')}% | {h['s10']}% | {h['end']}% | {int(r.get('views', 0))} "
+                             f"| {h['kind']} | {titles.get(r['video'], '')[:44]} |")
         with open(summary, "a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n\n")
     return 0
