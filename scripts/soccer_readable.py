@@ -128,6 +128,11 @@ class Screen:
         return y+len(rows)*(size+10)
 
     def title(self, main, sub=''):
+        # 「チャンピオンズリーグ　決勝トーナメント直行」が1行に入らず、その日の順位争いが出なかった（12/29）。
+        # 入らない題は全角の空きで2行に分ける。続きも題なので小さくしない。
+        if not sub and '　' in main and c.measure(c.screen_text(main), max(40, round(52*.8)))[1] > R-L:
+            main, rest = main.split('　', 1)
+            self.text(L, 330, rest, 52, R-L)
         self.text(L, 260, main, 52, R-L)
         if sub:
             self.lines(L, 330, sub, 30, R-L, c.MUTED, 'supplement')

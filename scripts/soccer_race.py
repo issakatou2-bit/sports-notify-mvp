@@ -343,7 +343,18 @@ def _jp_by_league() -> dict:
             {"name": p.get("name_jp") or p.get("name_en"),
              "club_jp": p.get("team_jp") or "",
              "match": (p.get("match") or "").lower()})
+    # チャンピオンズリーグは国内リーグをまたぐので、全員をクラブ名で当てる。
+    # 名簿の league は国内リーグだけで、CLの回に日本人選手が1人も出なかった（12/29）。
+    out["CL"] = [p for players in list(out.values()) for p in players]
     return out
+
+
+def line_words(race: dict) -> str:
+    """選んだ大会で実際に見せる境目の言葉。CLに「CL圏内・EL圏内」と書かないため。"""
+    picked = race.get("picked") or []
+    words = [ln["label"] for c in (race.get("competitions") or [])
+             if c.get("code") in picked for ln in (c.get("lines") or [])]
+    return "・".join(dict.fromkeys(words))
 
 
 def _norm(name: str) -> str:
@@ -630,7 +641,8 @@ def title_of(race: dict) -> str:
     names = [c.get("name_jp", "") for c in (race.get("competitions") or [])
              if c.get("code") in (race.get("picked") or [])]
     if names:
-        return "%s 順位争い｜CL圏内・EL圏内の境目" % "・".join(names[:2])
+        return "%s 順位争い｜%sの境目" % (
+            "・".join(names[:2]), line_words(race) or "順位")
     return ""
 
 
