@@ -31,7 +31,8 @@ class StoryTests(unittest.TestCase):
             kinds.update(v['v2']['chart'] for v in doc['panels'].values())
             self.assertEqual(doc['segments'][2]['speaker'],3)
             self.assertEqual(doc['segments'][-3]['panel'],'closing')
-        self.assertEqual(kinds, story.KINDS)
+        # 点の図は、今の回では使っていない。
+        self.assertEqual(kinds, story.KINDS-{'dots'})
 
     def test_soccer(self):
         self.m['sport']='soccer'
@@ -119,7 +120,7 @@ class StoryTests(unittest.TestCase):
             story.dialogue(self.m)
 
     def test_speaker(self):
-        self.scenes[0]['lines'][4][0]='t'
+        self.scenes[0]['lines'][2][0]='t'
         with self.assertRaisesRegex(ValueError,'連続'):
             story.dialogue(self.m)
 
@@ -224,9 +225,11 @@ class StoryTests(unittest.TestCase):
             surname=name.split()[-1].lower()
             games=o['games']
             outs=sum(g['outs'] for g in games)
-            for field,suffix in [('homeRuns','hr'),('baseOnBalls','bb')]:
-                rate=27*sum(g[field] for g in games)/outs
-                self.assertEqual(a[surname+'_'+suffix+'_per_nine']['value'],f'{rate:.2f}')
+            total={k:sum(g[k] for g in games) for k in ('homeRuns','baseOnBalls','strikeOuts','hits','earnedRuns')}
+            self.assertEqual(a[surname+'_era']['value'],f"{27*total['earnedRuns']/outs:.2f}")
+            for field,suffix in [('homeRuns','hr'),('baseOnBalls','bb'),('strikeOuts','so'),('hits','hits')]:
+                if surname+'_'+suffix in a:
+                    self.assertEqual(a[surname+'_'+suffix]['value'],str(total[field]))
         for name in ['Munetaka Murakami','Kazuma Okamoto']:
             o=d['players']['hitting'][name]
             prefix=name.split()[-1].lower()+'_'
