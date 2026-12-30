@@ -223,11 +223,12 @@ for event in list(EVENTS)[int(sys.argv[1])::int(sys.argv[2])]:
         assert 'MLB' in text and '日本代表' not in text and '#サッカー' not in text, text
         source = doc['followup_material']['items'][seg['meta']['panel']]['source_names']
         assert source.replace(' ', '') in text.replace(' ', ''), (event, i, source, text)
-        # 字幕の箱と出典は YouTube ショートの UI に隠れない安全範囲の内側（SAFE_BOTTOM 1440）にある。
+        # 字幕の箱は YouTube ショートの UI に隠れない範囲、出典は画面の下端（本人 12/30）にある。
         import shorts_safe_area as safe
         shown = {e['role']: e['box'] for e in layout if e['role'] in ('caption', 'source')}
         assert set(shown) == {'caption', 'source'}, (event, i, shown)
-        assert not [b for b in shown.values() if safe.outside(b)], (event, i, shown)
+        assert not safe.outside(shown['caption']), (event, i, shown)
+        assert 1860 < shown['source'][1] < shown['source'][3] < 1920, (event, i, shown)
         assert render.caption_source_problems(image) == [], (event, i)
         errors = render.validate_frame(image, clubs, doc)
         assert not errors, (event, i, errors)

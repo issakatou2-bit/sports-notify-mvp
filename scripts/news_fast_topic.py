@@ -65,6 +65,6 @@ def metadata(doc):
     sources = '\n'.join(item['source_names'] + '\n' + '\n'.join(item['sources']) for item in material['items'])
     tags = ['MLB', '移籍'] if doc['program'] == shared.MLB_PROGRAM else ['欧州サッカー', 'サッカー']
     description = (said + '\n\n出典:\n' + sources +
-                   '\n\n音声: VOICEVOX:ずんだもん・四国めたん\n' + ' '.join('#' + s for s in tags) + ' #Shorts')
+                   '\n\n音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル\n' + ' '.join('#' + s for s in tags) + ' #Shorts')
     return dict(snippet=dict(title=doc['title'], description=description, tags=tags, categoryId='17',
                              defaultLanguage='ja', defaultAudioLanguage='ja'))

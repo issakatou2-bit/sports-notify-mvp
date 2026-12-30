@@ -232,12 +232,7 @@ class Screen:
                                 reserve_bottom=BODY_BOTTOM if spec.get('progressive_rows') else 0)
         body_only = self.im.copy()
         self.im.info['short_cast'] = True
-        if self.im.info.get('v5_ground'):
-            # 予告・分析と同じ、実況席の大きめの胸上（12/22 本人「ずんだもんは1.2倍。めたんは1.3倍」）。
-            usual = characters.desk_busts
-        else:
-            usual = characters.corner_busts
-        paint_cast = spec.get('paint_cast', usual)
+        paint_cast = spec.get('paint_cast', characters.desk_busts)
         paint_cast(self.im, speaker, line, elapsed, clock, ctx['duration'], caption=ctx)
         alpha = max(0., min(1., float(spec.get('caption_alpha', 1.))))
         visible = short_cast.caption(self.im, speaker, elapsed, alpha)
@@ -971,7 +966,8 @@ def check_frame(im,clubs):
         if caption[2]-caption[0]<legacy[2]-legacy[0]:errors.append(dict(narrow_caption=caption))
         text=next(e['text'] for e in entries if e['role']=='caption')
         _,minimum,_=bubble_styles._runs(ImageDraw.Draw(im.copy()),text,legacy,'slant',
-                                      band=im.info.get('bubble_style',{}).get('variant')=='band')
+                                      band=im.info.get('bubble_style',{}).get('variant')=='band',
+                                      pad=im.info['duo_caption'].get('pad'))
         if im.info['duo_caption']['font_size']<minimum:errors.append(dict(small_caption=caption,minimum=minimum))
         for e in cards+body:
             if intersects(e['box'],caption):errors.append(dict(caption_overlap=e))
