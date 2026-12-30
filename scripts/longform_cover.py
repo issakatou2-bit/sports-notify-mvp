@@ -8,7 +8,8 @@
 いまの形（12/30 本人「濃いめいいね」「フォントが簡素な気がする」）:
   ・背景に、本編と同じ架空の試合の1コマを透かす。選手が見えるよう、字は下に寄せる
   ・見出しは極太の Dela Gothic One を斜めに。白い行と、大きい黄色の行（数字の入る行か最後の行）
-  ・その下に赤い札で補足を1行。左上に「何の回か（札）・期間・番組名」
+  ・その下に赤い札で補足を1行（一覧の小ささでも読める字で）。左上に「何の回か（札）・期間」。
+    番組名は、すぐ下にチャンネル名が出るので置かない（12/30 APSC の助言）
   ・右に2人を大きく。手前のずんだもんが驚き（両腕を上げる）か指さし、めたんは右奥でマイクを持つ
     （めたんを手前にするとずんだもんの顔が隠れ、めたんの指さしは手前の腕に隠れるため）
   ・右下は再生時間の表示と重なるので、字を置かない（立ち絵だけ）
@@ -23,7 +24,7 @@ import shutil
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 import caption_breaks
 import match_ground
@@ -39,9 +40,9 @@ INK = (8, 10, 15)
 SPORT_COLOR = {"soccer": (120, 214, 96), "mlb": ACCENT}
 
 TEXT_X = 44
-TEXT_W = 690          # 見出しが使ってよい幅（指さしの手の手前まで）
-BOTTOM = 628          # 見出しの下端。この下に補足の札
-ZUNDA_X = 760         # 上げた手が見出しに掛からない位置
+TEXT_W = 740          # 見出しが使ってよい幅（指さしの手の手前まで）
+BOTTOM = 608          # 見出しの下端。この下に補足の札
+ZUNDA_X = 812         # 上げた手が見出しに掛からない位置
 HEAD_FONT = Path(__file__).resolve().parents[1] / "assets/fonts/cover/DelaGothicOne-Regular.ttf"
 PORTRAITS = str(Path(__file__).resolve().parents[1] / "assets/portraits")
 
@@ -125,11 +126,13 @@ def _photo(sport, name, kits=None):
     pic = Image.fromarray(match_ground.frame(scene, seconds, one, two).astype("uint8"))
     w, h = pic.size
     pic = pic.crop((int(left * w), int(top * h), int((left + k) * w), int((top + k) * h))).resize((W, H), Image.LANCZOS)
+    # 素材はぼかしてあるので、選手の輪郭を少し立てて明るくする（一覧の小ささで場面が分かるように）。
+    pic = ImageEnhance.Brightness(pic.filter(ImageFilter.UnsharpMask(6, 130, 2))).enhance(1.22)
     x = np.linspace(0, 1, W)[None, :, None]
     y = np.linspace(0, 1, H)[:, None, None]
-    dark = (np.interp(x, (0, .5, .72, 1), (1, .9, .3, .15))
-            * np.interp(y, (0, .12, .32, .55, 1), (.45, .2, .12, .62, .86)))
-    show = .92 * (1 - dark)
+    dark = (np.interp(x, (0, .5, .72, 1), (.95, .8, .2, .05))
+            * np.interp(y, (0, .12, .32, .55, 1), (.35, .08, .0, .55, .86)))
+    show = 1 - dark
     im = Image.fromarray((np.asarray(pic, float) * show + np.array(BG) * (1 - show)).astype("uint8")).convert("RGBA")
     _glow(im, (1010, 330), 280, SPORT_COLOR.get(sport, ACCENT))
     return im
@@ -228,26 +231,24 @@ def render(*, sport: str, tag: str, period: str, head, sub: str = "",
     color = SPORT_COLOR.get(sport, ACCENT)
 
     # 立ち絵。めたんを右奥（右端で少し切れる）、ずんだもんを手前（文字の側）に。
-    metan = figure("四国めたん", mood, 820)
-    zunda = figure("ずんだもん", mood, 740)
-    im.alpha_composite(metan, (W - metan.width + 120, 40))
-    im.alpha_composite(zunda, (ZUNDA_X + (24 if mood == "指さし" else 0), 112))
+    metan = figure("四国めたん", mood, 730)
+    zunda = figure("ずんだもん", mood, 640)
+    im.alpha_composite(metan, (W - metan.width + 112, 84))
+    im.alpha_composite(zunda, (ZUNDA_X + (24 if mood == "指さし" else 0), 158))
 
-    # 札（何の回か）・期間・番組名。
+    # 札（何の回か）・期間。
     d = ImageDraw.Draw(im)
     f = vc.font(40)
     x = TEXT_X + d.textlength(tag, font=f) + 36
     d.rounded_rectangle([TEXT_X, 34, x, 96], 12, fill=color)
     d.text((TEXT_X + 18, 65), tag, font=f, fill=INK, anchor="lm")
-    for text, tone in ((period, TEXT), ("コレスポ", JP)):
-        if text:
-            vc.pop_text(d, (x + 18, 38), text, f, tone, stroke=INK, stroke_w=7, shadow=(0, 0, 0))
-            x += 18 + d.textlength(text, font=f)
+    if period:
+        vc.pop_text(d, (x + 18, 38), period, f, TEXT, stroke=INK, stroke_w=7, shadow=(0, 0, 0))
 
     # 見出し。下の端から積む。数字の入る行を大きく黄色に（無ければ最後の行）。
     hot = ([i for i, r in enumerate(rows) if NUMBER.search(r)] or [len(rows) - 1])[-1]
-    sizes = (150, 108) if len(rows) <= 2 else (118, 84)
-    y = BOTTOM if sub else BOTTOM + 62
+    sizes = (190, 128) if len(rows) <= 2 else (136, 96)
+    y = BOTTOM if sub else BOTTOM + 82
     for i in reversed(range(len(rows))):
         line = _fit(rows[i], sizes[i != hot], YELLOW if i == hot else WHITE)
         y -= line.height - 8
@@ -257,12 +258,12 @@ def render(*, sport: str, tag: str, period: str, head, sub: str = "",
 
     if sub:
         d = ImageDraw.Draw(im)
-        size = 40
+        size = 56
         while size > 24 and d.textlength(sub, font=vc.font(size)) > TEXT_W - 36:
             size -= 2
         f = vc.font(size)
-        d.rounded_rectangle([TEXT_X, BOTTOM + 8, TEXT_X + d.textlength(sub, font=f) + 36, BOTTOM + 70], 10, fill=(206, 28, 40))
-        d.text((TEXT_X + 18, BOTTOM + 39), sub, font=f, fill="white", anchor="lm")
+        d.rounded_rectangle([TEXT_X, BOTTOM + 10, TEXT_X + d.textlength(sub, font=f) + 36, BOTTOM + 92], 12, fill=(206, 28, 40))
+        d.text((TEXT_X + 18, BOTTOM + 51), sub, font=f, fill="white", anchor="lm")
     im = im.convert("RGB")
     if out:
         im.save(out)
