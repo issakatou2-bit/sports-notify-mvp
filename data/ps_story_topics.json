@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:11:32.519381+00:00",
+  "updated_at": "2026-12-30T06:11:07.234243+00:00",
   "source": "MLB Stats API（試合の成績表）・番記者の投稿",
   "topics": [
     {
@@ -228,13 +228,24 @@
         [
           "レイズの主役",
           "ジョナサン・アランダ　12打数4安打　1本塁打　2打点"
+        ],
+        [
+          "ヤンキースの番記者の投稿から",
+          "#ヤンキースの名左腕ペティットは殿堂にふさわしい？ブーン監督も後押し「大舞台の実績が物語っている」"
         ]
       ],
       "japanese": [],
       "japanese_lead": "このシリーズの日本人選手は、",
       "ps_ended": true,
       "story": true,
-      "source": null,
+      "source": {
+        "said": "#ヤンキースの名左腕ペティットは殿堂にふさわしい？ブーン監督も後押し「大舞台の実績が物語っている」",
+        "author": "Gary Phillips",
+        "outlet": "New York Daily News",
+        "text": "Does #Yankees great Andy Pettitte deserve a spot in the Hall of Fame? Aaron Boone recently said that he's hoping to see the lefty get over the hump. “His big-game pedigree speaks for itself.”",
+        "url": "https://bsky.app/profile/garyhphillips.bsky.social/post/3n5sub2wbd224",
+        "at": "2026-12-29T14:24:58.228Z"
+      },
       "series_key": "D:139-147"
     },
     {

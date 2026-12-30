@@ -5522,6 +5522,165 @@
           ]
         }
       ]
+    },
+    "suzuki-home-park-2027": {
+      "checked_on": "2026-12-30",
+      "title": "鈴木誠也はパドレスの本拠地で本塁打が増える？ カブスの本拠地との違いを計算",
+      "sub": "数字で読む",
+      "reactions": [
+        "えっ、本拠地のほうが多いのだ！"
+      ],
+      "readings": {
+        "鈴木誠也": "スズキセイヤ",
+        "鈴木": "スズキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2021/stats/bat_c.html",
+        "https://ja.wikipedia.org/wiki/鈴木誠也"
+      ],
+      "hook": {
+        "score": "鈴木誠也",
+        "result": "新しい本拠地で増える？",
+        "subject": "2026年 本拠地での本塁打",
+        "big": "15",
+        "unit": "本",
+        "note": "パドレスの本拠地なら何本？"
+      },
+      "opening": "鈴木誠也は、打つ球場が変わるのだ！",
+      "ending": [
+        "新しい球場でも、どんどん打ってほしいのだ！",
+        "ええ。球場の差は、思ったより小さいの。鍵になるのは、鈴木自身の打撃ね。"
+      ],
+      "items": [
+        {
+          "ask": "鈴木誠也は、打つ球場が変わるのだ！",
+          "text": "2027年からはパドレスね。2026年はカブスの本拠地で15本、敵地で11本の本塁打を打ったわ。",
+          "head": "2026年の本塁打",
+          "rows": [
+            [
+              "敵地",
+              "11本"
+            ],
+            [
+              "合計",
+              "26本"
+            ],
+            [
+              "2027年の所属",
+              "パドレス"
+            ]
+          ],
+          "big": {
+            "label": "カブスの本拠地",
+            "value": "15",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.mlb.com/padres/news/seiya-suzuki-padres-free-agent-contract"
+          ]
+        },
+        {
+          "ask": "得意な本拠地を離れるのは、心配なのだ…",
+          "text": "でも、5年間の合計だと本拠地58本、敵地55本でほとんど同じ。2024年は敵地のほうが多かったの。",
+          "head": "カブスでの5年間の本塁打",
+          "rows": [
+            [
+              "本拠地の合計",
+              "58本"
+            ],
+            [
+              "敵地の合計",
+              "55本"
+            ],
+            [
+              "2024年 本拠地",
+              "8本"
+            ],
+            [
+              "2024年 敵地",
+              "13本"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2022&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2023&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        },
+        {
+          "ask": "敵地でも打てるなら、パドレスでも安心なのだ！",
+          "text": "しかもこの3年、両チーム合わせた本塁打は、パドレスの本拠地で542本。敵地の510本より多いの。",
+          "head": "パドレスの試合の本塁打",
+          "rows": [
+            [
+              "敵地",
+              "510本"
+            ],
+            [
+              "数え方",
+              "両チームの合計"
+            ],
+            [
+              "期間",
+              "2024〜26年"
+            ]
+          ],
+          "big": {
+            "label": "本拠地",
+            "value": "542",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPNから集計",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=33&category=batting&limit=30",
+            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=34&category=batting&limit=30"
+          ]
+        },
+        {
+          "ask": "カブスの本拠地は、どうだったのだ？",
+          "text": "逆に、本拠地は596本で敵地の631本より少ないわ。この差を鈴木の15本に当てはめると、計算した予想は約17本よ。",
+          "head": "カブスの試合の本塁打",
+          "rows": [
+            [
+              "本拠地",
+              "596本"
+            ],
+            [
+              "敵地",
+              "631本"
+            ]
+          ],
+          "big": {
+            "label": "鈴木がパドレスなら（計算）",
+            "value": "17",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=33&category=batting&limit=30",
+            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=34&category=batting&limit=30"
+          ]
+        }
+      ]
     }
   }
 }
