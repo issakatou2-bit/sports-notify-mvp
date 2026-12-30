@@ -115,7 +115,7 @@ def reserved_width(duo=False):
 
 # 立ち絵の中で見えている顔（左・上・右・下の割合）。FACES は素材の元の向き、右下へ置く時は side に合わせて左右を返す。
 FACES = {'zundamon': ('left', (.40, .15, .73, .34)), 'metan': ('right', (.28, .07, .70, .26))}
-# 12/30 本人：両側に置くより「右下にまとめるがしっくりきますね」「めたんを右に寄せつつ、ずんだもんを若干被せる」
+# 12/30 本人：両側に置くより「右下にまとめるがしっくりきますね」「めたんを右に寄せつつ」
 # 「あたまのてっぺんはめたんとずんだもんで揃えつつ」「タイトルに被る部分を胴体にして」。
 DESK_HEIGHTS = dict(zundamon=532, metan=590)          # 12/30 本人「ずんだもんを5%小さくしつつ、めたんにちょっと被るくらい寄せて」
 DESK_X = dict(zundamon=516, metan=680)
@@ -135,10 +135,10 @@ def _floor_shade(size):
 
 
 def desk_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
-    """二人を右下にまとめ、中央へ向けて置く。めたんを右、ずんだもんを手前に少し重ねる。"""
+    """二人を右下にまとめ、中央へ向けて置く。めたんを右の手前、ずんだもんをその後ろに少し重ねる。"""
     layers, portraits = [], []
     side = 'right'
-    for who in ('metan', 'zundamon'):
+    for who in ('zundamon', 'metan'):                # 後に描くめたんが手前（12/30 本人「被るときはめたんが前で」）
         active, height = who == speaker, DESK_HEIGHTS[who]
         native, (left, top, right, bottom) = FACES[who]
         if native != side:

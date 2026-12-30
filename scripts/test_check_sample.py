@@ -73,7 +73,7 @@ class CheckSampleTest(unittest.TestCase):
 
 
     def test_two_presenters_sit_together_at_the_lower_right(self):
-        """12/30 本人：右下にまとめる・頭のてっぺんをそろえる・ずんだもんを手前に若干被せる・題に重なる所は胴体。"""
+        """12/30 本人：右下にまとめる・頭のてっぺんをそろえる・めたんを手前に少し重ねる・題に重なる所は胴体。"""
         import os
         os.environ['COLLESPO_SHORT_LOOK'] = 'v4'
         from PIL import Image
@@ -85,7 +85,6 @@ class CheckSampleTest(unittest.TestCase):
         names = {cast_looks.SHORT.get(name, name) for table in (cast_looks.SPEAK, cast_looks.HEAR)
                  for moods in table.values() for names in moods.values() for name in names} | {cast_looks.SHORT.get(name, name) for name in cast_looks.OUTRO.values()}
         rest = {who: cast_looks.SHORT.get(name, name) for who, name in cast_looks.OUTRO.items()}
-        self.assertFalse([name for name in names if name[0] == 'm' and cast_looks.LOOKS[name][3] != '基本'])   # 隠れる側の手は出さない
         for name in sorted(names):
             who = {'z': 'zundamon', 'm': 'metan'}[name[0]]
             im = Image.new('RGB', (1080, 1920))
@@ -102,7 +101,7 @@ class CheckSampleTest(unittest.TestCase):
                 self.assertLess(z['face'][2], m['face'][0])                 # 顔どうしは重ねない
                 self.assertGreater(z['ink'][2], m['ink'][0])                # 体は少し重ねる
                 order = [row['who'] for row in im.info['duo_layer']]
-                self.assertEqual(order, ['metan', 'zundamon'])
+                self.assertEqual(order, ['zundamon', 'metan'])                # めたんが手前
 
 
 if __name__ == '__main__':
