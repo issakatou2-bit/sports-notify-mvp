@@ -134,13 +134,14 @@ def film(st, v):
         done = sum(at <= t for at in info['at'])
         if done:
             label, kind = marks[done-1]
-            d.rounded_rectangle((X0+22, top+20, X0+520, top+132), 18, fill=(8, 18, 48, 230))
+            d.rounded_rectangle((X0+22, top+20, X0+640, top+132), 18, fill=(8, 18, 48, 230))
             d.text((X0+46, top+78), str(done), font=s2.num(84), fill=s2.ACCENT, anchor='lm')
             x = X0+58+d.textlength('10', font=s2.num(84))
-            text(d, (x, top+92), '点目', 28, 70, SOFT)
-            text(d, (x+76, top+58), label, 38, X0+500-x-76, s2.WHITE, 'Black')
+            text(d, (X0+58+d.textlength(str(done), font=s2.num(84)), top+92), '点目', 28, 70, SOFT)
+            text(d, (x+76, top+58), label, 38, X0+622-x-76, s2.WHITE, 'Black')
             text(d, (x+76, top+102), kind, 28, 230, ROLES[kind])
-        d.rounded_rectangle((X0+22, Y1-64, X0+640, Y1-18), 12, fill=(8, 18, 48, 220))
+        wide = min(580, d.textlength(note, font=s2.jp(27, 'Medium')))
+        d.rounded_rectangle((X0+22, Y1-64, X0+58+wide, Y1-18), 12, fill=(8, 18, 48, 220))
         text(d, (X0+40, Y1-41), note, 27, 580, (222, 230, 244), 'Medium')
     st.live(.2, long, play)
 

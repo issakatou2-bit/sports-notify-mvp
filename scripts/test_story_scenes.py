@@ -50,6 +50,8 @@ class SceneTests(unittest.TestCase):
             st, info = week.stage(v), scenes.meta(v['data'][0][0])
             before, after = st.at(info['at'][0]-.2), st.at(info['at'][-1]+.6)
             self.assertNotEqual(before.tobytes(), after.tobytes())
+            for at in info['at']:                       # 長いチーム名でも、全部の札が入る
+                st.at(at+.5)
             self.assertEqual(after.getpixel(((week.X0+week.X1)//2, week.Y1-200))[3], 255)
 
 
