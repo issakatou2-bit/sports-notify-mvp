@@ -52,6 +52,9 @@ class SceneTests(unittest.TestCase):
             self.assertNotEqual(before.tobytes(), after.tobytes())
             for at in info['at']:                       # 長いチーム名でも、全部の札が入る
                 st.at(at+.5)
+            spot = (week.X0+46, week.Y0+110+30)             # 全部飛ばした後は、札を外して全体を見せる
+            self.assertEqual(st.at(.2+info['at'][-1]+1).getpixel(spot)[:3], (8, 18, 48))
+            self.assertNotEqual(st.at(.2+info['at'][-1]+scenes.LAST_TAG+.3).getpixel(spot)[:3], (8, 18, 48))
             self.assertEqual(after.getpixel(((week.X0+week.X1)//2, week.Y1-200))[3], 255)
 
 

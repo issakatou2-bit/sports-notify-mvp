@@ -117,6 +117,9 @@ def lineup(st, v):
         pill(st.layer(3.5, 'fade', .3), x+66, y-4, tag, 28)
 
 
+LAST_TAG = 2.6      # 最後の1点の札を出しておく秒
+
+
 def film(st, v):
     """3Dの場面。見出しと数え札は、場面が進む時刻に合わせて替わる。"""
     from longform_v2_week import X0, X1, Y0, Y1, SOFT, s2, heading, text
@@ -132,7 +135,7 @@ def film(st, v):
         with Image.open(io.BytesIO(parts[min(len(parts)-1, int(t*info['fps']+.001))])) as im:
             d._image.paste(im.convert('RGBA'), (X0, top), _mask(size))
         done = sum(at <= t for at in info['at'])
-        if done:
+        if done and t < info['at'][-1]+LAST_TAG:          # 全部飛ばした後は、全体を見せるので札を外す
             label, kind = marks[done-1]
             d.rounded_rectangle((X0+22, top+20, X0+640, top+132), 18, fill=(8, 18, 48, 230))
             d.text((X0+46, top+78), str(done), font=s2.num(84), fill=s2.ACCENT, anchor='lm')
