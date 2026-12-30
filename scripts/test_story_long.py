@@ -57,7 +57,7 @@ class StoryTests(unittest.TestCase):
                     if sport == 'mlb':
                         self.assertEqual(plate.call_args.kwargs['sequence'][0], 'mlb/wide_homer')
             with patch.dict(os.environ, COLLESPO_LONG_GROUND='off'):
-                self.assertFalse(match_ground.used(doc))
+                self.assertFalse(match_ground.used({**doc, 'cover': None}))
 
     def test_other(self):
         day = '2027-01-01'

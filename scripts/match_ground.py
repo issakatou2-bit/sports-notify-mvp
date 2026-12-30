@@ -204,11 +204,13 @@ def soccer_short(kind, sport):
 
 
 def used(doc, soccer_short=False):
-    """この台本の動画にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
+    """この台本の動画か表紙にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
     if doc.get('program') in MLB_SHORTS:
         return short_on('mlb')
     if (doc.get('long_material') or {}).get('player') or doc.get('program') in SHORTS or (soccer_short and doc.get('program') not in OTHER_LOOK):
         return short_on()
+    if isinstance(doc.get('cover'), dict) and doc['cover'].get('head'):
+        return True      # 長編の表紙の背景にも、この試合の1コマを敷く（longform_cover）
     panels = doc.get('panels')
     grounds = isinstance(panels, dict) and any(p.get('ground') for p in panels.values() if isinstance(p, dict))
     return bool(grounds and os.environ.get('COLLESPO_LONG_GROUND', 'match') == 'match' and shots('wide', (doc.get('story_material') or {}).get('sport', 'soccer')))
