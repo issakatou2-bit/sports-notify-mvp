@@ -256,7 +256,8 @@ class StoryTests(unittest.TestCase):
     def test_ready(self):
         self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {}), 'jp-pitchers-2026')
         self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {'story_long': {'2026-12-30': {}}}), '')
-        self.assertEqual(story.ready('2027-01-01', self.plan, self.stories, {}), '')
+        self.assertEqual(story.ready('2027-01-01', self.plan, self.stories, {}), 'mitoma-return-2027')
+        self.assertEqual(story.ready('2027-01-03', self.plan, self.stories, {}), '')      # 別の番組に譲る日
         self.assertEqual(story.ready('2030-01-02', self.plan, self.stories, {}), '')
         row = next(p for p in self.plan if p.get('key') == 'jp-pitchers-2026')
         self.assertEqual(story.ready('2026-12-30', [dict(row, status='draft')], self.stories, {}), '')
