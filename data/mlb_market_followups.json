@@ -5390,6 +5390,138 @@
           ]
         }
       ]
+    },
+    "austin-yankees": {
+      "checked_on": "2026-12-30",
+      "title": "元DeNAのオースティン 本塁打の割合は日本でもメジャーでも5.7% 違ったのは三振 ヤンキースとマイナー契約と報道",
+      "sub": "数字で読む",
+      "readings": {
+        "オースティン": "オースティン"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/73375151.html",
+        "https://www.nikkansports.com/baseball/mlb/news/202612300000278.html"
+      ],
+      "hook": {
+        "score": "オースティン",
+        "result": "ヤンキースでまた打てる？",
+        "subject": "DeNAでの通算本塁打",
+        "big": "85",
+        "unit": "本",
+        "note": "メジャーの頃と何が違う？"
+      },
+      "opening": "元DeNAのオースティン、またメジャーを目指すのだ！",
+      "ending": [
+        "元気なひざで、また大きいのを打ってほしいのだ！",
+        "ええ。飛ばす力は日本でもメジャーでも同じ。鍵は、減らした三振を保てるかね。"
+      ],
+      "items": [
+        {
+          "ask": "元DeNAのオースティン、またメジャーを目指すのだ！",
+          "text": "DeNAでは6年間で85本塁打。2024年は打率3割1分6厘で首位打者よ。",
+          "head": "DeNAでの6年間",
+          "rows": [
+            [
+              "試合",
+              "403"
+            ],
+            [
+              "通算打率",
+              "2割9分3厘"
+            ],
+            [
+              "2024年",
+              "首位打者"
+            ]
+          ],
+          "big": {
+            "label": "通算本塁打",
+            "value": "85",
+            "unit": "本"
+          },
+          "source_names": "NPB公式・Full-Count",
+          "sources": [
+            "https://npb.jp/bis/players/73375151.html",
+            "https://full-count.jp/2026/12/30/post2065361/"
+          ]
+        },
+        {
+          "ask": "今度は、どんな契約なのだ？",
+          "text": "古巣ヤンキースとマイナー契約と報じられているわ。正式発表はまだよ。メジャーに上がれば年俸225万ドルなの。",
+          "head": "ヤンキースと契約（報道）",
+          "rows": [
+            [
+              "契約",
+              "マイナー契約（報道）"
+            ],
+            [
+              "発表",
+              "正式発表はまだ"
+            ]
+          ],
+          "big": {
+            "label": "メジャー昇格時の年俸（報道）",
+            "value": "225",
+            "unit": "万ドル"
+          },
+          "source_names": "日刊スポーツ・Full-Count（元はニューヨーク・ポスト）",
+          "sources": [
+            "https://www.nikkansports.com/baseball/mlb/news/202612300000278.html",
+            "https://full-count.jp/2026/12/30/post2065361/"
+          ]
+        },
+        {
+          "ask": "日本での長打の力、すごかったのだ！",
+          "text": "でも、本塁打の割合は日本へ来る前と同じよ。メジャーは583打席で33本、日本は1491打席で85本。どちらも5.7%ね。",
+          "head": "打席あたりの本塁打",
+          "rows": [
+            [
+              "メジャー（2016〜19年）",
+              "583打席で33本"
+            ],
+            [
+              "日本（2020〜25年）",
+              "1491打席で85本"
+            ]
+          ],
+          "big": {
+            "label": "どちらも",
+            "value": "5.7",
+            "unit": "%"
+          },
+          "source_names": "MLB公式・NPB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/592122/stats?stats=yearByYear,career&group=hitting&sportId=1",
+            "https://npb.jp/bis/players/73375151.html"
+          ]
+        },
+        {
+          "ask": "じゃあ、何が変わったのか気になるのだ。",
+          "text": "三振の割合よ。メジャーで36.9%、日本で22.8%。ただ、2026年は右ひざの手術で出場なしなの。",
+          "head": "打席あたりの三振",
+          "rows": [
+            [
+              "メジャー（2016〜19年）",
+              "36.9%"
+            ],
+            [
+              "2026年（カブス）",
+              "手術で出場なし"
+            ]
+          ],
+          "big": {
+            "label": "日本（2020〜25年）",
+            "value": "22.8",
+            "unit": "%"
+          },
+          "source_names": "MLB公式・NPB公式・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/592122/stats?stats=yearByYear,career&group=hitting&sportId=1",
+            "https://npb.jp/bis/players/73375151.html",
+            "https://www.mlbtraderumors.com/players/tyler-austin"
+          ]
+        }
+      ]
     }
   }
 }
