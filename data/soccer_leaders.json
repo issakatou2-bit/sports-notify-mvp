@@ -1,6 +1,6 @@
 {
-  "date_jst": "2026-12-29",
-  "updated_at": "2026-12-29T10:09:22.142459+00:00",
+  "date_jst": "2026-12-30",
+  "updated_at": "2026-12-30T10:12:05.651485+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -16,9 +16,20 @@
           "team": "Manchester City",
           "team_jp": "マンチェスター・シティ",
           "value": 16,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 1
+        },
+        {
+          "rank": 2,
+          "name": "Dominic Calvert-Lewin",
+          "name_jp": null,
+          "team": "Leeds United",
+          "team_jp": "リーズ",
+          "value": 10,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 2
         },
         {
           "rank": 2,
@@ -29,18 +40,7 @@
           "value": 10,
           "matches": 16,
           "jp": false,
-          "rank_size": 1
-        },
-        {
-          "rank": 3,
-          "name": "Dominic Calvert-Lewin",
-          "name_jp": null,
-          "team": "Leeds United",
-          "team_jp": "リーズ",
-          "value": 9,
-          "matches": 17,
-          "jp": false,
-          "rank_size": 1
+          "rank_size": 2
         },
         {
           "rank": 4,
@@ -82,7 +82,7 @@
           "team": "Everton",
           "team_jp": "エバートン",
           "value": 7,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 5
         },
@@ -635,7 +635,7 @@
           "team": "Brighton & Hove Albion",
           "team_jp": "ブライトン",
           "value": 6,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 4
         },
@@ -674,6 +674,17 @@
         },
         {
           "rank": 6,
+          "name": "Pascal Gross",
+          "name_jp": "パスカル・グロス",
+          "team": "Brighton & Hove Albion",
+          "team_jp": "ブライトン",
+          "value": 5,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 7
+        },
+        {
+          "rank": 6,
           "name": "Evanilson",
           "name_jp": "エヴァニウソン",
           "team": "AFC Bournemouth",
@@ -681,7 +692,7 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -692,7 +703,7 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -703,7 +714,7 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -714,18 +725,7 @@
           "value": 5,
           "matches": 16,
           "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 6,
-          "name": "Bradley Barcola",
-          "name_jp": null,
-          "team": "Liverpool",
-          "team_jp": "リバプール",
-          "value": 5,
-          "matches": 13,
-          "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         }
       ],
       "jp": []
@@ -1211,203 +1211,9 @@
       "jp": []
     }
   },
-  "movements": {
-    "ger.1:goals": [
-      {
-        "kind": "jp_entered",
-        "name_jp": "鈴木唯人",
-        "rank": 8
-      }
-    ],
-    "esp.1:goals": [
-      {
-        "kind": "gap_opened",
-        "gap": 4
-      }
-    ],
-    "fra.1:goals": [
-      {
-        "kind": "gap_closed",
-        "gap": 1
-      }
-    ],
-    "ita.1:assists": [
-      {
-        "kind": "leader_changed",
-        "overtaken_jp": "マッティア・ザッカーニ"
-      }
-    ],
-    "fra.1:assists": [
-      {
-        "kind": "gap_opened",
-        "gap": 2
-      }
-    ],
-    "ita.1:goals": [
-      {
-        "kind": "gap_closed",
-        "gap": 1
-      }
-    ],
-    "eng.1:assists": [
-      {
-        "kind": "gap_opened",
-        "gap": 2
-      }
-    ],
-    "ger.1:assists": [
-      {
-        "kind": "leader_changed",
-        "overtaken_jp": "ハリー・ケイン"
-      }
-    ]
-  },
+  "movements": {},
   "picked": [],
   "story": null,
   "title": "",
-  "race": {
-    "date_jst": "2026-12-21",
-    "frame_label": "欧州サッカー　得点王・アシスト王争い",
-    "ticker_head": "ブンデスリーガ 得点王争い",
-    "picked": [
-      "BL1"
-    ],
-    "leaders": {
-      "key": "ger.1:goals",
-      "code": "BL1",
-      "section": "goals",
-      "section_jp": "得点王",
-      "unit": "点",
-      "league_jp": "ブンデスリーガ",
-      "baseline_date": "2026-12-20",
-      "movements": [
-        {
-          "kind": "jp_entered",
-          "name_jp": "鈴木唯人",
-          "rank": 8
-        }
-      ],
-      "title": "ブンデスリーガ 得点王争い｜パトリック・シックが14点で首位、2位と3点差",
-      "top": [
-        {
-          "rank": 1,
-          "name": "Patrik Schick",
-          "name_jp": "パトリック・シック",
-          "team": "Bayer Leverkusen",
-          "team_jp": "レバークーゼン",
-          "value": 14,
-          "matches": 13,
-          "jp": false,
-          "rank_size": 1
-        },
-        {
-          "rank": 2,
-          "name": "Niclas Füllkrug",
-          "name_jp": "フュルクルク",
-          "team": "Werder Bremen",
-          "team_jp": "ブレーメン",
-          "value": 11,
-          "matches": 14,
-          "jp": false,
-          "rank_size": 1
-        },
-        {
-          "rank": 3,
-          "name": "Phillip Tietz",
-          "name_jp": "フィリップ・ティーツ",
-          "team": "Mainz",
-          "team_jp": "マインツ",
-          "value": 9,
-          "matches": 14,
-          "jp": false,
-          "rank_size": 1
-        },
-        {
-          "rank": 4,
-          "name": "Igor Matanovic",
-          "name_jp": null,
-          "team": "SC Freiburg",
-          "team_jp": "フライブルク",
-          "value": 8,
-          "matches": 14,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 4,
-          "name": "Younes Ebnoutalib",
-          "name_jp": null,
-          "team": "Eintracht Frankfurt",
-          "team_jp": "フランクフルト",
-          "value": 8,
-          "matches": 14,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 4,
-          "name": "Michael Gregoritsch",
-          "name_jp": "グレゴリッチュ",
-          "team": "FC Augsburg",
-          "team_jp": "アウクスブルク",
-          "value": 8,
-          "matches": 13,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 4,
-          "name": "Christopher Nkunku",
-          "name_jp": null,
-          "team": "RB Leipzig",
-          "team_jp": "ライプツィヒ",
-          "value": 8,
-          "matches": 12,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 8,
-          "name": "Felix Nmecha",
-          "name_jp": null,
-          "team": "Borussia Dortmund",
-          "team_jp": "ドルトムント",
-          "value": 7,
-          "matches": 13,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 8,
-          "name": "Said El Mala",
-          "name_jp": null,
-          "team": "FC Cologne",
-          "team_jp": "FC Cologne",
-          "value": 7,
-          "matches": 13,
-          "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 8,
-          "name": "Yuito Suzuki",
-          "name_jp": "鈴木唯人",
-          "team": "SC Freiburg",
-          "team_jp": "フライブルク",
-          "value": 7,
-          "matches": 13,
-          "jp": true,
-          "rank_size": 4
-        }
-      ],
-      "shown": [
-        "Patrik Schick",
-        "Niclas Füllkrug",
-        "Phillip Tietz",
-        "Yuito Suzuki"
-      ]
-    },
-    "source": "ESPN / statistics",
-    "retrieved_at": "2026-12-21T10:05:15.229855+00:00"
-  }
+  "race": {}
 }
