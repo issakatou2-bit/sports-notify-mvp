@@ -62,10 +62,10 @@ def background(base, box, color, variant, seconds=0):
     base.paste(tile, area[:2], mask.filter(ImageFilter.GaussianBlur(8)))
 
 
-def _runs(d, text, box, style, light=False, band=False):
+def _runs(d, text, box, style, light=False, band=False, pad=None):
     import fan_events
     x0, y0, x1, y1 = box
-    left = 96 if style == 'slant' else 44
+    left = pad or (96 if style == 'slant' else 44)
     top = 40 if band else 24
     room = y1-y0-top-14
     width = x1-x0-left-50-(40 if fan_events.enabled() else 0)
@@ -149,11 +149,11 @@ def longform_box(legacy=False):
     return (lf.SUB_X0, lf.SUB_Y0+10, lf.SUB_X1+8, lf.SUB_Y1-10)
 
 
-def page_lines(text, box, size=36, vertical_inset=54):
+def page_lines(text, box, size=36, vertical_inset=54, margin=146):
     """Measured phrase pages shared by landscape pagination and drawing."""
     import caption_breaks as cb
     d=ImageDraw.Draw(Image.new('RGB',(1,1)))
-    width=box[2]-box[0]-146
+    width=box[2]-box[0]-margin
     per=min(3,max(1,(box[3]-box[1]-vertical_inset)//round(size*1.36)))
     def fits(value):
         try:return len(r3._caption_lines(d,value,size,width))<=per
@@ -164,7 +164,7 @@ def page_lines(text, box, size=36, vertical_inset=54):
     return lines
 
 
-def draw(im, speaker, text, *, style=None, variant=None, seconds=None, box=None, episode=None):
+def draw(im, speaker, text, *, style=None, variant=None, seconds=None, box=None, episode=None, pad=None):
     import characters as c
     style = style or os.environ['COLLESPO_BUBBLE']
     import slant_by_episode
@@ -208,7 +208,7 @@ def draw(im, speaker, text, *, style=None, variant=None, seconds=None, box=None,
         for i in range(1,4):
             d.line((x0+k+26+i*7,y0+6,x0+26+i*7,y1-6),fill=color+(40,),width=2)
         base.alpha_composite(layer)
-    runs,size,rows = _runs(ImageDraw.Draw(base),text,box,style,light=light,band=variant=='band')
+    runs,size,rows = _runs(ImageDraw.Draw(base),text,box,style,light=light,band=variant=='band',pad=pad)
     import caption_breaks
     lines=[];last_y=None
     for _,y,value,_,_ in runs:
@@ -246,7 +246,7 @@ def draw(im, speaker, text, *, style=None, variant=None, seconds=None, box=None,
         motion.draw_number(d,(x,y),value,f,ink)
     im.paste(base.convert(im.mode))
     r3.record_box(im,'caption',box,text)
-    im.info['duo_caption'] = dict(box=list(box),speaker=speaker,font_size=size,rows=rows)
+    im.info['duo_caption'] = dict(box=list(box),speaker=speaker,font_size=size,rows=rows,pad=pad)
     im.info['bubble_style'] = dict(style=style,variant=variant,background=pattern if style=='glass' or variant=='glass' else None,
                                   contrast=ratio,name_contrast=name_ratio,name_ground=list(color),scrim=scrim,full_text=True,seconds=seconds,lines=lines,break_check='PASS')
 

@@ -109,7 +109,7 @@ def check_layout(image):
         edge=(image.info.get('duo_caption',{}).get('box',(0,0,r3.CAPTION_RIGHT,0))[2]
               if e['role']=='caption' else r3.SAFE_RIGHT)
         # 字の張り出し（Linux の Noto で「A」が1px左へ出る等）は許す。はみ出しの検査なので数px は問題にしない。
-        if safe.outside(e['box']) or not (left-SLACK<=x<=right<=edge+SLACK and top-SLACK<=y<=bottom<=end+SLACK):
+        if safe.outside(e['box'],safe.bottom_limit(e)) or not (left-SLACK<=x<=right<=edge+SLACK and top-SLACK<=y<=bottom<=end+SLACK):
             errors.append(e)
     for card in image.info.get('v3_card_contents',[]):
         w,h=card['size']

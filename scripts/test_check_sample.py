@@ -72,29 +72,37 @@ class CheckSampleTest(unittest.TestCase):
         self.assertFalse(check_sample.translation(frame, frame + 8))
 
 
-    def test_corner_presenters_touch_floor_with_face_inside_safe_area(self):
-        # 11/25 ずんだもんの足が下端から29px浮いていた（顔を安全域に入れるため上げた分）。
+    def test_two_presenters_sit_together_at_the_lower_right(self):
+        """12/30 本人：右下にまとめる・頭のてっぺんをそろえる・ずんだもんを手前に若干被せる・題に重なる所は胴体。"""
+        import os
+        os.environ['COLLESPO_SHORT_LOOK'] = 'v4'
         from PIL import Image
+        import cast_looks
         import characters
+        import sample_evidence
+        import short_cast
         import shorts_safe_area
-        for speaker in ('zundamon', 'metan'):
-            for elapsed in (0.05, 0.15, 0.3, 0.45):
-                im = Image.new('RGBA', (1080, 1920))
-                characters.corner_busts(im, speaker, 'あいう', elapsed, elapsed, 2.0)
-                for row in im.info['duo_portraits']:
-                    self.assertEqual(row['box'][3], 1920, row)
-                    self.assertGreaterEqual(row['floor'][1] - row['floor'][0], 16, row)
-                    # 11/27 ずんだもんをめたんと同じ大きさにし、隅の顔だけ下限を1480にした
-                    self.assertLessEqual(row['face'][3], shorts_safe_area.CORNER_FACE_BOTTOM, row)
+        names = {cast_looks.SHORT.get(name, name) for table in (cast_looks.SPEAK, cast_looks.HEAR)
+                 for moods in table.values() for names in moods.values() for name in names} | set(cast_looks.OUTRO.values())
+        rest = dict(cast_looks.OUTRO)
+        for name in sorted(names):
+            who = {'z': 'zundamon', 'm': 'metan'}[name[0]]
+            im = Image.new('RGB', (1080, 1920))
+            characters.desk_busts(im, who, 'あいう', .3, .3, 2.0, caption=dict(text='あいう', looks={**rest, who: name}))
+            rows = {row['who']: row for row in sample_evidence.portraits(im.info)}
+            with self.subTest(name):
+                self.assertEqual({row['facing'] for row in rows.values()}, {'left'})
+                for row in rows.values():
+                    self.assertLessEqual(row['face'][3], shorts_safe_area.CORNER_FACE_BOTTOM)
+                    self.assertLessEqual(row['face'][2], shorts_safe_area.SAFE_RIGHT)
+                    self.assertGreater(row['ink'][1], short_cast.CAPTION[3])
+                    self.assertGreaterEqual(row['ink'][0], short_cast.MEMO[2]-24)
+                z, m = rows['zundamon'], rows['metan']
+                self.assertLess(z['face'][2], m['face'][0])                 # 顔どうしは重ねない
+                self.assertGreater(z['ink'][2], m['ink'][0])                # 体は少し重ねる
+                order = [row['who'] for row in im.info['duo_layer']]
+                self.assertEqual(order, ['metan', 'zundamon'])
 
-    def test_corner_presenter_size_follows_80_percent_design(self):
-        from PIL import Image
-        import characters
-        im = Image.new('RGBA', (1080, 1920))
-        characters.corner_busts(im, 'metan', 'あ', 0.1, 0.1, 2.0)
-        for row in im.info['duo_portraits']:
-            height = row['ink'][3] - row['ink'][1]
-            self.assertTrue(.17 * 1920 <= height <= .23 * 1920, row)
 
 if __name__ == '__main__':
     unittest.main(argv=[__file__])

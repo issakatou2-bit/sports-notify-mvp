@@ -27,6 +27,32 @@ class Stage(week.Stage):
     def __init__(self):
         super().__init__(W, H)
         self.texts = []
+        self.drop = 0
+
+    def reach(self):
+        """止まった形で字と図が使う上下の端。"""
+        ends = []
+        for item in self.items:
+            if 'lay' in item:
+                box = item['box']
+            else:
+                probe = Image.new('RGBA', self.size, (0, 0, 0, 0))
+                item['draw'](ImageDraw.Draw(probe), 1)
+                box = probe.getbbox()
+            if box:
+                ends.append((box[1], box[3]))
+        return ends
+
+    def lower(self, drop):
+        self.drop = drop
+        for row in self.texts:
+            a, b, c, d = row['box']
+            row['box'] = [a, b+drop, c, d+drop]
+
+    def paste(self, im, t):
+        area = im.crop((0, self.drop, W, H))
+        super().paste(area, t)
+        im.paste(area, (0, self.drop))
 
     def note(self, d, xy, value, font, anchor, role):
         self.texts.append(dict(role=role, box=[round(v) for v in d.textbbox(xy, str(value), font=font, anchor=anchor)], text=str(value)))
@@ -264,7 +290,20 @@ def _stages(key):
     v = json.loads(key)
     ask, tell = Stage(), Stage()
     SCENES[v['kind']](ask, tell, v)
-    return ask.seal(), tell.seal()
+    ask, tell = ask.seal(), tell.seal()
+    settle(ask, tell)
+    return ask, tell
+
+
+def settle(ask, tell):
+    """問いと答えを同じ幅だけ下げ、上の札と台詞欄の真ん中に置く。場面は台詞欄が上にあった頃の高さで描いてある。"""
+    import short_cast
+    ends = ask.reach()+tell.reach()
+    if ends:
+        above, below = min(a for a, _ in ends)-TOP, short_cast.BODY_BOTTOM-max(b for _, b in ends)
+        drop = max(0, min(80, (below-above)//2))
+        ask.lower(drop)
+        tell.lower(drop)
 
 
 def stages(scene):
@@ -322,12 +361,6 @@ def ground(im, scene, clock=0.0, shot=0):
 
 
 
-def desk(im, tone):
-    """二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。"""
-    import match_ground
-    match_ground.desk(im, tone)
-
-
 def flags(im, scene):
     """上の札の右に、出てくるクラブの旗。主役が左。"""
     names = [scene['teams'][side] for side in (scene['hero'], rival(scene)) if scene['teams'].get(side)]
@@ -357,11 +390,13 @@ def wipe(old, new, t, color):
     """斜めの帯が左から右へ通り、通った所から次の画面になる。"""
     e = s2.clamp(t/WIPE)
     e = e*e*(3-2*e)
-    lean, height = 260, BOTTOM-TOP
+    import short_cast
+    bottom = short_cast.BODY_BOTTOM
+    lean, height = 260, bottom-TOP
     x = -lean-150+(W+lean+300)*e
     mask = Image.new('L', (W, height), 0)
     ImageDraw.Draw(mask).polygon([(-lean-400, 0), (x+lean, 0), (x, height), (-lean-400, height)], fill=255)
-    area = (0, TOP, W, BOTTOM)
+    area = (0, TOP, W, bottom)
     out = Image.composite(new.crop(area), old.crop(area), mask).convert('RGBA')
     bands = Image.new('RGBA', out.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(bands)
@@ -399,7 +434,6 @@ def frame(t, seg, doc, clubs, *, cast, source):
     line = r3.current_sentence(t, ctx['text'], ctx['duration']) if ctx['text'] else ''
     speaker = 'zundamon' if asking else 'metan'
     cast(im, speaker, line, t, clock, ctx['duration'], caption=dict(ctx, looks=seg['meta'].get('looks')))
-    desk(im, colors(scene)[scene['hero']])
     short_cast.caption(im, speaker, t)
     short_cast.source(im, source.removeprefix('音声: ').replace('　出典: ', ' / ')+'　立ち絵: 坂本アヒル', SOFT)
     if (doc.get('topic_summary') or {}).get('memo') and seg['meta']['panel'] < 2:

@@ -21,7 +21,7 @@ class SourceTokens(unittest.TestCase):
     def test_betis_strip_keeps_la_liga(self):
         text = 'VOICEVOX:ずんだもん・四国めたん / ESPN・ラ・リーガ公式　立ち絵: 坂本アヒル'
         draw = ImageDraw.Draw(Image.new('RGB', (10, 10)))
-        width = short_cast.SOURCE_RIGHT - short_cast.SOURCE_X
+        width = 295
         for initial, lines in ((23, 1), (23, 4), (21, 5)):
             rows, _ = r3._lines(draw, text, initial, width, lines, 19, tokens=short_cast._source_tokens)
             if ''.join(''.join(rows).split()) == ''.join(text.split()):

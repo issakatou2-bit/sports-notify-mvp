@@ -214,12 +214,13 @@ def card(im, info):
     while x + d.textlength(text, font=font) + offset + 28 > 930:
         text = text.rstrip('…')[:-1] + '…'
     right = x + max(620, int(d.textlength(text, font=font)) + offset + 28)
-    d.rounded_rectangle((x, 866, right, 978), radius=14, fill=(16, 28, 56), outline=(52, 66, 100), width=2)
+    top = 866 + r3.OUTRO_DROP
+    d.rounded_rectangle((x, top, right, top+112), radius=14, fill=(16, 28, 56), outline=(52, 66, 100), width=2)
     if cover:
         mask = Image.new('L', cover.size)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, 159, 89), 10, fill=255)
-        im.paste(cover, (x+12, 877), mask)
-    r3._text(d, (x+offset, 922), text, font=font, fill=(241, 245, 249), anchor='lm')
+        im.paste(cover, (x+12, top+11), mask)
+    r3._text(d, (x+offset, top+56), text, font=font, fill=(241, 245, 249), anchor='lm')
     im.info['short_visible_texts'].append(text)
     return im
 
@@ -331,15 +332,33 @@ def highlights(data):
                   '枠に飛んだ本数', [('平均なら', round(shots*f['league_on_share']/100)), (name, m['on_target'])])])]
 
 
+def comparable(rows):
+    """同じ単位の数だけの2行なら、棒の長さで比べられる値を返す。順位や日付は長さにしない。"""
+    found = [re.fullmatch(r'(\d+(?:\.\d+)?)(%|本|点|得点|失点|試合|回|人|分)?', str(value).strip()) for _, value in rows]
+    if len(rows) != 2 or not all(found) or len({m[2] for m in found}) != 1:
+        return None
+    values = [float(m[1]) for m in found]
+    return values if max(values) > 0 else None
+
+
 def numbers(ask, tell, scene):
-    from soccer_shots_motion import L, R, put, s2
+    from soccer_shots_motion import L, R, put, s2, FAINT, DIM
     put(ask, ask.layer(0, 'fade', .2), (L, 315), scene['heading'], 76, R-L)
     first = scene.get('opening')      # 動画の最初の画面は、値も問いの間から出す（空の札だけで始めない）
+    bars = comparable(scene['rows'])
     for i, (label, value) in enumerate(scene['rows']):
-        y = 480 + i*180
+        y = 470 + i*(270 if bars else 226)
         put(ask, ask.layer(.1, 'fade', .2), (L, y), label, 58, 420)
         side = ask if first else tell
         put(side, side.layer(.1 if first else .2+i*.5, 'fade', .3), (R, y), str(value), 94, 410, s2.ACCENT, anchor='rm')
+        if bars:
+            share = bars[i]/max(bars)
+            ask.layer(.1, 'fade', .2).rounded_rectangle((L, y+76, R, y+116), 14, fill=FAINT)
+
+            def bar(d, u, y=y, share=share, best=share == 1):
+                if share:
+                    d.rounded_rectangle((L, y+76, L+max(28, (R-L)*share*s2.ease_out(u)), y+116), 14, fill=s2.ACCENT if best else DIM)
+            side.live(.1 if first else .2+i*.5, .7, bar)
 
 
 def narration(data, h, video_id):

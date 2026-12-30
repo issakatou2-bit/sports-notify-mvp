@@ -1113,6 +1113,7 @@ def outro_text(ps=None, today=None):
 # 各制作器は1回の起動で原稿と描画を作る。既存の取り込み口を保つ。
 OUTRO_TEXT = short_common.OUTRO_TEXT
 T_OUTRO_ROW0, T_OUTRO_GAP = 0.6, 0.18
+OUTRO_DROP = 90          # 二人を右下へ下げた分（12/30）、締めの題字と札も上の余白とそろえて下げる
 
 
 def outro_rows(exclude=""):
@@ -1144,8 +1145,8 @@ def outro(t, spec=None, exclude="", credit="音声: VOICEVOX:四国めたん　�
     im.info['v3_outro'] = True
     im.info['short_visible_texts'] = [short_common.OUTRO_LINE]
     d = ImageDraw.Draw(im)
-    _text(d, (LEFT, 440), "コレスポ", font=font(150), fill=GOLD)
-    _text(d, (LEFT, 640), short_common.OUTRO_LINE, font=font(48), fill=INK)
+    _text(d, (LEFT, 440 + OUTRO_DROP), "コレスポ", font=font(150), fill=GOLD)
+    _text(d, (LEFT, 640 + OUTRO_DROP), short_common.OUTRO_LINE, font=font(48), fill=INK)
     if cta is None:
         # 11/16 本人「ショートの最後に高評価とか登録よびかけ、ほしいよね」：全番組の締めに出す。
         cta = short_common.OUTRO_CTA
@@ -1154,9 +1155,10 @@ def outro(t, spec=None, exclude="", credit="音声: VOICEVOX:四国めたん　�
         im.info['short_visible_texts'].append(cta)
         # 字の幅に合わせて札を伸ばす（11/16 字体によって右端が枠に触れた）。
         box = max(620, int(d.textlength(cta, font=font(40))) + 64)
-        d.rounded_rectangle((LEFT, 760, LEFT + box, 844), radius=14, fill=(16, 28, 56), outline=(52, 66, 100), width=2)
-        d.rectangle((LEFT, 774, LEFT + 6, 830), fill=(214, 250, 70))
-        _text(d, (LEFT + 30, 802), cta, font=font(40), fill=(241, 245, 249), anchor="lm")
+        top = 760 + OUTRO_DROP
+        d.rounded_rectangle((LEFT, top, LEFT + box, top + 84), radius=14, fill=(16, 28, 56), outline=(52, 66, 100), width=2)
+        d.rectangle((LEFT, top + 14, LEFT + 6, top + 70), fill=(214, 250, 70))
+        _text(d, (LEFT + 30, top + 42), cta, font=font(40), fill=(241, 245, 249), anchor="lm")
     source(d, credit, (196, 206, 212), bottom=1140 if LOOK == 'v4' else None)
     presenter(im, t)
     return im
