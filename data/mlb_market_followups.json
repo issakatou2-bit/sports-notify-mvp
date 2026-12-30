@@ -5525,7 +5525,7 @@
     },
     "suzuki-home-park-2027": {
       "checked_on": "2026-12-30",
-      "title": "鈴木誠也はパドレスの本拠地で本塁打が増える？ カブスの本拠地との違いを計算",
+      "title": "鈴木誠也はパドレスの本拠地で本塁打が増える？ 5年分の打球で試すとカブスの本拠地より8本少ない",
       "sub": "数字で読む",
       "reactions": [
         "えっ、本拠地のほうが多いのだ！"
@@ -5541,15 +5541,15 @@
       "hook": {
         "score": "鈴木誠也",
         "result": "新しい本拠地で増える？",
-        "subject": "2026年 本拠地での本塁打",
-        "big": "15",
+        "subject": "5年分の打球を カブスの本拠地に置くと",
+        "big": "112",
         "unit": "本",
         "note": "パドレスの本拠地なら何本？"
       },
       "opening": "鈴木誠也は、打つ球場が変わるのだ！",
       "ending": [
         "新しい球場でも、どんどん打ってほしいのだ！",
-        "ええ。球場の差は、思ったより小さいの。鍵になるのは、鈴木自身の打撃ね。"
+        "ええ。8本の差は5年分だから、1年なら2本もないの。鍵になるのは、鈴木自身の打撃ね。"
       ],
       "items": [
         {
@@ -5650,34 +5650,32 @@
           ]
         },
         {
-          "ask": "カブスの本拠地は、どうだったのだ？",
-          "text": "逆に、本拠地は596本で敵地の631本より少ないわ。この差を鈴木の15本に当てはめると、計算した予想は約17本よ。",
-          "head": "カブスの試合の本塁打",
+          "ask": "じゃあ、鈴木の本塁打も増えるのだ？",
+          "text": "そうとは言えないの。鈴木の5年分の打球を各球場に置いたMLBの計算では、カブスの本拠地で112本、パドレスの本拠地だと104本よ。",
+          "head": "5年分の打球を置いた計算",
           "rows": [
             [
-              "本拠地",
-              "596本"
+              "カブスの本拠地",
+              "112本"
             ],
             [
-              "敵地",
-              "631本"
+              "実際の本塁打",
+              "116本"
+            ],
+            [
+              "数え方",
+              "ポストシーズン込み"
             ]
           ],
           "big": {
-            "label": "鈴木がパドレスなら（計算）",
-            "value": "17",
+            "label": "パドレスの本拠地",
+            "value": "104",
             "unit": "本"
           },
-          "source_names": "MLB公式・ESPNから計算",
+          "source_names": "Baseball Savant（MLB公式のデータ）",
           "sources": [
-            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2024&gameType=R",
-            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2024&gameType=R",
-            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2025&gameType=R",
-            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2025&gameType=R",
-            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2026&gameType=R",
-            "https://statsapi.mlb.com/api/v1/teams/112/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
-            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=33&category=batting&limit=30",
-            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=34&category=batting&limit=30"
+            "https://baseballsavant.mlb.com/savant-player/seiya-suzuki-673548?stats=statcast-r-hitting-mlb",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=yearByYear&group=hitting&gameType=P"
           ]
         }
       ]
