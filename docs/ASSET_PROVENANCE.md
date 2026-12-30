@@ -7,6 +7,7 @@
 | `assets/` | 混在 | 下記のBGM・フォント・立ち絵。背景画像専用フォルダはこの版に無い。外部指定の画像や私的な素材置場は調査対象外 |
 | `assets/bgm/` | 自作（外部のCC0録音を含む） | `assets/bgm/README.md`、`scripts/make_bgm.py`。数式とVSCO 2 CE / Growlybassの録音で組立て。生成AI不使用との保存記録。録音の外部素材を含むため「全て自作音だけ」とはしない |
 | `assets/fonts/` | 公式配布物（書体） | `Oswald-OFL.txt`、Oswald Project Authors、SIL OFL 1.1。導入履歴 `ee7d1926`。画像素材ではない |
+| `assets/fonts/cover/` | 公式配布物（書体） | `DelaGothicOne-OFL.txt`、The Dela Gothic Project Authors、SIL OFL 1.1。長編の表紙の見出し（2026-12-30）。画像素材ではない |
 | `assets/fonts/soccer-v5/` | 公式配布物（書体） | `BarlowCondensed-OFL.txt` / `NotoSansJP-OFL.txt`、SIL OFL 1.1。導入履歴 `6a7b9e1e`。画像素材ではない |
 | `assets/portraits/` | 混在 | 作者配布PSDの加工と、生成線画に着彩した別系列が共存。フォルダ全体を自作とはしない |
 | `assets/portraits/ずんだもん/` | 公式配布物（作者配布素材の加工） | `assets/portraits/README.md` に坂本アヒル「ずんだもん立ち絵素材改1.1.1」のPSDから合成・抽出と明記。`parts.json` / `common.parts.json` も同系統 |

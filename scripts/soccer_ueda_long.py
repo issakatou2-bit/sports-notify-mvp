@@ -83,8 +83,9 @@ def title(m):
 
 
 def cover(m):
-    return dict(sport='soccer', tag=m['league'], period='', head=['決めても', 'なぜ勝てない？'],
-                sub='上田綺世　得点した試合は'+record(facts(m)['scored']), mood='指さし')
+    return dict(sport='soccer', tag=m['league'], period='', head=['上田が決めても', 'なぜ勝てない？'],
+                sub='得点した試合は'+record(facts(m)['scored']), mood='指さし',
+                photo='シュート', kits=[[200, 30, 45], [238, 238, 238]])      # リールの赤
 
 
 def description_lines(m):

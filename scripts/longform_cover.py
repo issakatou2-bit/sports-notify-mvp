@@ -5,8 +5,11 @@
   ・立ち絵に腕が無い（体に眉・目・口だけを重ねていた。11/22 にも同じ指摘）
   ・2人が小さく棒立ち。表情も腕の動きも無い
   ・字が多く小さい。「破／り」のように言葉の途中で折れる
-いまの形:
-  ・左に「何の回か（札）・期間」、大きい見出しを2行まで（文節で折る）、小さい補足を1行
+いまの形（12/30 本人「濃いめいいね」「フォントが簡素な気がする」）:
+  ・背景に、本編と同じ架空の試合の1コマを透かす。選手が見えるよう、字は下に寄せる
+  ・見出しは極太の Dela Gothic One を斜めに。白い行と、大きい黄色の行（数字の入る行か最後の行）
+  ・その下に赤い札で補足を1行（一覧の小ささでも読める字で）。左上に「何の回か（札）・期間」。
+    番組名は、すぐ下にチャンネル名が出るので置かない（12/30 APSC の助言）
   ・右に2人を大きく。手前のずんだもんが驚き（両腕を上げる）か指さし、めたんは右奥でマイクを持つ
     （めたんを手前にするとずんだもんの顔が隠れ、めたんの指さしは手前の腕に隠れるため）
   ・右下は再生時間の表示と重なるので、字を置かない（立ち絵だけ）
@@ -17,11 +20,14 @@ import argparse
 import functools
 import json
 import re
+import shutil
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 import caption_breaks
+import match_ground
 import video_common as vc
 
 W, H = 1280, 720
@@ -33,9 +39,11 @@ JP = (73, 197, 182)
 INK = (8, 10, 15)
 SPORT_COLOR = {"soccer": (120, 214, 96), "mlb": ACCENT}
 
-TEXT_X = 64
-TEXT_W = 670          # 見出しが使ってよい幅（指さしの手の手前まで）
-ZUNDA_X = 760         # 上げた手が見出しに掛からない位置
+TEXT_X = 44
+TEXT_W = 740          # 見出しが使ってよい幅（指さしの手の手前まで）
+BOTTOM = 608          # 見出しの下端。この下に補足の札
+ZUNDA_X = 812         # 上げた手が見出しに掛からない位置
+HEAD_FONT = Path(__file__).resolve().parents[1] / "assets/fonts/cover/DelaGothicOne-Regular.ttf"
 PORTRAITS = str(Path(__file__).resolve().parents[1] / "assets/portraits")
 
 # 表情は（眉, 目, 口, 右腕, 左腕）。ジト目・三白眼・汗は使わない（本人NG）。
@@ -88,69 +96,174 @@ def _background(sport: str):
     return im
 
 
-def head_lines(d, text, max_lines=2, sizes=(150, 138, 124, 112, 100, 92, 84, 78)):
+# 背景の場面。（素材, 秒, 切り取る左, 上, 幅の割合）。主役が文字の上・2人の左に来るように選んだ。
+PHOTOS = {
+    "打つ": ("mlb/wide_homer", 1.5, .10, .14, .85),
+    "見送る": ("mlb/wide_homer", 6, .13, .14, .85),
+    "打席へ": ("mlb/wide_onway", 6, .14, .10, .85),
+    "ブルペン": ("mlb/wide_bullpen", 1.5, .14, .14, .85),
+    "ベンチ": ("mlb/wide_dugout", 6, .15, .05, .85),
+    "シュート": ("wide_shoot", 6, .03, .12, .85),
+    "競り合い": ("wide_header", 6, .15, .12, .85),
+    "ドリブル": ("wide_dribble", 6, .13, .12, .85),
+    "喜び": ("wide_joy", 6, .08, .10, .85),
+}
+PICK = {"mlb": ("打つ", "見送る", "打席へ", "ベンチ"), "soccer": ("シュート", "競り合い", "ドリブル", "喜び")}
+KITS = {"mlb": ((30, 60, 120), (150, 155, 165)), "soccer": ((34, 74, 170), (238, 238, 238))}
+
+
+def pick(sport, words):
+    """指定の無い回の背景。投手だけの回はブルペン、ほかは見出しの言葉から毎回同じ場面を選ぶ。"""
+    if sport == "mlb" and re.search("投手|防御率|奪三振", words) and not re.search("打|OPS", words):
+        return "ブルペン"
+    return PICK[sport][sum(map(ord, words)) % len(PICK[sport])]
+
+
+def _photo(sport, name, kits=None):
+    """本編と同じ架空の試合の1コマを透かして敷く。文字の後ろ（左下）ほど暗い。"""
+    scene, seconds, left, top, k = PHOTOS[name]
+    one, two = (tuple(c) for c in (kits or KITS[sport]))
+    pic = Image.fromarray(match_ground.frame(scene, seconds, one, two).astype("uint8"))
+    w, h = pic.size
+    pic = pic.crop((int(left * w), int(top * h), int((left + k) * w), int((top + k) * h))).resize((W, H), Image.LANCZOS)
+    # 素材はぼかしてあるので、選手の輪郭を少し立てて明るくする（一覧の小ささで場面が分かるように）。
+    pic = ImageEnhance.Brightness(pic.filter(ImageFilter.UnsharpMask(6, 130, 2))).enhance(1.22)
+    x = np.linspace(0, 1, W)[None, :, None]
+    y = np.linspace(0, 1, H)[:, None, None]
+    dark = (np.interp(x, (0, .5, .72, 1), (.95, .8, .2, .05))
+            * np.interp(y, (0, .12, .32, .55, 1), (.35, .08, .0, .55, .86)))
+    show = 1 - dark
+    im = Image.fromarray((np.asarray(pic, float) * show + np.array(BG) * (1 - show)).astype("uint8")).convert("RGBA")
+    _glow(im, (1010, 330), 280, SPORT_COLOR.get(sport, ACCENT))
+    return im
+
+
+@functools.lru_cache(maxsize=64)
+def head_font(size):
+    return ImageFont.truetype(str(HEAD_FONT), size)
+
+
+def _has(ch):
+    """見出しの書体にその字があるか（無い字は四角で出る）。"""
+    f = head_font(40)
+    return ch.isspace() or bytes(f.getmask(ch)) != bytes(f.getmask("\uffff"))
+
+
+def _width(text, size):
+    """斜めにして詰めた1行の幅。"""
+    return sum(head_font(size).getlength(c) for c in text) - size * .07 * (len(text) - 1) + size * .34
+
+
+def head_lines(text, max_lines=2, top=150):
     """文節で折る。言葉の途中では折らない。収まる一番大きい字を選ぶ。"""
     if isinstance(text, (list, tuple)):
-        rows = [str(t) for t in text if t]
-        for size in sizes:
-            if all(d.textlength(r, font=vc.font(size)) <= TEXT_W for r in rows):
-                return size, rows
-        return sizes[-1], rows
-    # 2行で収まる一番大きい字。無理なら3行（長い名前が2つ並ぶ回）。
+        return [str(t) for t in text if t]
     for lines in (max_lines, max_lines + 1):
-        for size in sizes:
-            f = vc.font(size)
+        for size in range(top, 71, -8):
             try:
-                rows = caption_breaks.wrap(text, lambda s: d.textlength(s, font=f), TEXT_W)
+                rows = caption_breaks.wrap(text, lambda t: _width(t, size), TEXT_W)
             except ValueError:
                 continue
             if len(rows) <= lines:
-                return size, rows
+                return rows
     raise ValueError(f"見出しが3行に収まりません: {text}")
+
+
+def _row(text, size, fill):
+    """見出しの1行。極太・斜め・縦に少し伸ばす・上から下へ色を変える・濃い縁と影。"""
+    k, shear, tall = 2, .16, 1.15
+    big = size * k
+    f = head_font(big) if all(map(_has, text)) else vc.font(int(big * .96))
+    edge, pad = int(big * .10), int(big * .10) + 34
+    xs, x = [], 0
+    for ch in text:
+        xs.append(x)
+        x += f.getlength(ch) - big * .07
+    _, up, _, low = f.getbbox(text)
+    w, h = int(x + big * .1) + 2 * pad, low - up + 2 * pad
+
+    def mask(stroke):
+        m = Image.new("L", (w, h), 0)
+        d = ImageDraw.Draw(m)
+        for at, ch in zip(xs, text):
+            d.text((pad + at, pad - up), ch, font=f, fill=255, stroke_width=stroke)
+        return m
+
+    im = Image.new("RGBA", (w, h))
+    im.paste((0, 0, 0, 255), (8, 12), mask(edge).filter(ImageFilter.GaussianBlur(7)))
+    im.paste((10, 14, 24, 255), (0, 0), mask(edge))
+    t = np.clip((np.arange(h) - pad) / max(1, h - 2 * pad), 0, 1)[:, None, None]
+    color = np.array(fill[0]) * (1 - t) + np.array(fill[1]) * t
+    im.paste(Image.fromarray(np.broadcast_to(color, (h, w, 3)).astype("uint8")), (0, 0), mask(0))
+    lean = int(h * shear)
+    im = im.transform((w + lean, h), Image.AFFINE, (1, shear, -lean, 0, 1, 0), Image.BICUBIC)
+    im = im.resize((im.width // k, int(im.height * tall / k)), Image.LANCZOS)
+    return im.crop(im.getbbox())
+
+
+def _fit(text, size, fill):
+    while True:
+        im = _row(text, size, fill)
+        if im.width <= TEXT_W + 20:
+            return im
+        if size <= 54:
+            raise ValueError(f"見出しの1行が長すぎます: {text}")
+        size = max(54, min(size - 4, int(size * (TEXT_W + 20) / im.width)))
 
 
 NUMBER = re.compile(r"[0-9０-９]")
 
 
+WHITE = ((255, 255, 255), (222, 230, 242))
+YELLOW = ((255, 240, 70), (255, 158, 16))
+
+
 def render(*, sport: str, tag: str, period: str, head, sub: str = "",
-           mood: str = "驚き", out=None):
-    im = _background(sport)
+           mood: str = "驚き", photo: str = "", kits=None, out=None):
+    rows = head_lines(head)
+    if photo and photo not in PHOTOS:
+        raise ValueError(f"背景の場面がありません: {photo}")
+    if shutil.which("ffmpeg"):
+        im = _photo(sport, photo or pick(sport, "".join(rows) + sub), kits)
+    else:
+        print("ffmpeg が無いので、表紙の背景は無地にします")
+        im = _background(sport)
     color = SPORT_COLOR.get(sport, ACCENT)
 
     # 立ち絵。めたんを右奥（右端で少し切れる）、ずんだもんを手前（文字の側）に。
-    metan = figure("四国めたん", mood, 820)
-    zunda = figure("ずんだもん", mood, 740)
-    im.alpha_composite(metan, (W - metan.width + 120, 40))
-    im.alpha_composite(zunda, (ZUNDA_X + (24 if mood == "指さし" else 0), 112))
+    metan = figure("四国めたん", mood, 730)
+    zunda = figure("ずんだもん", mood, 640)
+    im.alpha_composite(metan, (W - metan.width + 112, 84))
+    im.alpha_composite(zunda, (ZUNDA_X + (24 if mood == "指さし" else 0), 158))
 
+    # 札（何の回か）・期間。
     d = ImageDraw.Draw(im)
-    # 札（何の回か）と期間。
-    f = vc.font(46)
-    bw = d.textlength(tag, font=f) + 40
-    d.rounded_rectangle([TEXT_X, 42, TEXT_X + bw, 42 + 72], 14, fill=color)
-    d.text((TEXT_X + 20, 42 + 6), tag, font=f, fill=INK)
+    f = vc.font(40)
+    x = TEXT_X + d.textlength(tag, font=f) + 36
+    d.rounded_rectangle([TEXT_X, 34, x, 96], 12, fill=color)
+    d.text((TEXT_X + 18, 65), tag, font=f, fill=INK, anchor="lm")
     if period:
-        vc.pop_text(d, (TEXT_X + bw + 22, 50), period, vc.font(44), TEXT,
-                    stroke=INK, stroke_w=6)
+        vc.pop_text(d, (x + 18, 38), period, f, TEXT, stroke=INK, stroke_w=7, shadow=(0, 0, 0))
 
-    # 見出し。数字の入る行を目立つ色に（無ければ最後の行）。
-    size, rows = head_lines(d, head)
-    hot = [i for i, r in enumerate(rows) if NUMBER.search(r)] or [len(rows) - 1]
-    y = {1: 200, 2: 150}.get(len(rows), 136)
-    for i, row in enumerate(rows):
-        vc.pop_text(d, (TEXT_X, y), row, vc.font(size),
-                    ACCENT if i == hot[-1] else TEXT,
-                    stroke=INK, stroke_w=12, shadow=(0, 0, 0), shadow_off=(7, 8))
-        y += size + 22
-    # 補足は番組名に重ならないときだけ（見出しが3行の回は省く）。
-    if sub and y + 10 + 50 <= H - 104:
-        s = 50
-        while s > 30 and d.textlength(sub, font=vc.font(s)) > TEXT_W:
-            s -= 4
-        vc.pop_text(d, (TEXT_X, y + 10), sub, vc.font(s), DIM,
-                    stroke=INK, stroke_w=7, shadow=(0, 0, 0))
-    vc.pop_text(d, (TEXT_X, H - 92), "コレスポ", vc.font(52), JP,
-                stroke=INK, stroke_w=8, shadow=(0, 0, 0))
+    # 見出し。下の端から積む。数字の入る行を大きく黄色に（無ければ最後の行）。
+    hot = ([i for i, r in enumerate(rows) if NUMBER.search(r)] or [len(rows) - 1])[-1]
+    sizes = (190, 128) if len(rows) <= 2 else (136, 96)
+    y = BOTTOM if sub else BOTTOM + 82
+    for i in reversed(range(len(rows))):
+        line = _fit(rows[i], sizes[i != hot], YELLOW if i == hot else WHITE)
+        y -= line.height - 8
+        im.alpha_composite(line, (TEXT_X - 12, y))
+    if y < 104:
+        raise ValueError(f"見出しが高すぎます: {rows}")
+
+    if sub:
+        d = ImageDraw.Draw(im)
+        size = 56
+        while size > 24 and d.textlength(sub, font=vc.font(size)) > TEXT_W - 36:
+            size -= 2
+        f = vc.font(size)
+        d.rounded_rectangle([TEXT_X, BOTTOM + 10, TEXT_X + d.textlength(sub, font=f) + 36, BOTTOM + 92], 12, fill=(206, 28, 40))
+        d.text((TEXT_X + 18, BOTTOM + 51), sub, font=f, fill="white", anchor="lm")
     im = im.convert("RGB")
     if out:
         im.save(out)
@@ -166,6 +279,7 @@ def main():
     p.add_argument("--head", help="見出し。｜で行を指定できる")
     p.add_argument("--sub", default="")
     p.add_argument("--mood", choices=sorted(MOODS), default="驚き")
+    p.add_argument("--photo", choices=sorted(PHOTOS), default="")
     p.add_argument("--out", required=True)
     a = p.parse_args()
     if a.doc:
@@ -173,7 +287,7 @@ def main():
     else:
         if not (a.sport and a.tag and a.head):
             p.error("--doc か、--sport・--tag・--head が要ります")
-        spec = dict(sport=a.sport, tag=a.tag, period=a.period, sub=a.sub, mood=a.mood,
+        spec = dict(sport=a.sport, tag=a.tag, period=a.period, sub=a.sub, mood=a.mood, photo=a.photo,
                     head=a.head.split("｜") if "｜" in a.head else a.head)
     render(out=a.out, **spec)
     print(a.out)

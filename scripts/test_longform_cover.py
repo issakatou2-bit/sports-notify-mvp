@@ -1,5 +1,6 @@
 """長編の表紙（11/30 本人「長編のサムネどれも腕が無い」「サムネ周り、タイトルとかも改善して」）。"""
 import json
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -29,11 +30,9 @@ def test_every_mood_has_arms():
 
 
 def test_head_breaks_only_between_phrases():
-    from PIL import Image, ImageDraw
-    d = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     for text in ('坂元達裕が1得点', '大谷翔平への現地の声', 'ブルージェイズ対ガーディアンズ',
                  '鈴木誠也・今永昇太のいるカブス'):
-        size, rows = cover.head_lines(d, text)
+        rows = cover.head_lines(text)
         assert ''.join(rows) == text and len(rows) <= 3
         cuts, at = set(), 0
         for phrase in caption_breaks.phrases(text):
@@ -43,7 +42,28 @@ def test_head_breaks_only_between_phrases():
         for row in rows[:-1]:
             at += len(row)
             assert at in cuts, (text, rows)
-        assert all(d.textlength(r, font=vc.font(size)) <= cover.TEXT_W for r in rows)
+        assert all(cover._fit(r, 150, cover.WHITE).width <= cover.TEXT_W + 20 for r in rows)
+
+
+def test_background_scene():
+    # 投手だけの回はブルペン。打者の成績も出る回（大谷の投打）は打席の側。同じ言葉なら毎回同じ場面。
+    assert cover.pick('mlb', '今永と菅野なぜ差が？防御率3.77と5.37') == 'ブルペン'
+    assert cover.pick('mlb', '大谷翔平投打どっち？防御率とOPSはMLBで何位？') in cover.PICK['mlb']
+    assert {n for names in cover.PICK.values() for n in names} | {'ブルペン'} == set(cover.PHOTOS)
+    for name, (scene, *_) in cover.PHOTOS.items():
+        assert (ROOT / 'assets/match_ground' / f'{scene}.mp4').exists(), name
+    # 書体に無い字は四角で出るので、見つけて標準の書体に替える。
+    assert cover._has('勝') and cover._has('？') and not cover._has('\u0e01')
+    if shutil.which('ffmpeg'):
+        for name, (scene, *_) in cover.PHOTOS.items():
+            im = cover._photo('mlb' if scene.startswith('mlb/') else 'soccer', name).convert('L')
+            assert im.size == (1280, 720) and im.getextrema()[1] - im.getextrema()[0] > 100, name
+
+
+def test_long_with_cover_is_declared_synthetic():
+    import match_ground
+    assert match_ground.used(dict(cover=dict(head=['上田綺世が', '1得点'])))
+    assert not match_ground.used(dict(cover=None))
 
 
 def test_table_renders_and_fixes_titles(tmp):
@@ -91,8 +111,10 @@ if __name__ == '__main__':
     tmp.mkdir(parents=True, exist_ok=True)
     test_every_mood_has_arms()
     test_head_breaks_only_between_phrases()
+    test_background_scene()
+    test_long_with_cover_is_declared_synthetic()
     test_table_renders_and_fixes_titles(tmp)
     test_scheduled_long_title_names_the_player()
     test_weekly_cover_uses_the_headline()
     test_workflows_use_the_cover()
-    print('6件すべて通過')
+    print('8件すべて通過')
