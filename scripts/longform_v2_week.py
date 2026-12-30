@@ -16,6 +16,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 import caption_breaks
 import longform_v2 as v2
+import source_card
 import style_v2 as s2
 
 X0, Y0, X1, Y1 = v2.AREA
@@ -577,6 +578,7 @@ def aside(st, note):
     pill(d, x0+26, y0+46, note['kind'], 26)
     for i, row in enumerate(rows):
         v2.rich(d, x0+30, y0+88+line*i, row, size)
+    return box[3]
 
 
 # ---------------------------------------------------------------- 選手1人の長編（scripts/soccer_player_long.py）
@@ -1124,8 +1126,7 @@ def _stage(key):
         draw(st, v)
     else:
         LAYOUTS[v['layout']](st, v)
-    if v.get('aside'):
-        aside(st, v['aside'])
+    st.below = aside(st, v['aside'])+source_card.GAP if v.get('aside') else source_card.TOP      # 情報源の札を置く高さ
     return st.seal()
 
 
@@ -1283,6 +1284,7 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     # 動画の1コマ目を空の画面にしない。
     early = .35 if abs(clock-panel_t) < .001 else 0
     stage(v).paste(im, panel_t-held+early)
+    source_card.paint(im, seg, t, stage(v).below)
     d = ImageDraw.Draw(im, 'RGBA')
     v2.header(d, topic, chapters, index, progress)
     if index and chapter_t < WIPE:
