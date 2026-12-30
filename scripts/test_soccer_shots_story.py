@@ -593,7 +593,7 @@ class Screen(unittest.TestCase):
             render.frame(2, doc['segments'][0], doc, clubs, 0, len(doc['segments']))
 
     def test_the_credit_is_one_row_under_the_two(self):
-        """出典は二人の胸の下に横1列。めたんに重ねず、ボタンの列にもかけない。加藤さん 12/24。"""
+        """クレジットは画面のいちばん下に横1列。二人は右下にまとまり、顔にはかからない（本人 12/30）。"""
         doc = shared.analysis_narration(IRON)
         clubs, n = render.clubs_for(doc), len(doc['segments'])
         for i in (0, n-1):
@@ -607,9 +607,11 @@ class Screen(unittest.TestCase):
             # 投稿前の関門と同じ照合（12/24 見本では通ったのに、順位争いの投稿がここで止まった）。
             frame = dict(layout=im.info['v3_layout'], portraits=sample_evidence.portraits(im.info))
             self.assertEqual(check_sample.geometry_issues(frame, im.size), [], i)
-            self.assertLessEqual(rows[0]['box'][2], metan['ink'][0]+8)
-            self.assertGreater(rows[0]['box'][1], zunda['face'][3])
-            self.assertGreater(metan['ink'][0]-zunda['ink'][2], 500)
+            self.assertGreater(rows[0]['box'][1], im.height-60)
+            self.assertLess(rows[0]['box'][3], im.height)
+            self.assertGreater(rows[0]['box'][1], max(zunda['face'][3], metan['face'][3]))
+            self.assertGreater(zunda['ink'][0], 440)
+            self.assertLess(zunda['face'][2], metan['face'][0])
 
     def test_every_scene_passes_the_frame_check(self):
         for topic in (TOPIC, TARGET, FOULED, UNBEATEN, TOGETHER, STARTER, LOWER, DUEL, LATE, IRON, REACH, HEIGHT, WITHOUT, YEAR):

@@ -113,81 +113,51 @@ def reserved_width(duo=False):
     return sum(widths) - 30 * (len(widths) - 1) + 20
 
 
-# 11/22 本人「キャラの大きさ8割くらい」：864→691。顔が安全域（下1440・右930）に入る所まで上げた。
-CORNER_HEIGHT = 691
-# 11/25 ずんだもんは顎を1440の内側に保つため745（めたんより約8%大きい）にしていた。
-# 11/27 本人「めたずんのサイズ揃えたい」「ずんだもんをひとまわり小さく」→見本の案A：めたんと同じ691。
-# 足は下端に付けたまま、顔の中心の横位置（x≈176）を保つ。顎は1471（話す時の上下3pxで1474）になるので、
-# 隅の胸上の顔だけ安全域の下限を shorts_safe_area.CORNER_FACE_BOTTOM（1480）にする。
-CORNER_HEIGHTS = {'zundamon': CORNER_HEIGHT, 'metan': CORNER_HEIGHT}
-# x, y and the visible face within the full-height rig. Hair and clothing may extend out.
-CORNERS = {
-    'zundamon': ('left', -50, 1236, (.40, .15, .73, .34)),
-    'metan': ('right', 692, 1240, (.28, .07, .70, .26)),
-}
+# 立ち絵の中で見えている顔（左・上・右・下の割合）。FACES は素材の元の向き、右下へ置く時は side に合わせて左右を返す。
+FACES = {'zundamon': ('left', (.40, .15, .73, .34)), 'metan': ('right', (.28, .07, .70, .26))}
+# 12/30 本人：両側に置くより「右下にまとめるがしっくりきますね」「めたんを右に寄せつつ」
+# 「あたまのてっぺんはめたんとずんだもんで揃えつつ」「タイトルに被る部分を胴体にして」。
+DESK_HEIGHTS = dict(zundamon=532, metan=590)          # 12/30 本人「ずんだもんを5%小さくしつつ、めたんにちょっと被るくらい寄せて」
+DESK_X = dict(zundamon=516, metan=680)
+DESK_HEAD = 1420                                    # 二人の頭のてっぺん（耳と髪飾りを除く）
+SKULL = dict(zundamon=.115, metan=.035)             # 絵の上端から頭のてっぺんまで（背の高さに対する割合）
+DESK_SHADE = (1600, 1750, 175)                      # 題・チャンネル名の字が白い服に重なっても読める暗さ
 
 
-def corner_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
-    portraits, layers = [], []
-    for who, (side, x, base_y, facial) in CORNERS.items():
-        active = who == speaker
-        speaking = active and bool(line) and 0 <= elapsed < duration
-        face = expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
-        dy = speaking_offset(elapsed, speaking)
-        y = base_y + dy
-        # 顔の位置は保ち、同じ部品付き立ち絵の下半分までキャンバスに描く。
-        height = CORNER_HEIGHTS[who]
-        art = bust(who, face, height, side=side, full=True)
-        im.paste(art, (x, y), art)
-        alpha = art.getchannel('A')
-        a, b, c, d = alpha.crop((0, 0, art.width, height // 2)).getbbox()
-        lo, hi = max(0, -x), min(art.width, im.width - x)
-        cut = min(art.height, im.height - y)
-        shown = alpha.crop((lo, 0, hi, cut)).getbbox()
-        bottom_y = im.height - y - 1
-        edge = alpha.crop((lo, bottom_y, hi, bottom_y + 1)).point(lambda value: 255 if value >= 128 else 0)
-        contact = edge.getbbox()
-        floor = [x + lo + contact[0], x + lo + contact[2]] if contact else []
-        left, top, right, bottom = facial
-        face_box = [x + round(art.width * left), y + round(height * top),
-                    x + round(art.width * right), y + round(height * bottom)]
-        ink = [max(0, x + a), y + b, min(im.width, x + c), y + d]
-        visible = [x + lo + shown[0], y + shown[1], x + lo + shown[2], y + shown[3]]
-        portraits.append(dict(who=who, box=visible, face=face_box, ink=ink, floor=floor, active=active))
-        layers.append(dict(who=who, face=face, height=height, dim=False, side=side,
-                           active=active, dy=dy, at=[x, y], cut=cut, corner=True, full=True,
-                           facing=inward_facing(who, side), ink=ink))
-        im.info.setdefault('v3_layout', []).append({'role': 'face', 'box': list(face_box), 'text': '', 'corner_face': True})
-    im.info.update(duo_portraits=portraits, duo_layer=layers)
-
-
-# 12/22 本人「小さすぎるかな？ずんだもんは１．２倍。めたんは１．３倍」。元は2人とも420。
-DESK_HEIGHTS = dict(zundamon=504, metan=546)
-# 12/24 本人「もうちょっと左右に離して」。絵の左右には余白があるので、見えている所が画面の端へ寄るまで外へ出す。
-# めたんの顔は右のボタンの列（930より右）にかからない所で止める。
-DESK_X = dict(zundamon=-53, metan=736)
+@functools.lru_cache(maxsize=2)
+def _floor_shade(size):
+    from PIL import Image
+    top, full, depth = DESK_SHADE
+    column = Image.new('L', (1, size[1]), 0)
+    for y in range(top, size[1]):
+        column.putpixel((0, y), round(depth*min(1, (y-top)/(full-top))))
+    return column.resize(size)
 
 
 def desk_busts(im, speaker, line, elapsed, clock, duration, *, caption=None):
-    """既存の内向き素材の胸上を、字幕と出典の下で左右に置く。"""
+    """二人を右下にまとめ、中央へ向けて置く。めたんを右の手前、ずんだもんをその後ろに少し重ねる。"""
     layers, portraits = [], []
-    for who, (side, _, _, face_ratio) in CORNERS.items():
+    side = 'right'
+    for who in ('zundamon', 'metan'):                # 後に描くめたんが手前（12/30 本人「被るときはめたんが前で」）
         active, height = who == speaker, DESK_HEIGHTS[who]
+        native, (left, top, right, bottom) = FACES[who]
+        if native != side:
+            left, right = 1-right, 1-left
         face = expression(who, speaker, line, elapsed, clock, volume=True, short=True, caption=caption)
         dy = speaking_offset(elapsed, active and bool(line) and 0 <= elapsed < duration)
-        art = bust(who, face, height, side=side)
-        x = DESK_X[who]
-        y = 1475 - art.height + dy
+        art = bust(who, face, height, side=side, full=True)
+        x, y = DESK_X[who], DESK_HEAD-round(height*SKULL[who])+dy
         im.paste(art, (x, y), art)
-        a, b, c, d = art.getbbox()
+        cut = min(art.height, im.height-y)
+        a, b, c, d = art.crop((0, 0, min(art.width, im.width-x), cut)).getbbox()
         ink = [x+a, y+b, x+c, y+d]
-        left, top, right, bottom = face_ratio
         face_box = [x+round(art.width*left), y+round(height*top),
                     x+round(art.width*right), y+round(height*bottom)]
-        r3.record_box(im, 'face', face_box)
+        im.info.setdefault('v3_layout', []).append(dict(role='face', box=list(face_box), text='', corner_face=True))
         portraits.append(dict(who=who, box=ink, face=face_box, ink=ink, active=active))
-        layers.append(dict(who=who, face=face, height=height, dim=False, side=side, at=[x,y],
-                           cut=art.height, active=active, dy=dy, facing=inward_facing(who, side)))
+        layers.append(dict(who=who, face=face, height=height, dim=False, side=side, at=[x, y], full=True,
+                           cut=cut, active=active, dy=dy, facing=inward_facing(who, side)))
+    im.paste((8, 13, 32), (0, 0), _floor_shade(im.size))
     im.info.update(duo_portraits=portraits, duo_layer=layers)
 
 
