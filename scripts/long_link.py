@@ -243,8 +243,8 @@ def highlights(data):
             meta['scene'].update(heading=heading, rows=rows)
         return a, b, heading, rows, meta
 
-    def episode(key, title, question, panels):
-        return dict(key=key, title=title, next_question=question, panels=panels)
+    def episode(key, title, question, panels, memo):
+        return dict(key=key, title=title, next_question=question, panels=panels, memo=memo)
 
     if m.get('view') == 'year':
         y = story.year_material(m)
@@ -260,7 +260,8 @@ def highlights(data):
                   '勝ち点の計算', [('勝ち', 3), ('引き分け', 1), ('負け', 0)]),
             panel('接戦のゴールが効くのだ。',
                   f"いちばん多いのは{top['name']}で、増えた勝ち点は{top['worth']}。{first['name']}が{len(first['days'])}得点、{second['name']}が{len(second['days'])}得点の年よ。",
-                  '増やした勝ち点', [(p['name'], p['worth']) for p in y['worth'][:5]], 'yearworth')])]
+                  '増やした勝ち点', [(p['name'], p['worth']) for p in y['worth'][:5]], 'yearworth')],
+            ['5大リーグの試合', 'だけの計算です'])]
     if m.get('view') == 'keeper':
         gap = round(f['rate']-f['average'], 1)
         middle = (f['among']+1)/2
@@ -278,7 +279,8 @@ def highlights(data):
                   name=name, rate=f['rate'], average=f['average'], gap=gap),
             panel('ほかのキーパーの中では、どのあたりなのだ？' if gap <= 0 or f['rank'] == 1 else '平均より上でも、上にはまだいるのだ。',
                   f"{m['least']}試合以上に出たキーパー{f['among']}人のうち、{name}は{f['rank']}位。{place}。",
-                  'セーブ率の順位', [('出場条件', f"{m['least']}試合以上"), ('対象', f"{f['among']}人"), (name, f"{f['rank']}位")])])
+                  'セーブ率の順位', [('出場条件', f"{m['least']}試合以上"), ('対象', f"{f['among']}人"), (name, f"{f['rank']}位")])],
+            ['オウンゴールは', '数えていません'])
         worst = f['worst']
         if not worst:
             return [rank]
@@ -292,7 +294,8 @@ def highlights(data):
                   '3失点以上の試合', [(g['rival'], str(g['conceded'])+'失点') for g in worst[:3]]),
             panel('失点の多い試合を外すと、どれくらい率が動くのだ？',
                   f"残りの{len(m['matches'])-len(worst)}試合に限ると、セーブ率は{f['kept']}パーセント。全試合との差は{abs(round(f['kept']-f['rate'],1))}ポイントよ。",
-                  'セーブ率の比較', [('全試合', f"{f['rate']}%"), ('3失点未満', f"{f['kept']}%")])])]
+                  'セーブ率の比較', [('全試合', f"{f['rate']}%"), ('3失点未満', f"{f['kept']}%")])],
+            ['オウンゴールは', '数えていません'])]
     goals, shots = m['goals'], m['shots']
     best = f['best']
     rows = [dict(rival=g['rival'], goals=g['goals'], score=f"{g['scored']}-{g['against']}",
@@ -318,7 +321,7 @@ def highlights(data):
               'pitch', points=m['points'], away=f['outside'], inside=f['inside'], plain=True),
         panel('試合のどんな場面で決めたかも気になるのだ。', result,
               '得点した試合', [('勝ち', f['win']), ('引き分け', f['draw']), ('負け', f['loss'])],
-              'scored', name=name, goals=goals, games=rows[:5])]),
+              'scored', name=name, goals=goals, games=rows[:5])], ['シュートの位置は', 'ESPNの記録です']),
         episode('accuracy', f'{name}のシュートは何本が枠に飛んだか', '枠に飛んだ後の決定率も長編で比べたわ。', [
             panel(f'{name}はよく決めるのだ！ どれくらい枠に飛ばしているのだ？',
                   f"{m['league']}で、{name}は{m['games']}試合に出てシュート{shots}本。枠に飛んだのは{m['on_target']}本よ。",
@@ -329,7 +332,7 @@ def highlights(data):
                   '枠内の割合', [(name, f"{f['on_share']}%"), ('リーグ全体', f"{f['league_on_share']}%")]),
             panel('リーグの平均と同じ割合なら、枠に飛ぶのは何本くらいなのだ？',
                   f"リーグ平均なら{shots}本のうちおよそ{round(shots*f['league_on_share']/100)}本が枠内。実際は{m['on_target']}本で、そこから{goals}点を決めたわ。",
-                  '枠に飛んだ本数', [('平均なら', round(shots*f['league_on_share']/100)), (name, m['on_target'])])])]
+                  '枠に飛んだ本数', [('平均なら', round(shots*f['league_on_share']/100)), (name, m['on_target'])])], ['枠に飛んだ割合は', '枠内÷全シュート'])]
 
 
 def comparable(rows):
@@ -372,7 +375,7 @@ def narration(data, h, video_id):
     doc = short_common.prepare(dict(program='long_highlight', topic=key, topic_key=key, title=h['title']+' #Shorts',
         label=m['league'], screen_title=m['league'], date_jst=m['day'], source_url=source, source_urls=[source],
         credit='ESPN', segments=segments, duration_budget=dict(limit=45, grace=0), long_material=data,
-        highlight_key=h['key'], long_video_id=video_id, long_link=link(m, video_id),
+        highlight_key=h['key'], memo=h['memo'], long_video_id=video_id, long_link=link(m, video_id),
         outro_cta='選手の深掘りはチャンネル登録で',
         sanity_materials=[dict(source=m['source'], sport='soccer', facts=m)]))
     doc['segments'][-1]['text'] = h['next_question']
