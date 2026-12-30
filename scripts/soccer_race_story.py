@@ -279,6 +279,6 @@ def metadata(doc):
     lines += [f"{o['position']}位 {o['club']}（{'・'.join(o['names'])}）勝点{o['points']}" for o in m['others']]
     year, month, day = map(int, m['date'].split('-'))
     body = '\n\n'.join([doc['title'].removesuffix(' #Shorts'), f'{year}年{month}月{day}日時点の順位', '\n'.join(lines), f"出典: {m['source']}",
-                        '音声: VOICEVOX:ずんだもん・四国めたん', ' '.join('#'+t for t in (m['league'].replace('・', ''), 'サッカー', 'Shorts'))])
+                        '音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル', ' '.join('#'+t for t in (m['league'].replace('・', ''), 'サッカー', 'Shorts'))])
     tags = dict.fromkeys([m['name'], m['club'], m['league'], *[o['names'][0] for o in m['others'][:4]], '順位表', '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'])
     return dict(snippet=dict(title=doc['title'], description=body, tags=list(tags), categoryId='17', defaultLanguage='ja', defaultAudioLanguage='ja'))

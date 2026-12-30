@@ -430,7 +430,7 @@ def metadata(doc, timeline_path=None):
     urls = ([cup_source(g['id']) for g in data['rows']] if data['kind'] == CUP else
             list(dict.fromkeys(u for row in data['rows'] for item in row['data']['items'] for u in item['sources'])))
     lines = [doc['title'], *weekly.rendered_chapters(doc, timeline_path), '出典', *urls,
-             '音声: VOICEVOX:ずんだもん・四国めたん']
+             '音声: VOICEVOX:ずんだもん・四国めたん', '立ち絵: 坂本アヒル']
     return snippet(doc['title'], '\n'.join(lines))
 
 
@@ -444,7 +444,7 @@ def highlight_metadata(doc):
     if errors:
         raise ValueError(errors[0])
     return snippet(doc['title'], '\n'.join([*doc['source_urls'], 'https://youtu.be/' + doc['long_video_id'],
-                                           '音声: VOICEVOX:ずんだもん・四国めたん', '#Shorts']))
+                                           '音声: VOICEVOX:ずんだもん・四国めたん', '立ち絵: 坂本アヒル', '#Shorts']))
 
 
 def public_parents(ledger, receipts, now):

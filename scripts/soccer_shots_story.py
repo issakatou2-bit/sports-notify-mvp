@@ -852,7 +852,7 @@ def metadata(doc):
                 '増やした勝ち点は、その選手の得点を引いて試合の結果を付け直した時の差です。')
     who = m.get('names') or ([m['name'].split('・')[-1], m['club']] if m.get('kind') == 'without' else [m['name']])
     word = dict(target='枠内シュート', fouled='受けたファウル', unbeaten='順位', together='先発', starter='先発', lower='順位表', duel='シュート', late='決勝点', iron='連続先発', reach='警告', height='ヘディング', without='得点力', year='日本人ゴール').get(m.get('kind'), '決定率')
-    body = '\n\n'.join([said, note, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん',
+    body = '\n\n'.join([said, note, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル',
                         ' '.join('#'+tag for tag in (*who, m['league'], 'サッカー', 'Shorts'))])
     return dict(snippet=dict(title=doc['title'], description=body, tags=[*who, m['club'], m['league'], word, '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
                              categoryId='17', defaultLanguage='ja', defaultAudioLanguage='ja'))
