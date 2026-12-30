@@ -5679,6 +5679,142 @@
           ]
         }
       ]
+    },
+    "murakami-okamoto-vs-left-2026": {
+      "checked_on": "2026-12-31",
+      "title": "村上宗隆と岡本和真、左投手に強いのはどっち？ 本塁打は7本と10本、右投手なら28本と23本",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、差があるのだ！"
+      ],
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960"
+      ],
+      "hook": {
+        "score": "岡本和真",
+        "result": "村上宗隆とどっち？",
+        "subject": "左投手から打った本塁打",
+        "big": "10",
+        "unit": "本",
+        "note": "村上宗隆は何本？"
+      },
+      "opening": "村上宗隆も岡本和真も、ホームランが魅力なのだ！",
+      "ending": [
+        "相手の投手で、こわい打者が入れかわるのだ！",
+        "ええ。左投手なら岡本、右投手なら村上。投手の利き腕を見ると、打席がもっと面白くなるわ。"
+      ],
+      "items": [
+        {
+          "ask": "村上宗隆も岡本和真も、ホームランが魅力なのだ！",
+          "text": "2026年に左投手から打ったホームランは、岡本が10本、村上は7本。打席の数は、ほぼ同じよ。",
+          "head": "左投手から打った本塁打",
+          "rows": [
+            [
+              "村上宗隆",
+              "7本"
+            ]
+          ],
+          "big": {
+            "label": "岡本和真",
+            "value": "10",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "左投手には、岡本のほうがこわいのだ！",
+          "text": "打率も、岡本は.250で村上は.180。左打ちの村上は、左投手が相手だと打率が下がるの。",
+          "head": "左投手が相手の打率",
+          "rows": [
+            [
+              "岡本和真",
+              ".250"
+            ],
+            [
+              "村上宗隆",
+              ".180"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "でも村上は、ボール球をよく見るのだ！",
+          "text": "左投手から四球を33個選んで、出塁率は.349。岡本の.339より、少し上なの。",
+          "head": "左投手が相手の四球と出塁率",
+          "rows": [
+            [
+              "村上の出塁率",
+              ".349"
+            ],
+            [
+              "岡本の出塁率",
+              ".339"
+            ]
+          ],
+          "big": {
+            "label": "村上宗隆が選んだ四球",
+            "value": "33",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "右投手が相手だと、どうなるのだ？",
+          "text": "今度は村上よ。ホームランは村上が28本で、岡本は23本。打席は村上のほうが84少ないのに、5本多いの。",
+          "head": "右投手から打った本塁打",
+          "rows": [
+            [
+              "岡本和真",
+              "23本"
+            ],
+            [
+              "村上の打席",
+              "384"
+            ],
+            [
+              "岡本の打席",
+              "468"
+            ]
+          ],
+          "big": {
+            "label": "村上宗隆",
+            "value": "28",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto"
+          ]
+        }
+      ]
     }
   }
 }
