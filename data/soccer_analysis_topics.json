@@ -3474,6 +3474,143 @@
         ],
         "number": "9"
       }
+    },
+    "mitoma-return-2027": {
+      "checked_on": "2026-12-30",
+      "title": "三笘薫はいつ戻る？ 練習には復帰 長引いた理由と3位ブライトンの今",
+      "league": "プレミアリーグ",
+      "team": "Brighton & Hove Albion",
+      "sub": "三笘薫を追う",
+      "readings": {
+        "三笘薫": "ミトマカオル",
+        "三笘": "ミトマ"
+      },
+      "reading_sources": [
+        "https://ja.wikipedia.org/wiki/三笘薫",
+        "https://www.jfa.jp/samuraiblue/"
+      ],
+      "hook": {
+        "score": "三笘薫",
+        "result": "いつ戻る？",
+        "subject": "最後の試合から",
+        "big": "7",
+        "unit": "か月あまり",
+        "note": "練習には戻っている"
+      },
+      "opening": "三笘のドリブル、また見たいのだ！",
+      "items": [
+        {
+          "ask": "三笘のドリブル、また見たいのだ！",
+          "text": "練習には戻ったわ。でもメニューは調整中。監督は、復帰の時期を明かしていないの。",
+          "head": "三笘薫の今",
+          "rows": [
+            [
+              "練習",
+              "復帰（メニューは調整中）"
+            ],
+            [
+              "今季の出場",
+              "まだなし"
+            ],
+            [
+              "復帰の時期",
+              "監督「言えない」"
+            ]
+          ],
+          "source_names": "フットボールチャンネル・サセックスの地元紙",
+          "sources": [
+            "https://news.yahoo.co.jp/articles/c4349cd9c4d7c262951b2257018f68ddf3eff551",
+            "https://uk.sports.yahoo.com/news/hurzeler-says-mitoma-must-adapt-105258266.html"
+          ]
+        },
+        {
+          "ask": "どうして、こんなに長引いたのだ？",
+          "text": "5月に左の太もも裏を痛めて手術。リハビリで2回ほど後戻りもあったの。速さが武器だから慎重なのよ。",
+          "head": "長引いた理由",
+          "rows": [
+            [
+              "5月9日",
+              "ウルブズ戦で負傷 手術へ"
+            ],
+            [
+              "11月20日",
+              "会長「あと2、3週間」"
+            ],
+            [
+              "12月4日",
+              "監督「2回ほど後退」"
+            ]
+          ],
+          "source_names": "ブライトン公式・サカノワ・Football Tribe",
+          "sources": [
+            "https://www.brightonandhovealbion.com/media-article/successful-surgery-for-mitoma",
+            "https://sakanowa.jp/topics/115217",
+            "https://football-tribe.com/japan/2026/12/05/362242/"
+          ]
+        },
+        {
+          "ask": "三笘がいなくて、チームは大丈夫なのだ？",
+          "text": "それが3位なの。18試合で失点12は、昨季の同じ時期の半分以下よ。",
+          "head": "ブライトンの18試合",
+          "rows": [
+            [
+              "昨季",
+              "6勝6分6敗 失点25"
+            ],
+            [
+              "今季",
+              "10勝4分4敗 失点12"
+            ],
+            [
+              "左の先発",
+              "デ・カイパーが全試合"
+            ]
+          ],
+          "big": {
+            "label": "今の順位",
+            "value": "3",
+            "unit": "位"
+          },
+          "source_names": "ESPN",
+          "sources": [
+            "https://www.espn.com/soccer/team/results/_/id/331",
+            "https://www.espn.com/soccer/standings/_/league/eng.1"
+          ]
+        },
+        {
+          "ask": "じゃあ、戻っても出番はあるのだ？",
+          "text": "まずは途中出場からと見るわ。2シーズン前は10得点。終盤の切り札になるはずよ。",
+          "head": "戻ったら、どう使われる？",
+          "rows": [
+            [
+              "見立て",
+              "まずは途中出場から"
+            ],
+            [
+              "次の試合",
+              "1月2日 21時30分"
+            ],
+            [
+              "相手",
+              "マンチェスター・U（ホーム）"
+            ]
+          ],
+          "big": {
+            "label": "2024-25シーズン",
+            "value": "10",
+            "unit": "得点"
+          },
+          "source_names": "ESPN・見立てはコレスポ",
+          "sources": [
+            "https://www.espn.com/soccer/player/stats/_/id/274278/kaoru-mitoma",
+            "https://www.espn.com/soccer/team/fixtures/_/id/331"
+          ]
+        }
+      ],
+      "ending": [
+        "左からの仕掛け、待ち遠しいのだ！",
+        "ええ。次は1月2日のマンチェスター・ユナイテッド戦よ。"
+      ]
     }
   }
 }
