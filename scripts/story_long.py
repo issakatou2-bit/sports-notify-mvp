@@ -11,6 +11,7 @@ import re
 
 import cast_looks
 import name_reading_guard
+import source_card
 import story_scenes
 import zunda_tail
 from soccer_player_long import Script, JST, ROOT, estimate, load, save, weekly
@@ -137,7 +138,7 @@ def dialogue(m, audit=None):
     if not question or not answer:
         raise ValueError('問いと答えが必要')
     kit.outro(ref)
-    talks = kit.segments
+    talks = source_card.attach(kit.segments, m.get('articles') or [])
     ratio = sum(len(s['text']) for s in talks if s['speaker']==3)/sum(len(s['text']) for s in talks)
     if not .33 <= ratio <= .42:
         raise ValueError(f'聞き手 {ratio:.2%}')
@@ -170,7 +171,7 @@ def metadata(doc, timeline_path=None):
     validate_document(doc)
     a = expand(doc['story_material'], [])
     chapters = weekly.rendered_chapters(doc, timeline_path)
-    description = '\n'.join([a['title'], '', a['description'], '', *chapters, '出典：'+a['source'],
+    description = '\n'.join([a['title'], '', a['description'], '', *chapters, '出典：'+a['source'], *source_card.credits(doc['story_material'].get('articles') or []),
                              '音声：VOICEVOX ずんだもん / 四国めたん', '立ち絵: 坂本アヒル'])
     return dict(snippet=dict(title=a['title'], description=description, categoryId='17',
                              tags=[a['cover']['tag'],a['top'],'データ分析'], defaultLanguage='ja', defaultAudioLanguage='ja'))
