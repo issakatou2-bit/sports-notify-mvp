@@ -4,6 +4,9 @@ from longform_v2_week import X0, X1, Y0, Y1, SOFT, s2, glass, heading, text, pla
 
 def draw(st, v):
     kind, rows = v['chart'], v['data']
+    if kind in ('lineup','film'):
+        import story_scenes
+        return story_scenes.DRAW[kind](st, v)
     heading(st, v['title'])
     top = Y0+110
     colors = (s2.ACCENT, (128,215,255), (255,185,152))
