@@ -10696,6 +10696,36 @@
       "short_information_count": 3,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-30": {
+      "video_id": "tqd3EFWKVEQ",
+      "url": "https://youtu.be/tqd3EFWKVEQ",
+      "title": "鎌田大地は今季1得点4アシスト クリスタルパレスがボーンマスと対戦 #Shorts",
+      "published_at": "2026-12-30T10:10:57.365171+00:00",
+      "publish_at": "2026-12-30T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "4837c1b7cca802d062fa04dd458bf4066b8970bb1881ea1b60a6526cddba9a53",
+        "narration_sha256": "443acac5e82ef3e64d770d0615f94a34a0bff6de02acef31a627d9efad4068bd"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-30",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-31",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月31日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/31 19:30の欧州サッカー"
+      },
+      "duration_seconds": 39.17,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "weekly": {
