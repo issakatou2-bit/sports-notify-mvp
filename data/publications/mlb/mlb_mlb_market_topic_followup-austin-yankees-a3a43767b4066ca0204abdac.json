@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-austin-yankees",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-austin-yankees"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-austin-yankees",
+      "service": "youtube",
+      "video_id": "0WWlmVRuJjs",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-04T03:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-04",
+      "run_at": "2026-12-30T02:41:03.496745+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52663569699",
+      "attempt": "1",
+      "recorded_at": "2026-12-30T02:41:03.525076+00:00",
+      "fingerprint": "4c36adf65c870ec5cbcd94cfa83e049ee9a8f3a8e1d5f347a79ed93f01d3dfa3",
+      "event_id": "1e34f2d951f40dcd91ee595cfa55a54a47afc02653bcaebe573fd32cdb293f22"
+    }
+  ]
+}
