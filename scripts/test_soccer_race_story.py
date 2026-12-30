@@ -101,7 +101,7 @@ class Upload(unittest.TestCase):
         doc = story.narration(material('PL'))
         clubs, total = render.clubs_for(doc), len(doc['segments'])
         used = {cast_looks.SHORT.get(name, name) for table in (cast_looks.SPEAK, cast_looks.HEAR)
-                for moods in table.values() for names in moods.values() for name in names} | set(cast_looks.OUTRO.values())
+                for moods in table.values() for names in moods.values() for name in names} | {cast_looks.SHORT.get(name, name) for name in cast_looks.OUTRO.values()}
         self.assertNotIn('z_point', used)
         for name in sorted(used):
             index = 0 if name[0] == 'z' else 1

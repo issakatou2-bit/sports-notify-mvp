@@ -83,8 +83,9 @@ class CheckSampleTest(unittest.TestCase):
         import short_cast
         import shorts_safe_area
         names = {cast_looks.SHORT.get(name, name) for table in (cast_looks.SPEAK, cast_looks.HEAR)
-                 for moods in table.values() for names in moods.values() for name in names} | set(cast_looks.OUTRO.values())
-        rest = dict(cast_looks.OUTRO)
+                 for moods in table.values() for names in moods.values() for name in names} | {cast_looks.SHORT.get(name, name) for name in cast_looks.OUTRO.values()}
+        rest = {who: cast_looks.SHORT.get(name, name) for who, name in cast_looks.OUTRO.items()}
+        self.assertFalse([name for name in names if name[0] == 'm' and cast_looks.LOOKS[name][3] != '基本'])   # 隠れる側の手は出さない
         for name in sorted(names):
             who = {'z': 'zundamon', 'm': 'metan'}[name[0]]
             im = Image.new('RGB', (1080, 1920))

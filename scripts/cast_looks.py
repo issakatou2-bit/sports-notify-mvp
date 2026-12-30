@@ -40,6 +40,10 @@ LOOKS = {
     'm_fun': ('差分_眉_ごきげん', '差分_目_目閉じ', '差分_口_ほほえみ', '基本', '基本', ()),
     'm_tilt': ('上げ', '開', '差分_口_ゆ', '基本', _F+'口元に指', ()),
     'm_care': ('差分_眉_こまり', '開', '差分_口_△', '基本', '基本', ()),
+    # ショートで、ずんだもんに隠れる側の手を出さない形（顔は m_present・m_grin・m_happy と同じ）
+    'm_fold': ('差分_眉_ごきげん', '開', '差分_口_ほほえみ', '基本', _F+'抱える', ()),
+    'm_smirk': ('差分_眉_ごきげん', '開', '差分_口_にやり', '基本', '基本', ()),
+    'm_glad': ('差分_眉_ごきげん', '笑', '差分_口_ほほえみ', '基本', '基本', ()),
 }
 BLINKS = {name for name, spec in LOOKS.items() if spec[1] == '開'}
 for _name, (_brow, _eye, _closed, _right, _left, _over) in LOOKS.items():
@@ -67,7 +71,7 @@ HEAR = {
 }
 WIDE = {'z_shock', 'z_oh'}                 # 見開いた目。1本に2回まで
 # けが・負けの台詞の次の1行では出さない顔（APSC の mood_flow1217。「けがで離脱中」の直後に満面の笑みが出ていた）
-BRIGHT = {'z_cheer', 'z_nod', 'z_sure', 'm_happy', 'm_fun', 'm_grin'}
+BRIGHT = {'z_cheer', 'z_nod', 'z_sure', 'm_happy', 'm_fun', 'm_grin', 'm_glad', 'm_smirk'}
 
 
 def losing(text):
@@ -131,7 +135,8 @@ OUTRO = {Z: 'z_nod', M: 'm_present'}         # 締め（登録のお願い）。
 
 
 # 横に伸ばした手が、ショートの出典の字に14pxかかる。12/23 の順位争いはこの1つで投稿前検査に止まった。
-SHORT = {'z_point': 'z_open'}
+# 12/30 本人「めたんにちょっと被るくらい寄せて」：寄せるとめたんの右手の先だけがずんだもんの肩からのぞくので、顔を変えずに手を替える。
+SHORT = {'z_point': 'z_open', 'm_point': 'm_hear', 'm_present': 'm_fold', 'm_grin': 'm_smirk', 'm_happy': 'm_glad'}
 
 
 def dress(segments, short=True):

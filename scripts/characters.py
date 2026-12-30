@@ -117,8 +117,8 @@ def reserved_width(duo=False):
 FACES = {'zundamon': ('left', (.40, .15, .73, .34)), 'metan': ('right', (.28, .07, .70, .26))}
 # 12/30 本人：両側に置くより「右下にまとめるがしっくりきますね」「めたんを右に寄せつつ、ずんだもんを若干被せる」
 # 「あたまのてっぺんはめたんとずんだもんで揃えつつ」「タイトルに被る部分を胴体にして」。
-DESK_HEIGHTS = dict(zundamon=560, metan=590)
-DESK_X = dict(zundamon=462, metan=680)
+DESK_HEIGHTS = dict(zundamon=532, metan=590)          # 12/30 本人「ずんだもんを5%小さくしつつ、めたんにちょっと被るくらい寄せて」
+DESK_X = dict(zundamon=516, metan=680)
 DESK_HEAD = 1420                                    # 二人の頭のてっぺん（耳と髪飾りを除く）
 SKULL = dict(zundamon=.115, metan=.035)             # 絵の上端から頭のてっぺんまで（背の高さに対する割合）
 DESK_SHADE = (1600, 1750, 175)                      # 題・チャンネル名の字が白い服に重なっても読める暗さ

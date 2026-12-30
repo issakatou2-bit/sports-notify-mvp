@@ -16,7 +16,7 @@ SOURCE_TOP, CREDIT_BOTTOM = 1862, 1916
 CREDIT_SIZE = 20
 MEMO = (64, 1420, 470, 1570)
 VOICE_COLORS = dict(zundamon=(140, 214, 90), metan=(255, 140, 196))
-TAIL = dict(zundamon=606, metan=830)        # 台詞欄の下の印。話している方の頭の上を指す
+TAIL = dict(zundamon=650, metan=830)        # 台詞欄の下の印。話している方の頭の上を指す
 DEFERRED = ContextVar('short_cast_footer', default=None)
 BODY_ROLES = {'header', 'source', 'caption', 'ticker', 'face'}
 
@@ -231,7 +231,7 @@ def closing(draw, looks=None):
         DEFERRED.reset(token)
     speaker, elapsed, line, clock = footer['presenter']
     characters.desk_busts(im, speaker, line, elapsed, clock, r3._CAPTION['duration'],
-                          caption=dict(r3._CAPTION, looks=looks or cast_looks.OUTRO))
+                          caption=dict(r3._CAPTION, looks={who: cast_looks.SHORT.get(name, name) for who, name in (looks or cast_looks.OUTRO).items()}))
     text, color = footer['source']
     text = text.removeprefix('音声: ').replace('　出典: ', ' / ')
     source(im, text+'　立ち絵: 坂本アヒル', color)
