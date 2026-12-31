@@ -20,17 +20,19 @@ class Reveal(unittest.TestCase):
 
     def test_answer_and_door(self):
         cards = {k: dict(v2=dict(layout='week_story', chart='bars', title=k,
-                                 data=[['菅野', '1.92'], ['今永', '1.81']])) for k in 'ab'}
+                                 data=[['菅野', '1.92'], ['今永', '1.81']])) for k in 'oab'}
         def page(key, line, who, seconds):
             return dict(text=line, speaker=who, chapter=key, panel=key, duration=seconds), seconds
-        pages = [page('a', '誰？', 3, 2), page('a', '今永', 2, 3),
+        # 冒頭の札は問いかけでも最初から見せ、2枚目からは答えまで伏せる。
+        pages = [page('o', '誰？', 3, 2), page('a', '誰？', 3, 2), page('a', '今永', 2, 3),
                  page('b', '菅野が1.92本、今永が1.81本。', 2, 4)]
         rows = longform.timeline(pages, cards)
-        a, b = [rows[i]['panel']['_story'] for i in (0, 2)]
-        self.assertEqual(a['reveal'], 2)
+        o, a, b = [rows[i]['panel']['_story'] for i in (0, 1, 3)]
+        self.assertEqual(o['reveal'], 0)
+        self.assertEqual(a['reveal'], 4)
         self.assertEqual(a['door'][0] + week.WIPE, b['reveal'])
-        self.assertEqual(b['pages'][1][0], 5)
-        self.assertEqual(b['pages'][2][0], 7)
+        self.assertEqual(b['pages'][1][0], 7)
+        self.assertEqual(b['pages'][2][0], 9)
         self.assertNotIn('_story', cards['a'])
         with patch.dict(os.environ, COLLESPO_FACT_MOTION='off'):
             old = longform.timeline(pages, cards)
