@@ -5951,6 +5951,128 @@
           ]
         }
       ]
+    },
+    "ohtani-runners-2026": {
+      "checked_on": "2026-12-31",
+      "title": "大谷翔平は走者がいると打てる？ 本塁打30本のうち20本は走者なし 打率は走者がいる時が.310",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、差があるのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://ja.wikipedia.org/wiki/大谷翔平"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "走者がいると打てる？",
+        "subject": "走者なしで打った本塁打",
+        "big": "20",
+        "unit": "本",
+        "note": "走者がいる時は何本？"
+      },
+      "opening": "大谷翔平のホームランは、いつ見ても気持ちいいのだ！",
+      "ending": [
+        "走者がいる打席は、見のがせないのだ！",
+        "ええ。大谷の前に走者が出るかどうか。2027年は、下位打線の出塁にも注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "大谷翔平のホームランは、いつ見ても気持ちいいのだ！",
+          "text": "2026年に打った30本のうち、20本は走者なし。走者がいる時は10本だったの。",
+          "head": "大谷翔平の本塁打",
+          "rows": [
+            [
+              "走者あり",
+              "10本"
+            ]
+          ],
+          "big": {
+            "label": "走者なし",
+            "value": "20",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=r0,ron,risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "大谷の前は、走者が少なそうなのだ！",
+          "text": "ほとんどの打席が1番だからよ。走者なしの打数は339で、走者がいる時は184。倍近い差があるわ。",
+          "head": "大谷の打数",
+          "rows": [
+            [
+              "走者なし",
+              "339"
+            ],
+            [
+              "走者あり",
+              "184"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=r0,ron,risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=b1,b2&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "走者がいても、ちゃんと打つのだ！",
+          "text": "打率は走者なしが.257で、走者がいる時は.310。100打数あたりの本塁打も5.9本と5.4本で、ほぼ同じよ。",
+          "head": "走者なしと走者あり",
+          "rows": [
+            [
+              "打率 走者なし",
+              ".257"
+            ],
+            [
+              "打率 走者あり",
+              ".310"
+            ],
+            [
+              "本塁打 走者なし",
+              "100打数で5.9本"
+            ],
+            [
+              "本塁打 走者あり",
+              "100打数で5.4本"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=r0,ron,risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "相手の投手は、勝負したくないのだ！",
+          "text": "敬遠は16個。そのうち15個は、走者が得点圏にいる時だったわ。",
+          "head": "大谷が選んだ敬遠",
+          "rows": [
+            [
+              "2026年の合計",
+              "16個"
+            ]
+          ],
+          "big": {
+            "label": "得点圏に走者がいる時",
+            "value": "15",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=r0,ron,risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        }
+      ]
     }
   }
 }
