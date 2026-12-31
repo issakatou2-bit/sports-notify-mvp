@@ -6073,6 +6073,174 @@
           ]
         }
       ]
+    },
+    "risp-japanese-2026": {
+      "checked_on": "2026-12-31",
+      "title": "得点圏でいちばん打つ日本人打者は誰？ 打率は大谷翔平の.280、打点は岡本和真の58",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、さすがなのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "鈴木誠也": "スズキセイヤ",
+        "吉田正尚": "ヨシダマサタカ",
+        "大谷": "オオタニ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト",
+        "鈴木": "スズキ",
+        "吉田": "ヨシダ"
+      },
+      "reading_sources": [
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960",
+        "https://www.mlb.com/player/seiya-suzuki-673548",
+        "https://www.mlb.com/player/masataka-yoshida-807799"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "チャンスで1番打つ？",
+        "subject": "得点圏で打ったヒット",
+        "big": "30",
+        "unit": "本",
+        "note": "打点の1番は別の打者"
+      },
+      "opening": "チャンスで打席に立ってほしいのは、大谷翔平なのだ！",
+      "ending": [
+        "チャンスの見方が、変わったのだ！",
+        "ええ。打率なら大谷、打点の数なら岡本ね。1年だけの数字だから、2027年の変化にも注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "チャンスで打席に立ってほしいのは、大谷翔平なのだ！",
+          "text": "2026年は、得点圏の107打数でヒット30本。打率.280は、50打席以上の日本人打者5人でいちばん高いの。",
+          "head": "大谷翔平の得点圏",
+          "rows": [
+            [
+              "得点圏の打率",
+              ".280"
+            ]
+          ],
+          "big": {
+            "label": "得点圏のヒット",
+            "value": "30",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "ほかの打者とは、差がありそうなのだ！",
+          "text": "岡本和真が.234、鈴木誠也が.213、吉田正尚が.200。村上宗隆は.194だったわ。",
+          "head": "得点圏の打率",
+          "rows": [
+            [
+              "岡本和真",
+              ".234"
+            ],
+            [
+              "鈴木誠也",
+              ".213"
+            ],
+            [
+              "吉田正尚",
+              ".200"
+            ],
+            [
+              "村上宗隆",
+              ".194"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "村上は、ヒットが出にくかったのだ！",
+          "text": "でも100打数あたりの打点は約40で、大谷の約47に次ぐ2番目。ヒット18本のうち、6本がホームランだったの。",
+          "head": "得点圏の100打数あたりの打点",
+          "rows": [
+            [
+              "大谷翔平",
+              "約47打点"
+            ],
+            [
+              "村上宗隆",
+              "約40打点"
+            ],
+            [
+              "岡本和真",
+              "約38打点"
+            ],
+            [
+              "鈴木誠也",
+              "35打点"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida"
+          ]
+        },
+        {
+          "ask": "打点の数なら、岡本和真も負けていないのだ！",
+          "text": "58打点で、5人の1番よ。得点圏の打数が154で、大谷の107より多かったの。",
+          "head": "得点圏の打点",
+          "rows": [
+            [
+              "鈴木誠也",
+              "56打点"
+            ],
+            [
+              "大谷翔平",
+              "50打点"
+            ],
+            [
+              "村上宗隆",
+              "37打点"
+            ]
+          ],
+          "big": {
+            "label": "岡本和真",
+            "value": "58",
+            "unit": "打点"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        }
+      ]
     }
   }
 }
