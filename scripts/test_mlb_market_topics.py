@@ -193,6 +193,7 @@ class MarketTopics(unittest.TestCase):
                                     ({'COLLESPO_TOPIC_REPLACES': ''}, 'mlb_market_topic', False),
                                     ({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'soccer_player_long', True),
                                     ({'COLLESPO_TOPIC_REPLACES': 'OTHER'}, 'soccer_player_long', False),
+                                    ({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'story_long', True),
                                     ({'COLLESPO_TOPIC_REPLACES': 'OLD'}, 'daily', False)]:
             with patch.dict(os.environ, env):
                 self.assertIs(upload_youtube.replacing_held(kind, already), expected)

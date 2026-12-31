@@ -14,6 +14,11 @@ on:
         description: '書き出しだけで投稿しない'
         type: boolean
         default: true
+      replaces:
+        description: '差し替える旧動画のID（非公開にした予約を作り直す時だけ）'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -114,6 +119,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           VIDEO_DATE: ${{ steps.material.outputs.video_date }}
           PUBLISH_AT: ${{ steps.material.outputs.publish_at }}
+          COLLESPO_TOPIC_REPLACES: ${{ inputs.replaces }}
         run: |
           python scripts/upload_youtube.py --video build/story_long/collespo_longform.mp4 --games build/story_long/material.json --narration build/story_long/dialogue.json --kind story_long --sport "${{ steps.material.outputs.sport }}" --video-date "$VIDEO_DATE" --thumbnail build/story_long/thumb.png --privacy public --publish-at "$PUBLISH_AT"
           python scripts/verify_published.py --kind story_long --video-date "$VIDEO_DATE" --hold-record build/sanity_hold_story_long.json
