@@ -140,6 +140,17 @@ def fit(value,size,width,number=False,minimum=18,weight=700):
         size-=1
 
 
+def ticker_line(value,width,size=28,minimum=18):
+    """下の帯の1行。入らない時だけ「大会名 順位争い｜」を省く（12/31 CLの長い題で描画が止まった）。"""
+    try:
+        fit(value,size,width,minimum=minimum);return value
+    except ValueError:
+        head,bar,rest=value.partition('｜')
+        if not bar:raise
+        day,space,_=head.partition('　')
+        return day+space+rest if space else rest
+
+
 def text(im,x,y,value,size=36,color=CHALK,width=None,number=False,role='text',club_id=None,minimum=18,weight=700):
     value=screen_text(value,number)
     if role=='text' and club_id is None:
@@ -431,7 +442,7 @@ def finish(im,t,spec):
     else:
         d.line((L,1402,R,1402),fill=LIME,width=2);d.line((L,1438,R,1438),fill=LIME,width=2)
     if spec.get('ticker'):
-        value=spec['ticker'];text(im,L,1405,value,28,CHALK,width=R-L,role='ticker')
+        value=ticker_line(spec['ticker'],R-L);text(im,L,1405,value,28,CHALK,width=R-L,role='ticker')
     _presenter(im,t)
     return im
 
