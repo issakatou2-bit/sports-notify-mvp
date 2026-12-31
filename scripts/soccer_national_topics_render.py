@@ -135,7 +135,22 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
     class TopicScreen(readable.Screen):
         def __init__(self, clubs, t, shift=0.0):
             self.clubs, self.t, self.shift = clubs, t + shift, shift
-            self.grown = 1.0 if fact_motion.repeated(doc.get('segments') or [], index) else fact_motion.grow(self.t)
+            segments = doc.get('segments') or []
+            again = fact_motion.repeated(segments, index)
+            self.grown = 1.0 if again else fact_motion.grow(self.t)
+            self.hidden = self.anonymous = False
+            question = seg if asking else segments[index-1] if 0 < index <= len(segments) else None
+            if (fact_motion.enabled() and not again and question and question.get('speaker') == ZUNDA
+                    and not question['meta'].get('hook') and question['meta'].get('rows') == meta.get('rows')
+                    and fact_motion.waiting(question['text'], meta)):
+                self.hidden = asking
+                self.anonymous = asking and fact_motion.asks_identity(question['text'])
+                if not asking:
+                    self.grown = fact_motion.grow(t + fact_motion.GROW[0])
+
+        def pending(self, x, y, size):
+            self.im.info['fact_waiting'] = True
+            self.text(x, y, '？', size, 800, cards.mix(cards.BOARD, cards.MUTED, .55), role='supplement')
 
         def _slide_v2(self, body_only, duration, enter=True, leave=True):
             # 答えの区間は行を出し切った状態にするため時刻を進めている。抜ける時刻は区間の本当の終わりで測る
@@ -359,14 +374,14 @@ def choose_big_card(big, limit, minimum_left=0):
     return None
 
 
-def count_text(s, x, y, value, unit, size, color, numeral):
+def count_text(s, x, y, value, unit, size, color, numeral, width=800):
     """数え上がる数字。単位の位置と検査の記録は、最後の数字のまま動かさない。"""
     import soccer_v5_cards as cards
     shown = fact_motion.counted(value, unit, s.grown)
     if shown == value:
-        return s.text(x, y, value, size, 800, color, numeral, role='national_fact')
+        return s.text(x, y, value, size, width, color, numeral, role='national_fact')
     bounds = cards.measure(value, size, numeral)[2]
-    s.text(x, y, shown, size, 800, color, numeral, role='national_fact')
+    s.text(x, y, shown, size, width, color, numeral, role='national_fact')
     box = [x, y, x + bounds[2] - bounds[0], y + bounds[3] - bounds[1]]
     s.im.info['v3_layout'][-1].update(text=value, box=box)
     return box
@@ -378,9 +393,12 @@ def draw_big_card(s, big, config, top):
     numeral = value.isascii()
     s.panel(top, top + config['height'])
     above, between, _ = config['pads']
-    for index, line in enumerate(config['label_lines']):
+    for index, line in enumerate([] if s.anonymous else config['label_lines']):
         s.text(100, top + above + index * (config['label_size'] + 12), line, config['label_size'],
                800, cards.MUTED, role='supplement')
+    if s.hidden:
+        s.pending(100, top + above + between + config['label_extent'], min(112, config['size']))
+        return
     box = count_text(s, 100, top + above + between + config['label_extent'], value, unit, config['size'],
                      cards.LIME, numeral)
     if unit:
@@ -452,14 +470,24 @@ def bar_screen(s, head, rows, big, spec, sub, limit):
     for index, (label, number, _, value) in enumerate(parsed):
         active = index == highlight
         cards.rec(s.im, 'card', (readable.L, y, readable.R, y + row_height))
-        s.text(100, y + 4, label, label_size, 800, cards.MUTED, role='supplement')
+        if not s.anonymous:
+            s.text(100, y + 4, label, label_size, 800, cards.MUTED, role='supplement')
+        if s.hidden:
+            if s.anonymous:
+                ImageDraw.Draw(s.im).rounded_rectangle((100, y, readable.R-24, y+row_height), 14,
+                                                      outline=cards.mix(cards.BOARD, cards.MUTED, .22), width=2)
+                s.pending((readable.R+76)//2-32, y+(row_height-64)//2, 64)
+            else:
+                s.pending(x0, y + bar_top, min(54, bar_height))
+            y += row_height + gap
+            continue
         width = max(2, round(value * scale * grown))
         bar = (x0, y + bar_top, x0 + width, y + bar_top + bar_height)
         ImageDraw.Draw(s.im).rounded_rectangle(bar, radius=10, fill=cards.LIME if active else (70, 92, 140))
         cards.rec(s.im, 'decoration', bar)
         color = cards.LIME if active else cards.CHALK
         value_y = y + bar_top + (bar_height - text_height(number, size, True)) // 2
-        box = s.text(x0 + width + 20, value_y, number, size, number_width, color, number=True, role='national_fact')
+        box = count_text(s, x0 + width + 20, value_y, number, unit, size, color, True, number_width)
         if unit:
             bounds = cards.measure(unit, 48)[2]
             s.text(box[2] + 12, box[3] - (bounds[3] - bounds[1]), unit, 48, 400, color, role='national_fact')
@@ -488,7 +516,7 @@ def rank_screen(s, head, rows, big, spec, sub, hero, limit):
     y = top
     highlight = ''
     for rank, name, number, unit in parsed:
-        active = bool(hero and hero in name)
+        active = bool(hero and hero in name) and not s.hidden
         if active:
             highlight = name
         advance = cards.measure(number, 88, True)[1]
@@ -506,11 +534,17 @@ def rank_screen(s, head, rows, big, spec, sub, hero, limit):
         box = (90, y, readable.R, y + card_height)
         ImageDraw.Draw(s.im).rounded_rectangle(box, radius=14, fill=fill, outline=outline, width=3 if active else 1)
         cards.rec(s.im, 'card', box)
+        if s.hidden:
+            if not s.anonymous:
+                s.text(name_x, y + 42, name, name_size, vx - 18 - name_x, cards.CHALK, role='national_fact')
+            s.pending(min(vx, readable.R-96) if not s.anonymous else 478, y + 42, 58)
+            y += card_height + gap
+            continue
         s.text(110, y + 46, rank + '位', 42, max(120, int(rank_adv) + 8),
                cards.LIME if active else cards.MUTED, role='supplement')
         s.text(name_x, y + 42, name, name_size, vx - 18 - name_x, cards.CHALK, role='national_fact')
-        bounds = s.text(vx, y + 42, number, 88, int(advance) + 8,
-                        cards.LIME if active else cards.CHALK, number=True, role='national_fact')
+        bounds = count_text(s, vx, y + 42, number, unit, 88,
+                            cards.LIME if active else cards.CHALK, True, int(advance) + 8)
         if unit:
             ub = cards.measure(unit, 46)[2]
             s.text(bounds[2] + 10, bounds[3] - (ub[3] - ub[1]), unit, 46, 200,
@@ -578,9 +612,13 @@ def big_fact_screen(s, head, big, rows, spec, sub, limit):
         boxes.append((readable.L, y, readable.R, y + height))
         values = item[1]
         s.panel(y, y + height)
-        for index, line in enumerate(label_lines):
+        for index, line in enumerate([] if s.anonymous else label_lines):
             s.text(100, y + pad_top + index * (label_size + 12), line, label_size, 800,
                    cards.MUTED, role='supplement')
+        if s.hidden:
+            s.pending(100, y + pad_top + label_ext + pad_mid, min(54, VALUE_SIZE))
+            y += height + gap
+            continue
         step = VALUE_SIZE + (20 if len(values) > 1 and any(ch.isdigit() for ch in ''.join(values)) else 12)
         for index, line in enumerate(values):
             s.text(100, y + pad_top + label_ext + pad_mid + index * step, line, VALUE_SIZE, 800,

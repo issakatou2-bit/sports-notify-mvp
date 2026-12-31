@@ -64,7 +64,7 @@ class NumberReadingsTest(unittest.TestCase):
 
     def test_same_place_is_tokoro(self):
         self.assertEqual(phrase_readings.apply('あせって同じ所を痛めたら', {}), 'あせって同じところを痛めたら')
-        for text in ('同じ所属先', '同じ場所', '高い所にいる'):
+        for text in ('同じ所属先', '同じ所在地', '同じ所要時間', '同じ所得', '同じ場所', '高い所にいる'):
             self.assertEqual(phrase_readings.apply(text, {}), text)
 
     def test_time_and_non_fraction_stay_unchanged(self):

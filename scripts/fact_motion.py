@@ -1,9 +1,10 @@
-"""話題ショートの数字の札に付ける動き。
+"""ショートと長編の数字の札に付ける動き。
 
 棒は伸びて出る、要の数字は数え上がる、読んでいる行だけが明るくなる。動くのは札が出た時と、
 話が次の行へ移った時だけ。読んでいる行は字幕に出ている言葉から決め、分からない時は全部同じ明るさにする。
 COLLESPO_FACT_MOTION=off で止まった札に戻る。
 """
+from functools import lru_cache
 import os
 import re
 
@@ -19,7 +20,7 @@ def enabled():
 
 
 def grow(t):
-    """0から1。答えの区間は時刻が1秒進んでいるので、必ず伸び切った形になる。"""
+    """伸ばし始めから完了までの割合。"""
     if not enabled():
         return 1.0
     k = max(0.0, min(1.0, (t - GROW[0]) / (GROW[1] - GROW[0])))
@@ -32,6 +33,19 @@ def repeated(segments, index):
         meta = seg['meta']
         return [meta.get(k) for k in ('head', 'rows', 'big')]
     return 2 <= index < len(segments) and bool(segments[index]['meta'].get('rows')) and card(segments[index]) == card(segments[index - 2])
+
+
+def asks_identity(line):
+    return bool(re.search(r'誰|だれ|どの|どちら|どっち|どこ|何', line))
+
+
+def waiting(line, meta):
+    """答えをまだ読んでいない札。行名だけに含まれる年などは値に数えない。"""
+    values = [value for label, value in meta.get('rows', []) if label != '出典']
+    if meta.get('big'):
+        values.append(meta['big']['value'])
+    return not any(mentions(line, '', n) == 3 for value in values
+                   for n in re.findall(r'\d*\.\d+|\d+', str(value)))
 
 
 def counted(value, unit, k):
@@ -60,12 +74,20 @@ SEVERAL = 'several'     # 2行以上を並べて話している
 
 def spoken(line, rows):
     """言葉が指す行。どの行でもなければ None、2行以上を同じ強さで指せば SEVERAL。"""
-    scores = [mentions(line, label, value) for label, value in rows]
+    return _spoken(line, tuple(tuple(row) for row in rows))
+
+
+@lru_cache(maxsize=512)
+def _spoken(line, rows):
+    scores = [max((mentions(line, row[0], value) for value in row[1:]), default=0) for row in rows]
     best = max(scores, default=0)
     if not best:
         return None
+    if best < 3 and sum(score > 0 for score in scores) > 1:
+        # 「千賀と今井達也」も、姓とフルネームを同じ重みで扱う。
+        return SEVERAL
     found = [i for i, score in enumerate(scores) if score == best]
-    if best == 3:
+    if best == 3 and all(len(row) == 2 for row in rows):
         # 「57試合で20本」と「20本」の両方に当たる時は、長いほうの行の話。
         found = [i for i in found if not any(rows[i][1] != rows[j][1] and str(rows[i][1]) in str(rows[j][1]) for j in found)]
     return found[0] if len(found) == 1 else SEVERAL
@@ -77,6 +99,9 @@ def active(elapsed, rows, pages):
     for start, line in pages:
         if start > elapsed:
             break
+        if line is None:  # 次の台詞で対象が不明なら、前の行を光らせ続けない。
+            found = None
+            continue
         row = spoken(line, rows)
         found = found if row is None else None if row == SEVERAL else row
     return found
@@ -90,10 +115,14 @@ def caption_pages():
     import review_render_v3 as r3
     text = r3._CAPTION['text']
     pages = r3._CAPTION.get('caption_units') or r3.caption_chunks(text) if text else []
+    return timed_parts(pages, r3._CAPTION['duration'] or 0)
+
+
+def timed_parts(pages, duration):
     parts = [part for page in pages for part in re.findall(r'[^。、！？!?]+[。、！？!?]*|[。、！？!?]+', page)]
     total, run, out = max(1, sum(map(len, parts))), 0, []
     for part in parts:
-        out.append((run / total * max(.1, r3._CAPTION['duration'] or 0), part))
+        out.append((run / total * duration, part))
         run += len(part)
     return out
 
@@ -108,13 +137,13 @@ def weights(elapsed, rows, pages):
 
 def spotlight(im, rows, boxes, color):
     """札を描いたあと、字幕と立ち絵を描く前に呼ぶ。字の位置や大きさは変えない。"""
-    if not enabled():
+    if not enabled() or im.info.get('fact_waiting'):
         return
     import review_render_v3 as r3
     from PIL import Image, ImageDraw
     clock = r3._PROGRAM_CLOCK[0]
     pages = caption_pages()
-    if clock is None or not pages:
+    if clock is None or not pages or not r3._CAPTION['duration']:
         return
     elapsed = clock - r3._CAPTION['start']
     keep, mark = weights(elapsed, rows, pages)
