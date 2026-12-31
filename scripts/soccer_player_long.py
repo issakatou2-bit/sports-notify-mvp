@@ -655,8 +655,7 @@ def check_turns(doc):
     m = doc['soccer_player_long_material']
     if share < .33 or (m.get('view') == 'ueda' and share > .42) or run > 3:
         message = f'ずんだもんの割合 {share:.1%}、同じ人の連続 {run}行'
-        if (m['name'], m['day']) in {('鈴木唯人', '2026-12-21'), ('鈴木彩艶', '2026-12-22'),
-                                     ('日本人選手', '2026-12-22')}:
+        if (m['name'], m['day']) in {('鈴木唯人', '2026-12-21'), ('鈴木彩艶', '2026-12-22')}:
             warnings.warn(message)
         else:
             raise ValueError(message)

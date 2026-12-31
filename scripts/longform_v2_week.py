@@ -927,6 +927,9 @@ def rates(st, v):
     head, gap = 66, 26
     step = min(150, (Y1-Y0-122-head*len(groups)-gap*(len(groups)-1))//count)
     y, order = Y0+122, 0
+    # 右の文字が長い時は、棒を文字の手前で止める（全部の棒を同じ比で縮める）。
+    wide = max(s2.jp(min(64, step-18), 'Black').getlength(r['text']) for g in groups for r in g['rows'])
+    full = min(560, int(X1-30-wide-28-(X0+530)))
     for group in groups:
         text(st.layer(.1+.1*order, 'fade', .3), (X0+4, y+head//2), group['head'], 36, X1-X0, SOFT)
         y += head
@@ -940,7 +943,7 @@ def rates(st, v):
 
             def bar(d, u, y=y, row=row, on=on, top=top, tall=tall):
                 x = X0+530
-                end = x+max(24, 560*row['value']/top*s2.ease_out(u))
+                end = x+max(24, full*row['value']/top*s2.ease_out(u))
                 d.rounded_rectangle((x, y+(step-tall)//2, end, y+(step+tall)//2), 12, fill=s2.ACCENT if on else (150, 162, 188))
                 s2.settle(d, (X1-30, y+step//2), row['text'], s2.jp(min(64, step-18), 'Black'), u, s2.ACCENT if on else s2.WHITE, 'rm')
             st.live(at+.1, .7, bar)
