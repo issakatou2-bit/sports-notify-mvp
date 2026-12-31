@@ -5815,6 +5815,142 @@
           ]
         }
       ]
+    },
+    "murakami-day-night-2026": {
+      "checked_on": "2026-12-31",
+      "title": "村上宗隆は昼と夜、どっちで打つ？ 本塁打はナイター26本・デーゲーム9本 吉田正尚は逆だった",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、差があるのだ！"
+      ],
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "吉田正尚": "ヨシダマサタカ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト",
+        "吉田": "ヨシダ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960",
+        "https://www.mlb.com/player/masataka-yoshida-807799"
+      ],
+      "hook": {
+        "score": "村上宗隆",
+        "result": "昼と夜どっちで打つ？",
+        "subject": "ナイターで打った本塁打",
+        "big": "26",
+        "unit": "本",
+        "note": "デーゲームは何本？"
+      },
+      "opening": "村上宗隆のホームランは、夜の試合が似合うのだ！",
+      "ending": [
+        "吉田は、昼の試合が楽しみになるのだ！",
+        "ええ。1年だけの数字だから、理由までは分からないわ。2027年は、試合が始まる時間も見てみてね。"
+      ],
+      "items": [
+        {
+          "ask": "村上宗隆のホームランは、夜の試合が似合うのだ！",
+          "text": "2026年に打った35本のうち、26本がナイター。デーゲームは9本だったの。",
+          "head": "村上宗隆の本塁打",
+          "rows": [
+            [
+              "デーゲーム",
+              "9本"
+            ]
+          ],
+          "big": {
+            "label": "ナイター",
+            "value": "26",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "夜のほうが、打席も多そうなのだ！",
+          "text": "打席の数もナイターが多いわ。でも100打席あたりにそろえても、夜は7.6本、昼は4.2本。やっぱり差があるの。",
+          "head": "村上の100打席あたりの本塁打",
+          "rows": [
+            [
+              "ナイター（341打席）",
+              "7.6本"
+            ],
+            [
+              "デーゲーム（212打席）",
+              "4.2本"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "昼は、ヒットも出にくかったのだ！",
+          "text": "打率はナイターが.241で、デーゲームは.153。三振の割合も、昼は38.2%で夜より高いわ。",
+          "head": "村上の打率と三振の割合",
+          "rows": [
+            [
+              "打率 ナイター",
+              ".241"
+            ],
+            [
+              "打率 デーゲーム",
+              ".153"
+            ],
+            [
+              "三振 ナイター",
+              "33.7%"
+            ],
+            [
+              "三振 デーゲーム",
+              "38.2%"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "ほかの日本人選手も、夜に強いのだ？",
+          "text": "岡本和真も夜が多くて、ナイター21本、デーゲーム12本。でも吉田正尚は逆で、5本すべてがデーゲームなの。",
+          "head": "ほかの日本人選手の本塁打",
+          "rows": [
+            [
+              "岡本 ナイター",
+              "21本"
+            ],
+            [
+              "岡本 デーゲーム",
+              "12本"
+            ],
+            [
+              "吉田 ナイター",
+              "0本"
+            ]
+          ],
+          "big": {
+            "label": "吉田正尚 デーゲーム",
+            "value": "5",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida"
+          ]
+        }
+      ]
     }
   }
 }
