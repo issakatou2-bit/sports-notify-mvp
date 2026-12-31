@@ -104,6 +104,34 @@ class StandingsTests(unittest.TestCase):
             self.assertIn(date+' 日本時間</time>',text)
         self.assertEqual(data,before)
 
+    def test_new_year_keeps_last_season_until_april(self):
+        def fetch(season):
+            if season == 2027:
+                raise ValueError('まだ無い')
+            return fixture()
+        with patch.object(page, 'fetch', side_effect=fetch):
+            self.assertEqual(page.fetch_latest(datetime(2027, 1, 1, tzinfo=page.JST))[1], 2026)
+            with self.assertRaises(ValueError):
+                page.fetch_latest(datetime(2027, 4, 1, tzinfo=page.JST))
+        with patch.object(page, 'fetch', return_value=fixture()):
+            self.assertEqual(page.fetch_latest(datetime(2026, 9, 1, tzinfo=page.JST))[1], 2026)
+
+    def test_new_year_player_stats_keep_last_season(self):
+        import json
+        import generate_player_stats as stats
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2027, 1, 1, 1, tzinfo=tz)
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)/'stats.json'
+            with patch.object(stats, 'datetime', Clock), \
+                    patch.object(stats, 'fetch_hitting', return_value=[]), \
+                    patch.object(stats, 'fetch_pitching', side_effect=lambda s: [{'name': 'x'}] if s == '2026' else []), \
+                    patch.object(sys, 'argv', ['stats', '--out', str(out)]):
+                stats.main()
+            self.assertEqual(json.loads(out.read_text(encoding='utf-8'))['season'], '2026')
+
     def test_failed_fetch_does_not_destroy_existing_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / 'standings.html'

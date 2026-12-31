@@ -54,8 +54,28 @@ class AfterWS(unittest.TestCase):
             self.assertTrue(off.completed_before(snapshot, date(2026, 10, 30)+timedelta(days=offset)))
         self.assertFalse(off.completed_before(snapshot, date(2026, 10, 29)))
         self.assertFalse(off.completed_before(snapshot, date(2027, 10, 30)))
+        # 年明けから春の試合の前日までは同じオフ。
+        for day in (date(2026, 12, 31), date(2027, 1, 1), date(2027, 2, 18)):
+            self.assertTrue(off.completed_before(snapshot, day))
+        for day in (date(2027, 2, 19), date(2028, 1, 1)):
+            self.assertFalse(off.completed_before(snapshot, day))
         snapshot['series'][-1]['over'] = False
         self.assertFalse(off.completed_before(snapshot, date(2026, 10, 30)))
+
+    def test_new_year_refresh_keeps_the_finished_season(self):
+        snapshot, _ = fixture()
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder)/'postseason.json'
+            target.write_text(json.dumps(snapshot), encoding='utf-8')
+            for stamp, want in (('2027-01-01T01:00:00+00:00', '2026'), ('2027-03-01T01:00:00+00:00', '2027')):
+                now = datetime.fromisoformat(stamp)
+                class Clock(datetime):
+                    @classmethod
+                    def now(cls, tz=None):
+                        return now.astimezone(tz)
+                with patch.object(postseason, 'datetime', Clock):
+                    self.assertEqual(postseason.current_season(target), want)
+                    self.assertEqual(postseason.current_season(Path(folder)/'none.json'), '2027')
 
     def test_missing_or_unconfirmed_winner_is_not_offseason(self):
         snapshot, _ = fixture()
