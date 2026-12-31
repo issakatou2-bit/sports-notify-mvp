@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:analysis_topic:analysis-mitoma-return-2027",
+  "domain": "soccer",
+  "kind": "analysis_topic",
+  "key_parts": {
+    "legacy_key": "analysis-mitoma-return-2027"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_analysis_topic/analysis-mitoma-return-2027",
+      "service": "youtube",
+      "video_id": "krPOZ1k4zKw",
+      "state": "scheduled",
+      "scheduled_at": "2026-12-31T06:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2026-12-31",
+      "run_at": "2026-12-30T06:03:55.856766+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52690732608",
+      "attempt": "1",
+      "recorded_at": "2026-12-30T06:03:55.882345+00:00",
+      "fingerprint": "27c74b47ce7d6e40dfba408c92c7c3a8ec1ddb061637ab3faae3bcdf917b52f7",
+      "event_id": "d83103d5fa68adfd1ef8927b7258bdc785a485ca1a9b0e7c8aa171c4d7f606b3"
+    }
+  ]
+}

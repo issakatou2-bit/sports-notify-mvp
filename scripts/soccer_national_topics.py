@@ -405,6 +405,9 @@ def followup_panels(data, *, mlb=False):
         if len(set(sources) if mlb else sources) < minimum:
             raise Unavailable('2つの出典で確かめていない事実がある: '+f.get('head',''))
         extra=dict(followup_sources=f['sources'])
+        # 予想の回にも実際の成績の札がある。小見出しは札ごとに変えられる（12/29）。
+        if f.get('sub'):
+            extra['sub']=f['sub']
         # 答えの画面の要の数字（Argon 11/15「どの数字が主役か分かりにくい」）。数字は本文と同じ材料から。
         if f.get('big'):
             big=f['big']
@@ -642,7 +645,7 @@ def analysis_panels(data, key):
     panels = []
     for i, (ask, answer, head, rows, meta) in enumerate(facts):
         line = analysis_opening(data, key) if i == 0 else ask
-        meta = dict(meta, sub=data.get('sub') or '数字で読む')
+        meta = dict(meta, sub=meta.get('sub') or data.get('sub') or '数字で読む')
         # 問いにはそのまま答え、感想や言い切りにだけ受けの言葉を付ける。
         if line.endswith('？'):
             reply = re.sub(r'^(?:はい|ええ|そうね|そうなの)[。､、]\s*', '', answer, count=1)
@@ -817,7 +820,7 @@ def metadata(doc):
         hashtags=' '.join('#'+tag for tag in tags)+' #Shorts'
         source='出典:\n'+'\n'.join(f"{f['head']}: {f['source_names']}\n"+'\n'.join(f['sources']) for f in data['items'])
         return dict(snippet=dict(title=doc['title'],description=said+'\n\n'+source+
-            '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n'+hashtags,
+            '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル\n'+hashtags,
             tags=tags,categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja'))
     terms=[v for k,v in GLOSSARY.items() if k in said]
     source='出典: ESPN 試合ページ\n'+doc.get('source_url','')
@@ -837,10 +840,14 @@ def metadata(doc):
     tags=['サッカー','日本代表','コレスポ']
     hashtags='#サッカー日本代表 #Shorts'
     if doc['program']==MLB_PROGRAM:
-        tags=['MLB','メジャーリーグ','移籍',doc['followup_material']['hook']['score']]
+        material = doc['followup_material']
+        note = material.get('prediction_note')
+        if note:
+            source = note + '\n\n' + source
+        tags=['MLB','メジャーリーグ','予想' if note else '移籍',material['hook']['score']]
         hashtags=' '.join('#'+tag for tag in tags)+' #Shorts'
     return dict(snippet=dict(title=doc['title'],description=said+('\n\n'+'\n'.join(terms) if terms else '')+'\n\n'+source+
-        '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n'+hashtags,tags=tags,categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja'))
+        '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル\n'+hashtags,tags=tags,categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja'))
 
 
 def reservation(now, ledger):

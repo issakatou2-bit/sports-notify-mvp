@@ -55,6 +55,9 @@ def animate(im, st, elapsed, keep):
 
 def draw(st, v):
     kind, rows = v['chart'], v['data']
+    if kind in ('lineup','film'):
+        import story_scenes
+        return story_scenes.DRAW[kind](st, v)
     waiting = v.get('_waiting')
     follow = v.get('_follow')
     st.moving = follow and not waiting

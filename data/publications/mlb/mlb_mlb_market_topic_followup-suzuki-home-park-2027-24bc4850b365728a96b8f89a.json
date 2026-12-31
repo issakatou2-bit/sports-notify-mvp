@@ -1,0 +1,49 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-suzuki-home-park-2027",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-suzuki-home-park-2027"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-suzuki-home-park-2027",
+      "service": "youtube",
+      "video_id": "7J5o7FvwnUc",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-05T03:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-05",
+      "run_at": "2026-12-30T06:39:49.259846+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52695679859",
+      "attempt": "1",
+      "recorded_at": "2026-12-30T06:39:49.284790+00:00",
+      "fingerprint": "bd4d5ce9083fb8f02953ca63712a6ff35a34c7d8da701abc176bfb9c2f919581",
+      "event_id": "57f187d30557fb8b7beba76ddee995619ca24af0b6b64cf21f527a0270b8e3d1"
+    },
+    {
+      "source": "published_videos/mlb_market_topic/followup-suzuki-home-park-2027",
+      "service": "youtube",
+      "video_id": "9FSqWjh_FCg",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-05T03:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-05",
+      "run_at": "2026-12-30T12:22:18.036715+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52747599836",
+      "attempt": "1",
+      "recorded_at": "2026-12-30T12:22:18.069521+00:00",
+      "fingerprint": "e41d3f7e2d178233f0dfe3ff832d29736c737fb58f86a09f29c620e81788ab1f",
+      "event_id": "ced167268ab43b89d25d5537e012e5b16ed2a8b261edc8570d90ad7bc1f730f3"
+    }
+  ]
+}

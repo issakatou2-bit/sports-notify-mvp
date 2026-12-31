@@ -118,7 +118,7 @@ def facts(m):
     lost = [x for p in zero for x in p['matches'] if x['final'][0]-x['final'][1] == -1 and x['goals'][0]['before'][0]+1 >= x['goals'][0]['before'][1]]
     every = [dict(x, name=p['name']) for p in people.values() for x in p['matches']]
     top = {p['name'] for t in tiers[:2] for p in t}
-    return dict(count=len(goals), people=len(people), by_goals=by_goals, ranked=ranked, tiers=tiers, zero=zero, best_club=max(clubs.items(), key=lambda c: c[1]),
+    return dict(every_goal=goals, count=len(goals), people=len(people), by_goals=by_goals, ranked=ranked, tiers=tiers, zero=zero, best_club=max(clubs.items(), key=lambda c: c[1]),
                 first_half=sum(g['day'][5:7] < '07' for g in goals), lost=dict(max(lost, key=lambda x: x['day']), name=next(p['name'] for p in zero if any(x['day'] == max(lost, key=lambda q: q['day'])['day'] for x in p['matches']))) if lost else None,
                 hat=max(every, key=lambda x: x['count']),
                 samples=[max((x for x in every if x['worth'] == 0 and x['final'][0] > x['final'][1] and x['name'] not in top), key=lambda x: x['final'][0]-x['final'][1], default=None),
@@ -189,6 +189,7 @@ def dialogue(m, kit):
     ahead = ['1年のゴールを順番に再生', '1点の重さの決め方', '勝ち点をいちばん増やした選手']
     ref = card('ahead', 'opening', 'このあと分かること', ahead, [], layout='week_teaser', title='このあと分かること', rows=ahead, club=leader['club'],
                aside=note('集計の範囲', f"{year}年の5大リーグ{m['season_games']}試合。カップ戦と欧州の大会は入れていません。"))
+    z('数じゃなくて勝ち点で比べると、順番が入れかわりそうなのだ。わくわくするのだ！', ref)
     t(f"{f['count']}点を順番に見て、1点の重さを決めて、最後に順位を出すわね。", ref)
 
     # 2. 1年を再生
@@ -202,10 +203,11 @@ def dialogue(m, kit):
     level = start['before'][0]+1 == start['before'][1]
     t(f"{day(start['day'])}の{start['rival']}戦で、{'追いつくゴール' if level else 'ゴール'}ね。昨季の分は、6月までで{f['first_half']}点よ。", ref)
     hat = f['hat']
-    z('夏から一気に増えたのだ！', ref)
+    z('夏からは一気に増えたのだ！四角がどんどん積まれていくのだ！', ref)
     t(f"8月に始まった今季だけで{f['count']-f['first_half']}点よ。{day(hat['day'])}の{hat['rival']}戦では、{hat['name']}が1試合で{hat['count']}点も決めたわ。", ref)
     club, many = f['best_club']
-    t(f"クラブで見ると、いちばん多いのは{club}の{many}点。日本人のゴールが、クラブの力になっているの。", ref)
+    z("一度にそんなに決めたのは、すごいのだ！クラブで比べると、どこが多いのだ？", ref)
+    t(f"いちばん多いのは{club}の{many}点。{len({g['name'] for g in f['every_goal'] if g['club'] == club})}人で決めたの。", ref)
 
     # 3. 1点の重さ
     part = chapter('weight', '1点の重さ')
@@ -214,8 +216,10 @@ def dialogue(m, kit):
     said = lambda xs: [f"{x['name']} {x['rival']}戦 {x['final'][0]}-{x['final'][1]} 勝ち点＋{x['worth']}" for x in xs]
     ref = card('weight', part, 'そのゴールが無かったら', said([zero, one, two]), [x['name'] for x in (zero, one, two)], layout='week_worth', title='そのゴールが無かったら', rows=lines([zero, one, two]), club=two['club'],
                aside=note('計算の決まり', '勝ちは勝ち点3、引き分けは1、負けは0。ゴールを引いて、結果を付け直します。'))
+    z('でも、ゴールの重さなんて、どうやって決めるのだ？', ref)
     t('1点の重さは、そのゴールが無かったら勝ち点がいくつ減っていたか。それで決めるわ。', ref)
     t(f"{zero['name']}の{zero['rival']}戦は、{score(zero['final'])}の勝ち。1点引いても勝ちだから、増やした勝ち点は0ね。", ref)
+    z('たくさん取って勝った試合だと、ゴールを引いても結果は変わらないのだ。', ref)
     t(f"{one['name']}の{one['rival']}戦は{score(one['final'])}。無ければ{word(one['less'])}だったから、{one['worth']}つ。{two['name']}の{two['rival']}戦は{score(two['final'])}。無ければ{word(two['less'])}で、{two['worth']}つよ。", ref)
     z('引き分けを勝ちに変えるゴールが、いちばん重いのだ！', ref)
     right = len(f['ranked'])
@@ -236,6 +240,7 @@ def dialogue(m, kit):
     lost = f['lost']
     z('ええっ、決めたのに増えないのは、くやしいのだ！', ref)
     t(f"たとえば{lost['name']}は、{day(lost['day'])}の{lost['rival']}戦でゴール。でも試合は{score(lost['final'])}で負けたの。いいゴールでも、勝ち点には残らないのよ。", ref)
+    z('負けたら0なのは、きびしいのだ……。じゃあ、順位はどうなったのだ？', ref)
     t(f"{hidden+1}番目は、{names(third).replace('・', 'と') if len(third) < 4 else str(len(third))+'人が並んで'}{'' if len(third) < 4 else ''}。{'どちらも' if len(third) == 2 else ''}{third[0]['worth']}つ増やしたわ。", ref)
     z(f'まだ{hidden}人、名前が隠れているのだ。だれなのだ？', ref)
     ref = card('second', part, f"2番目は{names(second)}", said([dict(x, name=p['name']) for p in second for x in p['matches']]), [p['name'] for p in second], layout='week_worth', title=f"2番目　{names(second)}　＋{second[0]['worth']}",
@@ -251,7 +256,7 @@ def dialogue(m, kit):
     if len(winners) == 2 and len(second) == 1:
         a, b = winners
         t(f"{day(a['day'])}の{a['rival']}戦は{late(a['goals'][0])}、{day(b['day'])}の{b['rival']}戦は{late(b['goals'][0])}。どちらも、同点から勝ちを決めたゴールよ。", ref)
-        z('2つとも、引き分けを勝ちに変えたのだ！', ref)
+        z('2つとも、引き分けを勝ちに変えたのだ！終わりぎわに決めるなんて、しびれるのだ！', ref)
     else:
         z('大事な所で決めていたのだ！', ref)
     helped = [x for x in top['matches'] if x['worth']]
@@ -267,7 +272,23 @@ def dialogue(m, kit):
     if len({p['club'] for p in first+second}) == 1:
         z(f"上の2人は、どちらも{top['club']}なのだ！", ref)
 
-    # 5. 1点あたり
+    # 5. 差がついた理由（決めた試合の勝敗）
+    record = lambda p: [sum(points(*x['final']) == v for x in p['matches']) for v in (3, 1, 0)]
+    said_record = lambda p: ''.join(f'{v}{w}' for v, w in zip(record(p), ('勝', '分け', '敗')) if v)
+    many_goals = [p for p in f['by_goals'] if p['goals'] >= 3]
+    twin = next(((p, q) for p in many_goals for q in many_goals if p['goals'] > q['goals'] and p['worth'] == q['worth'] and record(p)[2] and not record(q)[2]), None)
+    if twin and not record(top)[2]:
+        more, less = twin
+        part = chapter('why', 'なぜ差がついたのか')
+        ref = card('why', part, '決めた試合で負けなかった割合', [f"{p['name']} {said_record(p)}" for p in many_goals], [p['name'] for p in many_goals], layout='week_rates', title='決めた試合で負けなかった割合',
+                   groups=[dict(head='3点以上決めた選手。右は決めた試合の勝敗', rows=[dict(name=p['name'], value=round(100*(1-record(p)[2]/len(p['matches']))), text=said_record(p), on=p is top) for p in many_goals])], club=top['club'],
+                   aside=note('見立て', '負けた試合のゴールは勝ち点に残りません。決めた試合を落とさないチームほど、1点が生きます。'))
+        z(f"でも、{more['name']}のほうがたくさん決めているのに、{less['name']}と同じ順位なのだ。どうしてなのだ？", ref)
+        t(f"決めた試合の結果を見ると分かるわ。{top['name']}が決めた{len(top['matches'])}試合は{said_record(top)}で、1つも負けていないの。{less['name']}も負けなしよ。", ref)
+        t(f"でも{more['name']}は、決めた{len(more['matches'])}試合のうち{record(more)[2]}試合が負け。そのゴールは、勝ち点に残らなかったのよ。", ref)
+        z('点を決めるだけじゃなくて、チームが負けないことも大事なのだ！', ref)
+
+    # 6. 1点あたり
     part = chapter('each', '1ゴールの重さ')
     several = sorted((p for p in f['ranked'] if p['goals'] >= 2), key=lambda p: (-p['worth']/p['goals'], -p['goals']))
     each = lambda p: round(p['worth']/p['goals'], 1)
@@ -277,13 +298,14 @@ def dialogue(m, kit):
     z('ゴール1つの重さで比べると、だれが1番なのだ？', ref)
     champion = several[0]
     t(f"{champion['name']}よ。1ゴールあたり{each(champion)}。"+('1ゴールで増やせるのは多くて2つだから、これより上は無いの。' if each(champion) == 2 else f"次が{several[1]['name']}の{each(several[1])}ね。"), ref)
+    z('大事な場面で決めると、ひとつのゴールがこんなに大きくなるのだ！', ref)
     final = [f"いちばん増やしたのは{top['name']}（＋{top['worth']}）", f"1ゴールの重さは{champion['name']}（{each(champion)}）", f"勝ち点を増やしたのは{f['people']}人のうち{right}人"]
     ref = card('answer', part, 'この回の答え', final, [top['name'], champion['name']], layout='week_teaser', title='この回の答え', rows=final, club=top['club'],
                aside=note('計算の注意', 'ゴールだけの計算です。アシストや守備の貢献は入っていません。'))
     t(f"答えをまとめるわ。勝ち点をいちばん増やしたのは{top['name']}で、{top['worth']}つ。1ゴールの重さなら、{champion['name']}よ。", ref)
     z('数が多い人も、大事なゴールを決めた人も、どっちもすごいのだ！', ref)
 
-    # 6. 次の年
+    # 7. 次の年
     part = chapter('next', f'{year+1}年の始まり')
     coming, used = [], set()
     for p in f['ranked']+f['zero']:                   # 順位の上から、クラブが重ならないように3試合
@@ -296,7 +318,11 @@ def dialogue(m, kit):
     ref = card('next', part, f'{year+1}年の最初の試合（日本時間）', [f"{shown(n)} {n['home']} 対 {n['away']}" for n in coming], [n['name'] for n in coming], layout='week_hook',
                tiles=[dict(label=f'{year}年の日本人ゴール', value=f['count'], unit='点')], rows=[[n['name'], f"{shown(n)}　{n['home']} 対 {n['away']}", n['club']] for n in coming], club=coming[0]['club'],
                aside=note('時刻', '試合の始まりは日本時間です。'))
-    z(f'{year+1}年も、ゴールがたくさん見たいのだ！', ref)
+    z(f'{year+1}年も、ゴールがたくさん見たいのだ！どうなりそうなのだ？', ref)
+    after = f['count']-f['first_half']
+    if after > f['first_half']:
+        t(f"今季は8月から年末までで{after}点。このペースが続けば、{year+1}年の前半は、{year}年の前半の{f['first_half']}点を超えそうよ。", ref)
+        z('それは楽しみなのだ！この選手たちの次の試合は、いつなのだ？', ref)
     n = coming[0]
     t(f"この3つのクラブで、年が明けて最初に試合があるのは{n['name']}の{n['club']}。{day(n['day'])}{kit.clock(n['time'])}、日本時間ね。{n['away'] if n['club'] == n['home'] else n['home']}と戦うわ。" if len(coming) == 3 else
       f"年が明けて最初は{n['name']}の{n['club']}。{day(n['day'])}{kit.clock(n['time'])}、日本時間よ。", ref)

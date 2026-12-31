@@ -16,6 +16,11 @@ on:
         description: '公開の時刻。20:30（その日）か 2026-12-26T15:00:00+09:00。次の試合の開始より前にする'
         type: string
         default: '20:30'
+      replaces:
+        description: '差し替える旧動画のID（非公開にした予約を作り直す時だけ）'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -91,6 +96,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           VIDEO_DATE: ${{ steps.material.outputs.video_date }}
           PUBLISH_AT: ${{ inputs.publish_at }}
+          COLLESPO_TOPIC_REPLACES: ${{ inputs.replaces }}
         run: |
           python scripts/longform_cover.py --doc build/soccer_player_long/dialogue.json --out build/soccer_player_long/thumb.png \
             || { echo "::warning::表紙を作れず冒頭の画面を使います"; cp build/soccer_player_long/frames/opening.png build/soccer_player_long/thumb.png; }

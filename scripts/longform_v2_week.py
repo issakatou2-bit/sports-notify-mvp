@@ -16,6 +16,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 import caption_breaks
 import longform_v2 as v2
+import source_card
 import style_v2 as s2
 
 X0, Y0, X1, Y1 = v2.AREA
@@ -579,6 +580,7 @@ def aside(st, note):
     pill(d, x0+26, y0+46, note['kind'], 26)
     for i, row in enumerate(rows):
         v2.rich(d, x0+30, y0+88+line*i, row, size)
+    return box[3]
 
 
 # ---------------------------------------------------------------- 選手1人の長編（scripts/soccer_player_long.py）
@@ -927,6 +929,9 @@ def rates(st, v):
     head, gap = 66, 26
     step = min(150, (Y1-Y0-122-head*len(groups)-gap*(len(groups)-1))//count)
     y, order = Y0+122, 0
+    # 右の文字が長い時は、棒を文字の手前で止める（全部の棒を同じ比で縮める）。
+    wide = max(s2.jp(min(64, step-18), 'Black').getlength(r['text']) for g in groups for r in g['rows'])
+    full = min(560, int(X1-30-wide-28-(X0+530)))
     for group in groups:
         text(st.layer(.1+.1*order, 'fade', .3), (X0+4, y+head//2), group['head'], 36, X1-X0, SOFT)
         y += head
@@ -941,7 +946,7 @@ def rates(st, v):
 
             def bar(d, u, y=y, row=row, on=on, top=top, tall=tall):
                 x = X0+530
-                end = x+max(24, 560*row['value']/top*s2.ease_out(u))
+                end = x+max(24, full*row['value']/top*s2.ease_out(u))
                 d.rounded_rectangle((x, y+(step-tall)//2, end, y+(step+tall)//2), 12, fill=s2.ACCENT if on else (150, 162, 188))
                 s2.settle(d, (X1-30, y+step//2), row['text'], s2.jp(min(64, step-18), 'Black'), u, s2.ACCENT if on else s2.WHITE, 'rm')
             st.live(at+.1, .7, bar)
@@ -1128,8 +1133,7 @@ def _stage(key):
         draw(st, v)
     else:
         LAYOUTS[v['layout']](st, v)
-    if v.get('aside'):
-        aside(st, v['aside'])
+    st.below = aside(st, v['aside'])+source_card.GAP if v.get('aside') else source_card.TOP      # 情報源の札を置く高さ
     return st.seal()
 
 
@@ -1297,6 +1301,8 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
         if not entering and panel.get('_player_pages'):
             import story_motion
             story_motion.player_focus(im, board, clock, panel['_player_pages'])
+    # 答えを伏せている間も、出典の札の場所は完成した札に合わせて動かさない。
+    source_card.paint(im, seg, t, stage(v).below)
     d = ImageDraw.Draw(im, 'RGBA')
     v2.header(d, topic, chapters, index, progress)
     if motion and motion.get('door') and clock >= motion['door'][0]:

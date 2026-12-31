@@ -68,7 +68,7 @@ def season_metadata(doc):
     said = '\n'.join(s['text'] for s in doc['segments'] if s['speaker'] == METAN and s['kind'] != 'outro')
     return dict(snippet=dict(title=doc['title'], description=(
         said + '\n\n出典: MLB Stats API\n' + doc['source_url'] +
-        '\n音声: VOICEVOX:ずんだもん・四国めたん\n#MLB #Shorts'),
+        '\n音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル\n#MLB #Shorts'),
         categoryId='17', tags=['MLB', 'メジャーリーグ'], defaultLanguage='ja', defaultAudioLanguage='ja'))
 
 

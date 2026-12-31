@@ -57,7 +57,7 @@ class StoryTests(unittest.TestCase):
                     if sport == 'mlb':
                         self.assertEqual(plate.call_args.kwargs['sequence'][0], 'mlb/wide_homer')
             with patch.dict(os.environ, COLLESPO_LONG_GROUND='off'):
-                self.assertFalse(match_ground.used(doc))
+                self.assertFalse(match_ground.used({**doc, 'cover': None}))
 
     def test_other(self):
         day = '2027-01-01'
@@ -214,10 +214,50 @@ class StoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 story.validate_document(doc)
 
+    def test_calculated_stories(self):
+        topics = story.load(story.ROOT / 'data/what_if_topics.json')
+        for key in ('jp-hitters-2027', 'jp-pitchers-2027', 'murakami-okamoto-2026'):
+            material = self.stories[key]
+            doc = story.dialogue(material)
+            self.assertLessEqual(story.estimate(doc), 290)
+            scenes = story.expand(material, [])['scenes']
+            self.assertTrue(any('計算した予想' in sc['heading'] for sc in scenes))
+            for sc in scenes:
+                for role, line in sc['lines']:
+                    if role in ('z', 'question'):
+                        self.assertNotRegex(line, r'\d')
+            if key in topics:
+                fields = ('hr', 'pa', 'avg', 'obp') if key == 'jp-hitters-2027' else ('era', 'k9')
+                for player in topics[key]['players']:
+                    for field in fields:
+                        name = player + '_' + field
+                        value = material['facts'][name]['value']
+                        self.assertEqual(float(value), float(topics[key]['facts'][name]['value']))
+                        if field in ('avg', 'obp'):
+                            self.assertRegex(value, r'^\.\d{3}$')
+
+    def test_murakami_threshold(self):
+        path = story.ROOT / 'build/hitting_2026.json'
+        if not path.exists():
+            self.skipTest('保存した打者全員の一覧が必要')
+        hitters = story.load(path)
+        facts = self.stories['jp-hitters-2027']['facts']
+        player = next(x for x in hitters if x['id'] == 808959)
+        rate = player['homeRuns'] / player['plateAppearances']
+        gaps = [x['homeRuns'] * 700 - x['plateAppearances'] * 50 for x in hitters
+                if x['plateAppearances'] >= 500]
+        for key, expected in dict(trial=700, goal=50, cut=500, oldhr=player['homeRuns'],
+                                  oldpa=player['plateAppearances'], pace=f'{rate*100:.2f}',
+                                  atpace=f'{rate*700:.1f}', need=f'{50/700*100:.2f}',
+                                  pool=len(gaps), above=sum(x > 0 for x in gaps),
+                                  equal=gaps.count(0)).items():
+            self.assertEqual(facts[key]['value'], str(expected), key)
+
     def test_ready(self):
         self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {}), 'jp-pitchers-2026')
         self.assertEqual(story.ready('2026-12-30', self.plan, self.stories, {'story_long': {'2026-12-30': {}}}), '')
-        self.assertEqual(story.ready('2027-01-01', self.plan, self.stories, {}), '')
+        self.assertEqual(story.ready('2027-01-01', self.plan, self.stories, {}), 'mitoma-return-2027')
+        self.assertEqual(story.ready('2027-01-03', self.plan, self.stories, {}), '')      # 別の番組に譲る日
         self.assertEqual(story.ready('2030-01-02', self.plan, self.stories, {}), '')
         row = next(p for p in self.plan if p.get('key') == 'jp-pitchers-2026')
         self.assertEqual(story.ready('2026-12-30', [dict(row, status='draft')], self.stories, {}), '')

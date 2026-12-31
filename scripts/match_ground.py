@@ -40,16 +40,6 @@ def shape_of(name):
     return name.split('/')[-1].split('_')[0]
 
 
-DESK = 1475          # 二人の胸上の下端（characters.desk_busts と同じ）
-
-
-def desk(im, tone):
-    """ショートの二人の手前の実況席。胸上の絵が芝の上に浮いて見えないように下端を受ける。"""
-    from PIL import ImageDraw
-    w, h = im.size
-    shade = Image.new('RGBA', (w, h-DESK), (8, 13, 32, 135))
-    im.paste(shade, (0, DESK), shade)
-    ImageDraw.Draw(im).rectangle((0, DESK, w, DESK+7), fill=tone)
 
 
 STORY = {}          # 画面にクラブの札を出さない回（得点王・野球の話題）の、服の色に使うクラブ
@@ -66,10 +56,7 @@ def closing(clock):
     """締めの画面の地。本編の試合をそのまま続け、題字と登録の札が読めるよう暗くする。本編で敷いていなければ None。"""
     if not LAST:
         return None
-    im = plate(clock, LAST['one'], LAST['two'], (1080, 1920), LAST['shot'], .22, LAST['sport'], LAST.get('seed', 0))
-    if im is not None:
-        desk(im, LAST['tone'])
-    return im
+    return plate(clock, LAST['one'], LAST['two'], (1080, 1920), LAST['shot'], .22, LAST['sport'], LAST.get('seed', 0))
 
 
 def short_on(sport='soccer'):
@@ -204,11 +191,13 @@ def soccer_short(kind, sport):
 
 
 def used(doc, soccer_short=False):
-    """この台本の動画にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
+    """この台本の動画か表紙にこの地が映るか。映る回は YouTube の「AIの使用」を申告し、説明欄に NOTE を足す。"""
     if doc.get('program') in MLB_SHORTS:
         return short_on('mlb')
     if (doc.get('long_material') or {}).get('player') or doc.get('program') in SHORTS or (soccer_short and doc.get('program') not in OTHER_LOOK):
         return short_on()
+    if isinstance(doc.get('cover'), dict) and doc['cover'].get('head'):
+        return True      # 長編の表紙の背景にも、この試合の1コマを敷く（longform_cover）
     panels = doc.get('panels')
     grounds = isinstance(panels, dict) and any(p.get('ground') for p in panels.values() if isinstance(p, dict))
     return bool(grounds and os.environ.get('COLLESPO_LONG_GROUND', 'match') == 'match' and shots('wide', (doc.get('story_material') or {}).get('sport', 'soccer')))

@@ -35,6 +35,18 @@ class OfficialNames(unittest.TestCase):
                 self.assertEqual(voice_names[name],p['name_jp'])
                 self.assertEqual(readings.player_reading(name),p['reading'])
 
+    def test_every_player_in_the_shot_videos_has_a_reading(self):
+        """読みの無い漢字の名前は、声が別の読みになる（12/31 藤田譲瑠チマが「ユズル」と読まれた）。"""
+        import json, re
+        from pathlib import Path
+        import soccer_shots_data as shots
+        kana=json.loads((Path(shots.__file__).resolve().parents[1]/'data/player_kana.json').read_text(encoding='utf-8'))['readings']
+        names=[n for n in shots.japanese_names().values() if re.search('[一-龠]',n)]
+        self.assertGreater(len(names),30)
+        self.assertEqual([n for n in names if not kana.get(n)],[])
+        self.assertIn('フジタジョエルチマ',ne.apply_readings('藤田譲瑠チマのブレーメン戦は2対1。'))
+        self.assertIn('シオガイケント',ne.apply_readings('塩貝健人が決めた。'))
+
     def test_long_vowel_spelling_is_the_same_person(self):
         row=lambda name:{'athlete':{'displayName':name,'fullName':name,'firstName':name.split()[0],'lastName':name.split()[1]}}
         self.assertIsNotNone(results.resolve_player([row('Kou Itakura')],'Ko Itakura'))

@@ -112,7 +112,9 @@ def baseball_average_reading(text):
     """新型の打率だけに使用。字幕は.306、音声は3割6厘を保つ。"""
     import re
     def spoken(match):
-        return ''.join(n+unit for n,unit in zip(match[1], ('割','分','厘')) if n != '0') or '0割'
+        said = ''.join(n+unit for n,unit in zip(match[1], ('割','分','厘')) if n != '0') or '0割'
+        # 先頭が0（.045 など）は「4分5厘」だけになるので、割が無くても「ぶ」に直す
+        return re.sub(r'(\d)分', r'\1ぶ', said)
     return re.sub(r'(?<![\d.])\.(\d{3})(?!\d)', spoken, text)
 
 

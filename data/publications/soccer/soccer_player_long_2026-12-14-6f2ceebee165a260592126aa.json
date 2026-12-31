@@ -25,6 +25,44 @@
       "recorded_at": "2026-12-27T08:20:28.040672+00:00",
       "fingerprint": "8a724a95733eb5154c12dea039949538e229558899bd5cc1a4662b7418be07b3",
       "event_id": "d82dbfe2abc907c5710206dd4f7587457f5d59564d863d30db2884e5338e7c17"
+    },
+    {
+      "source": "published_videos/soccer_player_long/2026-12-14",
+      "service": "youtube",
+      "video_id": "JwUicsLvko8",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-03T11:30:00Z",
+      "event_day": null,
+      "material_day": "2026-12-14",
+      "edition_day": "2027-01-03",
+      "run_at": "2026-12-29T11:25:24.522126+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52508297696",
+      "attempt": "1",
+      "recorded_at": "2026-12-29T11:25:24.558076+00:00",
+      "fingerprint": "68907c1a5a8610621d35e8dad71489e86bc3cf73c69dacef56d75c5b2d6bec26",
+      "event_id": "74e4ee4d8c9d913dcc26c2c1cb72a6476eb58a65a1be012404c8d31dc0b61c07"
+    },
+    {
+      "source": "published_videos/soccer_player_long/2026-12-14",
+      "service": "youtube",
+      "video_id": "oHXsTDEY_HY",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-03T11:30:00Z",
+      "event_day": null,
+      "material_day": "2026-12-14",
+      "edition_day": "2027-01-03",
+      "run_at": "2026-12-29T15:37:54.955045+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52552434357",
+      "attempt": "1",
+      "recorded_at": "2026-12-29T15:37:54.982329+00:00",
+      "fingerprint": "e93298600f65151817bf96785ad0d4323339dbd4e23483f0e377d9e826f3aa48",
+      "event_id": "f2e6c4559ff2407862a0dcdc4cb17e710acc7ada683903aa20657196b53b7eb0"
     }
   ]
 }

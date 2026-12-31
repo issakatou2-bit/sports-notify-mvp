@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T10:09:22.143958+00:00",
+  "updated_at": "2026-12-30T10:12:05.652788+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -16,9 +16,20 @@
           "team": "Manchester City",
           "team_jp": "マンチェスター・シティ",
           "value": 16,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 1
+        },
+        {
+          "rank": 2,
+          "name": "Dominic Calvert-Lewin",
+          "name_jp": null,
+          "team": "Leeds United",
+          "team_jp": "リーズ",
+          "value": 10,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 2
         },
         {
           "rank": 2,
@@ -29,18 +40,7 @@
           "value": 10,
           "matches": 16,
           "jp": false,
-          "rank_size": 1
-        },
-        {
-          "rank": 3,
-          "name": "Dominic Calvert-Lewin",
-          "name_jp": null,
-          "team": "Leeds United",
-          "team_jp": "リーズ",
-          "value": 9,
-          "matches": 17,
-          "jp": false,
-          "rank_size": 1
+          "rank_size": 2
         },
         {
           "rank": 4,
@@ -82,7 +82,7 @@
           "team": "Everton",
           "team_jp": "エバートン",
           "value": 7,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 5
         },
@@ -121,7 +121,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
@@ -242,7 +242,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "ger.1:goals": {
       "leader": "Patrik Schick",
@@ -371,7 +371,7 @@
           "value": 7
         }
       ],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
@@ -492,7 +492,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "fra.1:goals": {
       "leader": "Esteban Lepaul",
@@ -613,7 +613,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "eng.1:assists": {
       "leader": "Johan Manzambi",
@@ -640,7 +640,7 @@
           "team": "Brighton & Hove Albion",
           "team_jp": "ブライトン",
           "value": 6,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 4
         },
@@ -679,6 +679,17 @@
         },
         {
           "rank": 6,
+          "name": "Pascal Gross",
+          "name_jp": "パスカル・グロス",
+          "team": "Brighton & Hove Albion",
+          "team_jp": "ブライトン",
+          "value": 5,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 7
+        },
+        {
+          "rank": 6,
           "name": "Evanilson",
           "name_jp": "エヴァニウソン",
           "team": "AFC Bournemouth",
@@ -686,7 +697,7 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -697,7 +708,7 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -708,7 +719,7 @@
           "value": 5,
           "matches": 17,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -719,22 +730,11 @@
           "value": 5,
           "matches": 16,
           "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 6,
-          "name": "Bradley Barcola",
-          "name_jp": null,
-          "team": "Liverpool",
-          "team_jp": "リバプール",
-          "value": 5,
-          "matches": 13,
-          "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
@@ -855,7 +855,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "ger.1:assists": {
       "leader": "Antonio Nusa",
@@ -976,7 +976,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "ita.1:assists": {
       "leader": "Nicola Zalewski",
@@ -1097,7 +1097,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1218,7 +1218,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2026-12-29"
+      "snapshot_date": "2026-12-30"
     }
   }
 }

@@ -44,6 +44,8 @@ jobs:
           if ! ls /usr/share/fonts/opentype/noto/NotoSansCJK-*.ttc >/dev/null 2>&1; then
             sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
           fi
+          # 表紙の背景は試合の映像から1コマ取り出す。
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Draw covers
         env:
           OFFSET: ${{ inputs.offset }}

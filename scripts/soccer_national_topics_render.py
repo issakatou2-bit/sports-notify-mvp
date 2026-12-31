@@ -192,7 +192,7 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
         return hook_screen(s, hook, spec)
     if doc.get('program') == topics.MLB_PROGRAM:
         # 分析の回（相場・移籍1年目の比べ）は材料で札を変える（11/27 平良の防御率の回に「移籍報道」と出た）。
-        sub = (doc.get('followup_material') or {}).get('sub') or '移籍報道'
+        sub = meta.get('sub') or (doc.get('followup_material') or {}).get('sub') or '移籍報道'
     elif meta.get('sub'):
         sub = meta['sub']
     elif doc.get('program') in ('mlb_season_insight', 'long_highlight'):
@@ -667,7 +667,7 @@ def caption_source_problems(im):
     """字幕の箱と出典が、YouTube ショートの UI に隠れない安全範囲（shorts_safe_area）の内側にあるか。"""
     import shorts_safe_area
     return [dict(caption_or_source_outside_safe_area=e) for e in im.info.get('v3_layout', [])
-            if e['role'] in ('caption', 'source', 'memo') and shorts_safe_area.outside(e['box'])]
+            if e['role'] in ('caption', 'source', 'memo') and shorts_safe_area.outside(e['box'], shorts_safe_area.bottom_limit(e))]
 
 
 def validate_frame(im, clubs, doc):
