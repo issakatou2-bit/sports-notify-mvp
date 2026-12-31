@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:01:49.237224+00:00",
+  "updated_at": "2026-12-31T06:01:54.964174+00:00",
   "sources": [
     {
       "name": "MLB公式",
@@ -7,6 +7,15 @@
     }
   ],
   "titles_count": 16,
-  "teams": [],
+  "teams": [
+    {
+      "team_id": "120",
+      "name": "ナショナルズ",
+      "name_en": "Washington Nationals",
+      "mentions": 1,
+      "tone": "話題",
+      "gist": "ワシントン出身の旋風児リンスカムの成り立ち"
+    }
+  ],
   "players": []
 }
