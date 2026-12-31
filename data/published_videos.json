@@ -20941,6 +20941,30 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-31": {
+      "video_id": "x5GHBEyMjgM",
+      "url": "https://youtu.be/x5GHBEyMjgM",
+      "title": "チャンピオンズリーグ 順位争い｜上田綺世のリールはプレーオフ圏内と勝点で並んでいる #Shorts",
+      "published_at": "2026-12-31T10:13:59.745150+00:00",
+      "publish_at": "2026-12-31T11:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-31",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2027-01-01",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 35.37,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_week": {
