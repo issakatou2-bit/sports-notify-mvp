@@ -35,6 +35,7 @@ class Stage:
     def __init__(self, width=W, height=H):
         self.size = width, height
         self.items = []
+        self.subjects = []
         self.end = 0
         self.flat = self.part = None
 
@@ -434,6 +435,7 @@ def bars(st, v):
         d.rounded_rectangle((x, Y0+20, x+32, Y0+52), 7, fill=color)
         x -= 34
     for i, ((y, h), row) in enumerate(zip(places(Y0+116, Y1-54, len(rows), 18, 118), rows)):
+        st.subjects.append(((row['name'], str(row['value'])+v['unit']), (X0, y, X1, y+h)))
         on, at = row.get('on', row['value'] == top), .15+.09*(len(rows)-1-i)
         d = st.layer(at, 'up')
         flag(d, X0, y+h*.34-23, row['club'], 46)
@@ -930,6 +932,7 @@ def rates(st, v):
         y += head
         top = max(r['value'] for r in group['rows'])
         for row in group['rows']:
+            st.subjects.append(((row['name'], row['text']), (X0, y+4, X1, y+step-4)))
             on, at = row['on'], .2+.14*order
             d = st.layer(at, 'up')
             glass(d, (X0, y+4, X1, y+step-4), on, 18)
@@ -971,6 +974,7 @@ def matches(st, v):
     spots = places(Y0+116, Y1-46, across, 10, 92)
     for i, row in enumerate(rows):
         x, (y, h) = X0+(i//across)*(width+20), spots[i % across]
+        st.subjects.append(((row['rival'], row['score'], row['date']), (x, y, x+width, y+h)))
         on = row['goals'] > 0
         d = st.layer(.12+.05*(i % across)+.2*(i//across), 'up')
         glass(d, (x, y, x+width, y+h), on, 16)
@@ -1282,18 +1286,36 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     v2.portraits(im, who['name'], is_card, seg.get('text', ''), t, clock, (seg.get('meta') or {}).get('looks'))
     # 動画の1コマ目を空の画面にしない。
     early = .35 if abs(clock-panel_t) < .001 else 0
-    stage(v).paste(im, panel_t-held+early)
+    motion = panel.get('_story')
+    if motion:
+        import story_motion
+        entering = story_motion.paint(im, v, motion, clock)
+    else:
+        board = stage(v)
+        board.paste(im, panel_t-held+early)
+        entering = panel_t-held < board.end
+        if not entering and panel.get('_player_pages'):
+            import story_motion
+            story_motion.player_focus(im, board, clock, panel['_player_pages'])
     d = ImageDraw.Draw(im, 'RGBA')
     v2.header(d, topic, chapters, index, progress)
-    if index and chapter_t < WIPE:
+    if motion and motion.get('door') and clock >= motion['door'][0]:
+        start, target = motion['door']
+        number = v3.chapter_index(target, chapters)
+        if number:
+            im = chapter_wipe(im, clock-start, number+1, v3._chapter_title(chapters[number]))
+            d = ImageDraw.Draw(im, 'RGBA')
+    elif not motion and index and chapter_t < WIPE:
         name = chapters[index]['title'] if isinstance(chapters[index], dict) else chapters[index]
         im = chapter_wipe(im, chapter_t, index+1, name)
         d = ImageDraw.Draw(im, 'RGBA')
     if not is_card:
         v2.caption(d, seg, who['name'], radius=20)
     d.text((v2.CAP[0], 1062), v3.CREDIT, font=s2.jp(18, 'Medium'), fill=SOFT, anchor='lm')
-    im.info['longform_v2'] = dict(layout=v['layout'], entering=panel_t-held < stage(v).end)
+    im.info['longform_v2'] = dict(layout=v['layout'], entering=entering)
     im.info['own_motion'] = True
+    if motion:
+        return im
     if index and chapter_t < WIPE:
         im.info['still_visible'] = still_visible(chapter_t)
     elif abs(clock-panel_t) >= .001:

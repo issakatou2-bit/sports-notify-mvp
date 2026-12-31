@@ -1238,6 +1238,12 @@ def timeline(pages, cards, fps=FPS):
         chapter_now = ch if ch is not None else chapter_now
         frame0 += n
         start = frame0 / fps
+    import fact_motion
+    if fact_motion.enabled():
+        layouts = {(p.get("v2") or {}).get("layout") for p in (cards or {}).values() if isinstance(p, dict)}
+        if layouts.intersection({"week_story", "week_matches", "week_rates"}):
+            import story_motion
+            story_motion.plan(out)
     return out
 
 
@@ -1248,7 +1254,10 @@ def all_cues(pages, cards, topic="", chapters=None, fps=FPS):
         for at, k, v, db in cues(row["seg"], row["panel"], topic, panel_since=row["panel_since"],
                                  chapter_start=row["chapter_start"], chapters=chapters):
             if at < row["dur"]:
-                out.append((round(row["start"] + at, 3), k, v, db))
+                start = row["start"] + at
+                if k == "transition" and row["panel"] and "_story" in row["panel"]:
+                    start = row["panel"]["_story"]["transition"]
+                out.append((round(start, 3), k, v, db))
     return out
 
 
