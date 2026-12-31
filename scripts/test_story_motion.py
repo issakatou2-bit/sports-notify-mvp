@@ -37,6 +37,18 @@ class StoryMotion(unittest.TestCase):
         self.assertEqual(paint(5.4).info['fact_spotlight'], 0)
         self.assertEqual(paint(6).tobytes(), paint(9).tobytes())
 
+    def test_hides_only_when_asking_blind(self):
+        for text, expected in (('そもそも、どうしてこんなに長くかかったのだ？', True), ('日本代表の左も気になるのだ。夏は誰が出ていたのだ？', True),
+                               ('最初のほうにゼロが並んでるのだ。これ、全部無失点なのだ？', False), ('山本のほうがずっと長く投げてるのだ。割合はどうして今井が大きいのだ？', False),
+                               ('すごいのだ！', False)):
+            self.assertEqual(motion.hides(text), expected, text)
+        def row(name, start, speaker, text):
+            return dict(panel=dict(v2=views[name]), seg=dict(text=text, speaker=speaker, kind='talk'), start=start, dur=3, chapter_start=False)
+        views = {n: dict(layout='week_story', title=n, chart='pair', data=[['今永','35本',''],['菅野','33本','']]) for n in 'ab'}
+        rows = [row('a', 0, 3, 'どっちが多いのだ？'), row('a', 3, 2, '今永よ。'), row('b', 6, 3, '来年は何本なのだ？'), row('b', 9, 2, '計算では35本よ。')]
+        motion.plan(rows)
+        self.assertEqual([r['panel']['_story']['reveal'] for r in rows], [0, 0, 9, 9])
+
     def test_months_break_and_ambiguity(self):
         v = dict(layout='week_story', title='比較', chart='months',
                  data=[['3月','4月','5月'],['村上','3','休','2'],['岡本','2','5','3']])

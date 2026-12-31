@@ -8,11 +8,26 @@ import fact_motion as fm
 import longform_v2_week as week
 
 
+# 「ゼロが並んでるのだ。これ、全部無失点なのだ？」は札を見て話している。答えの前でも伏せると話が合わない。
+SEEN = re.compile(r'並んで|ほうが|差に|差が|これ')
+
+
+def hides(text):
+    """札を見ずに尋ねている台詞だけ、答えまで数字を伏せる。"""
+    if '？' not in text and '?' not in text:
+        return False
+    before = re.split(r'(?<=[。！!])', text)[:-1]
+    return not any(SEEN.search(part) for part in before)
+
+
 def plan(timeline):
     """台本は検査・表紙と共用。描画用の写しだけに時刻を付ける。"""
     previous = None
+    opening = True
     for view, group in groupby(timeline, key=lambda r: (r['panel'] or {}).get('v2')):
         rows = list(group)
+        # 冒頭の札は見せ場。題と最初の台詞に合わせ、数字を最初から見せる。
+        first_card, opening = opening, opening and not view
         layout = (view or {}).get('layout')
         player = layout in ('week_matches', 'week_rates', 'week_bars') and not view.get('summary')
         if not player and (layout != 'week_story' or view.get('chart') not in (
@@ -23,9 +38,9 @@ def plan(timeline):
         talks = [r for r in rows if r['seg'].get('kind') not in ('intro', 'outro')]
         start = first['start']
         reveal = start
-        if talks and not player:
+        if talks and not player and not first_card:
             lead = talks[0]['seg']
-            if lead['speaker'] == 3 and ('？' in lead['text'] or '?' in lead['text']):
+            if lead['speaker'] == 3 and hides(lead['text']):
                 reveal = next((r['start'] for r in talks if r['seg']['speaker'] == 2),
                               rows[-1]['start'] + rows[-1]['dur'])
         pages = []
