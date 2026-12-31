@@ -2307,7 +2307,7 @@ def require_upload_gate(video, narration, description, kind):
         raise SystemExit(1)
 
 TOPIC_KINDS = ('soccer_national_topic', 'soccer_analysis_topic', 'soccer_club_topic', 'mlb_market_topic', 'soccer_stake')
-REPLACEABLE_LONGS = ('soccer_player_long',)  # 上田の長編の台本を直した時（12/29）
+REPLACEABLE_LONGS = ('soccer_player_long', 'story_long')  # 上田の台本（12/29）・三笘の読み（12/31）を直した時
 
 
 def replacing_held(kind, already):

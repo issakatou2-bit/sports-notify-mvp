@@ -62,6 +62,11 @@ class NumberReadingsTest(unittest.TestCase):
         for text in ('一番上手い', 'いちばん上がった', '一番上位', 'いちばん上達した'):
             self.assertEqual(phrase_readings.apply(text, {}), text)
 
+    def test_same_place_is_tokoro(self):
+        self.assertEqual(phrase_readings.apply('あせって同じ所を痛めたら', {}), 'あせって同じところを痛めたら')
+        for text in ('同じ所属先', '同じ場所', '高い所にいる'):
+            self.assertEqual(phrase_readings.apply(text, {}), text)
+
     def test_time_and_non_fraction_stay_unchanged(self):
         for text in ('3分', '三分', '３分', '3分の休憩', '十分な休息', '午後3時3分', '1本・3杯・6回', '三分咲き'):
             self.assertEqual(apply_readings(text), text)
