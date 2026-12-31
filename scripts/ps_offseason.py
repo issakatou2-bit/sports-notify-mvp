@@ -2,6 +2,8 @@
 from datetime import date, datetime, timedelta, timezone
 
 JST = timezone(timedelta(hours=9))
+# 翌年はこの日の前までオフ。2027年の春の試合の開始日（MLB公式 seasons の springStartDate）。
+SPRING = (2, 19)
 
 
 def world_series_over(rows):
@@ -49,6 +51,10 @@ def completed_before(snapshot, today):
     try:
         # 旧データのdateは、決着が確認済みだった日の上限として使える。
         end = date.fromisoformat(snapshot.get('ws_finished_on') or snapshot.get('date', ''))
-        return int(snapshot.get('season')) == today.year == end.year and end < today
+        season = int(snapshot.get('season'))
+        # 年が明けただけでシーズン中に戻さない（2027/1/1 0:00 に全体の番組表と締めが戻った）。
+        same_offseason = today.year == season or (
+            today.year == season + 1 and (today.month, today.day) < SPRING)
+        return end.year == season and same_offseason and end < today
     except (TypeError, ValueError):
         return False
