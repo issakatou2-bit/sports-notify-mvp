@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-30T10:01:58.088107+00:00",
+  "updated_at": "2026-12-31T10:02:10.536241+00:00",
   "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
   "players": {
+    "鈴木彩艶": {
+      "name_en": "Zion Suzuki",
+      "club_jp": "アストンヴィラ",
+      "minutes": 1530,
+      "goals": 0,
+      "assists": 0,
+      "chance_next": null,
+      "news": "",
+      "out": false,
+      "reason": ""
+    },
     "遠藤航": {
       "name_en": "Wataru Endo",
       "club_jp": "リバプール",
@@ -27,13 +38,13 @@
     "鎌田大地": {
       "name_en": "Daichi Kamada",
       "club_jp": "クリスタル・パレス",
-      "minutes": 1488,
+      "minutes": 1578,
       "goals": 1,
       "assists": 4,
-      "chance_next": null,
-      "news": "",
-      "out": false,
-      "reason": ""
+      "chance_next": 0,
+      "news": "Suspended until 6 Jan",
+      "out": true,
+      "reason": "Suspended until 6 Jan"
     },
     "田中碧": {
       "name_en": "Ao Tanaka",
@@ -49,7 +60,7 @@
     "坂元達裕": {
       "name_en": "Tatsuhiro Sakamoto",
       "club_jp": "コベントリー",
-      "minutes": 919,
+      "minutes": 1009,
       "goals": 3,
       "assists": 0,
       "chance_next": null,
@@ -60,7 +71,7 @@
     "前田大然": {
       "name_en": "Daizen Maeda",
       "club_jp": "イプスウィッチ",
-      "minutes": 676,
+      "minutes": 731,
       "goals": 1,
       "assists": 0,
       "chance_next": null,
@@ -86,17 +97,6 @@
       "goals": 0,
       "assists": 0,
       "chance_next": 100,
-      "news": "",
-      "out": false,
-      "reason": ""
-    },
-    "鈴木彩艶": {
-      "name_en": "Zion Suzuki",
-      "club_jp": "アストンヴィラ",
-      "minutes": 1440,
-      "goals": 0,
-      "assists": 0,
-      "chance_next": null,
       "news": "",
       "out": false,
       "reason": ""
