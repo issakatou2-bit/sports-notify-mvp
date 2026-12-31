@@ -6245,6 +6245,161 @@
           ]
         }
       ]
+    },
+    "strikeouts-japanese-pitchers-2026": {
+      "checked_on": "2027-01-01",
+      "title": "三振をいちばん奪う日本人投手は誰？ 数は山本由伸の182個、割合は今井達也の28.7%",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、いい勝負なのだ！"
+      ],
+      "readings": {
+        "山本由伸": "ヤマモトヨシノブ",
+        "今井達也": "イマイタツヤ",
+        "今永昇太": "イマナガショウタ",
+        "大谷翔平": "オオタニショウヘイ",
+        "千賀滉大": "センガコウダイ",
+        "松井裕樹": "マツイユウキ",
+        "山本": "ヤマモト",
+        "今井": "イマイ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2026/stats/pit_p.html",
+        "https://npb.jp/bis/2024/stats/pit_c.html",
+        "https://npb.jp/bis/2026/stats/idp1_f.html",
+        "https://npb.jp/bis/players/41945139.html",
+        "https://npb.jp/bis/2022/stats/idp1_h.html",
+        "https://npb.jp/bis/2023/stats/idp1_e.html",
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://npb.jp/bis/2025/stats/idp1_l.html"
+      ],
+      "hook": {
+        "score": "山本由伸",
+        "result": "三振を1番奪うのは？",
+        "subject": "2026年に奪った三振",
+        "big": "182",
+        "unit": "個",
+        "note": "割合の1番は別の投手"
+      },
+      "opening": "三振といえば、やっぱり山本由伸なのだ！",
+      "ending": [
+        "数と割合で、見え方が変わるのだ！",
+        "ええ。数なら山本、割合なら今井ね。今井が2027年に四球を減らせるかにも注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "三振といえば、やっぱり山本由伸なのだ！",
+          "text": "2026年は182個で、メジャーで投げた日本人投手9人の1番よ。2番は今永昇太の174個ね。",
+          "head": "2026年に奪った三振",
+          "rows": [
+            [
+              "今永昇太",
+              "174個"
+            ]
+          ],
+          "big": {
+            "label": "山本由伸",
+            "value": "182",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/684007/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto",
+            "https://www.espn.com/mlb/player/stats/_/id/5134630/shota-imanaga"
+          ]
+        },
+        {
+          "ask": "割合で見たら、順番が変わりそうなのだ！",
+          "text": "打者を三振にした割合なら、1番は今井達也。28.7%で、山本の25.7%より高いの。ただ、対戦した打者は山本の半分ほどよ。",
+          "head": "打者を三振にした割合",
+          "rows": [
+            [
+              "今井達也（打者338人）",
+              "28.7%"
+            ],
+            [
+              "山本由伸（打者708人）",
+              "25.7%"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5330833/tatsuya-imai",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "大谷翔平も、三振をたくさん奪っていたのだ！",
+          "text": "大谷は27.9%で2番目。3番は千賀滉大の26.5%。大リーグ全体の22.1%より上ね。",
+          "head": "打者を三振にした割合",
+          "rows": [
+            [
+              "大谷翔平",
+              "27.9%"
+            ],
+            [
+              "千賀滉大",
+              "26.5%"
+            ],
+            [
+              "松井裕樹",
+              "26.2%"
+            ],
+            [
+              "大リーグ全体",
+              "22.1%"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/stats/_/id/4142421/kodai-senga",
+            "https://www.espn.com/mlb/player/stats/_/id/4142414/yuki-matsui"
+          ]
+        },
+        {
+          "ask": "今井は、三振の名人なのだ！",
+          "text": "ただ、四球の割合も15.1%で、9人の中でいちばん高かったの。山本は5.9%だったわ。",
+          "head": "打者に四球を出した割合",
+          "rows": [
+            [
+              "今井達也",
+              "15.1%"
+            ],
+            [
+              "千賀滉大",
+              "14.5%"
+            ],
+            [
+              "山本由伸",
+              "5.9%"
+            ],
+            [
+              "今永昇太",
+              "5.2%"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/684007/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5330833/tatsuya-imai",
+            "https://www.espn.com/mlb/player/stats/_/id/4142421/kodai-senga",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto",
+            "https://www.espn.com/mlb/player/stats/_/id/5134630/shota-imanaga"
+          ]
+        }
+      ]
     }
   }
 }
