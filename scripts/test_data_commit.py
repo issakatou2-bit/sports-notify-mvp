@@ -286,6 +286,32 @@ class MergePolicyTest(unittest.TestCase):
         self.assertEqual(merge.merge_three_way(base, local, upstream, path), want)
         self.assertIn("old", merge.merge_three_way(base, upstream, local, 'data/other.json')['reports'])
 
+    def test_rebuilt_files_do_not_take_rows_from_another_player(self):
+        """今日の1人は毎回まるごと作る。投手の欄に、前の日の野手の数字が戻っていた（1/1）。"""
+        path = 'data/player_profile.json'
+        base = {'generated_at': '2026-12-31T06:01', 'player_id': '807799', 'group': 'hitting',
+                'this_season': {'avg': '.274', 'hr': 5, 'wins': 5, 'era': '1.83'}}
+        local = {'generated_at': '2027-01-01T06:01', 'player_id': '808967', 'group': 'pitching', 'this_season': {}}
+        self.assertEqual(merge.merge_three_way(base, base, local, path), local)
+        self.assertEqual(merge.merge_three_way(base, local, base, path), local)
+        # 両方が作り直していたら、向きによらず新しいほうを1つの版のまま採る。
+        other = {'generated_at': '2026-12-31T20:00', 'player_id': '660271', 'group': 'hitting', 'this_season': {'hr': 1}}
+        self.assertEqual(merge.merge_three_way(base, other, local, path), local)
+        self.assertEqual(merge.merge_three_way(base, local, other, path), local)
+        self.assertEqual(merge.merge_three_way(merge.MISSING, other, local, path), local)
+
+    def test_rebuilt_files_drop_yesterdays_home_runs_and_moves(self):
+        for name, key in (('statcast', 'home_runs'), ('rarity', 'players'), ('transactions', 'players'),
+                          ('soccer_leaders', 'movements')):
+            base, local = {'updated_at': '1', key: {'old': 1}}, {'updated_at': '2', key: {}}
+            self.assertEqual(merge.merge_three_way(base, base, local, f'data/{name}.json'), local)
+
+    def test_postseason_editorial_is_one_edition_but_the_rest_is_kept(self):
+        base = {'editorial': {'stage': 'ws', 'edition_key': 'old'}, 'ws_finished_on': '2026-10-29'}
+        local = {'editorial': {'stage': 'offseason'}}
+        self.assertEqual(merge.merge_three_way(base, base, local, 'data/postseason.json'),
+                         {'editorial': {'stage': 'offseason'}, 'ws_finished_on': '2026-10-29'})
+
     def test_caption_events_keep_both_appends_once(self):
         self.assertEqual(merge.merge_three_way({'events': [1]}, {'events': [1, 2]}, {'events': [1, 3]}, 'data/en_caption_state.json'), {'events': [1, 2, 3]})
 

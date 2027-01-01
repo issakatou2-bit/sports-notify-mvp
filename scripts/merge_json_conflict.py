@@ -22,6 +22,7 @@
   公開台帳は両方の記録を保持。同じ枠への別動画の同時追加は拒否する。
   使用量は増分を合算。識別子のある話題一覧と字幕イベントは両方の追加を保持。
   識別子のない生成用の配列は、この実行で検算した内容を使う。
+  毎回まるごと作り直す物（SNAPSHOTS）は混ぜず、どちらか1つの版を採る。
 
 使い方:
   取り込みが止まった直後に呼ぶ。解けたら0、解けなければ1を返す。
@@ -34,6 +35,24 @@ import sys
 
 MISSING = object()
 PUBLIC_RECORDS = {'published_assets.json', 'published_videos.json', 'published_tiktok.json'}
+# 毎回まるごと作り直す物。項目ごとに混ぜると、今回は無い項目が前の版から戻る。
+# 1/1 に山本由伸の成績の欄へ、前の日に選んだ野手と別の投手の数字が残っていた。
+# 名簿（roster_snapshot）と、2つの回が書き足すサッカーの試合・結果は入れない。
+SNAPSHOTS = {
+    'player_profile.json': (), 'statcast.json': (), 'rarity.json': (), 'transactions.json': (),
+    'soccer_leaders.json': (), 'comment_seeds.json': (), 'reddit_voices.json': (),
+    'postseason.json': ('editorial',),
+}
+
+
+def pick_snapshot(base, upstream, local):
+    """片方だけが作り直したらその版を、両方なら新しいほうを、1つの版のまま採る。"""
+    if local == base:
+        return upstream
+    if upstream == base:
+        return local
+    stamps = [str(row.get('generated_at') or row.get('updated_at') or '') for row in (upstream, local)]
+    return upstream if all(stamps) and stamps[0] > stamps[1] else local
 
 
 def merge_three_way(base, upstream, local, path, keys=()):
@@ -55,6 +74,9 @@ def merge_three_way(base, upstream, local, path, keys=()):
             and upstream != local and upstream != base and local != base
             and (upstream.get('at'),upstream.get('kind')) != (local.get('at'),local.get('kind'))):
         raise ValueError('同じ試合に別の速報予約があります。上書きせず投稿を停止します')
+    if (SNAPSHOTS.get(path.rsplit('/', 1)[-1]) == keys
+            and isinstance(upstream, dict) and isinstance(local, dict)):
+        return pick_snapshot(base, upstream, local)
     public = path.rsplit('/', 1)[-1] in PUBLIC_RECORDS
     if isinstance(upstream, dict) and isinstance(local, dict):
         original = base if isinstance(base, dict) else {}
