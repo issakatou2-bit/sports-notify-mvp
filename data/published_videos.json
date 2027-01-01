@@ -25848,6 +25848,49 @@
       "short_information_count": 4,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2027-01-01": {
+      "video_id": "qpURXm7f1hc",
+      "url": "https://youtu.be/qpURXm7f1hc",
+      "title": "田中碧が1アシスト｜リーズ対エバートン 3-1 #Shorts",
+      "published_at": "2027-01-01T22:25:44.816282+00:00",
+      "publish_at": "2027-01-01T23:00:00Z",
+      "soccer_scorer_snapshot": [
+        {
+          "event_id": "401879182",
+          "league": "PL",
+          "match": "リーズ 3-1 エバートン",
+          "players": [
+            {
+              "athlete_id": "253173",
+              "name": "田中碧",
+              "name_en": "Ao Tanaka",
+              "goals": 0,
+              "assists": 1
+            }
+          ]
+        }
+      ],
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-02",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2027-01-03",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "event_ids": [
+        "401879182"
+      ],
+      "duration_seconds": 22.57,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_goal_short": {

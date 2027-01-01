@@ -1,358 +1,154 @@
 {
   "schema_version": 1,
-  "date_jst": "2026-12-31",
-  "generated_at": "2027-01-01T02:47:10.941795+00:00",
+  "date_jst": "2027-01-01",
+  "generated_at": "2027-01-01T22:20:46.918600+00:00",
   "source": "ESPN・football-data.org",
   "games": [
     {
-      "id": "401879194",
+      "id": "401879182",
       "league": "PL",
       "league_jp": "プレミアリーグ",
-      "start_utc": "2026-12-30T20:15Z",
-      "finished_utc": "2026-12-30T22:17:45+00:00",
-      "date_jst": "2026-12-31",
+      "start_utc": "2027-01-01T20:00Z",
+      "finished_utc": "2027-01-01T21:54:33+00:00",
+      "date_jst": "2027-01-01",
       "score": {
-        "home": 2,
-        "away": 5
+        "home": 3,
+        "away": 1
       },
       "players": [
         {
-          "name": "鈴木彩艶",
-          "name_en": "Zion Suzuki",
-          "club": "アストンヴィラ",
+          "name": "田中碧",
+          "name_en": "Ao Tanaka",
+          "club": "リーズ",
           "side": "home",
-          "event_id": "401879194",
-          "athlete_id": "265958",
+          "event_id": "401879182",
+          "athlete_id": "253173",
           "status": "starter",
           "goals": 0,
-          "assists": 0,
+          "assists": 1,
           "yellow_cards": 0,
           "red_cards": 0,
-          "plays": [],
-          "position": "GK",
+          "plays": [
+            {
+              "minute": "24",
+              "goal": false,
+              "assist": true
+            }
+          ],
+          "position": "MF",
           "stats_source": "ESPN summary.rosters.roster.stats",
-          "saves": 5,
-          "conceded": 5,
-          "subbed_out": false,
+          "shots": 1,
+          "on_target": 0,
+          "subbed_out": true,
+          "minutes": 83,
+          "minutes_source": "ESPN keyEvents substitution",
+          "minutes_approx": true,
           "appearance_evidence": "ESPN starter/subbedIn"
         }
       ],
       "goals": [
         {
-          "minute": "21",
-          "scorer": "Pau Torres",
-          "athlete_id": "251100",
+          "minute": "9",
+          "scorer": "Noah Okafor",
+          "athlete_id": "270641",
           "side": "home",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
-          "minute": "26",
-          "scorer": "John McGinn",
-          "athlete_id": "162843",
+          "minute": "24",
+          "scorer": "Sean Longstaff",
+          "athlete_id": "251658",
+          "side": "home",
+          "own_goal": false,
+          "japanese_goal": false,
+          "japanese_assists": [
+            "田中碧"
+          ]
+        },
+        {
+          "minute": "45",
+          "scorer": "Dominic Calvert-Lewin",
+          "athlete_id": "197717",
           "side": "home",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         },
         {
-          "minute": "45+8",
-          "scorer": "Trey Nyoni",
-          "athlete_id": "356075",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "62",
-          "scorer": "Alexis Mac Allister",
-          "athlete_id": "249299",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "71",
-          "scorer": "Federico Chiesa",
-          "athlete_id": "234306",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "87",
-          "scorer": "Lewis Koumas",
-          "athlete_id": "350661",
-          "side": "away",
-          "own_goal": false,
-          "japanese_goal": false,
-          "japanese_assists": []
-        },
-        {
-          "minute": "89",
-          "scorer": "Florian Wirtz",
-          "athlete_id": "303748",
+          "minute": "80",
+          "scorer": "Charly Alcaraz",
+          "athlete_id": "302162",
           "side": "away",
           "own_goal": false,
           "japanese_goal": false,
           "japanese_assists": []
         }
       ],
-      "unresolved": [
-        "遠藤航"
-      ],
+      "unresolved": [],
       "home": {
-        "id": "362",
-        "name_en": "Aston Villa",
-        "name_jp": "アストンヴィラ",
-        "abbr": "AVL"
+        "id": "357",
+        "name_en": "Leeds United",
+        "name_jp": "リーズ",
+        "abbr": "LEE"
       },
       "away": {
-        "id": "364",
-        "name_en": "Liverpool",
-        "name_jp": "リバプール",
-        "abbr": "LIV"
+        "id": "368",
+        "name_en": "Everton",
+        "name_jp": "エバートン",
+        "abbr": "EVE"
       },
       "match_stats": {
         "source": "ESPN summary.boxscore.teams.statistics",
         "home": {
-          "possession": 39.7,
-          "shots": 18,
-          "on_target": 7
+          "possession": 54.9,
+          "shots": 14,
+          "on_target": 6
         },
         "away": {
-          "possession": 60.3,
-          "shots": 22,
-          "on_target": 10
+          "possession": 45.1,
+          "shots": 9,
+          "on_target": 2
         }
       },
       "goals_complete": true,
-      "score_crosscheck": "matched"
+      "score_crosscheck": "not_found"
     }
   ],
   "players": [
     {
-      "name": "鈴木彩艶",
-      "name_en": "Zion Suzuki",
-      "club": "アストンヴィラ",
+      "name": "田中碧",
+      "name_en": "Ao Tanaka",
+      "club": "リーズ",
       "side": "home",
-      "event_id": "401879194",
-      "athlete_id": "265958",
+      "event_id": "401879182",
+      "athlete_id": "253173",
       "status": "starter",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "yellow_cards": 0,
       "red_cards": 0,
-      "plays": [],
-      "position": "GK",
+      "plays": [
+        {
+          "minute": "24",
+          "goal": false,
+          "assist": true
+        }
+      ],
+      "position": "MF",
       "stats_source": "ESPN summary.rosters.roster.stats",
-      "saves": 5,
-      "conceded": 5,
-      "subbed_out": false,
+      "shots": 1,
+      "on_target": 0,
+      "subbed_out": true,
+      "minutes": 83,
+      "minutes_source": "ESPN keyEvents substitution",
+      "minutes_approx": true,
       "appearance_evidence": "ESPN starter/subbedIn"
     }
   ],
-  "can_make": false,
+  "can_make": true,
   "rejected": [],
-  "preview_expectation_results": {},
-  "preview_next_fixtures": [
-    {
-      "home": "Leeds United FC",
-      "away": "Everton FC",
-      "start_utc": "2027-01-01T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Brighton & Hove Albion FC",
-      "away": "Manchester United FC",
-      "start_utc": "2027-01-02T12:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Brentford FC",
-      "away": "Crystal Palace FC",
-      "start_utc": "2027-01-02T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Arsenal FC",
-      "away": "Ipswich Town FC",
-      "start_utc": "2027-01-02T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Sunderland AFC",
-      "away": "Hull City AFC",
-      "start_utc": "2027-01-02T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Liverpool FC",
-      "away": "Coventry City FC",
-      "start_utc": "2027-01-02T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Nottingham Forest FC",
-      "away": "Fulham FC",
-      "start_utc": "2027-01-02T15:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "AFC Bournemouth",
-      "away": "Aston Villa FC",
-      "start_utc": "2027-01-02T17:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Chelsea FC",
-      "away": "Newcastle United FC",
-      "start_utc": "2027-01-03T14:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Manchester City FC",
-      "away": "Tottenham Hotspur FC",
-      "start_utc": "2027-01-03T16:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Arsenal FC",
-      "away": "Brentford FC",
-      "start_utc": "2027-01-05T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Brighton & Hove Albion FC",
-      "away": "AFC Bournemouth",
-      "start_utc": "2027-01-05T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Nottingham Forest FC",
-      "away": "Hull City AFC",
-      "start_utc": "2027-01-05T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Everton FC",
-      "away": "Aston Villa FC",
-      "start_utc": "2027-01-05T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Sunderland AFC",
-      "away": "Liverpool FC",
-      "start_utc": "2027-01-05T20:15:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Fulham FC",
-      "away": "Tottenham Hotspur FC",
-      "start_utc": "2027-01-06T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Crystal Palace FC",
-      "away": "Chelsea FC",
-      "start_utc": "2027-01-06T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Ipswich Town FC",
-      "away": "Coventry City FC",
-      "start_utc": "2027-01-06T19:30:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Leeds United FC",
-      "away": "Manchester City FC",
-      "start_utc": "2027-01-06T20:15:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    },
-    {
-      "home": "Manchester United FC",
-      "away": "Newcastle United FC",
-      "start_utc": "2027-01-07T20:00:00Z",
-      "source": "https://api.football-data.org/v4/competitions/PL/matches",
-      "competition": "PL"
-    }
-  ],
-  "preview_followup": {
-    "day": "2026-12-30",
-    "video_id": "tqd3EFWKVEQ",
-    "games": [
-      {
-        "event_id": "401879193",
-        "forecast": {
-          "game_id": "560721",
-          "espn_event_id": "401879193",
-          "league": "プレミアリーグ",
-          "competition_code": "PL",
-          "home": "クリスタル・パレス",
-          "away": "ボーンマス",
-          "start_utc": "2026-12-31T04:30:00+09:00",
-          "reasons": [],
-          "expectation": null,
-          "spoken": "鎌田大地、今季は頼もしいのだ！鎌田大地は今季のリーグ戦で1得点4アシスト。所属するクリスタルパレスの試合よ。ボーンマスは強いのだ？ボーンマスは、12位で勝点23。差は10もあるわ。最近の調子はどうなのだ？リーグ戦の直近5試合は、クリスタルパレスが1勝3分け1敗。ボーンマスは2分け3敗よ。これはボーンマスが勝ちそうなのだ…リーグ戦の前回は今年の5月で、ボーンマスが3対0で勝っているわ。今度はどっちが勝つのだ！試合開始は、日本時間の12月31日の午前4時30分。勝つのはどっちか、コメントで教えてね。高評価と登録、よろしくね。",
-          "standings": {
-            "home": {
-              "team_id": "384",
-              "rank": 19,
-              "points": 13,
-              "played": 17,
-              "tied": true,
-              "as_of": "2026-12-30T09:53:51.243311+00:00",
-              "competition": "PL",
-              "season": null
-            },
-            "away": {
-              "team_id": "349",
-              "rank": 12,
-              "points": 23,
-              "played": 17,
-              "tied": false,
-              "as_of": "2026-12-30T09:53:51.243311+00:00",
-              "competition": "PL",
-              "season": null
-            }
-          }
-        },
-        "answer": null,
-        "rank_changes": [],
-        "next_game": {
-          "home": "Brentford FC",
-          "away": "Crystal Palace FC",
-          "start_utc": "2027-01-02T15:00:00Z",
-          "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "competition": "PL"
-        }
-      }
-    ]
-  },
   "short_content_version": "1108",
   "scorer_corrections": {
     "401915490": {
