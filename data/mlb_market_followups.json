@@ -1,6 +1,65 @@
 {
   "about": "MLB 移籍の合意報道の掛け合い回（11/25 本人「シンプルすぎない？ めたずんの応答形式で、少し踏み込む、具体的な情報も」）。soccer_national_followups.json と同じ形。各段の事実は2つ以上の出典で確かめた物（Claude 11/25）。合意は報道で、正式発表はまだ。",
   "events": {
+    "coors-flight": {
+      "checked_on": "2026-12-31",
+      "title": "打球が5.4m伸びるロッキーズの球場で本塁打は増える？",
+      "sub": "クアーズ・フィールド",
+      "readings": {"ロッキーズ": "ロッキーズ", "村上": "ムラカミ"},
+      "reading_sources": ["https://npb.jp/bis/players/41845136.html"],
+      "hook": {
+        "score": "ロッキーズ",
+        "result": "飛距離",
+        "subject": "ほかの球場より",
+        "big": "5.4",
+        "unit": "メートル",
+        "note": "Statcastの推定飛距離"
+      },
+      "backdrop": {
+        "file": "assets/sim/coors_flight.mp4",
+        "starts": [0, "continue", null, null, 6.5, "continue", null, null, null],
+        "legend": ["計算した軌道", "クアーズの標高", "海抜0m"],
+        "credit": "2024〜2026年　155〜163km/h　25〜31度　7,104本（クアーズ256本）"
+      },
+      "analysis_note": "対象は2024〜2026年レギュラーシーズン、打球の速さ155〜163km/h・角度25〜31度の7,104本（クアーズ256本）。Baseball Savantの記録を集計。飛距離はStatcastの推定値で、速さ・角度・打った向きをそろえた差は+5.4m（95%の幅は4.9〜5.9m）。球場全体の本塁打や得点についての結論ではありません。\nクアーズの256本のうち実際の本塁打は65本。114本は、ほかの球場の境目に当てはめた近似の計算です。\n3Dの軌道は、打球の速さ158km/h・角度28度を海抜0mとクアーズの標高で計算した再現です。実測の5.4mはほかの球場との比べです。",
+      "reactions": [],
+      "ending": ["村上の打球をこの球場で全部打ったらどうなるか、次に見てみたいのだ。"],
+      "items": [
+        {
+          "ask": "ロッキーズの球場は、打球がよく飛ぶのだ。それなら本塁打も増えるのだ？",
+          "text": "標高はおよそ1580メートル。同じくらいの強さと角度の打球で比べると、ほかの球場より5.4メートル長く飛んでいたわ。",
+          "head": "ほかの球場との飛距離の差",
+          "rows": [["クアーズ", "+5.4m"]],
+          "source_names": "Baseball Savant",
+          "sources": ["https://baseballsavant.mlb.com/statcast_search", "https://baseballsavant.mlb.com/leaderboard/statcast-park-factors?type=distance&year=2023"]
+        },
+        {
+          "ask": "そんなに伸びるなら、本塁打だらけになりそうなのだ！",
+          "text": "でも、その打球が本塁打になった割合は25.4パーセント。ほかの球場は23.0パーセントで、はっきりした差とは言えないの。",
+          "head": "本塁打になった割合",
+          "rows": [["クアーズ", "25.4%"], ["ほかの球場", "23.0%"]],
+          "source_names": "Baseball Savant",
+          "sources": ["https://baseballsavant.mlb.com/statcast_search", "https://baseballsavant.mlb.com/csv-docs"]
+        },
+        {
+          "ask": "伸びたのに、どうして差がつかないのだ？",
+          "text": "外野が広いからよ。センター方向で本塁打になる飛距離の目安は128.5メートル。ほかの球場より4.5メートル遠いわ。",
+          "head": "センターへの本塁打の目安",
+          "rows": [["クアーズ", "128.5m"], ["ほかの球場", "124.0m"]],
+          "source_names": "Baseball Savant",
+          "sources": ["https://baseballsavant.mlb.com/statcast_search", "https://baseballsavant.mlb.com/csv-docs"]
+        },
+        {
+          "ask": "伸びたぶんを、球場の広さが打ち消しているのだ。",
+          "text": "この打球を、ほかの球場の広さで数え直すと、65本だった本塁打は114本になる計算よ。",
+          "head": "クアーズの256本を数え直す",
+          "sub": "本塁打の境目で計算",
+          "rows": [["実際の本塁打", "65本"], ["ほかの球場の広さなら（近似）", "114本"]],
+          "source_names": "Baseball Savant",
+          "sources": ["https://baseballsavant.mlb.com/statcast_search", "https://baseballsavant.mlb.com/csv-docs"]
+        }
+      ]
+    },
     "sato-cubs": {
       "checked_on": "2026-11-25",
       "title": "佐藤輝明 カブスと6年1億2000万ドルで合意と米報道 鈴木誠也の後の右翼へ",

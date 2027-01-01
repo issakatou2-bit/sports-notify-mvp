@@ -605,8 +605,13 @@ def mlb_narration(topic):
     import topic_dialogue
     if topic_dialogue.late_news_problem(data):
         raise Unavailable(topic_dialogue.late_news_problem(data))
-    title, _, hook = followup_panels(data, mlb=True)
-    panels = market_panels(data, topic)
+    title, panels, hook = followup_panels(data, mlb=True)
+    # 問いから始まり、ずんだもん一人の次回へのひと言で結ぶ原稿は、応答語も原稿どおり。
+    if len(data.get('ending') or []) == 1:
+        ending = data['ending']
+    else:
+        panels = market_panels(data, topic)
+        ending = topic_dialogue.market_ending(data)
     if hook['score'] not in data['readings'] or not mlb_big_in_text(
         dict(value=hook['big'], unit=hook['unit']), panels[0][1]
     ):
@@ -614,7 +619,7 @@ def mlb_narration(topic):
     return tone_gate(short_common.prepare(dict(
         program=MLB_PROGRAM, date_jst=data['checked_on'], title=title+' #Shorts',
         topic=topic, event_id=event, topic_key=topic,
-        segments=dialogue_segments(topic, panels, hook, ending=topic_dialogue.market_ending(data), limit=MLB_DRAW_LIMIT, reactions=data.get('reactions')),
+        segments=dialogue_segments(topic, panels, hook, ending=ending, limit=MLB_DRAW_LIMIT, reactions=data.get('reactions')),
         followup_material=data, team_id=team_id, screen_title='MLB',
         duration_budget=dict(limit=MLB_LIMIT,grace=0), baseball_average_voice=True,
         sanity_materials=[dict(source='MLB移籍報道（確認済み）',sport='mlb',facts=data)],
@@ -841,10 +846,11 @@ def metadata(doc):
     hashtags='#サッカー日本代表 #Shorts'
     if doc['program']==MLB_PROGRAM:
         material = doc['followup_material']
-        note = material.get('prediction_note')
+        note = material.get('prediction_note') or material.get('analysis_note')
         if note:
             source = note + '\n\n' + source
-        tags=['MLB','メジャーリーグ','予想' if note else '移籍',material['hook']['score']]
+        category = '分析' if material.get('analysis_note') else '予想' if note else '移籍'
+        tags=['MLB','メジャーリーグ',category,material['hook']['score']]
         hashtags=' '.join('#'+tag for tag in tags)+' #Shorts'
     return dict(snippet=dict(title=doc['title'],description=said+('\n\n'+'\n'.join(terms) if terms else '')+'\n\n'+source+
         '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n'+hashtags,tags=tags,categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja'))
