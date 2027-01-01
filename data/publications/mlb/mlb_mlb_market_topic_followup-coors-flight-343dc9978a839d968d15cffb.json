@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-coors-flight",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-coors-flight"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-coors-flight",
+      "service": "youtube",
+      "video_id": "evm90DMiWbQ",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-02T06:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-02",
+      "run_at": "2027-01-01T01:32:18.789320+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "53069140115",
+      "attempt": "1",
+      "recorded_at": "2027-01-01T01:32:18.810893+00:00",
+      "fingerprint": "1d42475b1e34a3ee73cc78da3d81dad6b2cdc3b660e7824d03cce0548a28c45b",
+      "event_id": "e4149aec1152c67fb3ed3fcf3a0f8a80c6de9ad0dceb44a9272f49ead43ef479"
+    }
+  ]
+}
