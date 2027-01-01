@@ -184,6 +184,15 @@ class V5(unittest.TestCase):
         self.assertEqual(len(errors('ticker',1413)),1)
         self.assertEqual(len(errors('source',1413,corner=True)),1)
 
+    def test_long_ticker_drops_only_the_league_part(self):
+        import soccer_v5_cards as cards
+        width=cards.R-cards.L
+        long='12月31日（木）　チャンピオンズリーグ 順位争い｜上田綺世のリールはプレーオフ圏内と勝点で並んでいる'
+        self.assertEqual(cards.ticker_line(long,width),'12月31日（木）　上田綺世のリールはプレーオフ圏内と勝点で並んでいる')
+        short='12月31日（木）　セリエA 順位争い｜残留の境目'
+        self.assertEqual(cards.ticker_line(short,width),short)
+        with self.assertRaises(ValueError):cards.ticker_line('長い題'*40,width)
+
     def test_protected_v4_modules_and_common_functions_unchanged(self):
         frozen=read(FIX/'v5-protected-source.json')
         for path,want in frozen['files'].items():
