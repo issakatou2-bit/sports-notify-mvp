@@ -1,6 +1,134 @@
 {
   "about": "MLB 移籍の合意報道の掛け合い回（11/25 本人「シンプルすぎない？ めたずんの応答形式で、少し踏み込む、具体的な情報も」）。soccer_national_followups.json と同じ形。各段の事実は2つ以上の出典で確かめた物（Claude 11/25）。合意は報道で、正式発表はまだ。",
   "events": {
+    "ohtani-ruth-nine-years": {
+      "checked_on": "2027-01-02",
+      "title": "大谷翔平とベーブ・ルース、9年目まででどっちが上？ 本塁打は310本と197本、勝ち星は47勝と92勝",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、すごいのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ",
+        "ベーブ・ルース": "ベーブルース",
+        "ルース": "ルース"
+      },
+      "reading_sources": [
+        "https://www.mlb.com/player/shohei-ohtani-660271"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "ルースを超えた？",
+        "subject": "9年目までの本塁打",
+        "big": "310",
+        "unit": "本",
+        "note": "ベーブ・ルースと比べる"
+      },
+      "opening": "大谷翔平は、ベーブ・ルースを超えたのか気になるのだ！",
+      "ending": [
+        "ルースの背中が、少しずつ近づいているのだ！",
+        "ええ。ただ、ルースの通算は714本と94勝。2027年は、まず3勝に注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "大谷翔平は、ベーブ・ルースを超えたのか気になるのだ！",
+          "text": "9年目までの本塁打なら、大谷が310本。ルースは197本だったわ。",
+          "head": "9年目までの本塁打",
+          "rows": [
+            [
+              "ベーブ・ルース",
+              "197本"
+            ]
+          ],
+          "big": {
+            "label": "大谷翔平",
+            "value": "310",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN・Baseball Almanac",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear,career&group=hitting&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://statsapi.mlb.com/api/v1/people/121578/stats?stats=yearByYear,career&group=hitting&gameType=R",
+            "https://www.baseball-almanac.com/players/player.php?p=ruthba01"
+          ]
+        },
+        {
+          "ask": "投手としては、ルースの方が上な気がするのだ！",
+          "text": "9年目までの勝ち星は、ルースが92勝で大谷は47勝。ルースは最初の4年、ほぼ投手だったの。",
+          "head": "9年目までの勝ち星",
+          "rows": [
+            [
+              "大谷翔平",
+              "47勝"
+            ]
+          ],
+          "big": {
+            "label": "ベーブ・ルース",
+            "value": "92",
+            "unit": "勝"
+          },
+          "source_names": "MLB公式・ESPN・Baseball Almanac",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear,career&group=pitching&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://statsapi.mlb.com/api/v1/people/121578/stats?stats=yearByYear,career&group=pitching&gameType=R",
+            "https://www.baseball-almanac.com/players/player.php?p=ruthba01"
+          ]
+        },
+        {
+          "ask": "三振を奪う力なら、大谷が上だと思うのだ！",
+          "text": "通算の三振は、大谷が765個。ルースは約2倍の回を投げて488個よ。時代の違いもあるけれどね。",
+          "head": "投手で奪った三振（通算）",
+          "rows": [
+            [
+              "ベーブ・ルース",
+              "488個"
+            ]
+          ],
+          "big": {
+            "label": "大谷翔平",
+            "value": "765",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN・Baseball Almanac",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=yearByYear,career&group=pitching&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://statsapi.mlb.com/api/v1/people/121578/stats?stats=yearByYear,career&group=pitching&gameType=R",
+            "https://www.baseball-almanac.com/players/player.php?p=ruthba01"
+          ]
+        },
+        {
+          "ask": "大谷の次の節目が、楽しみなのだ！",
+          "text": "通算で50勝と300本塁打の両方に届いたのは、ルースだけ。大谷は310本を打って、あと3勝よ。",
+          "head": "50勝と300本塁打",
+          "rows": [
+            [
+              "ベーブ・ルース",
+              "94勝・714本"
+            ],
+            [
+              "大谷翔平",
+              "47勝・310本"
+            ]
+          ],
+          "big": {
+            "label": "大谷の50勝まで",
+            "value": "3",
+            "unit": "勝"
+          },
+          "source_names": "MLB公式・ESPN・Baseball Almanac",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/stats?stats=career&group=hitting&gameType=R&sportId=1&playerPool=ALL&sortStat=homeRuns&order=desc&limit=500",
+            "https://statsapi.mlb.com/api/v1/stats?stats=career&group=pitching&gameType=R&sportId=1&playerPool=ALL&sortStat=wins&order=desc&limit=500",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.baseball-almanac.com/players/player.php?p=ruthba01"
+          ]
+        }
+      ]
+    },
     "innings-per-start-japanese-2026": {
       "checked_on": "2027-01-01",
       "title": "先発でいちばん長く投げる日本人投手は誰？ 山本由伸は1試合平均6.6回で規定投球回の46人の1位",
