@@ -66,7 +66,7 @@ class OfficialNames(unittest.TestCase):
 
     def test_roster_check_stops_when_a_squad_is_empty(self):
         import check_soccer_roster as check
-        squads={'1':[dict(displayName='Keito Nakamura',citizenship='Japan')],'2':[dict(displayName='X',citizenship='France')]}
+        squads={'1':[dict(displayName='Keito Nakamura',citizenship='Japan'),dict(displayName='Malick Fofana',citizenship='Japan')],'2':[dict(displayName='X',citizenship='France')]}
         teams=[dict(team=dict(id=i,displayName=n)) for i,n in (('1','Lyon'),('2','Lille'))]
         fetch=lambda url: dict(sports=[dict(leagues=[dict(teams=teams)])]) if url.endswith('/teams') else dict(athletes=squads[url.split('/')[-2]])
         self.assertEqual([p['club'] for p in check.japanese('fra.1',fetch)],['Lyon'])

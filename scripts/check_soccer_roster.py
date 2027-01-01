@@ -20,6 +20,8 @@ import soccer_player_identity as identity
 
 API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
 LEAGUES = ('eng.1', 'ger.1', 'esp.1', 'ita.1', 'fra.1')
+# ESPN が国籍を日本と誤って登録している選手（ベルギー生まれ。2027-01-01 に確認）
+NOT_JAPANESE = {'Malick Fofana'}
 
 
 def get(url):
@@ -42,7 +44,7 @@ def japanese(league, fetch=get):
         if empty or not teams:       # 一部だけ取り損ねた時に「抜けなし」と言わない
             raise ValueError(f"{league} の選手登録が取れていません: {'・'.join(empty) or 'クラブ0件'}")
         return [dict(name=a['displayName'], club=t['displayName'], games=appearances(a))
-                for t, squad in zip(teams, squads) for a in squad if a.get('citizenship') == 'Japan']
+                for t, squad in zip(teams, squads) for a in squad if a.get('citizenship') == 'Japan' and a['displayName'] not in NOT_JAPANESE]
 
 
 def compare(found, roster):
