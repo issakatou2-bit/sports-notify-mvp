@@ -36,7 +36,7 @@ class CoorsFlight(unittest.TestCase):
         self.assertEqual([re.findall(r'\d+(?:\.\d+)?', s['text']) for s in self.lines],
                          [[], ['1580', '5.4'], [], ['25.4', '23.0'], [], ['128.5', '4.5'], [], ['65', '114'], []])
         self.assertEqual([[cell for _, cell in item['rows']] for item in self.material['items']],
-                         [['+5.4m'], ['25.4%', '23.0%'], ['128.5m', '124.0m'], ['65本', '114本']])
+                         [['+5.4m'], ['23.0%', '25.4%'], ['124.0m', '128.5m'], ['65本', '114本']])
         desc = topics.metadata(self.doc)['snippet']['description']
         for term in ('2024〜2026年', '155〜163km/h', '25〜31度', '7,104本', 'クアーズ256本', 'Baseball Savant'):
             self.assertIn(term, desc)
@@ -85,6 +85,10 @@ class CoorsFlight(unittest.TestCase):
                 self.assertIsNone(im.info['v5_ground']['frame'])
                 self.assertNotIn('計算した軌道', body)
             self.assertEqual('5.4' in body, i == 2)
+            # 映像の上で言い終えた答えは、次の札で伏せない。
+            self.assertNotIn('？', body)
+            if i == 6:
+                self.assertIn('128.5', body)
 
     def draw(self, doc, i):
         import review_render_v3 as r3

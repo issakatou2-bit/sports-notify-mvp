@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SIZE = (1080, 1920)
 FPS = 30
 BLOCK = FPS // 2
+FADE = 320
 FRAME_BYTES = SIZE[0] * SIZE[1] * 3
 
 
@@ -59,6 +60,12 @@ def _shade(dim):
     return Image.fromarray(np.round(veil * 255).astype(np.uint8))
 
 
+@lru_cache(maxsize=1)
+def _fade():
+    ramp = np.linspace(0, 255, FADE, dtype=np.float32)[:, None]
+    return Image.fromarray(np.broadcast_to(ramp, (FADE, SIZE[0])).round().astype(np.uint8))
+
+
 @lru_cache(maxsize=2)
 def plate(file, frame):
     """静止中もキャラや字幕を焼き込まない。描く側でコピーして使う。"""
@@ -75,6 +82,8 @@ def plate(file, frame):
         lift = 420 - min(140, round(140 * frame / (2 * FPS)))
         image = image.crop((0, lift, SIZE[0], lift + SIZE[1]))
         image.paste(navy, (0, SIZE[1] - lift, *SIZE))
+        # 持ち上げた絵の下端が横一線に見えないよう、紺へなだらかに溶かす。
+        image.paste(navy, (0, SIZE[1] - lift - FADE), _fade())
     image.paste(navy, (0, 0, *SIZE), _shade(frame is None))
     # 実況席を使う版では、通常の試合と同じく主役の球団色を使う。
     if hasattr(match_ground, 'desk'):

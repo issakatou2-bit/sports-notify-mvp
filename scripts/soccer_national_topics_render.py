@@ -198,6 +198,9 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None, frame_coun
         # 再現の直後の感想には、直前に話した数字を初めて札で出す。
         if asking and index and pos is None and starts[index-1] is not None:
             meta = doc['segments'][index-1]['meta']
+            # 答えは映像の上で言い終えている。問いの札のように「？」で伏せない。
+            s.hidden = s.anonymous = False
+            s.grown = fact_motion.grow(s.t)
             if meta['panel'] == 0:
                 hook = doc['followup_material']['hook']
     s.im = cards.canvas(0 if hook else s.t, clubs, label, video=ground)
@@ -293,6 +296,7 @@ def trajectory_screen(s, legend, spec):
     right = result_chip(s, right - 14, high, (213, 247, 116), cards.DARK)
     result_chip(s, right - 14, title, cards.BOARD, cards.CHALK)
     spec.update(slide_in=False, slide_out=False)
+    s.im.info['backdrop_only'] = True
     return s.finish(spec)
 
 

@@ -37,7 +37,8 @@
           "ask": "そんなに伸びるなら、本塁打だらけになりそうなのだ！",
           "text": "でも、その打球が本塁打になった割合は25.4パーセント。ほかの球場は23.0パーセントで、はっきりした差とは言えないの。",
           "head": "本塁打になった割合",
-          "rows": [["クアーズ", "25.4%"], ["ほかの球場", "23.0%"]],
+          "sub": "155〜163km/h・25〜31度の打球",
+          "rows": [["ほかの球場", "23.0%"], ["クアーズ", "25.4%"]],
           "source_names": "Baseball Savant",
           "sources": ["https://baseballsavant.mlb.com/statcast_search", "https://baseballsavant.mlb.com/csv-docs"]
         },
@@ -45,7 +46,8 @@
           "ask": "伸びたのに、どうして差がつかないのだ？",
           "text": "外野が広いからよ。センター方向で本塁打になる飛距離の目安は128.5メートル。ほかの球場より4.5メートル遠いわ。",
           "head": "センターへの本塁打の目安",
-          "rows": [["クアーズ", "128.5m"], ["ほかの球場", "124.0m"]],
+          "sub": "本塁打になる飛距離の境目",
+          "rows": [["ほかの球場", "124.0m"], ["クアーズ", "128.5m"]],
           "source_names": "Baseball Savant",
           "sources": ["https://baseballsavant.mlb.com/statcast_search", "https://baseballsavant.mlb.com/csv-docs"]
         },
