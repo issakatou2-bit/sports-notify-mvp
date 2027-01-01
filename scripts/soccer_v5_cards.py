@@ -302,13 +302,16 @@ def _plate(one,two,clock,shot,sport='soccer'):
 
 def backdrop(info):
     """その画面に実際に敷いた地。札を詰める・横に入れる処理が、札と地を見分けるために使う。"""
+    if isinstance(info.get('v5_ground'), dict):
+        import topic_backdrop
+        return topic_backdrop.plate(**info['v5_ground'])
     if info.get('v5_ground'):return _plate(*info['v5_ground'])
     return _background(tuple(info.get('v5_tints',())))
 
 
-def canvas(t,clubs,label='欧州サッカー',tints=()):
-    spec=match_ground(t,clubs)
-    im=_plate(*spec).copy() if spec else motion.background(_background(tuple(tints)).copy(),t)
+def canvas(t,clubs,label='欧州サッカー',tints=(),*,video=None):
+    spec=video or match_ground(t,clubs)
+    im=backdrop(dict(v5_ground=spec)).copy() if spec else motion.background(_background(tuple(tints)).copy(),t)
     im.info=dict(soccer_v5=True,v3_layout=[],soccer_club_names=tuple(sorted({n for n,c in clubs.items() if n in (c.get('name_jp'),c['team_en']) and len(n)>=2},key=len,reverse=True)),v5_elapsed=t,v5_ground=spec)
     d=ImageDraw.Draw(im)
     if STYLE_V2:

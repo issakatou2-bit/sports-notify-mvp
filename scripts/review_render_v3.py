@@ -1135,7 +1135,11 @@ def outro(t, spec=None, exclude="", credit="音声: VOICEVOX:四国めたん　�
     if LOOK == 'v4' and solo_host.selected() == 'ui':
         credit = credit.replace('VOICEVOX:四国めたん', solo_host.UI_CREDIT)
     import match_ground
-    im = match_ground.closing(_PROGRAM_CLOCK[0] if _PROGRAM_CLOCK[0] is not None else t) if LOOK == 'v4' else None
+    if (spec or {}).get('topic_backdrop'):
+        import topic_backdrop
+        im = topic_backdrop.plate(spec['topic_backdrop'], None).copy()
+    else:
+        im = match_ground.closing(_PROGRAM_CLOCK[0] if _PROGRAM_CLOCK[0] is not None else t) if LOOK == 'v4' else None
     if im is None:
         im = background(t, None)
     else:

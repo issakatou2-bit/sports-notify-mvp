@@ -69,7 +69,7 @@ class MarketTopics(unittest.TestCase):
                 self.assertEqual(doc['program'], topics.MLB_PROGRAM)
                 self.assertEqual(doc['screen_title'], 'MLB')
                 self.assertEqual(topic_dialogue.problems(doc['segments']), [])
-                self.assertTrue(doc['segments'][0]['text'].endswith('！'))
+                self.assertTrue(doc['segments'][0]['text'].endswith('？' if event == 'coors-flight' else '！'))
                 self.assertEqual(doc, topics.mlb_narration('followup-' + event))
                 player = material['hook']['score']
                 self.assertEqual(doc['segments'][0]['meta']['hook']['score'], player)
@@ -85,7 +85,7 @@ class MarketTopics(unittest.TestCase):
                     if 'big' in item:
                         self.assertTrue(topics.mlb_big_in_text(item['big'], answer['text']))
                 snippet = topics.metadata(doc)['snippet']
-                category = '予想' if material.get('prediction_note') else '移籍'
+                category = '分析' if material.get('analysis_note') else '予想' if material.get('prediction_note') else '移籍'
                 self.assertIn(f'#MLB #メジャーリーグ #{category} #{player}', snippet['description'])
                 self.assertNotIn('#サッカー', snippet['description'])
                 spoken = '\n'.join(s['text'] for s in doc['segments'])

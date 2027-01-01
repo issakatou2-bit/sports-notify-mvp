@@ -981,6 +981,6 @@ def check_frame(im,clubs):
     body_bottom=im.info.get('preview_body',[L,BODY_TOP,R,BODY_BOTTOM])[3]
     if im.info.get('short_cast_body_scale'):
         body_bottom = im.info.get('preview_body', im.info['readable_zones']['body'])[3]
-    if cards and not any(im.info.get(k) for k in ('compact_player_statistics','compact_results','compact_score')) and body_bottom-max(e['box'][3] for e in cards)>80:
+    if cards and not any(im.info.get(k) for k in ('compact_player_statistics','compact_results','compact_score','backdrop_only')) and body_bottom-max(e['box'][3] for e in cards)>80:
         errors.append(dict(empty_body_bottom=body_bottom-max(e['box'][3] for e in cards)))
     return errors

@@ -29,15 +29,20 @@ def ending_segments(segments, ending):
 
 def problems(segments):
     lines = [s['text'] for s in segments if s['speaker'] == ZUNDA and s['kind'] != 'outro']
+    tail = [s for s in segments if s['kind'] != 'outro'][-2:]
+    teaser = (len(tail) == 2 and tail[-1].get('meta', {}).get('dialogue_ending')
+              and not tail[0].get('meta', {}).get('dialogue_ending'))
     errors = []
-    if not lines or not lines[0].endswith('！'):
+    if not lines or not lines[0].endswith(('！', '？') if teaser else '！'):
         errors.append('最初のずんだもんの台詞が感嘆で終わっていません')
     if all(text.endswith('？') for text in lines):
         errors.append('ずんだもんの台詞が問いだけになっています')
     if any(NUMBER.search(text) for text in lines):
         errors.append('ずんだもんの台詞に数字が入っています')
-    tail = [s for s in segments if s['kind'] != 'outro'][-2:]
-    if [s['speaker'] for s in tail] != [ZUNDA, METAN] or tail[0]['text'].endswith('？'):
+    if teaser:
+        if [s['speaker'] for s in tail] != [METAN, ZUNDA] or not tail[-1]['text'].endswith('のだ。'):
+            errors.append('次回へのひと言で締めていません')
+    elif [s['speaker'] for s in tail] != [ZUNDA, METAN] or tail[0]['text'].endswith('？'):
         errors.append('締めが感想とまとめになっていません')
     if (any(any(word in s['text'] for word in VAGUE_ENDING) for s in tail)
             and not any(NUMBER.search(s['text']) for s in tail)):

@@ -43,6 +43,10 @@ def credit(doc, panel=None):
         return voice if panel is None else voice + '　出典: ' + doc['news_material']['items'][panel]['source_names']
     if doc.get('program') == topics.MLB_PROGRAM:
         voice = '音声: VOICEVOX:ずんだもん・四国めたん'
+        video = (doc.get('followup_material') or {}).get('backdrop')
+        if video:
+            source = doc['followup_material']['items'][panel or 0]['source_names']
+            return voice + '　出典: ' + source + '　' + video['credit']
         if panel is None:
             return voice
         return voice + '　出典: ' + doc['followup_material']['items'][panel]['source_names']
@@ -114,14 +118,17 @@ def club_cast(*args, **kwargs):
 def club_outro(t, doc, looks=None):
     import review_render_v3 as r3
     import short_cast
-    return short_cast.closing(lambda: __import__('long_link').card(r3.outro(t, credit=credit(doc), cta=doc.get('outro_cta') or CTA), doc.get('long_link')), looks)
+    video = (doc.get('followup_material') or {}).get('backdrop')
+    spec = dict(topic_backdrop=video['file']) if video else None
+    return short_cast.closing(lambda: __import__('long_link').card(r3.outro(t, spec, credit=credit(doc), cta=doc.get('outro_cta') or CTA), doc.get('long_link')), looks)
 
 
-def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
+def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None, frame_counts=None):
     """index 番目の区間の時刻 t の絵。問い（ずんだもん）と答え（めたん）の組は同じ画面。"""
     club_topic = doc.get('program') in CLUB_PROGRAMS
+    video = (doc.get('followup_material') or {}).get('backdrop')
     if seg['kind'] == 'outro':
-        if club_topic or doc.get('long_link'):
+        if club_topic or doc.get('long_link') or video:
             return club_outro(t, doc, __import__('cast_looks').OUTRO)
         import review_render_v3 as r3
         return r3.outro(t, credit=credit(doc), cta=CTA)
@@ -178,7 +185,25 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
     s = TopicScreen(clubs, t, 0.0 if asking else 1.0)
     hook = opening_hook or meta.get('hook')
     label = doc.get('screen_title') or '日本代表'
-    s.im = cards.canvas(0 if hook else s.t, clubs, label)
+    ground = None
+    if video:
+        import topic_backdrop
+        starts = video['starts']
+        # 単発のコマ確認で音声がない場合は、無音見本と同じ台詞尺を使う。
+        if frame_counts is None:
+            frame_counts = [math.ceil((len(row['text']) / 7.5 + .4) * FPS) for row in doc['segments']]
+        pos = topic_backdrop.position(starts, index, t, frame_counts)
+        ground = dict(file=video['file'], frame=pos)
+        hook = None
+        # 再現の直後の感想には、直前に話した数字を初めて札で出す。
+        if asking and index and pos is None and starts[index-1] is not None:
+            meta = doc['segments'][index-1]['meta']
+            # 答えは映像の上で言い終えている。問いの札のように「？」で伏せない。
+            s.hidden = s.anonymous = False
+            s.grown = fact_motion.grow(s.t)
+            if meta['panel'] == 0:
+                hook = doc['followup_material']['hook']
+    s.im = cards.canvas(0 if hook else s.t, clubs, label, video=ground)
     if doc.get('program') == topics.MLB_PROGRAM and doc.get('team_id'):
         import short_v4_cards
         short_v4_cards.pinstripe_badge(s.im, cards.L + 400, 163, doc['team_id'], 108, 54)
@@ -187,6 +212,13 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
                 cast=('zundamon', 'metan'), slide_in=asking, slide_out=not asking)
     if club_topic:
         spec['paint_cast'] = club_cast
+    if video:
+        if ground['frame'] is not None:
+            return trajectory_screen(s, video['legend'], spec)
+        if meta.get('dialogue_ending'):
+            spec['slide_in'] = False
+        elif index + 1 < len(starts) and doc['segments'][index+1]['meta'].get('dialogue_ending'):
+            spec['slide_out'] = False
     if hook:
         spec.update(slide_in=False, slide_out=False)
         return hook_screen(s, hook, spec)
@@ -246,20 +278,37 @@ def frame(t, seg, doc, clubs, index=0, count=1, *, opening_hook=None):
 LOSS = (255, 112, 112)
 
 
+def result_chip(s, right, value, fill, ink):
+    import soccer_v5_cards as cards
+    from PIL import ImageDraw
+    width = cards.measure(value, 40)[1] + 48
+    box = (right - width, 254, right, 322)
+    ImageDraw.Draw(s.im).rounded_rectangle(box, radius=10, fill=fill)
+    cards.rec(s.im, 'card', box)
+    s.text(box[0] + 24, 266, value, 40, width, ink, role='supplement')
+    return box[0]
+
+
+def trajectory_screen(s, legend, spec):
+    import soccer_v5_cards as cards
+    title, high, sea = legend
+    right = result_chip(s, cards.R, sea, (209, 235, 255), cards.DARK)
+    right = result_chip(s, right - 14, high, (213, 247, 116), cards.DARK)
+    result_chip(s, right - 14, title, cards.BOARD, cards.CHALK)
+    spec.update(slide_in=False, slide_out=False)
+    s.im.info['backdrop_only'] = True
+    return s.finish(spec)
+
+
 def hook_screen(s, hook, spec):
     """題の中心の数字と結果を、最初のコマから静止した札で見せる。"""
     import soccer_readable as readable
     import soccer_v5_cards as cards
-    from PIL import ImageDraw
     win = hook['result'] == '勝利'
     accent = cards.LIME if win else LOSS if hook['result'] == '敗戦' else cards.CHALK
     s.text(readable.L, 260, hook['score'], 52, 560, role='national_fact')
     # 結果の札（勝ち＝黄、負け＝赤、引き分け＝白）
-    chip = cards.measure(hook['result'], 40)[1] + 48
-    d = ImageDraw.Draw(s.im)
-    d.rounded_rectangle((readable.R - chip, 254, readable.R, 322), radius=10, fill=accent)
-    cards.rec(s.im, 'card', (readable.R - chip, 254, readable.R, 322))
-    s.text(readable.R - chip + 24, 266, hook['result'], 40, chip, cards.DARK if win or hook['result'] != '敗戦' else (40, 8, 8), role='supplement')
+    result_chip(s, readable.R, hook['result'], accent, cards.DARK if hook['result'] != '敗戦' else (40, 8, 8))
     big, unit = str(hook['big']), hook['unit']
     numeral = big.isascii()
     limit = fact_body_limit(spec)
@@ -660,6 +709,9 @@ def balanced_lines(value, size, width):
 
 def allowed_numbers(doc):
     pool = json.dumps([doc['title'], [s['text'] for s in doc['segments']], [s['meta'] for s in doc['segments']]], ensure_ascii=False)
+    video = (doc.get('followup_material') or {}).get('backdrop')
+    if video:
+        pool += ' ' + ' '.join([video['credit'], *video['legend']])
     return {float(v) for v in re.findall(r'\d+(?:\.\d+)?', pool)}
 
 
@@ -747,7 +799,7 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
     track = vc.build_narration_track(audio, times, out)
     if not track:
         raise ValueError('実音声なし')
-    hook_end = opening_frames(segments, frame_counts[0])
+    hook_end = 0 if (narr.get('followup_material') or {}).get('backdrop') else opening_frames(segments, frame_counts[0])
     cues = topic_transition_cues(segments, frame_counts, hook_end)
     if narr.get('program') in MOTION:
         cues = __import__(MOTION[narr['program']]).track_cues(segments, times)
@@ -777,7 +829,8 @@ def render(narr, audio, out, *, sample=False, video_name=VIDEO):
                     t = k / FPS
                     r3.set_program_clock(clock + t)
                     showing_hook = round(clock * FPS) + k < hook_end
-                    im = frame(t, seg, narr, clubs, i, len(times), opening_hook=hook if showing_hook else None)
+                    im = frame(t, seg, narr, clubs, i, len(times), opening_hook=hook if showing_hook else None,
+                               frame_counts=frame_counts)
                     signature = json.dumps([showing_hook, im.info.get('bubble_style', {}).get('lines'),
                                             (im.info.get('v2_slide') or {}).get('phase')], ensure_ascii=False)
                     if (showing_hook or t >= .35) and signature not in seen:
