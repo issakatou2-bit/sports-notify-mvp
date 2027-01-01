@@ -1,0 +1,76 @@
+{
+  "generated_at": "2027-01-01T09:53:45.014478+00:00",
+  "games": [
+    {
+      "game_id": "560724",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-341",
+      "away_team_id": "PL-62",
+      "home_team_name": "リーズ",
+      "away_team_name": "エバートン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "エバートン vs リーズ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/02 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 5,
+        "games_back": 3.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 11.0
+      },
+      "away_standing": {
+        "rank": 14,
+        "games_back": 7.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 22.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "リーズには田中碧が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リーズ（昨季プレミアリーグ14位）とエバートン（昨季プレミアリーグ13位）の対戦",
+          "weight": 0
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "エバートンとリーズの一戦は、順位争いの視点から見ても注目に値する。リーズは18試合を終えてリーグ5位につけ、首位との勝ち点差は11である。一方のエバートンは14位で、首位との勝ち点差は22となっている。昨季はリーズが14位、エバートンが13位と、両者ともに中位から下位での戦いを経験しており、今季の序盤戦で互いに立て直しを図る構図になっている。【首位との勝ち点差11】のリーズに対し、【勝ち点差22】のエバートンという差の違いが、この試合の立ち位置を分けている。リーズには日本代表の田中碧が所属しており、日本のファンにとっても見逃せない一戦である。試合を見ながら、田中碧がどのエリアでボールを受けて攻撃をつなぐのかに注目したい。",
+      "notification_hook": "田中碧が躍動、リーズは上位争いに食い込めるか"
+    }
+  ],
+  "schedule_date": "2027-01-01",
+  "ai_status": {
+    "targets": 1,
+    "succeeded": 1,
+    "cost_usd": 0.00042
+  }
+}
