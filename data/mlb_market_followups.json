@@ -1,6 +1,174 @@
 {
   "about": "MLB 移籍の合意報道の掛け合い回（11/25 本人「シンプルすぎない？ めたずんの応答形式で、少し踏み込む、具体的な情報も」）。soccer_national_followups.json と同じ形。各段の事実は2つ以上の出典で確かめた物（Claude 11/25）。合意は報道で、正式発表はまだ。",
   "events": {
+    "first-pitch-hr-japanese-2026": {
+      "checked_on": "2027-01-01",
+      "title": "初球で本塁打をいちばん打つ日本人打者は誰？ 大谷翔平は30本のうち9本、鈴木誠也は0本",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、さすがなのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "鈴木誠也": "スズキセイヤ",
+        "吉田正尚": "ヨシダマサタカ",
+        "大谷": "オオタニ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト",
+        "鈴木": "スズキ",
+        "吉田": "ヨシダ"
+      },
+      "reading_sources": [
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960",
+        "https://www.mlb.com/player/seiya-suzuki-673548",
+        "https://www.mlb.com/player/masataka-yoshida-807799"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "初球で1番打つのは？",
+        "subject": "初球で打った本塁打",
+        "big": "9",
+        "unit": "本",
+        "note": "1本も無かった打者もいる"
+      },
+      "opening": "大谷翔平は、初球から思い切り打っていくのだ！",
+      "ending": [
+        "初球の大谷と、追い込まれてからの村上なのだ！",
+        "ええ。打つ場面がこんなに違うのね。2027年は、何球目を打つかにも注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "大谷翔平は、初球から思い切り打っていくのだ！",
+          "text": "2026年のホームラン30本のうち、9本が初球よ。50打席以上の日本人打者5人で、いちばん多いの。",
+          "head": "大谷翔平の2026年",
+          "rows": [
+            [
+              "シーズンの本塁打",
+              "30本"
+            ]
+          ],
+          "big": {
+            "label": "初球の本塁打",
+            "value": "9",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=c00&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "ほかの打者も、初球を狙っていそうなのだ！",
+          "text": "村上宗隆と岡本和真が5本ずつ、吉田正尚が1本。鈴木誠也は26本も打ったのに、初球は0本だったの。",
+          "head": "初球の本塁打",
+          "rows": [
+            [
+              "村上宗隆",
+              "5本"
+            ],
+            [
+              "岡本和真",
+              "5本"
+            ],
+            [
+              "吉田正尚",
+              "1本"
+            ],
+            [
+              "鈴木誠也",
+              "0本"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=c00&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=c00&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=statSplits&sitCodes=c00&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=c00&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ],
+          "big": {
+            "label": "鈴木誠也",
+            "value": "0",
+            "unit": "本"
+          }
+        },
+        {
+          "ask": "鈴木誠也が打っていないのは、意外なのだ！",
+          "text": "初球で終わった打席は23回で、大谷は75回。でも初球がボールの後は、2球目で8本も打っているわ。",
+          "head": "鈴木誠也の本塁打",
+          "rows": [
+            [
+              "初球の本塁打",
+              "0本"
+            ],
+            [
+              "初球で終わった打席",
+              "23回"
+            ]
+          ],
+          "big": {
+            "label": "初球がボールの後の2球目",
+            "value": "8",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=c00,c10&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=c00,c10&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "追い込まれたら、ホームランは難しそうなのだ！",
+          "text": "でも村上は違うわ。2ストライクから12本で、35本の3分の1以上。岡本は11本、大谷は5本だったわ。",
+          "head": "2ストライクからの本塁打",
+          "rows": [
+            [
+              "村上宗隆",
+              "12本"
+            ],
+            [
+              "岡本和真",
+              "11本"
+            ],
+            [
+              "鈴木誠也",
+              "6本"
+            ],
+            [
+              "大谷翔平",
+              "5本"
+            ]
+          ],
+          "big": {
+            "label": "村上宗隆",
+            "value": "12",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPNから集計",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=2s&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=2s&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=2s&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=2s&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        }
+      ]
+    },
     "japanese-count-2027": {
       "checked_on": "2027-01-01",
       "title": "2027年の日本人メジャーリーガーは過去最多に並ぶ？ 最多は18人、鍵はダルビッシュ有",
