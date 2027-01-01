@@ -1,6 +1,164 @@
 {
   "about": "MLB 移籍の合意報道の掛け合い回（11/25 本人「シンプルすぎない？ めたずんの応答形式で、少し踏み込む、具体的な情報も」）。soccer_national_followups.json と同じ形。各段の事実は2つ以上の出典で確かめた物（Claude 11/25）。合意は報道で、正式発表はまだ。",
   "events": {
+    "innings-per-start-japanese-2026": {
+      "checked_on": "2027-01-01",
+      "title": "先発でいちばん長く投げる日本人投手は誰？ 山本由伸は1試合平均6.6回で規定投球回の46人の1位",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、さすがなのだ！"
+      ],
+      "readings": {
+        "山本由伸": "ヤマモトヨシノブ",
+        "大谷翔平": "オオタニショウヘイ",
+        "今永昇太": "イマナガショウタ",
+        "菅野智之": "スガノトモユキ",
+        "今井達也": "イマイタツヤ",
+        "山本": "ヤマモト",
+        "大谷": "オオタニ",
+        "今永": "イマナガ",
+        "菅野": "スガノ",
+        "今井": "イマイ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2026/stats/pit_p.html",
+        "https://npb.jp/bis/2024/stats/pit_c.html",
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://www.mlb.com/player/tomoyuki-sugano-608372",
+        "https://npb.jp/bis/players/41945139.html"
+      ],
+      "hook": {
+        "score": "山本由伸",
+        "result": "1番長く投げるのは？",
+        "subject": "先発1試合の平均",
+        "big": "6.6",
+        "unit": "回",
+        "note": "日本人の2番は大谷翔平"
+      },
+      "opening": "山本由伸は、いつも長く投げている気がするのだ！",
+      "ending": [
+        "長く投げる山本と、崩れにくい大谷なのだ！",
+        "ええ。ただ、大谷の先発は山本の半分よ。2027年は登板数にも注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "山本由伸は、いつも長く投げている気がするのだ！",
+          "text": "2026年は先発28試合で、平均6.6回。規定投球回に届いた46人の1番よ。",
+          "head": "山本由伸の2026年",
+          "rows": [
+            [
+              "投げた回",
+              "185回"
+            ],
+            [
+              "先発",
+              "28試合"
+            ]
+          ],
+          "big": {
+            "label": "先発1試合の平均",
+            "value": "6.6",
+            "unit": "回"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto",
+            "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=2026&gameType=R&playerPool=QUALIFIED&limit=200&sportId=1",
+            "https://www.espn.com/mlb/stats/player/_/view/pitching/season/2026/seasontype/2"
+          ]
+        },
+        {
+          "ask": "ほかの日本人投手も、負けていないはずなのだ！",
+          "text": "2番は大谷翔平で、平均6.1回。今永昇太は5.4回、菅野智之は5.3回だったわ。",
+          "head": "先発1試合の平均",
+          "rows": [
+            [
+              "大谷翔平",
+              "6.1回"
+            ],
+            [
+              "今永昇太",
+              "5.4回"
+            ],
+            [
+              "菅野智之",
+              "5.3回"
+            ]
+          ],
+          "big": {
+            "label": "大谷翔平",
+            "value": "6.1",
+            "unit": "回"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://statsapi.mlb.com/api/v1/people/684007/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134630/shota-imanaga",
+            "https://statsapi.mlb.com/api/v1/people/608372/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4142423/tomoyuki-sugano"
+          ]
+        },
+        {
+          "ask": "山本が長く投げられる理由が、気になるのだ！",
+          "text": "1回に使う球が少ないの。山本は14.8球で、今井達也は18.9球。6回なら25球ほど違うわ。",
+          "head": "1回に使った球の数",
+          "rows": [
+            [
+              "山本由伸",
+              "14.8球"
+            ],
+            [
+              "今永昇太",
+              "16.1球"
+            ],
+            [
+              "今井達也",
+              "18.9球"
+            ]
+          ],
+          "big": {
+            "label": "山本由伸",
+            "value": "14.8",
+            "unit": "球"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto",
+            "https://statsapi.mlb.com/api/v1/people/684007/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5134630/shota-imanaga",
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5330833/tatsuya-imai"
+          ]
+        },
+        {
+          "ask": "大谷も、大崩れしない印象なのだ！",
+          "text": "6回以上を自責点3以下で投げたのは、大谷が14試合中12試合。山本は28試合中22試合で、割合は大谷が上ね。",
+          "head": "6回以上・自責点3以下",
+          "rows": [
+            [
+              "山本由伸（先発28試合）",
+              "22試合"
+            ]
+          ],
+          "big": {
+            "label": "大谷翔平（先発14試合）",
+            "value": "12",
+            "unit": "試合"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        }
+      ]
+    },
     "first-pitch-hr-japanese-2026": {
       "checked_on": "2027-01-01",
       "title": "初球で本塁打をいちばん打つ日本人打者は誰？ 大谷翔平は30本のうち9本、鈴木誠也は0本",
