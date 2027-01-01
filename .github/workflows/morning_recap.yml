@@ -223,7 +223,7 @@ jobs:
       - name: Where they stand in the league
         continue-on-error: true
         run: |
-          python scripts/rarity.py --season "$(date -u +%Y)"             --out data/rarity.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/rarity.py --out data/rarity.json | tee -a "$GITHUB_STEP_SUMMARY"
 
       # 進出争い・ポストシーズンの材料を、作る直前に取り直す。
       #

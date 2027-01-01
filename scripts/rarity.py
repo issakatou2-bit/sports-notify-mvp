@@ -492,7 +492,7 @@ def summary(data: dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--season", default=str(date_today_year()))
+    ap.add_argument("--season", default=str(current_season()))
     ap.add_argument("--out", default="data/rarity.json")
     args = ap.parse_args()
 
@@ -575,8 +575,13 @@ def main() -> int:
     return 0
 
 
-def date_today_year() -> int:
-    return datetime.now(timezone.utc).year
+def current_season(now=None) -> int:
+    """1〜3月は新しい年の成績がまだ無いので、前の年を使い続ける。
+
+    2027/1/1 に2027年の空の表で上書きし、2026年の比べの材料が消えた。
+    """
+    now = now or datetime.now(timezone.utc)
+    return now.year - 1 if now.month < 4 else now.year
 
 
 if __name__ == "__main__":

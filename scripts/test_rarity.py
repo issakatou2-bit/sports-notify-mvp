@@ -189,4 +189,8 @@ src = (HERE / "rarity.py").read_text(encoding="utf-8")
 check("打者に限る条件が入っている",
       'if group == "hitting" else None' in src, True)
 check("線は.200", ra.MENDOZA_LINE, 0.200)
+section("年明けは前の年を使い続ける")
+from datetime import datetime  # noqa: E402
+for stamp, want in (("2026-12-31", 2026), ("2027-01-01", 2026), ("2027-03-31", 2026), ("2027-04-01", 2027)):
+    check(stamp, ra.current_season(datetime.fromisoformat(stamp)), want)
 sys.exit(done())
