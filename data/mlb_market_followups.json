@@ -5449,6 +5449,1016 @@
           ]
         }
       ]
+    },
+    "austin-yankees": {
+      "checked_on": "2026-12-30",
+      "title": "元DeNAのオースティン 本塁打の割合は日本でもメジャーでも5.7% 違ったのは三振 ヤンキースとマイナー契約と報道",
+      "sub": "数字で読む",
+      "readings": {
+        "オースティン": "オースティン"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/73375151.html",
+        "https://www.nikkansports.com/baseball/mlb/news/202612300000278.html"
+      ],
+      "hook": {
+        "score": "オースティン",
+        "result": "ヤンキースでまた打てる？",
+        "subject": "DeNAでの通算本塁打",
+        "big": "85",
+        "unit": "本",
+        "note": "メジャーの頃と何が違う？"
+      },
+      "opening": "元DeNAのオースティン、またメジャーを目指すのだ！",
+      "ending": [
+        "元気なひざで、また大きいのを打ってほしいのだ！",
+        "ええ。飛ばす力は日本でもメジャーでも同じ。鍵は、減らした三振を保てるかね。"
+      ],
+      "items": [
+        {
+          "ask": "元DeNAのオースティン、またメジャーを目指すのだ！",
+          "text": "DeNAでは6年間で85本塁打。2024年は打率3割1分6厘で首位打者よ。",
+          "head": "DeNAでの6年間",
+          "rows": [
+            [
+              "試合",
+              "403"
+            ],
+            [
+              "通算打率",
+              "2割9分3厘"
+            ],
+            [
+              "2024年",
+              "首位打者"
+            ]
+          ],
+          "big": {
+            "label": "通算本塁打",
+            "value": "85",
+            "unit": "本"
+          },
+          "source_names": "NPB公式・Full-Count",
+          "sources": [
+            "https://npb.jp/bis/players/73375151.html",
+            "https://full-count.jp/2026/12/30/post2065361/"
+          ]
+        },
+        {
+          "ask": "今度は、どんな契約なのだ？",
+          "text": "古巣ヤンキースとマイナー契約と報じられているわ。正式発表はまだよ。メジャーに上がれば年俸225万ドルなの。",
+          "head": "ヤンキースと契約（報道）",
+          "rows": [
+            [
+              "契約",
+              "マイナー契約（報道）"
+            ],
+            [
+              "発表",
+              "正式発表はまだ"
+            ]
+          ],
+          "big": {
+            "label": "メジャー昇格時の年俸（報道）",
+            "value": "225",
+            "unit": "万ドル"
+          },
+          "source_names": "日刊スポーツ・Full-Count（元はニューヨーク・ポスト）",
+          "sources": [
+            "https://www.nikkansports.com/baseball/mlb/news/202612300000278.html",
+            "https://full-count.jp/2026/12/30/post2065361/"
+          ]
+        },
+        {
+          "ask": "日本での長打の力、すごかったのだ！",
+          "text": "でも、本塁打の割合は日本へ来る前と同じよ。メジャーは583打席で33本、日本は1491打席で85本。どちらも5.7%ね。",
+          "head": "打席あたりの本塁打",
+          "rows": [
+            [
+              "メジャー（2016〜19年）",
+              "583打席で33本"
+            ],
+            [
+              "日本（2020〜25年）",
+              "1491打席で85本"
+            ]
+          ],
+          "big": {
+            "label": "どちらも",
+            "value": "5.7",
+            "unit": "%"
+          },
+          "source_names": "MLB公式・NPB公式から計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/592122/stats?stats=yearByYear,career&group=hitting&sportId=1",
+            "https://npb.jp/bis/players/73375151.html"
+          ]
+        },
+        {
+          "ask": "じゃあ、何が変わったのか気になるのだ。",
+          "text": "三振の割合よ。メジャーで36.9%、日本で22.8%。ただ、2026年は右ひざの手術で出場なしなの。",
+          "head": "打席あたりの三振",
+          "rows": [
+            [
+              "メジャー（2016〜19年）",
+              "36.9%"
+            ],
+            [
+              "2026年（カブス）",
+              "手術で出場なし"
+            ]
+          ],
+          "big": {
+            "label": "日本（2020〜25年）",
+            "value": "22.8",
+            "unit": "%"
+          },
+          "source_names": "MLB公式・NPB公式・MLBTR",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/592122/stats?stats=yearByYear,career&group=hitting&sportId=1",
+            "https://npb.jp/bis/players/73375151.html",
+            "https://www.mlbtraderumors.com/players/tyler-austin"
+          ]
+        }
+      ]
+    },
+    "suzuki-home-park-2027": {
+      "checked_on": "2026-12-30",
+      "title": "鈴木誠也はパドレスの本拠地で本塁打が増える？ 5年分の打球で試すとカブスの本拠地より8本少ない",
+      "sub": "数字で読む",
+      "reactions": [
+        "えっ、本拠地のほうが多いのだ！"
+      ],
+      "readings": {
+        "鈴木誠也": "スズキセイヤ",
+        "鈴木": "スズキ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2021/stats/bat_c.html",
+        "https://ja.wikipedia.org/wiki/鈴木誠也"
+      ],
+      "hook": {
+        "score": "鈴木誠也",
+        "result": "新しい本拠地で増える？",
+        "subject": "2026年 本拠地での本塁打",
+        "big": "15",
+        "unit": "本",
+        "note": "5年分の打球で比べる"
+      },
+      "opening": "鈴木誠也は、打つ球場が変わるのだ！",
+      "ending": [
+        "新しい球場でも、どんどん打ってほしいのだ！",
+        "ええ。8本の差は5年分だから、1年なら2本もないの。鍵になるのは、鈴木自身の打撃ね。"
+      ],
+      "items": [
+        {
+          "ask": "鈴木誠也は、打つ球場が変わるのだ！",
+          "text": "2027年からはパドレスね。2026年はカブスの本拠地で15本、敵地で11本の本塁打を打ったわ。",
+          "head": "2026年の本塁打",
+          "rows": [
+            [
+              "敵地",
+              "11本"
+            ],
+            [
+              "合計",
+              "26本"
+            ],
+            [
+              "2027年の所属",
+              "パドレス"
+            ]
+          ],
+          "big": {
+            "label": "カブスの本拠地",
+            "value": "15",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.mlb.com/padres/news/seiya-suzuki-padres-free-agent-contract"
+          ]
+        },
+        {
+          "ask": "得意な本拠地を離れるのは、心配なのだ…",
+          "text": "でも、5年間の合計だと本拠地58本、敵地55本でほとんど同じ。2024年は敵地のほうが多かったの。",
+          "head": "カブスでの5年間の本塁打",
+          "rows": [
+            [
+              "本拠地の合計",
+              "58本"
+            ],
+            [
+              "敵地の合計",
+              "55本"
+            ],
+            [
+              "2024年 本拠地",
+              "8本"
+            ],
+            [
+              "2024年 敵地",
+              "13本"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2022&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2023&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        },
+        {
+          "ask": "敵地でも打てるなら、パドレスでも安心なのだ！",
+          "text": "しかもこの3年、両チーム合わせた本塁打は、パドレスの本拠地で542本。敵地の510本より多いの。",
+          "head": "パドレスの試合の本塁打",
+          "rows": [
+            [
+              "敵地",
+              "510本"
+            ],
+            [
+              "数え方",
+              "両チームの合計"
+            ],
+            [
+              "期間",
+              "2024〜26年"
+            ]
+          ],
+          "big": {
+            "label": "本拠地",
+            "value": "542",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPNから集計",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/135/stats?stats=statSplits&sitCodes=h,a&group=pitching&season=2026&gameType=R",
+            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=33&category=batting&limit=30",
+            "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/statistics/byteam?season=2026&seasontype=2&split=34&category=batting&limit=30"
+          ]
+        },
+        {
+          "ask": "じゃあ、鈴木の本塁打も増えるのだ？",
+          "text": "そうとは言えないの。鈴木の5年分の打球を各球場に置いたMLBの計算では、カブスの本拠地で112本、パドレスの本拠地だと104本よ。",
+          "head": "5年分の打球を置いた計算",
+          "rows": [
+            [
+              "カブスの本拠地",
+              "112本"
+            ],
+            [
+              "実際の本塁打",
+              "116本"
+            ],
+            [
+              "数え方",
+              "ポストシーズン込み"
+            ]
+          ],
+          "big": {
+            "label": "パドレスの本拠地",
+            "value": "104",
+            "unit": "本"
+          },
+          "source_names": "Baseball Savant（MLB公式のデータ）",
+          "sources": [
+            "https://baseballsavant.mlb.com/savant-player/seiya-suzuki-673548?stats=statcast-r-hitting-mlb",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=yearByYear&group=hitting&gameType=P"
+          ]
+        }
+      ]
+    },
+    "murakami-okamoto-vs-left-2026": {
+      "checked_on": "2026-12-31",
+      "title": "村上宗隆と岡本和真、左投手に強いのはどっち？ 本塁打は7本と10本、右投手なら28本と23本",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、差があるのだ！"
+      ],
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960"
+      ],
+      "hook": {
+        "score": "岡本和真",
+        "result": "村上宗隆とどっち？",
+        "subject": "左投手から打った本塁打",
+        "big": "10",
+        "unit": "本",
+        "note": "村上宗隆は何本？"
+      },
+      "opening": "村上宗隆も岡本和真も、ホームランが魅力なのだ！",
+      "ending": [
+        "相手の投手で、こわい打者が入れかわるのだ！",
+        "ええ。左投手なら岡本、右投手なら村上。投手の利き腕を見ると、打席がもっと面白くなるわ。"
+      ],
+      "items": [
+        {
+          "ask": "村上宗隆も岡本和真も、ホームランが魅力なのだ！",
+          "text": "2026年に左投手から打ったホームランは、岡本が10本、村上は7本。打席の数は、ほぼ同じよ。",
+          "head": "左投手から打った本塁打",
+          "rows": [
+            [
+              "村上宗隆",
+              "7本"
+            ]
+          ],
+          "big": {
+            "label": "岡本和真",
+            "value": "10",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "左投手には、岡本のほうがこわいのだ！",
+          "text": "打率も、岡本は.250で村上は.180。左打ちの村上は、左投手が相手だと打率が下がるの。",
+          "head": "左投手が相手の打率",
+          "rows": [
+            [
+              "岡本和真",
+              ".250"
+            ],
+            [
+              "村上宗隆",
+              ".180"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "でも村上は、ボール球をよく見るのだ！",
+          "text": "左投手から四球を33個選んで、出塁率は.349。岡本の.339より、少し上なの。",
+          "head": "左投手が相手の四球と出塁率",
+          "rows": [
+            [
+              "村上の出塁率",
+              ".349"
+            ],
+            [
+              "岡本の出塁率",
+              ".339"
+            ]
+          ],
+          "big": {
+            "label": "村上宗隆が選んだ四球",
+            "value": "33",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto"
+          ]
+        },
+        {
+          "ask": "右投手が相手だと、どうなるのだ？",
+          "text": "今度は村上よ。ホームランは村上が28本で、岡本は23本。打席は村上のほうが84少ないのに、5本多いの。",
+          "head": "右投手から打った本塁打",
+          "rows": [
+            [
+              "岡本和真",
+              "23本"
+            ],
+            [
+              "村上の打席",
+              "384"
+            ],
+            [
+              "岡本の打席",
+              "468"
+            ]
+          ],
+          "big": {
+            "label": "村上宗隆",
+            "value": "28",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=vl,vr&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto"
+          ]
+        }
+      ]
+    },
+    "murakami-day-night-2026": {
+      "checked_on": "2026-12-31",
+      "title": "村上宗隆は昼と夜、どっちで打つ？ 本塁打はナイター26本・デーゲーム9本 吉田正尚は逆だった",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、差があるのだ！"
+      ],
+      "readings": {
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "吉田正尚": "ヨシダマサタカ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト",
+        "吉田": "ヨシダ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960",
+        "https://www.mlb.com/player/masataka-yoshida-807799"
+      ],
+      "hook": {
+        "score": "村上宗隆",
+        "result": "昼と夜どっちで打つ？",
+        "subject": "ナイターで打った本塁打",
+        "big": "26",
+        "unit": "本",
+        "note": "デーゲームは何本？"
+      },
+      "opening": "村上宗隆のホームランは、夜の試合が似合うのだ！",
+      "ending": [
+        "吉田は、昼の試合が楽しみになるのだ！",
+        "ええ。1年だけの数字だから、理由までは分からないわ。2027年は、試合が始まる時間も見てみてね。"
+      ],
+      "items": [
+        {
+          "ask": "村上宗隆のホームランは、夜の試合が似合うのだ！",
+          "text": "2026年に打った35本のうち、26本がナイター。デーゲームは9本だったの。",
+          "head": "村上宗隆の本塁打",
+          "rows": [
+            [
+              "デーゲーム",
+              "9本"
+            ]
+          ],
+          "big": {
+            "label": "ナイター",
+            "value": "26",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "夜のほうが、打席も多そうなのだ！",
+          "text": "打席の数もナイターが多いわ。でも100打席あたりにそろえても、夜は7.6本、昼は4.2本。やっぱり差があるの。",
+          "head": "村上の100打席あたりの本塁打",
+          "rows": [
+            [
+              "ナイター（341打席）",
+              "7.6本"
+            ],
+            [
+              "デーゲーム（212打席）",
+              "4.2本"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "昼は、ヒットも出にくかったのだ！",
+          "text": "打率はナイターが.241で、デーゲームは.153。三振の割合も、昼は38.2%で夜より高いわ。",
+          "head": "村上の打率と三振の割合",
+          "rows": [
+            [
+              "打率 ナイター",
+              ".241"
+            ],
+            [
+              "打率 デーゲーム",
+              ".153"
+            ],
+            [
+              "三振 ナイター",
+              "33.7%"
+            ],
+            [
+              "三振 デーゲーム",
+              "38.2%"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "ほかの日本人選手も、夜に強いのだ？",
+          "text": "岡本和真も夜が多くて、ナイター21本、デーゲーム12本。でも吉田正尚は逆で、5本すべてがデーゲームなの。",
+          "head": "ほかの日本人選手の本塁打",
+          "rows": [
+            [
+              "岡本 ナイター",
+              "21本"
+            ],
+            [
+              "岡本 デーゲーム",
+              "12本"
+            ],
+            [
+              "吉田 ナイター",
+              "0本"
+            ]
+          ],
+          "big": {
+            "label": "吉田正尚 デーゲーム",
+            "value": "5",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=statSplits&sitCodes=d,n&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida"
+          ]
+        }
+      ]
+    },
+    "ohtani-runners-2026": {
+      "checked_on": "2026-12-31",
+      "title": "大谷翔平は走者がいると打てる？ 本塁打30本のうち20本は走者なし 打率は走者がいる時が.310",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、差があるのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "大谷": "オオタニ"
+      },
+      "reading_sources": [
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://ja.wikipedia.org/wiki/大谷翔平"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "走者がいると打てる？",
+        "subject": "走者なしで打った本塁打",
+        "big": "20",
+        "unit": "本",
+        "note": "走者がいる時は何本？"
+      },
+      "opening": "大谷翔平のホームランは、いつ見ても気持ちいいのだ！",
+      "ending": [
+        "走者がいる打席は、見のがせないのだ！",
+        "ええ。大谷の前に走者が出るかどうか。2027年は、下位打線の出塁にも注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "大谷翔平のホームランは、いつ見ても気持ちいいのだ！",
+          "text": "2026年に打った30本のうち、20本は走者なし。走者がいる時は10本だったの。",
+          "head": "大谷翔平の本塁打",
+          "rows": [
+            [
+              "走者あり",
+              "10本"
+            ]
+          ],
+          "big": {
+            "label": "走者なし",
+            "value": "20",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=r0,ron,risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "大谷の前は、走者が少なそうなのだ！",
+          "text": "ほとんどの打席が1番だからよ。走者なしの打数は339で、走者がいる時は184。倍近い差があるわ。",
+          "head": "大谷の打数",
+          "rows": [
+            [
+              "走者なし",
+              "339"
+            ],
+            [
+              "走者あり",
+              "184"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=r0,ron,risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=b1,b2&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "走者がいても、ちゃんと打つのだ！",
+          "text": "打率は走者なしが.257で、走者がいる時は.310。100打数あたりの本塁打も5.9本と5.4本で、ほぼ同じよ。",
+          "head": "走者なしと走者あり",
+          "rows": [
+            [
+              "打率 走者なし",
+              ".257"
+            ],
+            [
+              "打率 走者あり",
+              ".310"
+            ],
+            [
+              "本塁打 走者なし",
+              "100打数で5.9本"
+            ],
+            [
+              "本塁打 走者あり",
+              "100打数で5.4本"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=r0,ron,risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "相手の投手は、勝負したくないのだ！",
+          "text": "敬遠は16個。そのうち15個は、走者が得点圏にいる時だったわ。",
+          "head": "大谷が選んだ敬遠",
+          "rows": [
+            [
+              "2026年の合計",
+              "16個"
+            ]
+          ],
+          "big": {
+            "label": "得点圏に走者がいる時",
+            "value": "15",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=r0,ron,risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        }
+      ]
+    },
+    "risp-japanese-2026": {
+      "checked_on": "2026-12-31",
+      "title": "得点圏でいちばん打つ日本人打者は誰？ 打率は大谷翔平の.280、打点は岡本和真の58",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、さすがなのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "鈴木誠也": "スズキセイヤ",
+        "吉田正尚": "ヨシダマサタカ",
+        "大谷": "オオタニ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト",
+        "鈴木": "スズキ",
+        "吉田": "ヨシダ"
+      },
+      "reading_sources": [
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960",
+        "https://www.mlb.com/player/seiya-suzuki-673548",
+        "https://www.mlb.com/player/masataka-yoshida-807799"
+      ],
+      "hook": {
+        "score": "大谷翔平",
+        "result": "チャンスで1番打つ？",
+        "subject": "得点圏で打ったヒット",
+        "big": "30",
+        "unit": "本",
+        "note": "打点の1番は別の打者"
+      },
+      "opening": "チャンスで打席に立ってほしいのは、大谷翔平なのだ！",
+      "ending": [
+        "チャンスの見方が、変わったのだ！",
+        "ええ。打率なら大谷、打点の数なら岡本ね。1年だけの数字だから、2027年の変化にも注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "チャンスで打席に立ってほしいのは、大谷翔平なのだ！",
+          "text": "2026年は、得点圏の107打数でヒット30本。打率.280は、50打席以上の日本人打者5人でいちばん高いの。",
+          "head": "大谷翔平の得点圏",
+          "rows": [
+            [
+              "得点圏の打率",
+              ".280"
+            ]
+          ],
+          "big": {
+            "label": "得点圏のヒット",
+            "value": "30",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "ほかの打者とは、差がありそうなのだ！",
+          "text": "岡本和真が.234、鈴木誠也が.213、吉田正尚が.200。村上宗隆は.194だったわ。",
+          "head": "得点圏の打率",
+          "rows": [
+            [
+              "岡本和真",
+              ".234"
+            ],
+            [
+              "鈴木誠也",
+              ".213"
+            ],
+            [
+              "吉田正尚",
+              ".200"
+            ],
+            [
+              "村上宗隆",
+              ".194"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "村上は、ヒットが出にくかったのだ！",
+          "text": "でも100打数あたりの打点は約40で、大谷の約47に次ぐ2番目。ヒット18本のうち、6本がホームランだったの。",
+          "head": "得点圏の100打数あたりの打点",
+          "rows": [
+            [
+              "大谷翔平",
+              "約47打点"
+            ],
+            [
+              "村上宗隆",
+              "約40打点"
+            ],
+            [
+              "岡本和真",
+              "約38打点"
+            ],
+            [
+              "鈴木誠也",
+              "35打点"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida"
+          ]
+        },
+        {
+          "ask": "打点の数なら、岡本和真も負けていないのだ！",
+          "text": "58打点で、5人の1番よ。得点圏の打数が154で、大谷の107より多かったの。",
+          "head": "得点圏の打点",
+          "rows": [
+            [
+              "岡本和真",
+              "58打点"
+            ],
+            [
+              "鈴木誠也",
+              "56打点"
+            ],
+            [
+              "大谷翔平",
+              "50打点"
+            ],
+            [
+              "村上宗隆",
+              "37打点"
+            ]
+          ],
+          "big": {
+            "label": "岡本和真",
+            "value": "58",
+            "unit": "打点"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=risp&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        }
+      ]
+    },
+    "strikeouts-japanese-pitchers-2026": {
+      "checked_on": "2027-01-01",
+      "title": "三振をいちばん奪う日本人投手は誰？ 数は山本由伸の182個、割合は今井達也の28.7%",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、いい勝負なのだ！"
+      ],
+      "readings": {
+        "山本由伸": "ヤマモトヨシノブ",
+        "今井達也": "イマイタツヤ",
+        "今永昇太": "イマナガショウタ",
+        "大谷翔平": "オオタニショウヘイ",
+        "千賀滉大": "センガコウダイ",
+        "松井裕樹": "マツイユウキ",
+        "山本": "ヤマモト",
+        "今井": "イマイ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2026/stats/pit_p.html",
+        "https://npb.jp/bis/2024/stats/pit_c.html",
+        "https://npb.jp/bis/2026/stats/idp1_f.html",
+        "https://npb.jp/bis/players/41945139.html",
+        "https://npb.jp/bis/2022/stats/idp1_h.html",
+        "https://npb.jp/bis/2023/stats/idp1_e.html",
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://npb.jp/bis/2025/stats/idp1_l.html"
+      ],
+      "hook": {
+        "score": "山本由伸",
+        "result": "三振を1番奪うのは？",
+        "subject": "2026年に奪った三振",
+        "big": "182",
+        "unit": "個",
+        "note": "割合の1番は別の投手"
+      },
+      "opening": "三振といえば、やっぱり山本由伸なのだ！",
+      "ending": [
+        "数と割合で、見え方が変わるのだ！",
+        "ええ。数なら山本、割合なら今井ね。2027年は、今井の四球にも注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "三振といえば、やっぱり山本由伸なのだ！",
+          "text": "2026年は182個で、メジャーで投げた日本人投手9人の1番よ。2番は今永昇太の174個ね。",
+          "head": "2026年に奪った三振",
+          "rows": [
+            [
+              "今永昇太",
+              "174個"
+            ]
+          ],
+          "big": {
+            "label": "山本由伸",
+            "value": "182",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/684007/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto",
+            "https://www.espn.com/mlb/player/stats/_/id/5134630/shota-imanaga"
+          ]
+        },
+        {
+          "ask": "割合で見たら、順番が変わりそうなのだ！",
+          "text": "打者を三振にした割合なら、1番は今井達也。28.7%で、山本は25.7%。ただ、対戦した打者は山本の半分ほどよ。",
+          "head": "打者を三振にした割合",
+          "rows": [
+            [
+              "今井達也（打者338人）",
+              "28.7%"
+            ],
+            [
+              "山本由伸（打者708人）",
+              "25.7%"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5330833/tatsuya-imai",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "大谷翔平も、三振をたくさん奪っていたのだ！",
+          "text": "大谷は27.9%で2番目。大リーグ全体の22.1%より上ね。",
+          "head": "打者を三振にした割合",
+          "rows": [
+            [
+              "大谷翔平",
+              "27.9%"
+            ],
+            [
+              "千賀滉大",
+              "26.5%"
+            ],
+            [
+              "松井裕樹",
+              "26.2%"
+            ],
+            [
+              "大リーグ全体",
+              "22.1%"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/stats/_/id/4142421/kodai-senga",
+            "https://www.espn.com/mlb/player/stats/_/id/4142414/yuki-matsui"
+          ]
+        },
+        {
+          "ask": "今井は、三振の名人なのだ！",
+          "text": "ただ、四球の割合も15.1%で、9人でいちばん高いの。山本は5.9%だったわ。",
+          "head": "打者に四球を出した割合",
+          "rows": [
+            [
+              "今井達也",
+              "15.1%"
+            ],
+            [
+              "千賀滉大",
+              "14.5%"
+            ],
+            [
+              "山本由伸",
+              "5.9%"
+            ],
+            [
+              "今永昇太",
+              "5.2%"
+            ]
+          ],
+          "source_names": "MLB公式・ESPNから計算",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673540/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/684007/stats?stats=season&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/stats/_/id/5330833/tatsuya-imai",
+            "https://www.espn.com/mlb/player/stats/_/id/4142421/kodai-senga",
+            "https://www.espn.com/mlb/player/stats/_/id/4872587/yoshinobu-yamamoto",
+            "https://www.espn.com/mlb/player/stats/_/id/5134630/shota-imanaga"
+          ]
+        }
+      ]
     }
   }
 }

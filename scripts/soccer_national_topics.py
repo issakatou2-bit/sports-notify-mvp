@@ -825,7 +825,7 @@ def metadata(doc):
         hashtags=' '.join('#'+tag for tag in tags)+' #Shorts'
         source='出典:\n'+'\n'.join(f"{f['head']}: {f['source_names']}\n"+'\n'.join(f['sources']) for f in data['items'])
         return dict(snippet=dict(title=doc['title'],description=said+'\n\n'+source+
-            '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n'+hashtags,
+            '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル\n'+hashtags,
             tags=tags,categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja'))
     terms=[v for k,v in GLOSSARY.items() if k in said]
     source='出典: ESPN 試合ページ\n'+doc.get('source_url','')
@@ -853,7 +853,7 @@ def metadata(doc):
         tags=['MLB','メジャーリーグ',category,material['hook']['score']]
         hashtags=' '.join('#'+tag for tag in tags)+' #Shorts'
     return dict(snippet=dict(title=doc['title'],description=said+('\n\n'+'\n'.join(terms) if terms else '')+'\n\n'+source+
-        '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n'+hashtags,tags=tags,categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja'))
+        '\n\n役に立ったら高評価・チャンネル登録をお願いします。\n音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル\n'+hashtags,tags=tags,categoryId='17',defaultLanguage='ja',defaultAudioLanguage='ja'))
 
 
 def reservation(now, ledger):

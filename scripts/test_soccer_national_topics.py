@@ -560,14 +560,14 @@ class RenderV2(unittest.TestCase):
         self.assertEqual(self.v2['opening'], dict(end=90, long=102, missing=0,
             shown=[True, True, True, False], who=['zundamon', 'metan', 'metan', 'metan'], same=True))
 
-    def test_zundamon_is_lower_left_and_metan_lower_right(self):
+    def test_two_presenters_are_together_at_the_lower_right(self):
         for speaker, who in self.v2['who']:
             self.assertEqual(who, 'zundamon' if speaker == ZUNDA else 'metan')
         for (speaker, _), x in zip(self.v2['who'], self.v2['x']):
             if speaker == ZUNDA:
-                self.assertLess(x, 200)
+                self.assertTrue(440 < x < 560, x)
             else:
-                self.assertGreater(x, 500)
+                self.assertGreater(x, 640)
 
     def test_the_screen_enters_on_the_question_and_leaves_after_the_answer(self):
         slides = {(s, t): p for s, t, p in self.v2['slide']}

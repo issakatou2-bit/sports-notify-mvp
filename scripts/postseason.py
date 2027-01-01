@@ -406,6 +406,19 @@ def headline(data: dict, changes=None) -> str:
     return "ポストシーズン進出争い"
 
 
+def current_season(path) -> str:
+    """年が明けてもオフの間は、決着した年の表を使い続ける。"""
+    import ps_offseason
+    now = datetime.now(JST)
+    try:
+        saved = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+        if ps_offseason.completed_before(saved, now):
+            return str(saved["season"])
+    except (OSError, ValueError, TypeError, AttributeError, KeyError):
+        pass
+    return str(now.year)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", default="")
@@ -413,8 +426,7 @@ def main() -> int:
     args = ap.parse_args()
 
     import os
-    season = args.season or os.environ.get("MLB_SEASON") or str(
-        datetime.now(JST).year)
+    season = args.season or os.environ.get("MLB_SEASON") or current_season(args.out)
 
     try:
         teams = fetch(season)

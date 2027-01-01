@@ -10696,6 +10696,36 @@
       "short_information_count": 3,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-30": {
+      "video_id": "tqd3EFWKVEQ",
+      "url": "https://youtu.be/tqd3EFWKVEQ",
+      "title": "鎌田大地は今季1得点4アシスト クリスタルパレスがボーンマスと対戦 #Shorts",
+      "published_at": "2026-12-30T10:10:57.365171+00:00",
+      "publish_at": "2026-12-30T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "4837c1b7cca802d062fa04dd458bf4066b8970bb1881ea1b60a6526cddba9a53",
+        "narration_sha256": "443acac5e82ef3e64d770d0615f94a34a0bff6de02acef31a627d9efad4068bd"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-30",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-31",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月31日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/31 19:30の欧州サッカー"
+      },
+      "duration_seconds": 39.17,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "weekly": {
@@ -20885,6 +20915,56 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2026-12-30": {
+      "video_id": "QVNXRtZxenE",
+      "url": "https://youtu.be/QVNXRtZxenE",
+      "title": "プレミアリーグ 順位争い｜田中碧のリーズはCL圏内だが、すぐ下と勝点で並んでいる #Shorts",
+      "published_at": "2026-12-30T10:23:03.887633+00:00",
+      "publish_at": "2026-12-30T11:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-30",
+        "enabled": true,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2026-12-31",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー",
+        "speech": "次は12月31日19時30分の欧州サッカーよ。また見に来てね。",
+        "card": "次は12/31 19:30の欧州サッカー"
+      },
+      "duration_seconds": 37.27,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "2026-12-31": {
+      "video_id": "x5GHBEyMjgM",
+      "url": "https://youtu.be/x5GHBEyMjgM",
+      "title": "チャンピオンズリーグ 順位争い｜上田綺世のリールはプレーオフ圏内と勝点で並んでいる #Shorts",
+      "published_at": "2026-12-31T10:13:59.745150+00:00",
+      "publish_at": "2026-12-31T11:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-31",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2027-01-01",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 35.37,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_week": {
@@ -28243,6 +28323,146 @@
       "short_information_count": 4,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "followup-austin-yankees": {
+      "video_id": "0WWlmVRuJjs",
+      "url": "https://youtu.be/0WWlmVRuJjs",
+      "title": "元DeNAのオースティン 本塁打の割合は日本でもメジャーでも5.7% 違ったのは三振 ヤンキースとマイナー契約と報道 #Shorts",
+      "published_at": "2026-12-30T02:41:03.496745+00:00",
+      "publish_at": "2027-01-04T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-04",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 57.6,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-suzuki-home-park-2027": {
+      "video_id": "9FSqWjh_FCg",
+      "url": "https://youtu.be/9FSqWjh_FCg",
+      "title": "鈴木誠也はパドレスの本拠地で本塁打が増える？ 5年分の打球で試すとカブスの本拠地より8本少ない #Shorts",
+      "published_at": "2026-12-30T12:22:18.036715+00:00",
+      "publish_at": "2027-01-05T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-05",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 57.4,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-murakami-okamoto-vs-left-2026": {
+      "video_id": "qIP8tvQQSgY",
+      "url": "https://youtu.be/qIP8tvQQSgY",
+      "title": "村上宗隆と岡本和真、左投手に強いのはどっち？ 本塁打は7本と10本、右投手なら28本と23本 #Shorts",
+      "published_at": "2026-12-30T21:39:19.654860+00:00",
+      "publish_at": "2027-01-06T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-06",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 57.43,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-murakami-day-night-2026": {
+      "video_id": "1zg4f64mh9M",
+      "url": "https://youtu.be/1zg4f64mh9M",
+      "title": "村上宗隆は昼と夜、どっちで打つ？ 本塁打はナイター26本・デーゲーム9本 吉田正尚は逆だった #Shorts",
+      "published_at": "2026-12-31T02:36:17.751242+00:00",
+      "publish_at": "2027-01-07T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-07",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 56.37,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-ohtani-runners-2026": {
+      "video_id": "XFpREo1c9x0",
+      "url": "https://youtu.be/XFpREo1c9x0",
+      "title": "大谷翔平は走者がいると打てる？ 本塁打30本のうち20本は走者なし 打率は走者がいる時が.310 #Shorts",
+      "published_at": "2026-12-31T06:48:53.963029+00:00",
+      "publish_at": "2027-01-06T09:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-06",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 51.87,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-risp-japanese-2026": {
+      "video_id": "lEZUhCaO41E",
+      "url": "https://youtu.be/lEZUhCaO41E",
+      "title": "得点圏でいちばん打つ日本人打者は誰？ 打率は大谷翔平の.280、打点は岡本和真の58 #Shorts",
+      "published_at": "2026-12-31T15:26:55.287645+00:00",
+      "publish_at": "2027-01-07T09:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-07",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 57.57,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "followup-strikeouts-japanese-pitchers-2026": {
+      "video_id": "W1Do2WhHOsE",
+      "url": "https://youtu.be/W1Do2WhHOsE",
+      "title": "三振をいちばん奪う日本人投手は誰？ 数は山本由伸の182個、割合は今井達也の28.7% #Shorts",
+      "published_at": "2026-12-31T21:39:56.657005+00:00",
+      "publish_at": "2027-01-08T03:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-08",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 57.97,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "soccer_analysis_topic": {
@@ -28505,6 +28725,46 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "analysis-mitoma-return-2027": {
+      "video_id": "krPOZ1k4zKw",
+      "url": "https://youtu.be/krPOZ1k4zKw",
+      "title": "三笘薫はいつ戻る？ 練習には復帰 長引いた理由と3位ブライトンの今 #Shorts",
+      "published_at": "2026-12-30T06:03:55.856766+00:00",
+      "publish_at": "2026-12-31T06:00:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-31",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 42.4,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
+    },
+    "analysis-goto-winners-2026": {
+      "video_id": "T6zilbI2QUc",
+      "url": "https://youtu.be/T6zilbI2QUc",
+      "title": "後藤啓介の2得点は2つとも終盤の決勝点 フライブルクの勝点を4増やした #Shorts",
+      "published_at": "2026-12-30T07:42:14.090377+00:00",
+      "publish_at": "2026-12-30T08:03:04Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-30",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "duration_seconds": 44.17,
+      "short_information_count": 5,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "mlb_market_long": {
@@ -28760,6 +29020,23 @@
         "eligible": false
       },
       "privacy": "public"
+    },
+    "2026-12-31": {
+      "video_id": "LF63qiN7diw",
+      "url": "https://youtu.be/LF63qiN7diw",
+      "title": "2026年 日本人の32ゴールで勝ち点をいちばん増やしたのは誰か 鈴木唯人9得点・上田綺世4得点",
+      "published_at": "2026-12-31T01:07:28.539471+00:00",
+      "publish_at": "2026-12-31T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2026-12-31",
+        "enabled": false,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "privacy": "public"
     }
   },
   "story_long": {
@@ -28772,6 +29049,23 @@
       "outro_next": {
         "test": "outro-next-20261101",
         "day": "2026-12-30",
+        "enabled": false,
+        "assigned": "next",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false
+      },
+      "privacy": "public"
+    },
+    "2027-01-01": {
+      "video_id": "v7tTXZYbXkQ",
+      "url": "https://youtu.be/v7tTXZYbXkQ",
+      "title": "三笘薫が戻るとブライトンはどこが変わる？ 三笘なしの18試合で3位",
+      "published_at": "2026-12-31T05:38:08.246480+00:00",
+      "publish_at": "2027-01-01T11:30:00Z",
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-01",
         "enabled": false,
         "assigned": "next",
         "variant": "other",

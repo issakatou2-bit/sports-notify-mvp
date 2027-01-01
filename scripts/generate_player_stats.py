@@ -201,6 +201,12 @@ def main():
 
     batters = fetch_hitting(season)
     pitchers = fetch_pitching(season)
+    # 1〜3月は新しい年の成績がまだ無い。前の年を出し続ける（年明けにページの中身が消えるため）。
+    if not args.season and not batters and not pitchers and datetime.now(timezone.utc).month < 4:
+        season = str(int(season) - 1)
+        print(f"[info] 新しい年の成績がまだ無いので {season} 年を使います")
+        batters = fetch_hitting(season)
+        pitchers = fetch_pitching(season)
     # 0人になった場合に原因を追えるよう、段階ごとの件数を必ずログに出す
     print(f"[info] 取得: 打者{len(batters)}名 / 投手{len(pitchers)}名")
 

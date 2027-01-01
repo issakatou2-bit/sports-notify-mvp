@@ -101,7 +101,7 @@ class Upload(unittest.TestCase):
         doc = story.narration(material('PL'))
         clubs, total = render.clubs_for(doc), len(doc['segments'])
         used = {cast_looks.SHORT.get(name, name) for table in (cast_looks.SPEAK, cast_looks.HEAR)
-                for moods in table.values() for names in moods.values() for name in names} | set(cast_looks.OUTRO.values())
+                for moods in table.values() for names in moods.values() for name in names} | {cast_looks.SHORT.get(name, name) for name in cast_looks.OUTRO.values()}
         self.assertNotIn('z_point', used)
         for name in sorted(used):
             index = 0 if name[0] == 'z' else 1
@@ -110,7 +110,7 @@ class Upload(unittest.TestCase):
             seg['meta']['looks'][who] = name
             row = next(r for r in render.frame(.6, seg, doc, clubs, index, total).info['duo_portraits'] if r['who'] == who)
             with self.subTest(name):
-                self.assertLessEqual(row['ink'][2], short_cast.MEMO[0]+24) if who == 'zundamon' else self.assertGreaterEqual(row['ink'][0], short_cast.MEMO[2]-24)
+                self.assertGreaterEqual(row['ink'][0], short_cast.MEMO[2]-24)
         for code in CODES:
             looks = {name for seg in story.narration(material(code))['segments'] for name in (seg['meta'].get('looks') or {}).values()}
             self.assertNotIn('z_point', looks)

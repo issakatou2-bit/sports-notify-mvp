@@ -16,6 +16,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 import caption_breaks
 import longform_v2 as v2
+import source_card
 import style_v2 as s2
 
 X0, Y0, X1, Y1 = v2.AREA
@@ -35,6 +36,7 @@ class Stage:
     def __init__(self, width=W, height=H):
         self.size = width, height
         self.items = []
+        self.subjects = []
         self.end = 0
         self.flat = self.part = None
 
@@ -434,6 +436,7 @@ def bars(st, v):
         d.rounded_rectangle((x, Y0+20, x+32, Y0+52), 7, fill=color)
         x -= 34
     for i, ((y, h), row) in enumerate(zip(places(Y0+116, Y1-54, len(rows), 18, 118), rows)):
+        st.subjects.append(((row['name'], str(row['value'])+v['unit']), (X0, y, X1, y+h)))
         on, at = row.get('on', row['value'] == top), .15+.09*(len(rows)-1-i)
         d = st.layer(at, 'up')
         flag(d, X0, y+h*.34-23, row['club'], 46)
@@ -577,6 +580,7 @@ def aside(st, note):
     pill(d, x0+26, y0+46, note['kind'], 26)
     for i, row in enumerate(rows):
         v2.rich(d, x0+30, y0+88+line*i, row, size)
+    return box[3]
 
 
 # ---------------------------------------------------------------- 選手1人の長編（scripts/soccer_player_long.py）
@@ -925,11 +929,15 @@ def rates(st, v):
     head, gap = 66, 26
     step = min(150, (Y1-Y0-122-head*len(groups)-gap*(len(groups)-1))//count)
     y, order = Y0+122, 0
+    # 右の文字が長い時は、棒を文字の手前で止める（全部の棒を同じ比で縮める）。
+    wide = max(s2.jp(min(64, step-18), 'Black').getlength(r['text']) for g in groups for r in g['rows'])
+    full = min(560, int(X1-30-wide-28-(X0+530)))
     for group in groups:
         text(st.layer(.1+.1*order, 'fade', .3), (X0+4, y+head//2), group['head'], 36, X1-X0, SOFT)
         y += head
         top = max(r['value'] for r in group['rows'])
         for row in group['rows']:
+            st.subjects.append(((row['name'], row['text']), (X0, y+4, X1, y+step-4)))
             on, at = row['on'], .2+.14*order
             d = st.layer(at, 'up')
             glass(d, (X0, y+4, X1, y+step-4), on, 18)
@@ -938,7 +946,7 @@ def rates(st, v):
 
             def bar(d, u, y=y, row=row, on=on, top=top, tall=tall):
                 x = X0+530
-                end = x+max(24, 560*row['value']/top*s2.ease_out(u))
+                end = x+max(24, full*row['value']/top*s2.ease_out(u))
                 d.rounded_rectangle((x, y+(step-tall)//2, end, y+(step+tall)//2), 12, fill=s2.ACCENT if on else (150, 162, 188))
                 s2.settle(d, (X1-30, y+step//2), row['text'], s2.jp(min(64, step-18), 'Black'), u, s2.ACCENT if on else s2.WHITE, 'rm')
             st.live(at+.1, .7, bar)
@@ -971,6 +979,7 @@ def matches(st, v):
     spots = places(Y0+116, Y1-46, across, 10, 92)
     for i, row in enumerate(rows):
         x, (y, h) = X0+(i//across)*(width+20), spots[i % across]
+        st.subjects.append(((row['rival'], row['score'], row['date']), (x, y, x+width, y+h)))
         on = row['goals'] > 0
         d = st.layer(.12+.05*(i % across)+.2*(i//across), 'up')
         glass(d, (x, y, x+width, y+h), on, 16)
@@ -1124,8 +1133,7 @@ def _stage(key):
         draw(st, v)
     else:
         LAYOUTS[v['layout']](st, v)
-    if v.get('aside'):
-        aside(st, v['aside'])
+    st.below = aside(st, v['aside'])+source_card.GAP if v.get('aside') else source_card.TOP      # 情報源の札を置く高さ
     return st.seal()
 
 
@@ -1282,18 +1290,38 @@ def render(t, seg, topic, panel, *, chapters, progress, panel_t, chapter_t, cloc
     v2.portraits(im, who['name'], is_card, seg.get('text', ''), t, clock, (seg.get('meta') or {}).get('looks'))
     # 動画の1コマ目を空の画面にしない。
     early = .35 if abs(clock-panel_t) < .001 else 0
-    stage(v).paste(im, panel_t-held+early)
+    motion = panel.get('_story')
+    if motion:
+        import story_motion
+        entering = story_motion.paint(im, v, motion, clock)
+    else:
+        board = stage(v)
+        board.paste(im, panel_t-held+early)
+        entering = panel_t-held < board.end
+        if not entering and panel.get('_player_pages'):
+            import story_motion
+            story_motion.player_focus(im, board, clock, panel['_player_pages'])
+    # 答えを伏せている間も、出典の札の場所は完成した札に合わせて動かさない。
+    source_card.paint(im, seg, t, stage(v).below)
     d = ImageDraw.Draw(im, 'RGBA')
     v2.header(d, topic, chapters, index, progress)
-    if index and chapter_t < WIPE:
+    if motion and motion.get('door') and clock >= motion['door'][0]:
+        start, target = motion['door']
+        number = v3.chapter_index(target, chapters)
+        if number:
+            im = chapter_wipe(im, clock-start, number+1, v3._chapter_title(chapters[number]))
+            d = ImageDraw.Draw(im, 'RGBA')
+    elif not motion and index and chapter_t < WIPE:
         name = chapters[index]['title'] if isinstance(chapters[index], dict) else chapters[index]
         im = chapter_wipe(im, chapter_t, index+1, name)
         d = ImageDraw.Draw(im, 'RGBA')
     if not is_card:
         v2.caption(d, seg, who['name'], radius=20)
     d.text((v2.CAP[0], 1062), v3.CREDIT, font=s2.jp(18, 'Medium'), fill=SOFT, anchor='lm')
-    im.info['longform_v2'] = dict(layout=v['layout'], entering=panel_t-held < stage(v).end)
+    im.info['longform_v2'] = dict(layout=v['layout'], entering=entering)
     im.info['own_motion'] = True
+    if motion:
+        return im
     if index and chapter_t < WIPE:
         im.info['still_visible'] = still_visible(chapter_t)
     elif abs(clock-panel_t) >= .001:

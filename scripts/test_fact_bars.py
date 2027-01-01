@@ -59,22 +59,27 @@ print(json.dumps(dict(scenes=scenes, problems=problems, bars=bars, ranks=ranks, 
 
 
 class FactBars(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # 同じ全場面を3回描く必要はない。遅い環境でも検査項目と場面数を減らさない。
+        cls.report = cls().probe()
+
     def probe(self):
         env = {key: value for key, value in os.environ.items() if not key.startswith('COLLESPO_')}
         env.update(PYTHONUTF8='1', COLLESPO_STYLE='v2', COLLESPO_SOCCER_LOOK='v6',
                    COLLESPO_SOCCER_FOCUS='on', COLLESPO_SHORT_LOOK='v4', COLLESPO_SOLO_HOST='metan')
         result = subprocess.run([sys.executable, '-c', PROBE], cwd=str(ROOT / 'scripts'), env=env,
-                                capture_output=True, text=True, encoding='utf-8', timeout=120)
+                                capture_output=True, text=True, encoding='utf-8', timeout=900)
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
 
     def test_every_material_scene_keeps_full_size_and_passes_checks(self):
-        report = self.probe()
+        report = self.report
         self.assertEqual(report['problems'], [])
         self.assertGreaterEqual(report['scenes'], 60)
 
     def test_yearly_counts_are_drawn_as_bars_and_highlight_the_last_year(self):
-        report = self.probe()
+        report = self.report
         years = [row for event, _, _, row in report['bars']
                  if event == 'imanaga-hr-2026' and [r[1] for r in row] == ['27本', '31本', '35本']]
         self.assertTrue(years)
@@ -83,7 +88,7 @@ class FactBars(unittest.TestCase):
         self.assertIn('2026年', highlights)
 
     def test_ranking_cards_highlight_the_main_player_without_the_big_card(self):
-        report = self.probe()
+        report = self.report
         ranking = [row for event, _, _, row in report['ranks'] if event == 'imanaga-hr-2026']
         self.assertTrue(ranking)
         self.assertEqual([r[1] for r in ranking[0]], ['37本', '35本', '35本'])

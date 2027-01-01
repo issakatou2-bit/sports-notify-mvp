@@ -3,9 +3,11 @@
 SAFE_TOP = 160
 SAFE_RIGHT = 930
 SAFE_BOTTOM = 1440
-# 11/27 本人「めたずんのサイズ揃えたい」：ずんだもんをめたんと同じ691にし、足を下端に付けると顎が1471まで下がる。
-# 左右下隅の胸上の顔だけ下限を1480にする（チャンネル名・題の文字は約1640より下なので顔にかからない）。
-CORNER_FACE_BOTTOM = 1480
+# 12/30 本人「めたずんのクレジットは真下まで持っていってもいい」「めたずんももっと下に下げつつ、タイトルに被る部分を胴体に」。
+# チャンネル名・題の文字は約1700より下。右下の二人の顔と投稿者メモはその手前まで、クレジットは画面の下端まで使う。
+CORNER_FACE_BOTTOM = 1570
+MEMO_BOTTOM = 1580
+FRAME_BOTTOM = 1920
 
 
 def outside(box, limit=SAFE_BOTTOM):
@@ -14,8 +16,13 @@ def outside(box, limit=SAFE_BOTTOM):
 
 
 def bottom_limit(entry):
-    """隅の胸上の顔（corner_face）だけ下限を CORNER_FACE_BOTTOM にする。"""
-    return CORNER_FACE_BOTTOM if entry.get("role") == "face" and entry.get("corner_face") else SAFE_BOTTOM
+    """題の手前まで下げてよい物（右下の二人の顔・投稿者メモ）と、下端に置くクレジットだけ下限を変える。"""
+    role = entry.get("role")
+    if role == "face" and entry.get("corner_face"):
+        return CORNER_FACE_BOTTOM
+    if role == "memo":
+        return MEMO_BOTTOM
+    return FRAME_BOTTOM if role == "source" and entry.get("floor_credit") else SAFE_BOTTOM
 
 
 def problems(layout):

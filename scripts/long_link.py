@@ -214,12 +214,13 @@ def card(im, info):
     while x + d.textlength(text, font=font) + offset + 28 > 930:
         text = text.rstrip('…')[:-1] + '…'
     right = x + max(620, int(d.textlength(text, font=font)) + offset + 28)
-    d.rounded_rectangle((x, 866, right, 978), radius=14, fill=(16, 28, 56), outline=(52, 66, 100), width=2)
+    top = 866 + r3.OUTRO_DROP
+    d.rounded_rectangle((x, top, right, top+112), radius=14, fill=(16, 28, 56), outline=(52, 66, 100), width=2)
     if cover:
         mask = Image.new('L', cover.size)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, 159, 89), 10, fill=255)
-        im.paste(cover, (x+12, 877), mask)
-    r3._text(d, (x+offset, 922), text, font=font, fill=(241, 245, 249), anchor='lm')
+        im.paste(cover, (x+12, top+11), mask)
+    r3._text(d, (x+offset, top+56), text, font=font, fill=(241, 245, 249), anchor='lm')
     im.info['short_visible_texts'].append(text)
     return im
 
@@ -242,8 +243,8 @@ def highlights(data):
             meta['scene'].update(heading=heading, rows=rows)
         return a, b, heading, rows, meta
 
-    def episode(key, title, question, panels):
-        return dict(key=key, title=title, next_question=question, panels=panels)
+    def episode(key, title, question, panels, memo):
+        return dict(key=key, title=title, next_question=question, panels=panels, memo=memo)
 
     if m.get('view') == 'year':
         y = story.year_material(m)
@@ -259,7 +260,8 @@ def highlights(data):
                   '勝ち点の計算', [('勝ち', 3), ('引き分け', 1), ('負け', 0)]),
             panel('接戦のゴールが効くのだ。',
                   f"いちばん多いのは{top['name']}で、増えた勝ち点は{top['worth']}。{first['name']}が{len(first['days'])}得点、{second['name']}が{len(second['days'])}得点の年よ。",
-                  '増やした勝ち点', [(p['name'], p['worth']) for p in y['worth'][:5]], 'yearworth')])]
+                  '増やした勝ち点', [(p['name'], p['worth']) for p in y['worth'][:5]], 'yearworth')],
+            ['5大リーグの試合', 'だけの計算です'])]
     if m.get('view') == 'keeper':
         gap = round(f['rate']-f['average'], 1)
         middle = (f['among']+1)/2
@@ -277,7 +279,8 @@ def highlights(data):
                   name=name, rate=f['rate'], average=f['average'], gap=gap),
             panel('ほかのキーパーの中では、どのあたりなのだ？' if gap <= 0 or f['rank'] == 1 else '平均より上でも、上にはまだいるのだ。',
                   f"{m['least']}試合以上に出たキーパー{f['among']}人のうち、{name}は{f['rank']}位。{place}。",
-                  'セーブ率の順位', [('出場条件', f"{m['least']}試合以上"), ('対象', f"{f['among']}人"), (name, f"{f['rank']}位")])])
+                  'セーブ率の順位', [('出場条件', f"{m['least']}試合以上"), ('対象', f"{f['among']}人"), (name, f"{f['rank']}位")])],
+            ['オウンゴールは', '数えていません'])
         worst = f['worst']
         if not worst:
             return [rank]
@@ -291,7 +294,8 @@ def highlights(data):
                   '3失点以上の試合', [(g['rival'], str(g['conceded'])+'失点') for g in worst[:3]]),
             panel('失点の多い試合を外すと、どれくらい率が動くのだ？',
                   f"残りの{len(m['matches'])-len(worst)}試合に限ると、セーブ率は{f['kept']}パーセント。全試合との差は{abs(round(f['kept']-f['rate'],1))}ポイントよ。",
-                  'セーブ率の比較', [('全試合', f"{f['rate']}%"), ('3失点未満', f"{f['kept']}%")])])]
+                  'セーブ率の比較', [('全試合', f"{f['rate']}%"), ('3失点未満', f"{f['kept']}%")])],
+            ['オウンゴールは', '数えていません'])]
     goals, shots = m['goals'], m['shots']
     best = f['best']
     rows = [dict(rival=g['rival'], goals=g['goals'], score=f"{g['scored']}-{g['against']}",
@@ -317,7 +321,7 @@ def highlights(data):
               'pitch', points=m['points'], away=f['outside'], inside=f['inside'], plain=True),
         panel('試合のどんな場面で決めたかも気になるのだ。', result,
               '得点した試合', [('勝ち', f['win']), ('引き分け', f['draw']), ('負け', f['loss'])],
-              'scored', name=name, goals=goals, games=rows[:5])]),
+              'scored', name=name, goals=goals, games=rows[:5])], ['シュートの位置は', 'ESPNの記録です']),
         episode('accuracy', f'{name}のシュートは何本が枠に飛んだか', '枠に飛んだ後の決定率も長編で比べたわ。', [
             panel(f'{name}はよく決めるのだ！ どれくらい枠に飛ばしているのだ？',
                   f"{m['league']}で、{name}は{m['games']}試合に出てシュート{shots}本。枠に飛んだのは{m['on_target']}本よ。",
@@ -328,18 +332,36 @@ def highlights(data):
                   '枠内の割合', [(name, f"{f['on_share']}%"), ('リーグ全体', f"{f['league_on_share']}%")]),
             panel('リーグの平均と同じ割合なら、枠に飛ぶのは何本くらいなのだ？',
                   f"リーグ平均なら{shots}本のうちおよそ{round(shots*f['league_on_share']/100)}本が枠内。実際は{m['on_target']}本で、そこから{goals}点を決めたわ。",
-                  '枠に飛んだ本数', [('平均なら', round(shots*f['league_on_share']/100)), (name, m['on_target'])])])]
+                  '枠に飛んだ本数', [('平均なら', round(shots*f['league_on_share']/100)), (name, m['on_target'])])], ['枠に飛んだ割合は', '枠内÷全シュート'])]
+
+
+def comparable(rows):
+    """同じ単位の数だけの2行なら、棒の長さで比べられる値を返す。順位や日付は長さにしない。"""
+    found = [re.fullmatch(r'(\d+(?:\.\d+)?)(%|本|点|得点|失点|試合|回|人|分)?', str(value).strip()) for _, value in rows]
+    if len(rows) != 2 or not all(found) or len({m[2] for m in found}) != 1:
+        return None
+    values = [float(m[1]) for m in found]
+    return values if max(values) > 0 else None
 
 
 def numbers(ask, tell, scene):
-    from soccer_shots_motion import L, R, put, s2
+    from soccer_shots_motion import L, R, put, s2, FAINT, DIM
     put(ask, ask.layer(0, 'fade', .2), (L, 315), scene['heading'], 76, R-L)
     first = scene.get('opening')      # 動画の最初の画面は、値も問いの間から出す（空の札だけで始めない）
+    bars = comparable(scene['rows'])
     for i, (label, value) in enumerate(scene['rows']):
-        y = 480 + i*180
+        y = 470 + i*(270 if bars else 226)
         put(ask, ask.layer(.1, 'fade', .2), (L, y), label, 58, 420)
         side = ask if first else tell
         put(side, side.layer(.1 if first else .2+i*.5, 'fade', .3), (R, y), str(value), 94, 410, s2.ACCENT, anchor='rm')
+        if bars:
+            share = bars[i]/max(bars)
+            ask.layer(.1, 'fade', .2).rounded_rectangle((L, y+76, R, y+116), 14, fill=FAINT)
+
+            def bar(d, u, y=y, share=share, best=share == 1):
+                if share:
+                    d.rounded_rectangle((L, y+76, L+max(28, (R-L)*share*s2.ease_out(u)), y+116), 14, fill=s2.ACCENT if best else DIM)
+            side.live(.1 if first else .2+i*.5, .7, bar)
 
 
 def narration(data, h, video_id):
@@ -353,7 +375,7 @@ def narration(data, h, video_id):
     doc = short_common.prepare(dict(program='long_highlight', topic=key, topic_key=key, title=h['title']+' #Shorts',
         label=m['league'], screen_title=m['league'], date_jst=m['day'], source_url=source, source_urls=[source],
         credit='ESPN', segments=segments, duration_budget=dict(limit=45, grace=0), long_material=data,
-        highlight_key=h['key'], long_video_id=video_id, long_link=link(m, video_id),
+        highlight_key=h['key'], memo=h['memo'], long_video_id=video_id, long_link=link(m, video_id),
         outro_cta='選手の深掘りはチャンネル登録で',
         sanity_materials=[dict(source=m['source'], sport='soccer', facts=m)]))
     doc['segments'][-1]['text'] = h['next_question']

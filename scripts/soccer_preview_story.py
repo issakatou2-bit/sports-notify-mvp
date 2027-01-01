@@ -338,7 +338,7 @@ def metadata(doc):
     m = doc['topic_summary']
     names = [m[s]['name'] for s in SIDES]+([m['player']['name']] if m['player'] else [])
     said = '\n'.join(s['text'] for s in doc['segments'] if s['speaker'] == shared.METAN and s['kind'] != 'outro')
-    body = '\n\n'.join([said, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん',
+    body = '\n\n'.join([said, f"出典: {m['source']}", '音声: VOICEVOX:ずんだもん・四国めたん\n立ち絵: 坂本アヒル',
                         ' '.join('#'+tag for tag in (m['league'].replace('・', ''), 'サッカー', 'Shorts'))])
     return dict(snippet=dict(title=doc['title'], description=body, tags=[*names, m['league'], '欧州サッカー', 'サッカー', 'コレスポ', 'Shorts'],
                              categoryId='17', defaultLanguage='ja', defaultAudioLanguage='ja'))

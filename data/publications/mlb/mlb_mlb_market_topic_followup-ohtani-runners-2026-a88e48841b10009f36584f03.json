@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-ohtani-runners-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-ohtani-runners-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-ohtani-runners-2026",
+      "service": "youtube",
+      "video_id": "XFpREo1c9x0",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-06T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-06",
+      "run_at": "2026-12-31T06:48:53.963029+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "52917643762",
+      "attempt": "1",
+      "recorded_at": "2026-12-31T06:48:53.992352+00:00",
+      "fingerprint": "c71ea84b4f39c1327a0db1ff76ee700dc43df636500d4829b79339d058cfc7b9",
+      "event_id": "e52f8b69c9b55ad9bc2d75d41d20e7b1aa89acb7a26a7a6ab553caec0fbf400e"
+    }
+  ]
+}

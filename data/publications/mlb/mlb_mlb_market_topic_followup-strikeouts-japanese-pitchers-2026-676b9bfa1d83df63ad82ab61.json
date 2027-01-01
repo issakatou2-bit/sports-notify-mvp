@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-strikeouts-japanese-pitchers-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-strikeouts-japanese-pitchers-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-strikeouts-japanese-pitchers-2026",
+      "service": "youtube",
+      "video_id": "W1Do2WhHOsE",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-08T03:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-08",
+      "run_at": "2026-12-31T21:39:56.657005+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "53041918003",
+      "attempt": "1",
+      "recorded_at": "2026-12-31T21:39:56.681257+00:00",
+      "fingerprint": "808feef9d2b609697333ee20407670fb019e4a058321ef03646f417e4d0938eb",
+      "event_id": "fdd92611f255b8d0721b27ee300e2ea14128111a1d6fbc3be15ba67f9d203510"
+    }
+  ]
+}

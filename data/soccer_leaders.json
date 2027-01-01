@@ -1,6 +1,6 @@
 {
-  "date_jst": "2026-12-29",
-  "updated_at": "2026-12-29T10:09:22.142459+00:00",
+  "date_jst": "2026-12-31",
+  "updated_at": "2026-12-31T10:03:35.030452+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
@@ -16,9 +16,31 @@
           "team": "Manchester City",
           "team_jp": "マンチェスター・シティ",
           "value": 16,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 1
+        },
+        {
+          "rank": 2,
+          "name": "Harvey Barnes",
+          "name_jp": null,
+          "team": "Newcastle United",
+          "team_jp": "ニューカッスル",
+          "value": 10,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 3
+        },
+        {
+          "rank": 2,
+          "name": "Dominic Calvert-Lewin",
+          "name_jp": null,
+          "team": "Leeds United",
+          "team_jp": "リーズ",
+          "value": 10,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 3
         },
         {
           "rank": 2,
@@ -27,95 +49,73 @@
           "team": "Aston Villa",
           "team_jp": "アストンヴィラ",
           "value": 10,
-          "matches": 16,
-          "jp": false,
-          "rank_size": 1
-        },
-        {
-          "rank": 3,
-          "name": "Dominic Calvert-Lewin",
-          "name_jp": null,
-          "team": "Leeds United",
-          "team_jp": "リーズ",
-          "value": 9,
-          "matches": 17,
-          "jp": false,
-          "rank_size": 1
-        },
-        {
-          "rank": 4,
-          "name": "Harvey Barnes",
-          "name_jp": null,
-          "team": "Newcastle United",
-          "team_jp": "ニューカッスル",
-          "value": 8,
           "matches": 17,
           "jp": false,
           "rank_size": 3
         },
         {
-          "rank": 4,
+          "rank": 5,
+          "name": "João Pedro",
+          "name_jp": null,
+          "team": "Chelsea",
+          "team_jp": "チェルシー",
+          "value": 9,
+          "matches": 9,
+          "jp": false,
+          "rank_size": 1
+        },
+        {
+          "rank": 6,
+          "name": "Bruno Fernandes",
+          "name_jp": null,
+          "team": "Manchester United",
+          "team_jp": "マンチェスター・ユナイテッド",
+          "value": 8,
+          "matches": 17,
+          "jp": false,
+          "rank_size": 2
+        },
+        {
+          "rank": 6,
           "name": "Alysson",
           "name_jp": null,
           "team": "Aston Villa",
           "team_jp": "アストンヴィラ",
           "value": 8,
-          "matches": 15,
+          "matches": 16,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
-          "rank": 4,
-          "name": "João Pedro",
+          "rank": 8,
+          "name": "Morgan Rogers",
           "name_jp": null,
           "team": "Chelsea",
           "team_jp": "チェルシー",
-          "value": 8,
-          "matches": 8,
+          "value": 7,
+          "matches": 18,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 5
         },
         {
-          "rank": 7,
+          "rank": 8,
           "name": "Thierno Barry",
           "name_jp": "ティエルノ・バリー",
           "team": "Everton",
           "team_jp": "エバートン",
           "value": 7,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
           "rank_size": 5
         },
         {
-          "rank": 7,
+          "rank": 8,
           "name": "Kai Havertz",
           "name_jp": null,
           "team": "Arsenal",
           "team_jp": "アーセナル",
           "value": 7,
-          "matches": 17,
-          "jp": false,
-          "rank_size": 5
-        },
-        {
-          "rank": 7,
-          "name": "Bruno Fernandes",
-          "name_jp": null,
-          "team": "Manchester United",
-          "team_jp": "マンチェスター・ユナイテッド",
-          "value": 7,
-          "matches": 16,
-          "jp": false,
-          "rank_size": 5
-        },
-        {
-          "rank": 7,
-          "name": "Alexander Isak",
-          "name_jp": "イサク",
-          "team": "Liverpool",
-          "team_jp": "リバプール",
-          "value": 7,
-          "matches": 16,
+          "matches": 18,
           "jp": false,
           "rank_size": 5
         }
@@ -611,12 +611,23 @@
       "jp": []
     },
     "eng.1:assists": {
-      "leader": "Johan Manzambi",
-      "leader_jp": null,
+      "leader": "Florian Wirtz",
+      "leader_jp": "フロリアン・ヴィルツ",
       "leader_value": 8,
-      "second_value": 6,
-      "gap": 2,
+      "second_value": 8,
+      "gap": 0,
       "top": [
+        {
+          "rank": 1,
+          "name": "Florian Wirtz",
+          "name_jp": "フロリアン・ヴィルツ",
+          "team": "Liverpool",
+          "team_jp": "リバプール",
+          "value": 8,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 2
+        },
         {
           "rank": 1,
           "name": "Johan Manzambi",
@@ -624,34 +635,34 @@
           "team": "Aston Villa",
           "team_jp": "アストンヴィラ",
           "value": 8,
-          "matches": 14,
+          "matches": 15,
           "jp": false,
-          "rank_size": 1
+          "rank_size": 2
         },
         {
-          "rank": 2,
+          "rank": 3,
           "name": "Maxim De Cuyper",
           "name_jp": null,
           "team": "Brighton & Hove Albion",
           "team_jp": "ブライトン",
           "value": 6,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 3
         },
         {
-          "rank": 2,
-          "name": "Florian Wirtz",
-          "name_jp": "フロリアン・ヴィルツ",
-          "team": "Liverpool",
-          "team_jp": "リバプール",
+          "rank": 3,
+          "name": "Declan Rice",
+          "name_jp": "デクラン・ライス",
+          "team": "Arsenal",
+          "team_jp": "アーセナル",
           "value": 6,
           "matches": 17,
           "jp": false,
-          "rank_size": 4
+          "rank_size": 3
         },
         {
-          "rank": 2,
+          "rank": 3,
           "name": "Josko Gvardiol",
           "name_jp": null,
           "team": "Manchester City",
@@ -659,29 +670,18 @@
           "value": 6,
           "matches": 17,
           "jp": false,
-          "rank_size": 4
-        },
-        {
-          "rank": 2,
-          "name": "Declan Rice",
-          "name_jp": "デクラン・ライス",
-          "team": "Arsenal",
-          "team_jp": "アーセナル",
-          "value": 6,
-          "matches": 16,
-          "jp": false,
-          "rank_size": 4
+          "rank_size": 3
         },
         {
           "rank": 6,
-          "name": "Evanilson",
-          "name_jp": "エヴァニウソン",
-          "team": "AFC Bournemouth",
-          "team_jp": "ボーンマス",
+          "name": "Pascal Gross",
+          "name_jp": "パスカル・グロス",
+          "team": "Brighton & Hove Albion",
+          "team_jp": "ブライトン",
           "value": 5,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -690,9 +690,20 @@
           "team": "Aston Villa",
           "team_jp": "アストンヴィラ",
           "value": 5,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
+        },
+        {
+          "rank": 6,
+          "name": "Evanilson",
+          "name_jp": "エヴァニウソン",
+          "team": "AFC Bournemouth",
+          "team_jp": "ボーンマス",
+          "value": 5,
+          "matches": 18,
+          "jp": false,
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -701,9 +712,9 @@
           "team": "Chelsea",
           "team_jp": "チェルシー",
           "value": 5,
-          "matches": 17,
+          "matches": 18,
           "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         },
         {
           "rank": 6,
@@ -712,20 +723,9 @@
           "team": "Manchester United",
           "team_jp": "マンチェスター・ユナイテッド",
           "value": 5,
-          "matches": 16,
+          "matches": 17,
           "jp": false,
-          "rank_size": 6
-        },
-        {
-          "rank": 6,
-          "name": "Bradley Barcola",
-          "name_jp": null,
-          "team": "Liverpool",
-          "team_jp": "リバプール",
-          "value": 5,
-          "matches": 13,
-          "jp": false,
-          "rank_size": 6
+          "rank_size": 7
         }
       ],
       "jp": []
@@ -1251,8 +1251,8 @@
     ],
     "eng.1:assists": [
       {
-        "kind": "gap_opened",
-        "gap": 2
+        "kind": "leader_changed",
+        "overtaken_jp": null
       }
     ],
     "ger.1:assists": [

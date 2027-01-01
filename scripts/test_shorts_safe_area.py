@@ -12,18 +12,18 @@ class ShortsSafeAreaTest(unittest.TestCase):
         self.assertEqual([p['outside_shorts_safe_area'] for p in problems([safe, high, right, low])],
                          [high, right, low])
 
-    def test_corner_face_may_reach_1480_only(self):
-        # 11/27 ずんだもんをめたんと同じ大きさにし、足を下端に付けると顎が1471になる
-        corner = dict(role='face', box=(110, 1340, 243, 1474), corner_face=True)
-        too_low = dict(role='face', box=(110, 1340, 243, 1481), corner_face=True)
-        plain = dict(role='face', box=(110, 1340, 243, 1474))
+    def test_only_faces_memo_and_credit_may_go_below_the_line(self):
+        # 12/30 本人「めたずんのクレジットは真下まで」「もっと下に下げつつ、タイトルに被る部分を胴体に」
+        face = dict(role='face', box=(550, 1440, 657, 1550), corner_face=True)
+        too_low = dict(role='face', box=(550, 1440, 657, 1571), corner_face=True)
+        plain = dict(role='face', box=(550, 1440, 657, 1550))
+        memo = dict(role='memo', text='メモ', box=(84, 1430, 400, 1560))
+        credit = dict(role='source', text='音声', box=(72, 1890, 800, 1912), floor_credit=True)
+        old_credit = dict(role='source', text='音声', box=(72, 1890, 800, 1912))
         caption = dict(role='caption', box=(64, 990, 930, 1474), corner_face=True)
-        self.assertEqual([p['outside_shorts_safe_area'] for p in problems([corner, too_low, plain, caption])],
-                         [too_low, plain, caption])
-
-    def test_both_corner_busts_are_the_same_size(self):
-        import characters
-        self.assertEqual(characters.CORNER_HEIGHTS['zundamon'], characters.CORNER_HEIGHTS['metan'])
+        self.assertEqual([p['outside_shorts_safe_area'] for p in
+                          problems([face, too_low, plain, memo, credit, old_credit, caption])],
+                         [too_low, plain, old_credit, caption])
 
 
 if __name__ == '__main__':

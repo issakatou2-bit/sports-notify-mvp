@@ -11,13 +11,15 @@ import re
 
 import cast_looks
 import name_reading_guard
+import source_card
+import story_scenes
 import zunda_tail
 from soccer_player_long import Script, JST, ROOT, estimate, load, save, weekly
 
 DATA = ROOT/'data/story_longs.json'
 PLAN = ROOT/'data/long_plan.json'
 CARD_COUNTS = {'big':1, 'pair':2, 'triple':3}
-KINDS = set(CARD_COUNTS) | {'bars', 'dots', 'months', 'games', 'table', 'ask'}
+KINDS = set(CARD_COUNTS) | {'bars', 'dots', 'months', 'games', 'table', 'ask'} | set(story_scenes.KINDS)
 # 「のだ」の書き直しを待つ回。公開の検査では外さない。
 TAIL_PENDING = set()
 TOKEN = re.compile(r'\{([a-zA-Z_]\w*)\}')
@@ -90,6 +92,8 @@ def dialogue(m, audit=None):
             raise ValueError('締めは ask（問いと添え書きの1行）')
         if kind in ('bars','dots','games') and any(len(row)!=2 for row in rows):
             raise ValueError('名前と値が必要')
+        if kind in story_scenes.KINDS:
+            story_scenes.check(kind, rows)
         if kind=='bars' and rows != sorted(rows, key=lambda r: -float(r[1])):
             raise ValueError('棒の並びは大きい順')
         if kind=='months' and (len(rows) not in (2,3) or len(rows[0])<2
@@ -105,7 +109,7 @@ def dialogue(m, audit=None):
         memo = kit.note('投稿者メモ', scene.get('memo'))
         # 締めは選手の長編と同じ「次に見る」の枠つき。終了画面の要素を、札の数字に重ねない。
         look = (dict(layout='week_ask', chart=kind, question=rows[0][0], sub=rows[0][1]) if last
-                else dict(layout='week_story', chart=kind, data=rows, aside=memo))
+                else dict(layout='week_story', chart=kind, data=rows, aside=memo, **({'spot': scene['spot']} if scene.get('spot') else {})))
         ref = kit.card(panel, chapter, head, ['　'.join(row) for row in rows], atomic, title=head, **look)
         if m['sport'] == 'mlb':
             # 次の札の先頭を候補から外すと、台詞の長さによらず同じ映像が続かない。
@@ -134,7 +138,7 @@ def dialogue(m, audit=None):
     if not question or not answer:
         raise ValueError('問いと答えが必要')
     kit.outro(ref)
-    talks = kit.segments
+    talks = source_card.attach(kit.segments, m.get('articles') or [])
     ratio = sum(len(s['text']) for s in talks if s['speaker']==3)/sum(len(s['text']) for s in talks)
     if not .33 <= ratio <= .42:
         raise ValueError(f'聞き手 {ratio:.2%}')
@@ -167,7 +171,7 @@ def metadata(doc, timeline_path=None):
     validate_document(doc)
     a = expand(doc['story_material'], [])
     chapters = weekly.rendered_chapters(doc, timeline_path)
-    description = '\n'.join([a['title'], '', a['description'], '', *chapters, '出典：'+a['source'],
+    description = '\n'.join([a['title'], '', a['description'], '', *chapters, '出典：'+a['source'], *source_card.credits(doc['story_material'].get('articles') or []),
                              '音声：VOICEVOX ずんだもん / 四国めたん', '立ち絵: 坂本アヒル'])
     return dict(snippet=dict(title=a['title'], description=description, categoryId='17',
                              tags=[a['cover']['tag'],a['top'],'データ分析'], defaultLanguage='ja', defaultAudioLanguage='ja'))

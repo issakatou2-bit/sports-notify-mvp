@@ -28,6 +28,10 @@ WARI_BU = re.compile(rf'(割)([{D}])分(?!の)')
 DRAW = re.compile(rf'([{D}]+勝)([{D}]+)分(?=[{D}]+敗|(?:け)?(?:[、。のでだよねとにはが）)]|$))け?')
 
 
+# 「あせって同じ所を」のように前の言葉によって「どうじしょ」と読む（12/31 長編の本番の読みで見つけた）。
+SAME_PLACE = re.compile(r'同じ所(?![一-龯々])')  # 所在地・所要時間・所属などの熟語は変えない
+
+
 def unit_letter(match):
     number, letter = (unicodedata.normalize('NFKC', part) for part in match.groups())
     return (FARM.get(number, number) if letter == 'A' else number) + LETTER[letter]
@@ -41,10 +45,11 @@ def apply(text, dictionary):
     text = CAN_ENTER.sub(lambda match: match[1] + '這入れ', text)
     text = WARI_BU.sub(lambda match: match[1] + match[2] + 'ぶ', text)
     text = DRAW.sub(lambda match: match[1] + match[2] + '引き分け', text)
+    text = SAME_PLACE.sub('同じところ', text)
     text = TOP_UE.sub(lambda match: match[1] + 'うえ', text)
     return ACTION_UE.sub(lambda match: match[1] + 'うえで', text)
 
 
 def unresolved(text):
     """同じ種類の未処理を試験・監査から調べる。"""
-    return [match[0] for rule in (ACTION_UE, UNIT_LETTER, CAN_ENTER, TOP_UE, WARI_BU, DRAW) for match in rule.finditer(text)]
+    return [match[0] for rule in (ACTION_UE, UNIT_LETTER, CAN_ENTER, TOP_UE, WARI_BU, DRAW, SAME_PLACE) for match in rule.finditer(text)]

@@ -97,6 +97,16 @@ def fetch(season: int) -> dict:
     return out
 
 
+def fetch_latest(now: datetime) -> tuple:
+    """今の年の順位表。1〜3月でまだ揃わない時は、前の年の最終順位を出し続ける。"""
+    try:
+        return fetch(now.year), now.year
+    except ValueError:
+        if now.month >= 4:
+            raise
+        return fetch(now.year - 1), now.year - 1
+
+
 def validate_data(data: dict, season: int) -> None:
     """Do not replace a full published table with a partial/wrong-season response."""
     if set(data) != set(ORDER) or any(len(data[d]) != 5 for d in ORDER):
@@ -255,13 +265,13 @@ def render_page(data: dict, season: int, now: datetime) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="public/standings.html")
-    ap.add_argument("--season", type=int,
-                    default=datetime.now(JST).year)
+    ap.add_argument("--season", type=int, default=None)
     args = ap.parse_args()
 
     try:
-        data = fetch(args.season)
-        page = render_page(data, args.season, datetime.now(JST))
+        now = datetime.now(JST)
+        data, season = (fetch(args.season), args.season) if args.season else fetch_latest(now)
+        page = render_page(data, season, now)
     except Exception as e:  # noqa: BLE001
         print(f"[warn] 順位表を取れませんでした: {e}", file=sys.stderr)
         return 1
