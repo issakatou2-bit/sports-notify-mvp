@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-first-pitch-hr-japanese-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-first-pitch-hr-japanese-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-first-pitch-hr-japanese-2026",
+      "service": "youtube",
+      "video_id": "pxIhPSDM_5E",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-09T03:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-09",
+      "run_at": "2027-01-01T06:54:09.473343+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "53102555695",
+      "attempt": "1",
+      "recorded_at": "2027-01-01T06:54:09.501885+00:00",
+      "fingerprint": "72f4aa86fe9570b310d78f6f9706c3285471ee44d6b190702b637ed87bc6a627",
+      "event_id": "21957e77ec3250add6a2da7a0dc0ba35f78760e349e31166791c6a33988b0fa2"
+    }
+  ]
+}
