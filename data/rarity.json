@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T06:01:31.591035+00:00",
+  "updated_at": "2027-01-01T06:08:59.893352+00:00",
   "season": "2027",
   "min_pa": 300,
   "min_ip": 60,
@@ -8,111 +8,5 @@
     "hitting": 0,
     "pitching": 0
   },
-  "players": {
-    "山本由伸": {
-      "player_id": "808967",
-      "items": [
-        {
-          "value": 0.8702702702702703,
-          "shown": "0.87",
-          "at": 4,
-          "of": 276,
-          "ties": 1,
-          "leader": {
-            "name": "Jacob Misiorowski",
-            "shown": "0.80"
-          },
-          "above": {
-            "name": "Logan Henderson",
-            "shown": "0.84"
-          },
-          "below": {
-            "name": "Steven Okert",
-            "shown": "0.87"
-          },
-          "key": "whip",
-          "label": "WHIP",
-          "note": "1回あたりに出した走者（被安打＋与四球）",
-          "group": "pitching",
-          "side": "top"
-        }
-      ]
-    },
-    "村上宗隆": {
-      "player_id": "808959",
-      "items": [
-        {
-          "value": 0.5840867992766727,
-          "shown": "58.4%",
-          "at": 1,
-          "of": 267,
-          "ties": 1,
-          "leader": {
-            "name": "Munetaka Murakami",
-            "shown": "58.4%"
-          },
-          "above": null,
-          "below": {
-            "name": "Nick Kurtz",
-            "shown": "55.5%"
-          },
-          "key": "tto",
-          "label": "アダム・ダン率",
-          "note": "本塁打・四球・三振で終わった打席の割合",
-          "group": "hitting",
-          "side": "top",
-          "namesake": "アダム・ダン本人の最高（2012年 56.7%）を上回っている"
-        },
-        {
-          "value": 0.35443037974683544,
-          "shown": "35.4%",
-          "at": 3,
-          "of": 267,
-          "ties": 1,
-          "leader": {
-            "name": "Owen Caissie",
-            "shown": "37.3%"
-          },
-          "above": {
-            "name": "Colson Montgomery",
-            "shown": "35.6%"
-          },
-          "below": {
-            "name": "Eugenio Suárez",
-            "shown": "33.9%"
-          },
-          "key": "k_rate",
-          "label": "三振率",
-          "note": "三振で終わった打席の割合",
-          "group": "hitting",
-          "side": "top"
-        },
-        {
-          "value": 0.16636528028933092,
-          "shown": "16.6%",
-          "at": 3,
-          "of": 267,
-          "ties": 1,
-          "leader": {
-            "name": "Nick Kurtz",
-            "shown": "18.2%"
-          },
-          "above": {
-            "name": "Mike Trout",
-            "shown": "16.9%"
-          },
-          "below": {
-            "name": "James Wood",
-            "shown": "16.4%"
-          },
-          "key": "bb_rate",
-          "label": "四球率",
-          "note": "四球で終わった打席の割合",
-          "group": "hitting",
-          "side": "top"
-        }
-      ],
-      "mendoza": "打率.207。メンドーサ・ライン（.200）のすぐ上"
-    }
-  }
+  "players": {}
 }
