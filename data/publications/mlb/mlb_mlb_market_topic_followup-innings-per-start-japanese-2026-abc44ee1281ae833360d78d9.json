@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-innings-per-start-japanese-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-innings-per-start-japanese-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-innings-per-start-japanese-2026",
+      "service": "youtube",
+      "video_id": "WtzPA0Q4o1Q",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-09T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-09",
+      "run_at": "2027-01-01T14:48:21.088208+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "53153354017",
+      "attempt": "1",
+      "recorded_at": "2027-01-01T14:48:21.116188+00:00",
+      "fingerprint": "810c92c8737d22a9a9b00b75e32cbc540d711417e98fc4fcc157afc16664ff68",
+      "event_id": "dc7b5e49fdad8a3b528a84daede5c6908fdf639466436d01ee074974d1c024ff"
+    }
+  ]
+}
