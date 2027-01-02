@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:08:17.647362+00:00",
+  "generated_at": "2027-01-02T13:04:51.937802+00:00",
   "competitions": [
     {
       "code": "PL",
@@ -14,7 +14,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PL/matches",
-          "retrieved_at": "2027-01-02T06:06:02.651213+00:00",
+          "retrieved_at": "2027-01-02T13:02:35.072716+00:00",
           "payload": {
             "matches": [
               {
@@ -11968,7 +11968,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PL/standings",
-          "retrieved_at": "2027-01-02T06:06:03.017173+00:00",
+          "retrieved_at": "2027-01-02T13:02:35.593964+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -12021,6 +12021,25 @@
                   {
                     "position": 2,
                     "team": {
+                      "id": 397,
+                      "name": "Brighton & Hove Albion FC",
+                      "shortName": "Brighton Hove",
+                      "tla": "BHA",
+                      "crest": "https://crests.football-data.org/397.png"
+                    },
+                    "playedGames": 19,
+                    "form": null,
+                    "won": 11,
+                    "draw": 4,
+                    "lost": 4,
+                    "points": 37,
+                    "goalsFor": 38,
+                    "goalsAgainst": 12,
+                    "goalDifference": 26
+                  },
+                  {
+                    "position": 3,
+                    "team": {
                       "id": 65,
                       "name": "Manchester City FC",
                       "shortName": "Man City",
@@ -12036,25 +12055,6 @@
                     "goalsFor": 34,
                     "goalsAgainst": 22,
                     "goalDifference": 12
-                  },
-                  {
-                    "position": 3,
-                    "team": {
-                      "id": 397,
-                      "name": "Brighton & Hove Albion FC",
-                      "shortName": "Brighton Hove",
-                      "tla": "BHA",
-                      "crest": "https://crests.football-data.org/397.png"
-                    },
-                    "playedGames": 18,
-                    "form": null,
-                    "won": 10,
-                    "draw": 4,
-                    "lost": 4,
-                    "points": 34,
-                    "goalsFor": 37,
-                    "goalsAgainst": 12,
-                    "goalDifference": 25
                   },
                   {
                     "position": 4,
@@ -12274,15 +12274,15 @@
                       "tla": "MUN",
                       "crest": "https://crests.football-data.org/66.png"
                     },
-                    "playedGames": 18,
+                    "playedGames": 19,
                     "form": null,
                     "won": 4,
                     "draw": 5,
-                    "lost": 9,
+                    "lost": 10,
                     "points": 17,
                     "goalsFor": 25,
-                    "goalsAgainst": 35,
-                    "goalDifference": -10
+                    "goalsAgainst": 36,
+                    "goalDifference": -11
                   },
                   {
                     "position": 16,
@@ -12386,15 +12386,6 @@
         }
       },
       "next": [
-        {
-          "matchday": 19,
-          "utc": "2027-01-02T12:30:00Z",
-          "home": "Brighton & Hove Albion FC",
-          "away": "Manchester United FC",
-          "home_short": "Brighton Hove",
-          "away_short": "Man United",
-          "timed": true
-        },
         {
           "matchday": 19,
           "utc": "2027-01-02T15:00:00Z",
@@ -13157,6 +13148,17 @@
         },
         {
           "position": 2,
+          "team": "Brighton & Hove Albion FC",
+          "played": 19,
+          "won": 11,
+          "draw": 4,
+          "lost": 4,
+          "points": 37,
+          "gf": 38,
+          "ga": 12
+        },
+        {
+          "position": 3,
           "team": "Manchester City FC",
           "played": 18,
           "won": 10,
@@ -13165,17 +13167,6 @@
           "points": 35,
           "gf": 34,
           "ga": 22
-        },
-        {
-          "position": 3,
-          "team": "Brighton & Hove Albion FC",
-          "played": 18,
-          "won": 10,
-          "draw": 4,
-          "lost": 4,
-          "points": 34,
-          "gf": 37,
-          "ga": 12
         },
         {
           "position": 4,
@@ -13301,13 +13292,13 @@
         {
           "position": 15,
           "team": "Manchester United FC",
-          "played": 18,
+          "played": 19,
           "won": 4,
           "draw": 5,
-          "lost": 9,
+          "lost": 10,
           "points": 17,
           "gf": 25,
-          "ga": 35
+          "ga": 36
         },
         {
           "position": 16,
@@ -13667,7 +13658,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/PD/matches",
-          "retrieved_at": "2027-01-02T06:06:04.343782+00:00",
+          "retrieved_at": "2027-01-02T13:02:37.337952+00:00",
           "payload": {
             "matches": [
               {
@@ -24908,7 +24899,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/PD/standings",
-          "retrieved_at": "2027-01-02T06:06:04.731634+00:00",
+          "retrieved_at": "2027-01-02T13:02:37.835856+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -24986,12 +24977,12 @@
                       "tla": "ATL",
                       "crest": "https://crests.football-data.org/78.png"
                     },
-                    "playedGames": 18,
+                    "playedGames": 19,
                     "form": null,
                     "won": 12,
-                    "draw": 2,
+                    "draw": 3,
                     "lost": 4,
-                    "points": 38,
+                    "points": 39,
                     "goalsFor": 39,
                     "goalsAgainst": 22,
                     "goalDifference": 17
@@ -25113,6 +25104,25 @@
                   {
                     "position": 10,
                     "team": {
+                      "id": 87,
+                      "name": "Rayo Vallecano de Madrid",
+                      "shortName": "Rayo Vallecano",
+                      "tla": "RAY",
+                      "crest": "https://crests.football-data.org/87.png"
+                    },
+                    "playedGames": 18,
+                    "form": null,
+                    "won": 6,
+                    "draw": 4,
+                    "lost": 8,
+                    "points": 22,
+                    "goalsFor": 21,
+                    "goalsAgainst": 32,
+                    "goalDifference": -11
+                  },
+                  {
+                    "position": 11,
+                    "team": {
                       "id": 80,
                       "name": "RCD Espanyol de Barcelona",
                       "shortName": "Espanyol",
@@ -25128,25 +25138,6 @@
                     "goalsFor": 19,
                     "goalsAgainst": 17,
                     "goalDifference": 2
-                  },
-                  {
-                    "position": 11,
-                    "team": {
-                      "id": 87,
-                      "name": "Rayo Vallecano de Madrid",
-                      "shortName": "Rayo Vallecano",
-                      "tla": "RAY",
-                      "crest": "https://crests.football-data.org/87.png"
-                    },
-                    "playedGames": 17,
-                    "form": null,
-                    "won": 6,
-                    "draw": 3,
-                    "lost": 8,
-                    "points": 21,
-                    "goalsFor": 21,
-                    "goalsAgainst": 32,
-                    "goalDifference": -11
                   },
                   {
                     "position": 12,
@@ -26127,11 +26118,11 @@
         {
           "position": 3,
           "team": "Club Atlético de Madrid",
-          "played": 18,
+          "played": 19,
           "won": 12,
-          "draw": 2,
+          "draw": 3,
           "lost": 4,
-          "points": 38,
+          "points": 39,
           "gf": 39,
           "ga": 22
         },
@@ -26203,6 +26194,17 @@
         },
         {
           "position": 10,
+          "team": "Rayo Vallecano de Madrid",
+          "played": 18,
+          "won": 6,
+          "draw": 4,
+          "lost": 8,
+          "points": 22,
+          "gf": 21,
+          "ga": 32
+        },
+        {
+          "position": 11,
           "team": "RCD Espanyol de Barcelona",
           "played": 17,
           "won": 5,
@@ -26211,17 +26213,6 @@
           "points": 21,
           "gf": 19,
           "ga": 17
-        },
-        {
-          "position": 11,
-          "team": "Rayo Vallecano de Madrid",
-          "played": 17,
-          "won": 6,
-          "draw": 3,
-          "lost": 8,
-          "points": 21,
-          "gf": 21,
-          "ga": 32
         },
         {
           "position": 12,
@@ -26626,7 +26617,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/SA/matches",
-          "retrieved_at": "2027-01-02T06:06:08.284880+00:00",
+          "retrieved_at": "2027-01-02T13:02:41.489904+00:00",
           "payload": {
             "matches": [
               {
@@ -37187,7 +37178,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/SA/standings",
-          "retrieved_at": "2027-01-02T06:07:09.225419+00:00",
+          "retrieved_at": "2027-01-02T13:03:42.459344+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -37411,6 +37402,25 @@
                   {
                     "position": 11,
                     "team": {
+                      "id": 104,
+                      "name": "Cagliari Calcio",
+                      "shortName": "Cagliari",
+                      "tla": "CAG",
+                      "crest": "https://crests.football-data.org/104.png"
+                    },
+                    "playedGames": 17,
+                    "form": null,
+                    "won": 6,
+                    "draw": 2,
+                    "lost": 9,
+                    "points": 20,
+                    "goalsFor": 13,
+                    "goalsAgainst": 23,
+                    "goalDifference": -10
+                  },
+                  {
+                    "position": 12,
+                    "team": {
                       "id": 586,
                       "name": "Torino FC",
                       "shortName": "Torino",
@@ -37428,7 +37438,7 @@
                     "goalDifference": -3
                   },
                   {
-                    "position": 12,
+                    "position": 13,
                     "team": {
                       "id": 5911,
                       "name": "AC Monza",
@@ -37447,25 +37457,6 @@
                     "goalDifference": -5
                   },
                   {
-                    "position": 13,
-                    "team": {
-                      "id": 104,
-                      "name": "Cagliari Calcio",
-                      "shortName": "Cagliari",
-                      "tla": "CAG",
-                      "crest": "https://crests.football-data.org/104.png"
-                    },
-                    "playedGames": 16,
-                    "form": null,
-                    "won": 5,
-                    "draw": 2,
-                    "lost": 9,
-                    "points": 17,
-                    "goalsFor": 11,
-                    "goalsAgainst": 22,
-                    "goalDifference": -11
-                  },
-                  {
                     "position": 14,
                     "team": {
                       "id": 107,
@@ -37474,15 +37465,15 @@
                       "tla": "GEN",
                       "crest": "https://crests.football-data.org/107.png"
                     },
-                    "playedGames": 16,
+                    "playedGames": 17,
                     "form": null,
                     "won": 5,
                     "draw": 2,
-                    "lost": 9,
+                    "lost": 10,
                     "points": 17,
-                    "goalsFor": 15,
-                    "goalsAgainst": 27,
-                    "goalDifference": -12
+                    "goalsFor": 16,
+                    "goalsAgainst": 29,
+                    "goalDifference": -13
                   },
                   {
                     "position": 15,
@@ -37605,15 +37596,6 @@
         }
       },
       "next": [
-        {
-          "matchday": 17,
-          "utc": "2027-01-02T11:30:00Z",
-          "home": "Cagliari Calcio",
-          "away": "Genoa CFC",
-          "home_short": "Cagliari",
-          "away_short": "Genoa",
-          "timed": true
-        },
         {
           "matchday": 17,
           "utc": "2027-01-02T14:00:00Z",
@@ -38583,6 +38565,17 @@
         },
         {
           "position": 11,
+          "team": "Cagliari Calcio",
+          "played": 17,
+          "won": 6,
+          "draw": 2,
+          "lost": 9,
+          "points": 20,
+          "gf": 13,
+          "ga": 23
+        },
+        {
+          "position": 12,
           "team": "Torino FC",
           "played": 16,
           "won": 5,
@@ -38593,7 +38586,7 @@
           "ga": 25
         },
         {
-          "position": 12,
+          "position": 13,
           "team": "AC Monza",
           "played": 16,
           "won": 6,
@@ -38604,26 +38597,15 @@
           "ga": 31
         },
         {
-          "position": 13,
-          "team": "Cagliari Calcio",
-          "played": 16,
-          "won": 5,
-          "draw": 2,
-          "lost": 9,
-          "points": 17,
-          "gf": 11,
-          "ga": 22
-        },
-        {
           "position": 14,
           "team": "Genoa CFC",
-          "played": 16,
+          "played": 17,
           "won": 5,
           "draw": 2,
-          "lost": 9,
+          "lost": 10,
           "points": 17,
-          "gf": 15,
-          "ga": 27
+          "gf": 16,
+          "ga": 29
         },
         {
           "position": 15,
@@ -38991,7 +38973,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/BL1/matches",
-          "retrieved_at": "2027-01-02T06:07:10.585046+00:00",
+          "retrieved_at": "2027-01-02T13:03:44.184007+00:00",
           "payload": {
             "matches": [
               {
@@ -47327,7 +47309,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/BL1/standings",
-          "retrieved_at": "2027-01-02T06:07:11.019331+00:00",
+          "retrieved_at": "2027-01-02T13:03:44.722577+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -48887,7 +48869,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/FL1/matches",
-          "retrieved_at": "2027-01-02T06:07:12.501784+00:00",
+          "retrieved_at": "2027-01-02T13:03:46.260843+00:00",
           "payload": {
             "matches": [
               {
@@ -57211,7 +57193,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-          "retrieved_at": "2027-01-02T06:07:14.135965+00:00",
+          "retrieved_at": "2027-01-02T13:03:47.722787+00:00",
           "payload": {
             "filters": {
               "season": "2026"
@@ -57477,7 +57459,7 @@
                       "name": "Le Mans FC",
                       "shortName": "Le Mans",
                       "tla": "LMF",
-                      "crest": "https://crests.football-data.org/535.png"
+                      "crest": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg"
                     },
                     "playedGames": 14,
                     "form": null,
@@ -58690,7 +58672,7 @@
       "preview_angle_context": {
         "finished": {
           "source": "https://api.football-data.org/v4/competitions/CL/matches",
-          "retrieved_at": "2027-01-02T06:08:16.849582+00:00",
+          "retrieved_at": "2027-01-02T13:04:50.838060+00:00",
           "payload": {
             "matches": [
               {
@@ -65826,7 +65808,7 @@
         },
         "standings": {
           "source": "https://api.football-data.org/v4/competitions/CL/standings",
-          "retrieved_at": "2027-01-02T06:08:17.245849+00:00",
+          "retrieved_at": "2027-01-02T13:04:51.412935+00:00",
           "payload": {
             "filters": {
               "season": "2026"
