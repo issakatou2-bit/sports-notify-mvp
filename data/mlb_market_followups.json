@@ -7071,6 +7071,153 @@
           ]
         }
       ]
+    },
+    "full-count-japanese-2026": {
+      "checked_on": "2027-01-02",
+      "title": "フルカウントでいちばん塁に出る日本人打者は誰？ 村上宗隆は124打席で67回 大リーグの平均より上",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、さすがなのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "鈴木誠也": "スズキセイヤ",
+        "大谷": "オオタニ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト",
+        "鈴木": "スズキ"
+      },
+      "reading_sources": [
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960",
+        "https://www.mlb.com/player/seiya-suzuki-673548"
+      ],
+      "hook": {
+        "score": "村上宗隆",
+        "result": "フルカウントで1番は？",
+        "subject": "フルカウントで塁に出た",
+        "big": "67",
+        "unit": "回",
+        "note": "粘る前は三振が多い"
+      },
+      "opening": "村上宗隆は、フルカウントからが強そうなのだ！",
+      "ending": [
+        "粘った先に、村上の見せ場があるのだ！",
+        "ええ。3ボールまで行けば、別人ね。2027年は、何球粘るかに注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "村上宗隆は、フルカウントからが強そうなのだ！",
+          "text": "2026年は、3ボール2ストライクの124打席で67回も塁に出たの。50打席以上の日本人打者4人で、割合は1番よ。",
+          "head": "村上宗隆のフルカウント",
+          "rows": [
+            [
+              "打席",
+              "124"
+            ],
+            [
+              "出塁率",
+              ".540"
+            ]
+          ],
+          "big": {
+            "label": "塁に出た回数",
+            "value": "67",
+            "unit": "回"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=c32&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "ほかの打者も、四球で塁に出ていそうなのだ！",
+          "text": "岡本和真が.519、大谷翔平が.483、鈴木誠也が.476。大リーグ全体の.458より、みんな上ね。",
+          "head": "フルカウントの出塁率",
+          "rows": [
+            [
+              "岡本和真",
+              ".519"
+            ],
+            [
+              "大谷翔平",
+              ".483"
+            ],
+            [
+              "鈴木誠也",
+              ".476"
+            ],
+            [
+              "大リーグ全体",
+              ".458"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN（全体はMLB公式から計算）",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=statSplits&sitCodes=c32&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=c32&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=statSplits&sitCodes=c32&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=statSplits&sitCodes=c32&group=hitting&season=2026&gameType=R&sportIds=1"
+          ]
+        },
+        {
+          "ask": "村上は、ボールをよく見ているのだ！",
+          "text": "シーズンの四球92個のうち、53個がフルカウントからよ。しかもホームランも5本打っているわ。",
+          "head": "村上宗隆のフルカウント",
+          "rows": [
+            [
+              "シーズンの四球",
+              "92個"
+            ],
+            [
+              "フルカウントの本塁打",
+              "5本"
+            ]
+          ],
+          "big": {
+            "label": "フルカウントの四球",
+            "value": "53",
+            "unit": "個"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=c32&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        },
+        {
+          "ask": "早く追い込まれた時が、心配なのだ！",
+          "text": "1ボール2ストライクで終わった89打席は、65三振。フルカウントなら124打席で36三振よ。",
+          "head": "村上宗隆の三振",
+          "rows": [
+            [
+              "1ボール2ストライク",
+              "89打席で65"
+            ],
+            [
+              "フルカウント",
+              "124打席で36"
+            ]
+          ],
+          "big": {
+            "label": "1ボール2ストライクで終わった打席",
+            "value": "65",
+            "unit": "三振"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=statSplits&sitCodes=c12,c32&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami"
+          ]
+        }
+      ]
     }
   }
 }
