@@ -1287,10 +1287,158 @@
       ]
     }
   ],
-  "schedule_date": "2027-01-02",
   "ai_status": {
     "targets": 3,
     "succeeded": 3,
     "cost_usd": 0.00163
-  }
+  },
+  "source_errors": [],
+  "fixture_coverage": [
+    {
+      "competition": "PL",
+      "status": "success",
+      "events": 20,
+      "label": "取得成功"
+    },
+    {
+      "competition": "PD",
+      "status": "success",
+      "events": 11,
+      "label": "取得成功"
+    },
+    {
+      "competition": "BL1",
+      "status": "success",
+      "events": 1,
+      "label": "取得成功"
+    },
+    {
+      "competition": "SA",
+      "status": "success",
+      "events": 20,
+      "label": "取得成功"
+    },
+    {
+      "competition": "FL1",
+      "status": "success",
+      "events": 9,
+      "label": "取得成功"
+    },
+    {
+      "competition": "CL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "EL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "UECL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "FAC",
+      "status": "success",
+      "events": 4,
+      "label": "取得成功"
+    },
+    {
+      "competition": "EFL",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CDR",
+      "status": "success",
+      "events": 8,
+      "label": "取得成功"
+    },
+    {
+      "competition": "DFB",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CI",
+      "status": "no_games",
+      "events": 0,
+      "label": "試合なし"
+    },
+    {
+      "competition": "CDF",
+      "status": "success",
+      "events": 2,
+      "label": "取得成功"
+    }
+  ],
+  "club_registration_check": {
+    "days": 7,
+    "checked_at": "2027-01-01T19:01:54.264166+09:00",
+    "missing": [
+      {
+        "club": "CE Europa",
+        "game_ids": [
+          "espn-401945482"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Castellón",
+        "game_ids": [
+          "espn-401945485"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Rayo Majadahonda",
+        "game_ids": [
+          "espn-401945503"
+        ],
+        "candidates": [
+          {
+            "id": "Rayo Vallecano de Madrid",
+            "display": "ラージョ・バジェカーノ"
+          }
+        ]
+      },
+      {
+        "club": "Sporting Gijón",
+        "game_ids": [
+          "espn-401945504"
+        ],
+        "candidates": []
+      },
+      {
+        "club": "Tenerife",
+        "game_ids": [
+          "espn-401945486"
+        ],
+        "candidates": []
+      }
+    ],
+    "source_errors": []
+  },
+  "source": "ESPN・football-data.org・FPL",
+  "preview_selection": {
+    "day": "2027-01-01",
+    "threshold": 30,
+    "max_games": 4,
+    "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
+    "selected_ids": [],
+    "count": 0,
+    "reason": "注目度がしきい値以上の試合なし",
+    "rejected": [],
+    "source_errors": [],
+    "rescued": []
+  },
+  "schedule_date": "2027-01-02",
+  "preview_angles_version": 1
 }
