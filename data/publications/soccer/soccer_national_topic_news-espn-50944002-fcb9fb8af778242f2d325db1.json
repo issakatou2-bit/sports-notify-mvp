@@ -1,0 +1,30 @@
+{
+  "publication_id": "soccer:national_topic:news-espn-50944002",
+  "domain": "soccer",
+  "kind": "national_topic",
+  "key_parts": {
+    "legacy_key": "news-espn-50944002"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/soccer_national_topic/news-espn-50944002",
+      "service": "youtube",
+      "video_id": "YLfepZKs8ro",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-02T11:53:32Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-02",
+      "run_at": "2027-01-02T11:32:40.519967+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "53290736527",
+      "attempt": "1",
+      "recorded_at": "2027-01-02T11:32:40.555990+00:00",
+      "fingerprint": "cb40513ddb6f56751527eddd417c1b5d983d8c850020b0e0abd5ed5fe141e595",
+      "event_id": "febe2cc0a7fffb8884058729749ff74913cd8ac70df7dc0393a8550ac8117fdf"
+    }
+  ]
+}
