@@ -7218,6 +7218,160 @@
           ]
         }
       ]
+    },
+    "pitchers-vs-left-japanese-2026": {
+      "checked_on": "2027-01-02",
+      "title": "左打者にいちばん強い日本人投手は誰？ 松井裕樹は打率.144、右投げの山本由伸は.169",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、さすがなのだ！"
+      ],
+      "readings": {
+        "松井裕樹": "マツイユウキ",
+        "山本由伸": "ヤマモトヨシノブ",
+        "大谷翔平": "オオタニショウヘイ",
+        "今井達也": "イマイタツヤ",
+        "菅野智之": "スガノトモユキ",
+        "松井": "マツイ",
+        "山本": "ヤマモト",
+        "菅野": "スガノ"
+      },
+      "reading_sources": [
+        "https://npb.jp/bis/2023/stats/idp1_e.html",
+        "https://npb.jp/bis/2026/stats/pit_p.html",
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://npb.jp/bis/players/41945139.html",
+        "https://www.mlb.com/player/tomoyuki-sugano-608372"
+      ],
+      "hook": {
+        "score": "松井裕樹",
+        "result": "左打者に1番強いのは？",
+        "subject": "118打数で打たれた",
+        "big": "17",
+        "unit": "安打",
+        "note": "右投げの山本由伸も強い"
+      },
+      "opening": "左打者には、やっぱり左投げの松井裕樹なのだ！",
+      "ending": [
+        "左打者に強い右投げは、頼もしいのだ！",
+        "ええ。左が並ぶ打線でも、山本なら任せられるわね。2027年も注目よ。"
+      ],
+      "items": [
+        {
+          "ask": "左打者には、やっぱり左投げの松井裕樹なのだ！",
+          "text": "2026年は左打者に118打数で17安打、打率.144。100打席以上対戦した日本人投手8人の1番よ。",
+          "head": "松井裕樹と左打者",
+          "rows": [
+            [
+              "打数",
+              "118"
+            ],
+            [
+              "打たれた打率",
+              ".144"
+            ]
+          ],
+          "big": {
+            "label": "左打者に打たれた",
+            "value": "17",
+            "unit": "安打"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673513/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142414/yuki-matsui"
+          ]
+        },
+        {
+          "ask": "右投げの投手は、左打者が苦手そうなのだ！",
+          "text": "それが、2番は右投げの山本由伸で.169。大谷翔平も.211で、大リーグ全体の.245より低いわ。",
+          "head": "左打者に打たれた打率",
+          "rows": [
+            [
+              "山本由伸",
+              ".169"
+            ],
+            [
+              "大谷翔平",
+              ".211"
+            ],
+            [
+              "今井達也",
+              ".218"
+            ],
+            [
+              "大リーグ全体",
+              ".245"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN（全体はMLB公式から計算）",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani",
+            "https://statsapi.mlb.com/api/v1/people/837227/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5330833/tatsuya-imai",
+            "https://statsapi.mlb.com/api/v1/teams/stats?stats=statSplits&sitCodes=vl&group=pitching&season=2026&gameType=R&sportIds=1"
+          ]
+        },
+        {
+          "ask": "山本は、ずっと左打者に強そうなのだ！",
+          "text": "メジャーに来てから3年連続で、右打者より低い打率に抑えているわ。",
+          "head": "山本由伸の打たれた打率",
+          "rows": [
+            [
+              "2024年 左・右",
+              ".193・.263"
+            ],
+            [
+              "2025年 左・右",
+              ".174・.191"
+            ],
+            [
+              "2026年 左・右",
+              ".169・.197"
+            ]
+          ],
+          "big": {
+            "label": "左打者の方を抑えた",
+            "value": "3",
+            "unit": "年連続"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2024&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2025&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808967/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872587/yoshinobu-yamamoto"
+          ]
+        },
+        {
+          "ask": "左打者に苦しんだ投手も、いそうなのだ！",
+          "text": "菅野智之は、打たれたホームラン33本のうち、23本が左打者だったわ。",
+          "head": "菅野智之の被本塁打",
+          "rows": [
+            [
+              "左打者（372打席）",
+              "23本"
+            ],
+            [
+              "右打者（284打席）",
+              "10本"
+            ]
+          ],
+          "big": {
+            "label": "左打者",
+            "value": "23",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/608372/stats?stats=statSplits&sitCodes=vl,vr&group=pitching&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142423/tomoyuki-sugano"
+          ]
+        }
+      ]
     }
   }
 }
