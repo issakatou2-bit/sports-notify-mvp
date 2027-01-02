@@ -1,20 +1,20 @@
 {
-  "generated_at": "2027-01-01T09:53:45.014478+00:00",
+  "generated_at": "2027-01-02T09:53:52.268548+00:00",
   "games": [
     {
-      "game_id": "560724",
+      "game_id": "560727",
       "league": "プレミアリーグ",
-      "home_team_id": "PL-341",
-      "away_team_id": "PL-62",
-      "home_team_name": "リーズ",
-      "away_team_name": "エバートン",
+      "home_team_id": "PL-64",
+      "away_team_id": "PL-1076",
+      "home_team_name": "リバプール",
+      "away_team_name": "コベントリー",
       "home_abbr": null,
       "away_abbr": null,
       "home_color": null,
       "away_color": null,
-      "matchup": "エバートン vs リーズ",
+      "matchup": "コベントリー vs リバプール",
       "abbr_matchup": null,
-      "start_time_jst": "01/02 05:00",
+      "start_time_jst": "01/03 00:00",
       "home_division": null,
       "away_division": null,
       "same_division": false,
@@ -23,21 +23,603 @@
       "jp_players": [],
       "home_standing": {
         "rank": 5,
-        "games_back": 3.7,
+        "games_back": 2.7,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 11.0
+        "points_back": 8.0
+      },
+      "away_standing": {
+        "rank": 17,
+        "games_back": 8.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 25.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 5,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "リバプールには遠藤航が所属",
+          "weight": 1
+        },
+        {
+          "tag": "jp_team",
+          "text": "コベントリーには坂元達裕が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リバプール の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "リバプール（昨季プレミアリーグ5位）",
+          "weight": 2
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "リバプールが18試合消化で5位につけ、首位との勝ち点差は8。昨季もプレミアリーグ5位だったクラブで、今季は上位争いに食い込めるかが問われている。一方のコベントリーは17位で首位との勝ち点差は25と、残留を視野に入れた戦いを強いられている。【上位と下位の立場がはっきり分かれた一戦】であり、勝ち点が大きく動く可能性がある。試合を見る際は、リバプールの遠藤航がボランチとしてどこまで中盤の守備を引き締めるか、またコベントリーの坂元達裕がどのように攻撃の起点を作るかに注目したい。",
+      "notification_hook": "遠藤航と坂元達裕、日本人対決の行方は？"
+    },
+    {
+      "game_id": "560725",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-57",
+      "away_team_id": "PL-349",
+      "home_team_name": "アーセナル",
+      "away_team_name": "イプスウィッチ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "イプスウィッチ vs アーセナル",
+      "abbr_matchup": null,
+      "start_time_jst": "01/03 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 1,
+        "games_back": 0.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 0.0
+      },
+      "away_standing": {
+        "rank": 20,
+        "games_back": 9.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 28.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 4,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "イプスウィッチには前田大然が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "アーセナル の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "アーセナル（昨季プレミアリーグ1位）",
+          "weight": 2
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "アーセナルは18試合を終えてプレミアリーグ首位に立ち、昨季もリーグ1位に輝いた強豪だ。一方のイプスウィッチは現在20位で、首位との勝ち点差は28と大きく開いている。昇格組として残留を目指す立場にあるイプスウィッチが、首位を走るアーセナルの本拠地に乗り込む構図は、リーグ全体の力関係を映し出す一戦と言える。ここで【勝ち点差28】がどう埋まる、あるいは広がるのかが、シーズン後半の行方を占う手がかりになる。見どころは、日本代表の前田大然がどの程度アーセナルの守備網に絡めるのかに注目したい。",
+      "notification_hook": "前田大然、首位アーセナルの牙城を崩せるか"
+    },
+    {
+      "game_id": "560722",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-1044",
+      "away_team_id": "PL-58",
+      "home_team_name": "ボーンマス",
+      "away_team_name": "アストンヴィラ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "アストンヴィラ vs ボーンマス",
+      "abbr_matchup": null,
+      "start_time_jst": "01/03 02:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 10,
+        "games_back": 5.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 15.0
+      },
+      "away_standing": {
+        "rank": 8,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 4,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "アストンヴィラには鈴木彩艶が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ボーンマス（昨季プレミアリーグ6位）とアストンヴィラ（昨季プレミアリーグ4位）",
+          "weight": 3
+        }
+      ],
+      "log_notes": [],
+      "ai_summary": "アストンヴィラとボーンマスの対戦は、シーズン終盤の順位争いを占う上で見逃せない一戦である。両チームはともに首位との勝ち点差が13〜15と開いており、昨季はプレミアリーグでヴィラが4位、ボーンマスが6位と上位に食い込んだ。今季の順位表はまだ意味を持つ段階になく、ここからの巻き返しが焦点となる。ヴィラには日本代表の鈴木彩艶が所属しており、日本のファンにとっても注目度が高い。試合を見る際は、鈴木彩艶がゴール前でどのような対応を見せるかに注目したい。",
+      "notification_hook": "鈴木彩艶が守るヴィラ、ボーンマスの攻撃を止められるか"
+    },
+    {
+      "game_id": "560730",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-397",
+      "away_team_id": "PL-66",
+      "home_team_name": "ブライトン",
+      "away_team_name": "マンチェスター・ユナイテッド",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "マンチェスター・ユナイテッド vs ブライトン",
+      "abbr_matchup": null,
+      "start_time_jst": "01/02 21:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 3,
+        "games_back": 2.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 7.0
+      },
+      "away_standing": {
+        "rank": 15,
+        "games_back": 8.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 24.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "ブライトンには三笘薫が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "マンチェスター・ユナイテッド の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ブライトン（昨季プレミアリーグ8位）とマンチェスター・ユナイテッド（昨季プレミアリーグ3位）の対戦",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "game_id": "558471",
+      "league": "セリエA",
+      "home_team_id": "SA-100",
+      "away_team_id": "SA-470",
+      "home_team_name": "ローマ",
+      "away_team_name": "フロジノーネ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "フロジノーネ vs ローマ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/03 02:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 4,
+        "games_back": 3.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 9.0
+      },
+      "away_standing": {
+        "rank": 7,
+        "games_back": 5.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 15.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "ローマ（昨季セリエA3位）",
+          "weight": 2
+        },
+        {
+          "tag": "quality",
+          "text": "ローマ4位 と フロジノーネ7位",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "game_id": "558475",
+      "league": "セリエA",
+      "home_team_id": "SA-5911",
+      "away_team_id": "SA-98",
+      "home_team_name": "モンツァ",
+      "away_team_name": "ACミラン",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ACミラン vs モンツァ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/03 04:45",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 12,
+        "games_back": 7.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 23.0
+      },
+      "away_standing": {
+        "rank": 3,
+        "games_back": 2.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 7.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 3,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "ACミラン の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ACミラン（昨季セリエA5位）",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "game_id": "564807",
+      "league": "ラ・リーガ",
+      "home_team_id": "PD-87",
+      "away_team_id": "PD-78",
+      "home_team_name": "ラージョ・バジェカーノ",
+      "away_team_name": "アトレティコ・マドリード",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "アトレティコ・マドリード vs ラージョ・バジェカーノ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/02 22:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 11,
+        "games_back": 10.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 30.0
+      },
+      "away_standing": {
+        "rank": 3,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": true,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "アトレティコ・マドリード の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "ラージョ・バジェカーノ（昨季ラ・リーガ8位）とアトレティコ・マドリード（昨季ラ・リーガ4位）の対戦",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "game_id": "560723",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-402",
+      "away_team_id": "PL-354",
+      "home_team_name": "ブレントフォード",
+      "away_team_name": "クリスタル・パレス",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "クリスタル・パレス vs ブレントフォード",
+      "abbr_matchup": null,
+      "start_time_jst": "01/03 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 6,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "away_standing": {
+        "rank": 19,
+        "games_back": 9.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 28.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "クリスタル・パレスには鎌田大地・冨安健洋が所属",
+          "weight": 2
+        },
+        {
+          "tag": "quality",
+          "text": "ブレントフォード（昨季プレミアリーグ9位）とクリスタル・パレス（昨季プレミアリーグ15位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "559588",
+      "league": "リーグ・アン",
+      "home_team_id": "FL1-531",
+      "away_team_id": "FL1-529",
+      "home_team_name": "トロワ",
+      "away_team_name": "レンヌ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "レンヌ vs トロワ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/03 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 14,
+        "games_back": 7.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 21.0
+      },
+      "away_standing": {
+        "rank": 6,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 2,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "レンヌ（昨季リーグ・アン6位）",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "game_id": "558473",
+      "league": "セリエA",
+      "home_team_id": "SA-104",
+      "away_team_id": "SA-107",
+      "home_team_name": "カリアリ",
+      "away_team_name": "ジェノア",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ジェノア vs カリアリ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/02 20:30",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 13,
+        "games_back": 8.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 25.0
       },
       "away_standing": {
         "rank": 14,
-        "games_back": 7.3,
+        "games_back": 8.3,
         "streak": 0,
         "wins": 0,
         "losses": 0,
         "last_ten": null,
-        "points_back": 22.0
+        "points_back": 25.0
       },
       "home_probable": null,
       "away_probable": null,
@@ -53,2735 +635,662 @@
       "reasons": [
         {
           "tag": "jp_team",
-          "text": "リーズには田中碧が所属",
+          "text": "カリアリには菅原由勢が所属",
           "weight": 1
         },
         {
           "tag": "quality",
-          "text": "リーズ（昨季プレミアリーグ14位）とエバートン（昨季プレミアリーグ13位）の対戦",
+          "text": "カリアリ（昨季セリエA14位）とジェノア（昨季セリエA16位）の対戦",
           "weight": 0
         }
-      ],
-      "log_notes": [],
-      "ai_summary": "エバートンとリーズの一戦は、順位争いの視点から見ても注目に値する。リーズは18試合を終えてリーグ5位につけ、首位との勝ち点差は11である。一方のエバートンは14位で、首位との勝ち点差は22となっている。昨季はリーズが14位、エバートンが13位と、両者ともに中位から下位での戦いを経験しており、今季の序盤戦で互いに立て直しを図る構図になっている。【首位との勝ち点差11】のリーズに対し、【勝ち点差22】のエバートンという差の違いが、この試合の立ち位置を分けている。リーズには日本代表の田中碧が所属しており、日本のファンにとっても見逃せない一戦である。試合を見ながら、田中碧がどのエリアでボールを受けて攻撃をつなぐのかに注目したい。",
-      "notification_hook": "田中碧が躍動、リーズは上位争いに食い込めるか",
-      "fixture_sources": [
-        "ESPN",
-        "football-data.org"
-      ],
-      "espn_event_id": "401879182",
-      "espn_team_ids": {
-        "home": "espn-357",
-        "away": "espn-368"
-      },
-      "competition_code": "PL",
-      "start_time_utc": "2027-01-02T05:00:00+09:00",
-      "season_players": [
-        {
-          "name": "田中碧",
-          "club": "リーズ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 2,
-          "minutes": 1197,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ],
-      "preview_out_names": [],
-      "preview_rating": {
-        "score": 25,
-        "factors": [
-          {
-            "key": "competition",
-            "points": 10,
-            "evidence": "プレミアリーグ"
-          },
-          {
-            "key": "japanese_club",
-            "points": 15,
-            "evidence": {
-              "home": [
-                "田中碧"
-              ],
-              "away": []
-            }
-          }
-        ],
-        "interest": {
-          "reasons": [
-            {
-              "kind": "points",
-              "text": "勝点差11",
-              "gap": 11.0
-            }
-          ],
-          "player": null
-        },
-        "japanese": true
-      }
-    },
-    {
-      "game_id": "espn-401878728",
-      "espn_event_id": "401878728",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-02T12:30:00+00:00",
-      "start_time_jst": "01/02 21:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Brighton & Hove Albion FC",
-      "home_team_id": "espn-331",
-      "away_team_name": "Manchester United FC",
-      "away_team_id": "espn-360",
-      "espn_team_ids": {
-        "home": "espn-331",
-        "away": "espn-360"
-      },
-      "jp_by_side": {
-        "home": [
-          "三笘薫"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
-        {
-          "name": "三笘薫",
-          "club": "ブライトン",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0,
-          "out": true,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
       ]
     },
     {
-      "game_id": "espn-401879185",
-      "espn_event_id": "401879185",
-      "competition_code": "PL",
+      "game_id": "560726",
       "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-02T15:00:00+00:00",
+      "home_team_id": "PL-71",
+      "away_team_id": "PL-322",
+      "home_team_name": "サンダーランド",
+      "away_team_name": "ハル・シティ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ハル・シティ vs サンダーランド",
+      "abbr_matchup": null,
       "start_time_jst": "01/03 00:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Arsenal FC",
-      "home_team_id": "espn-359",
-      "away_team_name": "Ipswich Town FC",
-      "away_team_id": "espn-373",
-      "espn_team_ids": {
-        "home": "espn-359",
-        "away": "espn-373"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 16,
+        "games_back": 8.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 24.0
       },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "前田大然"
-        ]
+      "away_standing": {
+        "rank": 11,
+        "games_back": 5.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 16.0
       },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "前田大然",
-          "club": "イプスウィッチ",
-          "scope": "season",
-          "goals": 1,
-          "assists": 0,
-          "minutes": 731,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879184",
-      "espn_event_id": "401879184",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-02T15:00:00+00:00",
-      "start_time_jst": "01/03 00:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Brentford FC",
-      "home_team_id": "espn-337",
-      "away_team_name": "Crystal Palace FC",
-      "away_team_id": "espn-384",
-      "espn_team_ids": {
-        "home": "espn-337",
-        "away": "espn-384"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "鎌田大地",
-          "冨安健洋"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "鎌田大地",
-          "club": "クリスタル・パレス",
-          "scope": "season",
-          "goals": 1,
-          "assists": 4,
-          "minutes": 1578,
-          "out": true,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        },
-        {
-          "name": "冨安健洋",
-          "club": "クリスタル・パレス",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 189,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879181",
-      "espn_event_id": "401879181",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-02T15:00:00+00:00",
-      "start_time_jst": "01/03 00:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Liverpool FC",
-      "home_team_id": "espn-364",
-      "away_team_name": "Coventry City FC",
-      "away_team_id": "espn-388",
-      "espn_team_ids": {
-        "home": "espn-364",
-        "away": "espn-388"
-      },
-      "jp_by_side": {
-        "home": [
-          "遠藤航"
-        ],
-        "away": [
-          "坂元達裕"
-        ]
-      },
-      "home_has_jp": true,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "遠藤航",
-          "club": "リバプール",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0,
-          "out": true,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        },
-        {
-          "name": "坂元達裕",
-          "club": "コベントリー",
-          "scope": "season",
-          "goals": 3,
-          "assists": 0,
-          "minutes": 1009,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879179",
-      "espn_event_id": "401879179",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-02T15:00:00+00:00",
-      "start_time_jst": "01/03 00:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Nottingham Forest FC",
-      "home_team_id": "espn-393",
-      "away_team_name": "Fulham FC",
-      "away_team_id": "espn-370",
-      "espn_team_ids": {
-        "home": "espn-393",
-        "away": "espn-370"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
       "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401879178",
-      "espn_event_id": "401879178",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-02T15:00:00+00:00",
-      "start_time_jst": "01/03 00:00",
+      "score": 1,
+      "game_type": "R",
       "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Sunderland AFC",
-      "home_team_id": "espn-366",
-      "away_team_name": "Hull City AFC",
-      "away_team_id": "espn-306",
-      "espn_team_ids": {
-        "home": "espn-366",
-        "away": "espn-306"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "守田英正"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
+      "reasons": [
         {
-          "name": "守田英正",
-          "club": "ハル・シティ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 106,
-          "out": true,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+          "tag": "jp_team",
+          "text": "ハル・シティには守田英正が所属",
+          "weight": 1
         }
       ]
     },
     {
-      "game_id": "espn-401878729",
-      "espn_event_id": "401878729",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-02T17:30:00+00:00",
-      "start_time_jst": "01/03 02:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "AFC Bournemouth",
-      "home_team_id": "espn-349",
-      "away_team_name": "Aston Villa FC",
-      "away_team_id": "espn-362",
-      "espn_team_ids": {
-        "home": "espn-349",
-        "away": "espn-362"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "鈴木彩艶"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "鈴木彩艶",
-          "club": "アストンヴィラ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 1530,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879183",
-      "espn_event_id": "401879183",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-03T14:00:00+00:00",
-      "start_time_jst": "01/03 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Chelsea FC",
-      "home_team_id": "espn-363",
-      "away_team_name": "Newcastle United FC",
-      "away_team_id": "espn-361",
-      "espn_team_ids": {
-        "home": "espn-363",
-        "away": "espn-361"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401879180",
-      "espn_event_id": "401879180",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-03T16:30:00+00:00",
-      "start_time_jst": "01/04 01:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Manchester City FC",
-      "home_team_id": "espn-382",
-      "away_team_name": "Tottenham Hotspur FC",
-      "away_team_id": "espn-367",
-      "espn_team_ids": {
-        "home": "espn-382",
-        "away": "espn-367"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401879177",
-      "espn_event_id": "401879177",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-05T19:30:00+00:00",
-      "start_time_jst": "01/06 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Arsenal FC",
-      "home_team_id": "espn-359",
-      "away_team_name": "Brentford FC",
-      "away_team_id": "espn-337",
-      "espn_team_ids": {
-        "home": "espn-359",
-        "away": "espn-337"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401879176",
-      "espn_event_id": "401879176",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-05T19:30:00+00:00",
-      "start_time_jst": "01/06 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Brighton & Hove Albion FC",
-      "home_team_id": "espn-331",
-      "away_team_name": "AFC Bournemouth",
-      "away_team_id": "espn-349",
-      "espn_team_ids": {
-        "home": "espn-331",
-        "away": "espn-349"
-      },
-      "jp_by_side": {
-        "home": [
-          "三笘薫"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
-        {
-          "name": "三笘薫",
-          "club": "ブライトン",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0,
-          "out": true,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879174",
-      "espn_event_id": "401879174",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-05T19:30:00+00:00",
-      "start_time_jst": "01/06 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Everton FC",
-      "home_team_id": "espn-368",
-      "away_team_name": "Aston Villa FC",
-      "away_team_id": "espn-362",
-      "espn_team_ids": {
-        "home": "espn-368",
-        "away": "espn-362"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "鈴木彩艶"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "鈴木彩艶",
-          "club": "アストンヴィラ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 1530,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879169",
-      "espn_event_id": "401879169",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-05T19:30:00+00:00",
-      "start_time_jst": "01/06 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Nottingham Forest FC",
-      "home_team_id": "espn-393",
-      "away_team_name": "Hull City AFC",
-      "away_team_id": "espn-306",
-      "espn_team_ids": {
-        "home": "espn-393",
-        "away": "espn-306"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "守田英正"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "守田英正",
-          "club": "ハル・シティ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 106,
-          "out": true,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401878727",
-      "espn_event_id": "401878727",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-05T20:15:00+00:00",
-      "start_time_jst": "01/06 05:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Sunderland AFC",
-      "home_team_id": "espn-366",
-      "away_team_name": "Liverpool FC",
-      "away_team_id": "espn-364",
-      "espn_team_ids": {
-        "home": "espn-366",
-        "away": "espn-364"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "遠藤航"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "遠藤航",
-          "club": "リバプール",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0,
-          "out": true,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879175",
-      "espn_event_id": "401879175",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-06T19:30:00+00:00",
-      "start_time_jst": "01/07 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Crystal Palace FC",
-      "home_team_id": "espn-384",
-      "away_team_name": "Chelsea FC",
-      "away_team_id": "espn-363",
-      "espn_team_ids": {
-        "home": "espn-384",
-        "away": "espn-363"
-      },
-      "jp_by_side": {
-        "home": [
-          "鎌田大地",
-          "冨安健洋"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
-        {
-          "name": "鎌田大地",
-          "club": "クリスタル・パレス",
-          "scope": "season",
-          "goals": 1,
-          "assists": 4,
-          "minutes": 1578,
-          "out": true,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        },
-        {
-          "name": "冨安健洋",
-          "club": "クリスタル・パレス",
-          "scope": "season",
-          "goals": 0,
-          "assists": 0,
-          "minutes": 189,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879173",
-      "espn_event_id": "401879173",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-06T19:30:00+00:00",
-      "start_time_jst": "01/07 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Fulham FC",
-      "home_team_id": "espn-370",
-      "away_team_name": "Tottenham Hotspur FC",
-      "away_team_id": "espn-367",
-      "espn_team_ids": {
-        "home": "espn-370",
-        "away": "espn-367"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401879172",
-      "espn_event_id": "401879172",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-06T19:30:00+00:00",
-      "start_time_jst": "01/07 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Ipswich Town FC",
-      "home_team_id": "espn-373",
-      "away_team_name": "Coventry City FC",
-      "away_team_id": "espn-388",
-      "espn_team_ids": {
-        "home": "espn-373",
-        "away": "espn-388"
-      },
-      "jp_by_side": {
-        "home": [
-          "前田大然"
-        ],
-        "away": [
-          "坂元達裕"
-        ]
-      },
-      "home_has_jp": true,
-      "away_has_jp": true,
-      "season_players": [
-        {
-          "name": "坂元達裕",
-          "club": "コベントリー",
-          "scope": "season",
-          "goals": 3,
-          "assists": 0,
-          "minutes": 1009,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        },
-        {
-          "name": "前田大然",
-          "club": "イプスウィッチ",
-          "scope": "season",
-          "goals": 1,
-          "assists": 0,
-          "minutes": 731,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879171",
-      "espn_event_id": "401879171",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-06T20:15:00+00:00",
-      "start_time_jst": "01/07 05:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Leeds United FC",
-      "home_team_id": "espn-357",
-      "away_team_name": "Manchester City FC",
-      "away_team_id": "espn-382",
-      "espn_team_ids": {
-        "home": "espn-357",
-        "away": "espn-382"
-      },
-      "jp_by_side": {
-        "home": [
-          "田中碧"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": [
-        {
-          "name": "田中碧",
-          "club": "リーズ",
-          "scope": "season",
-          "goals": 0,
-          "assists": 2,
-          "minutes": 1197,
-          "out": false,
-          "as_of": "2027-01-01T10:01:37.816273+00:00",
-          "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
-        }
-      ]
-    },
-    {
-      "game_id": "espn-401879170",
-      "espn_event_id": "401879170",
-      "competition_code": "PL",
-      "league": "プレミアリーグ",
-      "start_time_utc": "2027-01-07T20:00:00+00:00",
-      "start_time_jst": "01/08 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Manchester United FC",
-      "home_team_id": "espn-360",
-      "away_team_name": "Newcastle United FC",
-      "away_team_id": "espn-361",
-      "espn_team_ids": {
-        "home": "espn-360",
-        "away": "espn-361"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401882750",
-      "espn_event_id": "401882750",
-      "competition_code": "PD",
+      "game_id": "564800",
       "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-02T13:00:00+00:00",
-      "start_time_jst": "01/02 22:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Rayo Vallecano de Madrid",
-      "home_team_id": "espn-101",
-      "away_team_name": "Club Atlético de Madrid",
-      "away_team_id": "espn-1068",
-      "espn_team_ids": {
-        "home": "espn-101",
-        "away": "espn-1068"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401882753",
-      "espn_event_id": "401882753",
-      "competition_code": "PD",
-      "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-02T15:15:00+00:00",
+      "home_team_id": "PD-88",
+      "away_team_id": "PD-95",
+      "home_team_name": "レバンテ",
+      "away_team_name": "バレンシア",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "バレンシア vs レバンテ",
+      "abbr_matchup": null,
       "start_time_jst": "01/03 00:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Levante UD",
-      "home_team_id": "espn-1538",
-      "away_team_name": "Valencia CF",
-      "away_team_id": "espn-94",
-      "espn_team_ids": {
-        "home": "espn-1538",
-        "away": "espn-94"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 18,
+        "games_back": 12.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 38.0
       },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "佐藤龍之介"
-        ]
+      "away_standing": {
+        "rank": 15,
+        "games_back": 11.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 34.0
       },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
       "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": []
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "バレンシアには佐藤龍之介が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "レバンテ（昨季ラ・リーガ18位）とバレンシア（昨季ラ・リーガ9位）の対戦",
+          "weight": 0
+        }
+      ]
     },
     {
-      "game_id": "espn-401882748",
-      "espn_event_id": "401882748",
-      "competition_code": "PD",
+      "game_id": "564799",
       "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-02T17:30:00+00:00",
+      "home_team_id": "PD-92",
+      "away_team_id": "PD-79",
+      "home_team_name": "レアル・ソシエダ",
+      "away_team_name": "オサスナ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "オサスナ vs レアル・ソシエダ",
+      "abbr_matchup": null,
       "start_time_jst": "01/03 02:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Real Sociedad de Fútbol",
-      "home_team_id": "espn-89",
-      "away_team_name": "CA Osasuna",
-      "away_team_id": "espn-97",
-      "espn_team_ids": {
-        "home": "espn-89",
-        "away": "espn-97"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 8,
+        "games_back": 8.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 26.0
       },
-      "jp_by_side": {
-        "home": [
-          "久保建英"
-        ],
-        "away": []
+      "away_standing": {
+        "rank": 14,
+        "games_back": 10.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 32.0
       },
-      "home_has_jp": true,
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "レアル・ソシエダには久保建英が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "レアル・ソシエダ（昨季ラ・リーガ10位）とオサスナ（昨季ラ・リーガ16位）の対戦",
+          "weight": 0
+        }
+      ]
     },
     {
-      "game_id": "espn-401882754",
-      "espn_event_id": "401882754",
-      "competition_code": "PD",
+      "game_id": "564805",
       "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-02T20:00:00+00:00",
+      "home_team_id": "PD-80",
+      "away_team_id": "PD-81",
+      "home_team_name": "エスパニョール",
+      "away_team_name": "バルセロナ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "バルセロナ vs エスパニョール",
+      "abbr_matchup": null,
       "start_time_jst": "01/03 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "RCD Espanyol de Barcelona",
-      "home_team_id": "espn-88",
-      "away_team_name": "FC Barcelona",
-      "away_team_id": "espn-83",
-      "espn_team_ids": {
-        "home": "espn-88",
-        "away": "espn-83"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 10,
+        "games_back": 10.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 30.0
       },
-      "jp_by_side": {
-        "home": [],
-        "away": []
+      "away_standing": {
+        "rank": 1,
+        "games_back": 0.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 0.0
       },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
       "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401882747",
-      "espn_event_id": "401882747",
-      "competition_code": "PD",
-      "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-03T13:00:00+00:00",
-      "start_time_jst": "01/03 22:00",
+      "score": 1,
+      "game_type": "R",
       "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Villarreal CF",
-      "home_team_id": "espn-102",
-      "away_team_name": "Sevilla FC",
-      "away_team_id": "espn-243",
-      "espn_team_ids": {
-        "home": "espn-102",
-        "away": "espn-243"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "バルセロナ の試合",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "エスパニョール（昨季ラ・リーガ11位）とバルセロナ（昨季ラ・リーガ1位）の対戦",
+          "weight": 0
+        }
+      ]
     },
     {
-      "game_id": "espn-401882749",
-      "espn_event_id": "401882749",
-      "competition_code": "PD",
-      "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-03T15:15:00+00:00",
-      "start_time_jst": "01/04 00:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Real Madrid CF",
-      "home_team_id": "espn-86",
-      "away_team_name": "Getafe CF",
-      "away_team_id": "espn-2922",
-      "espn_team_ids": {
-        "home": "espn-86",
-        "away": "espn-2922"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401882752",
-      "espn_event_id": "401882752",
-      "competition_code": "PD",
-      "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-03T17:30:00+00:00",
-      "start_time_jst": "01/04 02:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Málaga CF",
-      "home_team_id": "espn-99",
-      "away_team_name": "Elche CF",
-      "away_team_id": "espn-3751",
-      "espn_team_ids": {
-        "home": "espn-99",
-        "away": "espn-3751"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401882751",
-      "espn_event_id": "401882751",
-      "competition_code": "PD",
-      "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-03T17:30:00+00:00",
-      "start_time_jst": "01/04 02:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Real Racing Club de Santander",
-      "home_team_id": "espn-87",
-      "away_team_name": "Athletic Club",
-      "away_team_id": "espn-93",
-      "espn_team_ids": {
-        "home": "espn-87",
-        "away": "espn-93"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401882755",
-      "espn_event_id": "401882755",
-      "competition_code": "PD",
-      "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-03T20:00:00+00:00",
-      "start_time_jst": "01/04 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "RC Celta de Vigo",
-      "home_team_id": "espn-85",
-      "away_team_name": "RC Deportivo La Coruña",
-      "away_team_id": "espn-90",
-      "espn_team_ids": {
-        "home": "espn-85",
-        "away": "espn-90"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401882756",
-      "espn_event_id": "401882756",
-      "competition_code": "PD",
-      "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-04T20:00:00+00:00",
-      "start_time_jst": "01/05 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Real Betis Balompié",
-      "home_team_id": "espn-244",
-      "away_team_name": "Deportivo Alavés",
-      "away_team_id": "espn-96",
-      "espn_team_ids": {
-        "home": "espn-244",
-        "away": "espn-96"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401882742",
-      "espn_event_id": "401882742",
-      "competition_code": "PD",
-      "league": "ラ・リーガ",
-      "start_time_utc": "2027-01-08T20:00:00+00:00",
-      "start_time_jst": "01/09 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Elche CF",
-      "home_team_id": "espn-3751",
-      "away_team_name": "Getafe CF",
-      "away_team_id": "espn-2922",
-      "espn_team_ids": {
-        "home": "espn-3751",
-        "away": "espn-2922"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401884691",
-      "espn_event_id": "401884691",
-      "competition_code": "BL1",
-      "league": "ブンデスリーガ",
-      "start_time_utc": "2027-01-08T19:30:00+00:00",
-      "start_time_jst": "01/09 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Borussia Dortmund",
-      "home_team_id": "espn-124",
-      "away_team_name": "1. FSV Mainz 05",
-      "away_team_id": "espn-2950",
-      "espn_team_ids": {
-        "home": "espn-124",
-        "away": "espn-2950"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "佐野海舟",
-          "川﨑颯太"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875057",
-      "espn_event_id": "401875057",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-02T11:30:00+00:00",
-      "start_time_jst": "01/02 20:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Cagliari Calcio",
-      "home_team_id": "espn-2925",
-      "away_team_name": "Genoa CFC",
-      "away_team_id": "espn-3263",
-      "espn_team_ids": {
-        "home": "espn-2925",
-        "away": "espn-3263"
-      },
-      "jp_by_side": {
-        "home": [
-          "菅原由勢"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875014",
-      "espn_event_id": "401875014",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-02T14:00:00+00:00",
-      "start_time_jst": "01/02 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "ACF Fiorentina",
-      "home_team_id": "espn-109",
-      "away_team_name": "SS Lazio",
-      "away_team_id": "espn-112",
-      "espn_team_ids": {
-        "home": "espn-109",
-        "away": "espn-112"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875042",
-      "espn_event_id": "401875042",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-02T14:00:00+00:00",
-      "start_time_jst": "01/02 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Torino FC",
-      "home_team_id": "espn-239",
-      "away_team_name": "Venezia FC",
-      "away_team_id": "espn-17530",
-      "espn_team_ids": {
-        "home": "espn-239",
-        "away": "espn-17530"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875076",
-      "espn_event_id": "401875076",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-02T17:00:00+00:00",
-      "start_time_jst": "01/03 02:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "AS Roma",
-      "home_team_id": "espn-104",
-      "away_team_name": "Frosinone Calcio",
-      "away_team_id": "espn-4057",
-      "espn_team_ids": {
-        "home": "espn-104",
-        "away": "espn-4057"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401874986",
-      "espn_event_id": "401874986",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-02T19:45:00+00:00",
-      "start_time_jst": "01/03 04:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "AC Monza",
-      "home_team_id": "espn-4007",
-      "away_team_name": "AC Milan",
-      "away_team_id": "espn-103",
-      "espn_team_ids": {
-        "home": "espn-4007",
-        "away": "espn-103"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401874793",
-      "espn_event_id": "401874793",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-03T11:30:00+00:00",
-      "start_time_jst": "01/03 20:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "FC Internazionale Milano",
-      "home_team_id": "espn-110",
-      "away_team_name": "US Sassuolo Calcio",
-      "away_team_id": "espn-3997",
-      "espn_team_ids": {
-        "home": "espn-110",
-        "away": "espn-3997"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401874830",
-      "espn_event_id": "401874830",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-03T14:00:00+00:00",
-      "start_time_jst": "01/03 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Como 1907",
-      "home_team_id": "espn-2572",
-      "away_team_name": "US Lecce",
-      "away_team_id": "espn-113",
-      "espn_team_ids": {
-        "home": "espn-2572",
-        "away": "espn-113"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401874770",
-      "espn_event_id": "401874770",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-03T14:00:00+00:00",
-      "start_time_jst": "01/03 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Udinese Calcio",
-      "home_team_id": "espn-118",
-      "away_team_name": "Atalanta BC",
-      "away_team_id": "espn-105",
-      "espn_team_ids": {
-        "home": "espn-118",
-        "away": "espn-105"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875020",
-      "espn_event_id": "401875020",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-03T17:00:00+00:00",
-      "start_time_jst": "01/04 02:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Parma Calcio 1913",
-      "home_team_id": "espn-115",
-      "away_team_name": "SSC Napoli",
-      "away_team_id": "espn-114",
-      "espn_team_ids": {
-        "home": "espn-115",
-        "away": "espn-114"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875000",
-      "espn_event_id": "401875000",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-03T19:45:00+00:00",
-      "start_time_jst": "01/04 04:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Bologna FC 1909",
-      "home_team_id": "espn-107",
-      "away_team_name": "Juventus FC",
-      "away_team_id": "espn-111",
-      "espn_team_ids": {
-        "home": "espn-107",
-        "away": "espn-111"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875126",
-      "espn_event_id": "401875126",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-05T17:30:00+00:00",
-      "start_time_jst": "01/06 02:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Genoa CFC",
-      "home_team_id": "espn-3263",
-      "away_team_name": "AC Monza",
-      "away_team_id": "espn-4007",
-      "espn_team_ids": {
-        "home": "espn-3263",
-        "away": "espn-4007"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875099",
-      "espn_event_id": "401875099",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-05T17:30:00+00:00",
-      "start_time_jst": "01/06 02:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Venezia FC",
-      "home_team_id": "espn-17530",
-      "away_team_name": "AS Roma",
-      "away_team_id": "espn-104",
-      "espn_team_ids": {
-        "home": "espn-17530",
-        "away": "espn-104"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875034",
-      "espn_event_id": "401875034",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-05T19:45:00+00:00",
-      "start_time_jst": "01/06 04:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "AC Milan",
-      "home_team_id": "espn-103",
-      "away_team_name": "ACF Fiorentina",
-      "away_team_id": "espn-109",
-      "espn_team_ids": {
-        "home": "espn-103",
-        "away": "espn-109"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875070",
-      "espn_event_id": "401875070",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-06T11:30:00+00:00",
-      "start_time_jst": "01/06 20:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Juventus FC",
-      "home_team_id": "espn-111",
-      "away_team_name": "Torino FC",
-      "away_team_id": "espn-239",
-      "espn_team_ids": {
-        "home": "espn-111",
-        "away": "espn-239"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875087",
-      "espn_event_id": "401875087",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-06T14:00:00+00:00",
-      "start_time_jst": "01/06 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Frosinone Calcio",
-      "home_team_id": "espn-4057",
-      "away_team_name": "Bologna FC 1909",
-      "away_team_id": "espn-107",
-      "espn_team_ids": {
-        "home": "espn-4057",
-        "away": "espn-107"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401875033",
-      "espn_event_id": "401875033",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-06T14:00:00+00:00",
-      "start_time_jst": "01/06 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "US Lecce",
-      "home_team_id": "espn-113",
-      "away_team_name": "Parma Calcio 1913",
-      "away_team_id": "espn-115",
-      "espn_team_ids": {
-        "home": "espn-113",
-        "away": "espn-115"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401874843",
-      "espn_event_id": "401874843",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-06T17:00:00+00:00",
-      "start_time_jst": "01/07 02:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Atalanta BC",
-      "home_team_id": "espn-105",
-      "away_team_name": "Como 1907",
-      "away_team_id": "espn-2572",
-      "espn_team_ids": {
-        "home": "espn-105",
-        "away": "espn-2572"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401874778",
-      "espn_event_id": "401874778",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-06T19:45:00+00:00",
-      "start_time_jst": "01/07 04:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "SS Lazio",
-      "home_team_id": "espn-112",
-      "away_team_name": "FC Internazionale Milano",
-      "away_team_id": "espn-110",
-      "espn_team_ids": {
-        "home": "espn-112",
-        "away": "espn-110"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401874999",
-      "espn_event_id": "401874999",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-07T17:30:00+00:00",
-      "start_time_jst": "01/08 02:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "US Sassuolo Calcio",
-      "home_team_id": "espn-3997",
-      "away_team_name": "Udinese Calcio",
-      "away_team_id": "espn-118",
-      "espn_team_ids": {
-        "home": "espn-3997",
-        "away": "espn-118"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401874787",
-      "espn_event_id": "401874787",
-      "competition_code": "SA",
-      "league": "セリエA",
-      "start_time_utc": "2027-01-07T19:45:00+00:00",
-      "start_time_jst": "01/08 04:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "SSC Napoli",
-      "home_team_id": "espn-114",
-      "away_team_name": "Cagliari Calcio",
-      "away_team_id": "espn-2925",
-      "espn_team_ids": {
-        "home": "espn-114",
-        "away": "espn-2925"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "菅原由勢"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401876367",
-      "espn_event_id": "401876367",
-      "competition_code": "FL1",
+      "game_id": "559590",
       "league": "リーグ・アン",
-      "start_time_utc": "2027-01-02T16:00:00+00:00",
+      "home_team_id": "FL1-548",
+      "away_team_id": "FL1-522",
+      "home_team_name": "モナコ",
+      "away_team_name": "ニース",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ニース vs モナコ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/03 05:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 5,
+        "games_back": 4.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 12.0
+      },
+      "away_standing": {
+        "rank": 11,
+        "games_back": 5.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 15.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 1,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "jp_team",
+          "text": "モナコには南野拓実が所属",
+          "weight": 1
+        },
+        {
+          "tag": "quality",
+          "text": "モナコ（昨季リーグ・アン7位）とニース（昨季リーグ・アン16位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "558474",
+      "league": "セリエA",
+      "home_team_id": "SA-586",
+      "away_team_id": "SA-454",
+      "home_team_name": "トリノ",
+      "away_team_name": "ベネチア",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ベネチア vs トリノ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/02 23:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 11,
+        "games_back": 7.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 23.0
+      },
+      "away_standing": {
+        "rank": 19,
+        "games_back": 10.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 31.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": []
+    },
+    {
+      "game_id": "558478",
+      "league": "セリエA",
+      "home_team_id": "SA-99",
+      "away_team_id": "SA-110",
+      "home_team_name": "フィオレンティーナ",
+      "away_team_name": "ラツィオ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "ラツィオ vs フィオレンティーナ",
+      "abbr_matchup": null,
+      "start_time_jst": "01/02 23:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 17,
+        "games_back": 10.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 30.0
+      },
+      "away_standing": {
+        "rank": 1,
+        "games_back": 0.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 0.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "フィオレンティーナ（昨季セリエA15位）とラツィオ（昨季セリエA9位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "560729",
+      "league": "プレミアリーグ",
+      "home_team_id": "PL-351",
+      "away_team_id": "PL-63",
+      "home_team_name": "ノッティンガム・フォレスト",
+      "away_team_name": "フラム",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "フラム vs ノッティンガム・フォレスト",
+      "abbr_matchup": null,
+      "start_time_jst": "01/03 00:00",
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 13,
+        "games_back": 7.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 22.0
+      },
+      "away_standing": {
+        "rank": 18,
+        "games_back": 9.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 28.0
+      },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
+      "away_has_jp": false,
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "ノッティンガム・フォレスト（昨季プレミアリーグ16位）とフラム（昨季プレミアリーグ11位）の対戦",
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "game_id": "559587",
+      "league": "リーグ・アン",
+      "home_team_id": "FL1-512",
+      "away_team_id": "FL1-516",
+      "home_team_name": "ブレスト",
+      "away_team_name": "マルセイユ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "マルセイユ vs ブレスト",
+      "abbr_matchup": null,
       "start_time_jst": "01/03 01:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Stade Brestois 29",
-      "home_team_id": "espn-6997",
-      "away_team_name": "Olympique de Marseille",
-      "away_team_id": "espn-176",
-      "espn_team_ids": {
-        "home": "espn-6997",
-        "away": "espn-176"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 9,
+        "games_back": 4.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 14.0
       },
-      "jp_by_side": {
-        "home": [],
-        "away": []
+      "away_standing": {
+        "rank": 2,
+        "games_back": 2.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 8.0
       },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
       "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "ブレスト（昨季リーグ・アン12位）とマルセイユ（昨季リーグ・アン5位）の対戦",
+          "weight": 0
+        }
+      ]
     },
     {
-      "game_id": "espn-401876363",
-      "espn_event_id": "401876363",
-      "competition_code": "FL1",
+      "game_id": "559589",
       "league": "リーグ・アン",
-      "start_time_utc": "2027-01-02T20:00:00+00:00",
+      "home_team_id": "FL1-511",
+      "away_team_id": "FL1-532",
+      "home_team_name": "トゥールーズ",
+      "away_team_name": "アンジェ",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "アンジェ vs トゥールーズ",
+      "abbr_matchup": null,
       "start_time_jst": "01/03 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "AS Monaco FC",
-      "home_team_id": "espn-174",
-      "away_team_name": "OGC Nice",
-      "away_team_id": "espn-2502",
-      "espn_team_ids": {
-        "home": "espn-174",
-        "away": "espn-2502"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 12,
+        "games_back": 5.7,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 17.0
       },
-      "jp_by_side": {
-        "home": [
-          "南野拓実"
-        ],
-        "away": []
+      "away_standing": {
+        "rank": 17,
+        "games_back": 8.0,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 24.0
       },
-      "home_has_jp": true,
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
+      "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
+      "score": 0,
+      "game_type": "R",
+      "is_notable": false,
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "トゥールーズ（昨季リーグ・アン10位）とアンジェ（昨季リーグ・アン13位）の対戦",
+          "weight": 0
+        }
+      ]
     },
     {
-      "game_id": "espn-401876364",
-      "espn_event_id": "401876364",
-      "competition_code": "FL1",
+      "game_id": "559592",
       "league": "リーグ・アン",
-      "start_time_utc": "2027-01-02T20:00:00+00:00",
+      "home_team_id": "FL1-525",
+      "away_team_id": "FL1-519",
+      "home_team_name": "ロリアン",
+      "away_team_name": "オセール",
+      "home_abbr": null,
+      "away_abbr": null,
+      "home_color": null,
+      "away_color": null,
+      "matchup": "オセール vs ロリアン",
+      "abbr_matchup": null,
       "start_time_jst": "01/03 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "FC Lorient",
-      "home_team_id": "espn-273",
-      "away_team_name": "AJ Auxerre",
-      "away_team_id": "espn-172",
-      "espn_team_ids": {
-        "home": "espn-273",
-        "away": "espn-172"
+      "home_division": null,
+      "away_division": null,
+      "same_division": false,
+      "rivalry_type": null,
+      "jp_starters": [],
+      "jp_players": [],
+      "home_standing": {
+        "rank": 8,
+        "games_back": 4.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 13.0
       },
-      "jp_by_side": {
-        "home": [],
-        "away": []
+      "away_standing": {
+        "rank": 16,
+        "games_back": 7.3,
+        "streak": 0,
+        "wins": 0,
+        "losses": 0,
+        "last_ten": null,
+        "points_back": 22.0
       },
+      "home_probable": null,
+      "away_probable": null,
+      "venue_name": null,
+      "venue_jp": null,
+      "venue_note": null,
+      "venue_runs_note": null,
       "home_has_jp": false,
       "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401876361",
-      "espn_event_id": "401876361",
-      "competition_code": "FL1",
-      "league": "リーグ・アン",
-      "start_time_utc": "2027-01-02T20:00:00+00:00",
-      "start_time_jst": "01/03 05:00",
+      "score": 0,
+      "game_type": "R",
       "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Toulouse FC",
-      "home_team_id": "espn-179",
-      "away_team_name": "Angers SCO",
-      "away_team_id": "espn-7868",
-      "espn_team_ids": {
-        "home": "espn-179",
-        "away": "espn-7868"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401876360",
-      "espn_event_id": "401876360",
-      "competition_code": "FL1",
-      "league": "リーグ・アン",
-      "start_time_utc": "2027-01-02T20:00:00+00:00",
-      "start_time_jst": "01/03 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "ES Troyes AC",
-      "home_team_id": "espn-170",
-      "away_team_name": "Stade Rennais FC 1901",
-      "away_team_id": "espn-169",
-      "espn_team_ids": {
-        "home": "espn-170",
-        "away": "espn-169"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401876366",
-      "espn_event_id": "401876366",
-      "competition_code": "FL1",
-      "league": "リーグ・アン",
-      "start_time_utc": "2027-01-03T14:00:00+00:00",
-      "start_time_jst": "01/03 23:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Le Mans FC",
-      "home_team_id": "espn-2697",
-      "away_team_name": "Olympique Lyonnais",
-      "away_team_id": "espn-167",
-      "espn_team_ids": {
-        "home": "espn-2697",
-        "away": "espn-167"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "中村敬斗"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401876365",
-      "espn_event_id": "401876365",
-      "competition_code": "FL1",
-      "league": "リーグ・アン",
-      "start_time_utc": "2027-01-03T16:15:00+00:00",
-      "start_time_jst": "01/04 01:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Lille OSC",
-      "home_team_id": "espn-166",
-      "away_team_name": "RC Strasbourg Alsace",
-      "away_team_id": "espn-180",
-      "espn_team_ids": {
-        "home": "espn-166",
-        "away": "espn-180"
-      },
-      "jp_by_side": {
-        "home": [
-          "上田綺世"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401876362",
-      "espn_event_id": "401876362",
-      "competition_code": "FL1",
-      "league": "リーグ・アン",
-      "start_time_utc": "2027-01-03T16:15:00+00:00",
-      "start_time_jst": "01/04 01:15",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Paris FC",
-      "home_team_id": "espn-6851",
-      "away_team_name": "Le Havre AC",
-      "away_team_id": "espn-3236",
-      "espn_team_ids": {
-        "home": "espn-6851",
-        "away": "espn-3236"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "瀬古歩夢",
-          "中村草太",
-          "水多海斗"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401876359",
-      "espn_event_id": "401876359",
-      "competition_code": "FL1",
-      "league": "リーグ・アン",
-      "start_time_utc": "2027-01-03T19:45:00+00:00",
-      "start_time_jst": "01/04 04:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Racing Club de Lens",
-      "home_team_id": "espn-175",
-      "away_team_name": "Paris Saint-Germain FC",
-      "away_team_id": "espn-160",
-      "espn_team_ids": {
-        "home": "espn-175",
-        "away": "espn-160"
-      },
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401939119",
-      "espn_event_id": "401939119",
-      "competition_code": "FAC",
-      "league": "FA杯",
-      "start_time_utc": "2027-01-08T19:30:00+00:00",
-      "start_time_jst": "01/09 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Leicester City",
-      "home_team_id": "espn-375",
-      "away_team_name": "Wigan Athletic",
-      "away_team_id": "espn-350",
-      "espn_team_ids": {
-        "home": "espn-375",
-        "away": "espn-350"
-      },
-      "phase": "knockout",
-      "phase_source": "third round",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401939121",
-      "espn_event_id": "401939121",
-      "competition_code": "FAC",
-      "league": "FA杯",
-      "start_time_utc": "2027-01-08T19:30:00+00:00",
-      "start_time_jst": "01/09 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "サウサンプトン",
-      "home_team_id": "espn-376",
-      "away_team_name": "Millwall",
-      "away_team_id": "espn-391",
-      "espn_team_ids": {
-        "home": "espn-376",
-        "away": "espn-391"
-      },
-      "phase": "knockout",
-      "phase_source": "third round",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401939110",
-      "espn_event_id": "401939110",
-      "competition_code": "FAC",
-      "league": "FA杯",
-      "start_time_utc": "2027-01-08T19:30:00+00:00",
-      "start_time_jst": "01/09 04:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Wolverhampton Wanderers",
-      "home_team_id": "espn-380",
-      "away_team_name": "Everton FC",
-      "away_team_id": "espn-368",
-      "espn_team_ids": {
-        "home": "espn-380",
-        "away": "espn-368"
-      },
-      "phase": "knockout",
-      "phase_source": "third round",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401939126",
-      "espn_event_id": "401939126",
-      "competition_code": "FAC",
-      "league": "FA杯",
-      "start_time_utc": "2027-01-08T19:45:00+00:00",
-      "start_time_jst": "01/09 04:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Bradford City",
-      "home_team_id": "espn-387",
-      "away_team_name": "Arsenal FC",
-      "away_team_id": "espn-359",
-      "espn_team_ids": {
-        "home": "espn-387",
-        "away": "espn-359"
-      },
-      "phase": "knockout",
-      "phase_source": "third round",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401945503",
-      "espn_event_id": "401945503",
-      "competition_code": "CDR",
-      "league": "コパ・デル・レイ",
-      "start_time_utc": "2027-01-05T20:00:00+00:00",
-      "start_time_jst": "01/06 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Rayo Majadahonda",
-      "home_team_id": "espn-9028",
-      "away_team_name": "Club Atlético de Madrid",
-      "away_team_id": "espn-1068",
-      "espn_team_ids": {
-        "home": "espn-9028",
-        "away": "espn-1068"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 16",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401945483",
-      "espn_event_id": "401945483",
-      "competition_code": "CDR",
-      "league": "コパ・デル・レイ",
-      "start_time_utc": "2027-01-06T15:30:00+00:00",
-      "start_time_jst": "01/07 00:30",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Antequera CF",
-      "home_team_id": "espn-9449",
-      "away_team_name": "Real Sociedad de Fútbol",
-      "away_team_id": "espn-89",
-      "espn_team_ids": {
-        "home": "espn-9449",
-        "away": "espn-89"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 16",
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "久保建英"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401945484",
-      "espn_event_id": "401945484",
-      "competition_code": "CDR",
-      "league": "コパ・デル・レイ",
-      "start_time_utc": "2027-01-06T17:45:00+00:00",
-      "start_time_jst": "01/07 02:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Athletic Club",
-      "home_team_id": "espn-93",
-      "away_team_name": "RC Deportivo La Coruña",
-      "away_team_id": "espn-90",
-      "espn_team_ids": {
-        "home": "espn-93",
-        "away": "espn-90"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 16",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401945482",
-      "espn_event_id": "401945482",
-      "competition_code": "CDR",
-      "league": "コパ・デル・レイ",
-      "start_time_utc": "2027-01-06T20:00:00+00:00",
-      "start_time_jst": "01/07 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "CE Europa",
-      "home_team_id": "espn-21290",
-      "away_team_name": "Real Madrid CF",
-      "away_team_id": "espn-86",
-      "espn_team_ids": {
-        "home": "espn-21290",
-        "away": "espn-86"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 16",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401945485",
-      "espn_event_id": "401945485",
-      "competition_code": "CDR",
-      "league": "コパ・デル・レイ",
-      "start_time_utc": "2027-01-07T18:00:00+00:00",
-      "start_time_jst": "01/08 03:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Castellón",
-      "home_team_id": "espn-4438",
-      "away_team_name": "Real Betis Balompié",
-      "away_team_id": "espn-244",
-      "espn_team_ids": {
-        "home": "espn-4438",
-        "away": "espn-244"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 16",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401945486",
-      "espn_event_id": "401945486",
-      "competition_code": "CDR",
-      "league": "コパ・デル・レイ",
-      "start_time_utc": "2027-01-07T19:00:00+00:00",
-      "start_time_jst": "01/08 04:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Tenerife",
-      "home_team_id": "espn-245",
-      "away_team_name": "Sevilla FC",
-      "away_team_id": "espn-243",
-      "espn_team_ids": {
-        "home": "espn-245",
-        "away": "espn-243"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 16",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401945504",
-      "espn_event_id": "401945504",
-      "competition_code": "CDR",
-      "league": "コパ・デル・レイ",
-      "start_time_utc": "2027-01-07T20:00:00+00:00",
-      "start_time_jst": "01/08 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Sporting Gijón",
-      "home_team_id": "espn-3788",
-      "away_team_name": "FC Barcelona",
-      "away_team_id": "espn-83",
-      "espn_team_ids": {
-        "home": "espn-3788",
-        "away": "espn-83"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 16",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401945505",
-      "espn_event_id": "401945505",
-      "competition_code": "CDR",
-      "league": "コパ・デル・レイ",
-      "start_time_utc": "2027-01-07T20:00:00+00:00",
-      "start_time_jst": "01/08 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Valencia CF",
-      "home_team_id": "espn-94",
-      "away_team_name": "Deportivo Alavés",
-      "away_team_id": "espn-96",
-      "espn_team_ids": {
-        "home": "espn-94",
-        "away": "espn-96"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 16",
-      "jp_by_side": {
-        "home": [
-          "佐藤龍之介"
-        ],
-        "away": []
-      },
-      "home_has_jp": true,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401947475",
-      "espn_event_id": "401947475",
-      "competition_code": "CDF",
-      "league": "クープ・ドゥ・フランス",
-      "start_time_utc": "2027-01-08T19:45:00+00:00",
-      "start_time_jst": "01/09 04:45",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.coupe_de_france/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "Nimes",
-      "home_team_id": "espn-7730",
-      "away_team_name": "Montpellier",
-      "away_team_id": "espn-274",
-      "espn_team_ids": {
-        "home": "espn-7730",
-        "away": "espn-274"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 32",
-      "jp_by_side": {
-        "home": [],
-        "away": []
-      },
-      "home_has_jp": false,
-      "away_has_jp": false,
-      "season_players": []
-    },
-    {
-      "game_id": "espn-401947461",
-      "espn_event_id": "401947461",
-      "competition_code": "CDF",
-      "league": "クープ・ドゥ・フランス",
-      "start_time_utc": "2027-01-08T20:00:00+00:00",
-      "start_time_jst": "01/09 05:00",
-      "is_notable": false,
-      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.coupe_de_france/scoreboard",
-      "home_standing": null,
-      "away_standing": null,
-      "fixture_sources": [
-        "ESPN"
-      ],
-      "home_team_name": "US Marseille Endoume",
-      "home_team_id": "espn-17623",
-      "away_team_name": "Olympique Lyonnais",
-      "away_team_id": "espn-167",
-      "espn_team_ids": {
-        "home": "espn-17623",
-        "away": "espn-167"
-      },
-      "phase": "knockout",
-      "phase_source": "round of 32",
-      "jp_by_side": {
-        "home": [],
-        "away": [
-          "中村敬斗"
-        ]
-      },
-      "home_has_jp": false,
-      "away_has_jp": true,
-      "season_players": []
+      "reasons": [
+        {
+          "tag": "quality",
+          "text": "ロリアン（昨季リーグ・アン9位）とオセール（昨季リーグ・アン15位）の対戦",
+          "weight": 0
+        }
+      ]
     }
   ],
+  "schedule_date": "2027-01-02",
   "ai_status": {
-    "targets": 1,
-    "succeeded": 1,
-    "cost_usd": 0.00042
-  },
-  "source_errors": [],
-  "fixture_coverage": [
-    {
-      "competition": "PL",
-      "status": "success",
-      "events": 20,
-      "label": "取得成功"
-    },
-    {
-      "competition": "PD",
-      "status": "success",
-      "events": 11,
-      "label": "取得成功"
-    },
-    {
-      "competition": "BL1",
-      "status": "success",
-      "events": 1,
-      "label": "取得成功"
-    },
-    {
-      "competition": "SA",
-      "status": "success",
-      "events": 20,
-      "label": "取得成功"
-    },
-    {
-      "competition": "FL1",
-      "status": "success",
-      "events": 9,
-      "label": "取得成功"
-    },
-    {
-      "competition": "CL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "EL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "UECL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "FAC",
-      "status": "success",
-      "events": 4,
-      "label": "取得成功"
-    },
-    {
-      "competition": "EFL",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CDR",
-      "status": "success",
-      "events": 8,
-      "label": "取得成功"
-    },
-    {
-      "competition": "DFB",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CI",
-      "status": "no_games",
-      "events": 0,
-      "label": "試合なし"
-    },
-    {
-      "competition": "CDF",
-      "status": "success",
-      "events": 2,
-      "label": "取得成功"
-    }
-  ],
-  "club_registration_check": {
-    "days": 7,
-    "checked_at": "2027-01-01T19:01:54.264166+09:00",
-    "missing": [
-      {
-        "club": "CE Europa",
-        "game_ids": [
-          "espn-401945482"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Castellón",
-        "game_ids": [
-          "espn-401945485"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Rayo Majadahonda",
-        "game_ids": [
-          "espn-401945503"
-        ],
-        "candidates": [
-          {
-            "id": "Rayo Vallecano de Madrid",
-            "display": "ラージョ・バジェカーノ"
-          }
-        ]
-      },
-      {
-        "club": "Sporting Gijón",
-        "game_ids": [
-          "espn-401945504"
-        ],
-        "candidates": []
-      },
-      {
-        "club": "Tenerife",
-        "game_ids": [
-          "espn-401945486"
-        ],
-        "candidates": []
-      }
-    ],
-    "source_errors": []
-  },
-  "source": "ESPN・football-data.org・FPL",
-  "preview_selection": {
-    "day": "2027-01-01",
-    "threshold": 30,
-    "max_games": 4,
-    "policy_sha256": "585b6eb07dd181762e53d0d10718ce0f8109e330863ca80770cf4a8e305d9faf",
-    "selected_ids": [],
-    "count": 0,
-    "reason": "注目度がしきい値以上の試合なし",
-    "rejected": [],
-    "source_errors": [],
-    "rescued": []
-  },
-  "schedule_date": "2027-01-01",
-  "preview_angles_version": 1
+    "targets": 3,
+    "succeeded": 3,
+    "cost_usd": 0.00163
+  }
 }
