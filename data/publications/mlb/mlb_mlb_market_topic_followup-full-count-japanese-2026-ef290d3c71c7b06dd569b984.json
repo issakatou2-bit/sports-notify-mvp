@@ -1,0 +1,30 @@
+{
+  "publication_id": "mlb:mlb_market_topic:followup-full-count-japanese-2026",
+  "domain": "mlb",
+  "kind": "mlb_market_topic",
+  "key_parts": {
+    "legacy_key": "followup-full-count-japanese-2026"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/mlb_market_topic/followup-full-count-japanese-2026",
+      "service": "youtube",
+      "video_id": "aWfNoQOj4TM",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-10T09:00:00Z",
+      "event_day": null,
+      "material_day": null,
+      "edition_day": "2027-01-10",
+      "run_at": "2027-01-02T02:37:24.253879+00:00",
+      "details": {
+        "privacy": "public"
+      },
+      "run_id": "53236095630",
+      "attempt": "1",
+      "recorded_at": "2027-01-02T02:37:24.281013+00:00",
+      "fingerprint": "6d72ed87d375e3cd7d00f68ba1482653cba7393cb82e942d601b98c21787679f",
+      "event_id": "cd5a257492ef8497edbe42aefdd7d92140c4b9109120ffae8e3e58fcb5c198ba"
+    }
+  ]
+}
