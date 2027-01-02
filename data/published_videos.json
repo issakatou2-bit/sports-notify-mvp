@@ -10726,6 +10726,34 @@
       "short_information_count": 5,
       "short_content_policy": "short-content-20261027-v1",
       "privacy": "public"
+    },
+    "2027-01-02": {
+      "video_id": "QuqIIDzyrhI",
+      "url": "https://youtu.be/QuqIIDzyrhI",
+      "title": "坂元達裕は今季3得点 コベントリーがリバプールと対戦 #Shorts",
+      "published_at": "2027-01-02T10:12:25.414592+00:00",
+      "publish_at": "2027-01-02T10:30:00Z",
+      "preview_binding": {
+        "material_sha256": "1ab398e6cc8c58841da64df452c37a3277edd62d68f61bcfecc0b05a9ac9d9c4",
+        "narration_sha256": "ee8413466bb72311620ea8dbcfcb97e49d83df4abf3e08faea888f1a878303f0"
+      },
+      "outro_next": {
+        "test": "outro-next-20261101",
+        "day": "2027-01-02",
+        "enabled": true,
+        "assigned": "generic",
+        "variant": "other",
+        "rule": "jst-ordinal-even-v1",
+        "eligible": false,
+        "source": "post_common.lineup:daily_soccer",
+        "next_date": "2027-01-03",
+        "next_time": "19:30",
+        "next_name": "欧州サッカー"
+      },
+      "duration_seconds": 31.1,
+      "short_information_count": 4,
+      "short_content_policy": "short-content-20261027-v1",
+      "privacy": "public"
     }
   },
   "weekly": {

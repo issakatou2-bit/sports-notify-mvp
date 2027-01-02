@@ -1,0 +1,34 @@
+{
+  "publication_id": "soccer:daily:2027-01-02",
+  "domain": "soccer",
+  "kind": "daily",
+  "key_parts": {
+    "material_day": "2027-01-02"
+  },
+  "version": 1,
+  "history": [
+    {
+      "source": "published_videos/daily_soccer/2027-01-02",
+      "service": "youtube",
+      "video_id": "QuqIIDzyrhI",
+      "state": "scheduled",
+      "scheduled_at": "2027-01-02T10:30:00Z",
+      "event_day": null,
+      "material_day": "2027-01-02",
+      "edition_day": "2027-01-02",
+      "run_at": "2027-01-02T10:12:25.414592+00:00",
+      "details": {
+        "privacy": "public",
+        "preview_binding": {
+          "material_sha256": "1ab398e6cc8c58841da64df452c37a3277edd62d68f61bcfecc0b05a9ac9d9c4",
+          "narration_sha256": "ee8413466bb72311620ea8dbcfcb97e49d83df4abf3e08faea888f1a878303f0"
+        }
+      },
+      "run_id": "53281840258",
+      "attempt": "1",
+      "recorded_at": "2027-01-02T10:12:25.446244+00:00",
+      "fingerprint": "e7d230b48ff285f26f85b96e37a4c637e734a2cc676def2852d64dfee25a3da2",
+      "event_id": "df9dda02cd8dfb6ff149cf7edeeae167698fc5faa80f3f0de10e1cf40cb89d0e"
+    }
+  ]
+}

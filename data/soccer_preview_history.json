@@ -6675,5 +6675,51 @@
         }
       }
     ]
+  },
+  "2027-01-02": {
+    "day": "2027-01-02",
+    "video_id": "QuqIIDzyrhI",
+    "title": "坂元達裕は今季3得点 コベントリーがリバプールと対戦 #Shorts",
+    "published_at": "2027-01-02T10:12:25.414592+00:00",
+    "binding": {
+      "material_sha256": "1ab398e6cc8c58841da64df452c37a3277edd62d68f61bcfecc0b05a9ac9d9c4",
+      "narration_sha256": "ee8413466bb72311620ea8dbcfcb97e49d83df4abf3e08faea888f1a878303f0"
+    },
+    "games": [
+      {
+        "game_id": "560727",
+        "espn_event_id": "401879181",
+        "league": "プレミアリーグ",
+        "competition_code": "PL",
+        "home": "リバプール",
+        "away": "コベントリー",
+        "start_utc": "2027-01-03T00:00:00+09:00",
+        "reasons": [],
+        "expectation": null,
+        "spoken": "坂元達裕のチームの試合がくるのだ！坂元達裕は今季のリーグ戦で3得点。所属するコベントリーの試合よ。リバプールは強いのだ？リバプールは、5位で勝点33。差は17もあるわ。勢いがあるのはどっちなのだ？リーグ戦の直近5試合は、コベントリーが1分け4敗。リバプールは2勝2分け1敗よ。今度はどっちが勝つのだ！試合開始は、日本時間の1月3日の午前0時。勝つのはどっちか、コメントで教えてね。毎日の数字は、登録して追ってね。",
+        "standings": {
+          "home": {
+            "team_id": "364",
+            "rank": 5,
+            "points": 33,
+            "played": 18,
+            "tied": true,
+            "as_of": "2027-01-02T09:53:52.268548+00:00",
+            "competition": "PL",
+            "season": null
+          },
+          "away": {
+            "team_id": "388",
+            "rank": 17,
+            "points": 16,
+            "played": 18,
+            "tied": false,
+            "as_of": "2027-01-02T09:53:52.268548+00:00",
+            "competition": "PL",
+            "season": null
+          }
+        }
+      }
+    ]
   }
 }

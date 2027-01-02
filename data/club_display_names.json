@@ -3186,6 +3186,34 @@
       ],
       "reason": "国王杯のAPI表記を登録。日本語の項目名を確認。所属は名簿で別途照合。",
       "source": "https://ja.wikipedia.org/wiki/UEサン・アンドレウ"
+    },
+    {
+      "id": "Leicester City",
+      "league": "CUP",
+      "current": "レスター・シティ",
+      "display": "レスター・シティ",
+      "short": "レスター・シティ",
+      "reading": "レスターシティ",
+      "legacy": "レスター・シティ",
+      "aliases": [
+        "Leicester City F.C."
+      ],
+      "reason": "杯戦のAPI表記を自動登録（英語版ウィキペディアの日本語版リンク）。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/レスター・シティFC"
+    },
+    {
+      "id": "Millwall",
+      "league": "CUP",
+      "current": "ミルウォール",
+      "display": "ミルウォール",
+      "short": "ミルウォール",
+      "reading": "ミルウォール",
+      "legacy": "ミルウォール",
+      "aliases": [
+        "Millwall F.C."
+      ],
+      "reason": "杯戦のAPI表記を自動登録（英語版ウィキペディアの日本語版リンク）。所属は名簿で別途照合。",
+      "source": "https://ja.wikipedia.org/wiki/ミルウォールFC"
     }
   ]
 }
