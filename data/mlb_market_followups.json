@@ -7372,6 +7372,175 @@
           ]
         }
       ]
+    },
+    "best-month-japanese-2026": {
+      "checked_on": "2027-01-02",
+      "title": "1か月でいちばん打った日本人打者は誰？ 本塁打は村上宗隆の4月9本、打率は大谷翔平の6月.333",
+      "sub": "数字で比べる",
+      "reactions": [
+        "おおっ、さすがなのだ！"
+      ],
+      "readings": {
+        "大谷翔平": "オオタニショウヘイ",
+        "村上宗隆": "ムラカミムネタカ",
+        "岡本和真": "オカモトカズマ",
+        "鈴木誠也": "スズキセイヤ",
+        "吉田正尚": "ヨシダマサタカ",
+        "大谷": "オオタニ",
+        "村上": "ムラカミ",
+        "岡本": "オカモト",
+        "鈴木": "スズキ",
+        "吉田": "ヨシダ"
+      },
+      "reading_sources": [
+        "https://www.mlb.com/player/shohei-ohtani-660271",
+        "https://npb.jp/bis/players/41845136.html",
+        "https://www.mlb.com/player/kazuma-okamoto-672960",
+        "https://www.mlb.com/player/seiya-suzuki-673548",
+        "https://www.mlb.com/player/masataka-yoshida-807799"
+      ],
+      "hook": {
+        "score": "村上宗隆",
+        "result": "1か月で1番打った？",
+        "subject": "4月に打ったホームラン",
+        "big": "9",
+        "unit": "本",
+        "note": "打率の1番は別の打者"
+      },
+      "opening": "春の村上宗隆は、ホームランが止まらなかったのだ！",
+      "ending": [
+        "みんな、得意な月がちがうのだ！",
+        "ええ。ホームランなら4月の村上、打率なら6月の大谷ね。2027年は、誰がどの月に打つかに注目ね。"
+      ],
+      "items": [
+        {
+          "ask": "春の村上宗隆は、ホームランが止まらなかったのだ！",
+          "text": "2026年は、4月だけで9本。日本人打者5人の中で、1か月の本数ではいちばん多いの。",
+          "head": "1か月の本塁打",
+          "rows": [
+            [
+              "村上宗隆（4月）",
+              "9本"
+            ],
+            [
+              "大谷翔平（6月）",
+              "8本"
+            ],
+            [
+              "村上宗隆（5月）",
+              "8本"
+            ],
+            [
+              "岡本和真（6月）",
+              "7本"
+            ]
+          ],
+          "big": {
+            "label": "村上宗隆（4月）",
+            "value": "9",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida"
+          ]
+        },
+        {
+          "ask": "ヒットの多さなら、大谷翔平も負けないのだ！",
+          "text": "大谷は6月に30安打。打率.333は、5人のどの月と比べてもいちばん上よ。",
+          "head": "大谷翔平の6月",
+          "rows": [
+            [
+              "打率",
+              ".333"
+            ],
+            [
+              "本塁打",
+              "8本"
+            ]
+          ],
+          "big": {
+            "label": "6月のヒット",
+            "value": "30",
+            "unit": "安打"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/808959/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/807799/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani",
+            "https://www.espn.com/mlb/player/splits/_/id/4872595/munetaka-murakami",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/4872598/masataka-yoshida"
+          ]
+        },
+        {
+          "ask": "その月は、ほかの打者も元気だった気がするのだ！",
+          "text": "6月の打点は、岡本和真と鈴木誠也が20で、大谷が19。3人で59打点もあげたの。",
+          "head": "6月の打点",
+          "rows": [
+            [
+              "岡本和真",
+              "20打点"
+            ],
+            [
+              "鈴木誠也",
+              "20打点"
+            ],
+            [
+              "大谷翔平",
+              "19打点"
+            ]
+          ],
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/672960/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://statsapi.mlb.com/api/v1/people/660271/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/5134636/kazuma-okamoto",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki",
+            "https://www.espn.com/mlb/player/splits/_/id/39832/shohei-ohtani"
+          ]
+        },
+        {
+          "ask": "鈴木は、その前の月に苦しんでいたのだ！",
+          "text": "5月の打率は.190。それが6月は.315まで上がって、ヒットは20本から28本に増えたの。",
+          "head": "鈴木誠也の打率",
+          "rows": [
+            [
+              "5月",
+              ".190"
+            ],
+            [
+              "6月",
+              ".315"
+            ]
+          ],
+          "big": {
+            "label": "6月のヒット",
+            "value": "28",
+            "unit": "本"
+          },
+          "source_names": "MLB公式・ESPN",
+          "sources": [
+            "https://statsapi.mlb.com/api/v1/people/673548/stats?stats=byMonth&group=hitting&season=2026&gameType=R",
+            "https://www.espn.com/mlb/player/splits/_/id/4142424/seiya-suzuki"
+          ]
+        }
+      ]
     }
   }
 }
