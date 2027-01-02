@@ -1,12 +1,12 @@
 {
-  "updated_at": "2027-01-01T06:01:46.849662+00:00",
+  "updated_at": "2027-01-02T06:01:42.028403+00:00",
   "sources": [
     {
       "name": "MLB公式",
-      "items": 18
+      "items": 16
     }
   ],
-  "titles_count": 18,
+  "titles_count": 16,
   "teams": [
     {
       "team_id": "120",
@@ -14,15 +14,15 @@
       "name_en": "Washington Nationals",
       "mentions": 1,
       "tone": "話題",
-      "gist": "ワシントン出の旋風児リンスカム誕生秘話"
+      "gist": "ワシントン出身の旋風児リンスカムの原点"
     },
     {
       "team_id": "116",
       "name": "タイガース",
       "name_en": "Detroit Tigers",
       "mentions": 1,
-      "tone": "好調",
-      "gist": "カッブが語る1907年ア・リーグ制覇"
+      "tone": "話題",
+      "gist": "タイ・カッブが語る1907年のア・リーグ制覇"
     }
   ],
   "players": []
