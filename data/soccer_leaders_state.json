@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updated_at": "2027-01-01T10:02:55.621648+00:00",
+  "updated_at": "2027-01-02T10:13:47.061348+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
       "leader_jp": "ハーランド",
       "leader_value": 16,
-      "second_value": 10,
-      "gap": 6,
+      "second_value": 11,
+      "gap": 5,
       "top": [
         {
           "rank": 1,
@@ -22,6 +22,17 @@
         },
         {
           "rank": 2,
+          "name": "Dominic Calvert-Lewin",
+          "name_jp": null,
+          "team": "Leeds United",
+          "team_jp": "リーズ",
+          "value": 11,
+          "matches": 19,
+          "jp": false,
+          "rank_size": 1
+        },
+        {
+          "rank": 3,
           "name": "Harvey Barnes",
           "name_jp": null,
           "team": "Newcastle United",
@@ -29,21 +40,10 @@
           "value": 10,
           "matches": 18,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
-          "rank": 2,
-          "name": "Dominic Calvert-Lewin",
-          "name_jp": null,
-          "team": "Leeds United",
-          "team_jp": "リーズ",
-          "value": 10,
-          "matches": 18,
-          "jp": false,
-          "rank_size": 3
-        },
-        {
-          "rank": 2,
+          "rank": 3,
           "name": "Nicolas Jackson",
           "name_jp": "ニコラス・ジャクソン",
           "team": "Aston Villa",
@@ -51,7 +51,7 @@
           "value": 10,
           "matches": 17,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
           "rank": 5,
@@ -88,21 +88,21 @@
         },
         {
           "rank": 8,
-          "name": "Morgan Rogers",
-          "name_jp": null,
-          "team": "Chelsea",
-          "team_jp": "チェルシー",
+          "name": "Thierno Barry",
+          "name_jp": "ティエルノ・バリー",
+          "team": "Everton",
+          "team_jp": "エバートン",
           "value": 7,
-          "matches": 18,
+          "matches": 19,
           "jp": false,
           "rank_size": 5
         },
         {
           "rank": 8,
-          "name": "Thierno Barry",
-          "name_jp": "ティエルノ・バリー",
-          "team": "Everton",
-          "team_jp": "エバートン",
+          "name": "Morgan Rogers",
+          "name_jp": null,
+          "team": "Chelsea",
+          "team_jp": "チェルシー",
           "value": 7,
           "matches": 18,
           "jp": false,
@@ -121,7 +121,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "esp.1:goals": {
       "leader": "Raphinha",
@@ -242,7 +242,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "ger.1:goals": {
       "leader": "Patrik Schick",
@@ -371,7 +371,7 @@
           "value": 7
         }
       ],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "ita.1:goals": {
       "leader": "Donyell Malen",
@@ -492,7 +492,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "fra.1:goals": {
       "leader": "Esteban Lepaul",
@@ -613,7 +613,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "eng.1:assists": {
       "leader": "Florian Wirtz",
@@ -734,7 +734,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "esp.1:assists": {
       "leader": "Lamine Yamal",
@@ -855,7 +855,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "ger.1:assists": {
       "leader": "Antonio Nusa",
@@ -976,7 +976,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "ita.1:assists": {
       "leader": "Nicola Zalewski",
@@ -1097,7 +1097,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     },
     "fra.1:assists": {
       "leader": "Florian Thauvin",
@@ -1218,7 +1218,7 @@
         }
       ],
       "jp": [],
-      "snapshot_date": "2027-01-01"
+      "snapshot_date": "2027-01-02"
     }
   }
 }

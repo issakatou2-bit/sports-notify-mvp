@@ -1,13 +1,13 @@
 {
-  "date_jst": "2027-01-01",
-  "updated_at": "2027-01-01T10:02:55.619988+00:00",
+  "date_jst": "2027-01-02",
+  "updated_at": "2027-01-02T10:13:47.059965+00:00",
   "sections": {
     "eng.1:goals": {
       "leader": "Erling Haaland",
       "leader_jp": "ハーランド",
       "leader_value": 16,
-      "second_value": 10,
-      "gap": 6,
+      "second_value": 11,
+      "gap": 5,
       "top": [
         {
           "rank": 1,
@@ -22,6 +22,17 @@
         },
         {
           "rank": 2,
+          "name": "Dominic Calvert-Lewin",
+          "name_jp": null,
+          "team": "Leeds United",
+          "team_jp": "リーズ",
+          "value": 11,
+          "matches": 19,
+          "jp": false,
+          "rank_size": 1
+        },
+        {
+          "rank": 3,
           "name": "Harvey Barnes",
           "name_jp": null,
           "team": "Newcastle United",
@@ -29,21 +40,10 @@
           "value": 10,
           "matches": 18,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
-          "rank": 2,
-          "name": "Dominic Calvert-Lewin",
-          "name_jp": null,
-          "team": "Leeds United",
-          "team_jp": "リーズ",
-          "value": 10,
-          "matches": 18,
-          "jp": false,
-          "rank_size": 3
-        },
-        {
-          "rank": 2,
+          "rank": 3,
           "name": "Nicolas Jackson",
           "name_jp": "ニコラス・ジャクソン",
           "team": "Aston Villa",
@@ -51,7 +51,7 @@
           "value": 10,
           "matches": 17,
           "jp": false,
-          "rank_size": 3
+          "rank_size": 2
         },
         {
           "rank": 5,
@@ -88,21 +88,21 @@
         },
         {
           "rank": 8,
-          "name": "Morgan Rogers",
-          "name_jp": null,
-          "team": "Chelsea",
-          "team_jp": "チェルシー",
+          "name": "Thierno Barry",
+          "name_jp": "ティエルノ・バリー",
+          "team": "Everton",
+          "team_jp": "エバートン",
           "value": 7,
-          "matches": 18,
+          "matches": 19,
           "jp": false,
           "rank_size": 5
         },
         {
           "rank": 8,
-          "name": "Thierno Barry",
-          "name_jp": "ティエルノ・バリー",
-          "team": "Everton",
-          "team_jp": "エバートン",
+          "name": "Morgan Rogers",
+          "name_jp": null,
+          "team": "Chelsea",
+          "team_jp": "チェルシー",
           "value": 7,
           "matches": 18,
           "jp": false,
